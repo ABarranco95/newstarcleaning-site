@@ -82,9 +82,35 @@ for (const slug of areaSlugs) {
   );
 }
 
+const cityServiceContent = read("src/lib/serviceCityPages.ts");
+const cityServiceContentCities = [
+  ...cityServiceContent.matchAll(/citySlug:\s*"([^"]+)"/g),
+].map((match) => match[1]);
+const cityServiceContentServices = [
+  ...cityServiceContent.matchAll(/serviceSlug:\s*"([^"]+)"/g),
+].map((match) => match[1]);
+const indexedCitySlugs = ["fresno", "clovis", "madera", "north-fresno"];
+const indexedServiceSlugs = ["standard-cleaning", "deep-cleaning", "move-out-cleaning"];
+const cityServicePairs = new Set(
+  cityServiceContentCities.map((city, index) => `${cityServiceContentServices[index]}-${city}`),
+);
+
 assert(
-  !sitemap.includes("comboPages") && !sitemap.includes("COMBO_CITY_SLUGS"),
-  "thin service-city combo pages are not generated in the XML sitemap",
+  cityServiceContentCities.length === 12 &&
+    cityServicePairs.size === 12 &&
+    cityServiceContentCities.every((slug) => indexedCitySlugs.includes(slug)) &&
+    cityServiceContentServices.length === 12 &&
+    cityServiceContentServices.every((slug) => indexedServiceSlugs.includes(slug)) &&
+    [...cityServicePairs].every((combo) => existsSync(path.join(root, `src/app/${combo}/page.tsx`))),
+  "unique local content and route wrappers exist for all twelve Fresno, Clovis, Madera and North Fresno service pages",
+);
+
+assert(
+  sitemap.includes("indexableServiceCityPaths") &&
+    sitemap.includes("...cityServicePages") &&
+    !sitemap.includes("COMBO_CITY_SLUGS") &&
+    !/tower-district|fig-garden|woodward-park/.test(sitemap),
+  "the sitemap lists the twelve content-backed city service pages and no unenriched neighborhood combination",
 );
 
 assert(
@@ -93,9 +119,15 @@ assert(
 );
 
 assert(
-  serviceCityPage.includes('robots: { index: false, follow: true }') &&
-    !sitemap.includes("...sanJoseServices") && !sitemap.includes("${service.slug}-san-jose"),
-  "all existing service-city combo pages stay noindex, follow and outside the sitemap",
+  /robots:\s*content\s*\?\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}\s*:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/.test(
+    serviceCityPage,
+  ) &&
+    serviceCityPage.includes('<ServiceCityLocalCopy section="intro"') &&
+    serviceCityPage.includes('<ServiceCityLocalCopy section="faqs"') &&
+    serviceCityPage.includes("FAQPage") &&
+    !sitemap.includes("...sanJoseServices") &&
+    !sitemap.includes("${service.slug}-san-jose"),
+  "only city service pages with their own local content index; unenriched neighborhood combinations stay noindex, follow",
 );
 
 assert(

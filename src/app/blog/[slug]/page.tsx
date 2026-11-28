@@ -221,6 +221,36 @@ export default async function BlogPostPage({ params }: RouteParams) {
               {section.paragraphs.map((paragraph, j) => (
                 <p key={j}>{paragraph}</p>
               ))}
+              {section.table ? (
+                <div
+                  className="cost-guide-table-wrap"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={section.table.caption}
+                >
+                  <table className="site-comparison">
+                    <caption>{section.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {section.table.headers.map((header) => (
+                          <th key={header} scope="col">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row[0]}>
+                          <th scope="row">{row[0]}</th>
+                          <td>{row[1]}</td>
+                          <td>{row[2]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
               {section.links && section.links.length > 0 ? (
                 <div className="site-links">
                   {section.links.map((link) => (
@@ -236,11 +266,14 @@ export default async function BlogPostPage({ params }: RouteParams) {
             <GoogleRating />
             <h2>{ctaHeadline}</h2>
             <p>
-              Send your home details and preferred date. We&apos;ll confirm the scope and price before anything is booked. Serving Fresno, Clovis, and Madera.
+              {quoteHref.startsWith("/commercial-quote")
+                ? "Share your facility or project details and preferred timing. We review the scope on a walkthrough or photo check and put your proposal in writing. Serving Fresno, Clovis, and Madera."
+                : "Send your home details and preferred date. We'll confirm the scope and price before anything is booked. Serving Fresno, Clovis, and Madera."}
             </p>
             <div className="site-actions">
               <Link href={quoteHref} className="home-button">
-                Get a quote <span aria-hidden="true">→</span>
+                {quoteHref.startsWith("/commercial-quote") ? "Request a walkthrough" : "Get a quote"}{" "}
+                <span aria-hidden="true">→</span>
               </Link>
               <a href={business.phoneHref} className="home-text-link" data-phone-location="blog_cta">
                 <Icon name="phone" /> {business.phoneDisplay}

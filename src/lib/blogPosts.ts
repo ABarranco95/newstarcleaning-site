@@ -3,9 +3,16 @@ export interface BlogLink {
   label: string;
 }
 
+export interface BlogTable {
+  caption: string;
+  headers: [string, string, string];
+  rows: Array<[string, string, string]>;
+}
+
 export interface BlogSection {
   heading?: string;
   paragraphs: string[];
+  table?: BlogTable;
   links?: BlogLink[];
 }
 
@@ -392,6 +399,429 @@ export const blogPosts: BlogPost[] = [
           { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Read the full Fresno turnover checklist" },
           { href: "/cleaning-services-fresno", label: "Fresno cleaning services" },
           { href: "/cleaning-services-clovis", label: "Clovis cleaning services" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-cost-clovis",
+    title: "House cleaning cost in Clovis, CA: 2026 flat-rate pricing guide",
+    metaTitle: "House Cleaning Cost in Clovis, CA: 2026 Flat-Rate Pricing Guide",
+    metaDescription:
+      "2026 Clovis, CA house cleaning prices (93611, 93612, 93619): standard cleaning from $165, deep cleaning from $235, move-out from $325 across Old Town, Harlan Ranch, and Loma Vista.",
+    excerpt:
+      "Flat-rate Clovis house cleaning prices for 93611, 93612, and 93619, covering Old Town Clovis, Harlan Ranch, Loma Vista, Heritage Grove, and Clovis North.",
+    category: "Pricing guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "See your exact Clovis cleaning price",
+    ctaQuoteHref: "/book-now?city=Clovis",
+    relatedLinks: [
+      { href: "/standard-cleaning-clovis", label: "Standard house cleaning in Clovis" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/cleaning-services-clovis", label: "All Clovis cleaning services" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_cost_guide_clovis",
+      leadLine:
+        "Enter your Clovis ZIP (93611, 93612, or 93619) to see your exact flat-rate price right away. Nothing is charged until after your cleaning is complete.",
+      snapshotCards: [
+        {
+          label: "Standard cleaning",
+          price: "From $165",
+          detail: "Maintained Clovis homes & recurring upkeep (save 10-20% Visit #2+)",
+        },
+        {
+          label: "Deep cleaning",
+          price: "From $235",
+          detail: "Shower buildup, baseboards, vents, fans & new-build dust resets",
+        },
+        {
+          label: "Move-in / move-out",
+          price: "From $325",
+          detail: "Empty Clovis homes with cleared cabinets, drawers & closets included",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Clovis, CA house cleaning flat-rate prices and add-ons",
+        headers: ["Clovis service or add-on", "Starting price", "What is covered"],
+        rows: [
+          [
+            "Standard house cleaning",
+            "$165+",
+            "Kitchens, bathrooms, dusting, and floors for maintained homes (save 10-20% starting Visit #2 on recurring plans)",
+          ],
+          [
+            "Deep house cleaning",
+            "$235+",
+            "Full clean plus shower glass/tile buildup, hand-wiped baseboards, door frames, vents, switch plates, and ceiling fans",
+          ],
+          [
+            "Move-in / move-out cleaning",
+            "$325+",
+            "Empty-home clean including inside cleared kitchen/bath cabinets, drawers, and closet shelves",
+          ],
+          [
+            "Inside refrigerator / inside oven",
+            "+$35 / +$45",
+            "Optional interior wipe-out and rack degreasing when empty (oven cool)",
+          ],
+          [
+            "Interior windows (glass / glass + tracks)",
+            "+$6 / +$9 per window",
+            "Optional reachable interior window glass, sills, and dusty tracks",
+          ],
+          [
+            "Carpet shampooing",
+            "+$60/room · +$45/stairway · +$30/hallway",
+            "Optional room-by-room hot-water carpet shampooing quoted up front",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "In Clovis, CA (ZIP codes 93611, 93612, and 93619), flat-rate house cleaning at New Star Cleaning starts at $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Instead of open-ended hourly billing, we calculate your exact visit total up front from your home's square footage, bedroom and bathroom count, current condition, and any optional extras you select.",
+          "Smaller townhomes and two-bedroom houses near Old Town Clovis or Tarpey Village sit closest to our starting floors, while larger two-story family homes in Harlan Ranch, Loma Vista, Heritage Grove, and Clovis North price higher because of additional bathrooms, wide continuous hard flooring, and larger island kitchens.",
+        ],
+        links: [
+          { href: "/cleaning-services-clovis", label: "Explore Clovis house cleaning" },
+          { href: "/checklist", label: "Review the room-by-room checklist" },
+        ],
+      },
+      {
+        heading: "How Clovis neighborhoods shape your cleaning quote",
+        paragraphs: [
+          "Clovis homes fall into two distinct cleaning profiles across 93611, 93612, and 93619. Newer master-planned communities in Loma Vista, Harlan Ranch, Heritage Grove, and Clovis North feature open great rooms with continuous tile or luxury vinyl plank, oversized quartz islands, double-vanity primary baths, and walk-in glass showers. Even when tidy, mopping 2,400 to 3,400 square feet of continuous hard flooring and detailing three full bathrooms takes real crew time.",
+          "Older streets around Old Town Clovis, Clovis Avenue, and 93612 bring a different workload: original wood trim, paneled doors, textured tile grout, and mature landscaping dust along window sills and baseboards. Pricing from your actual layout and surfaces ensures the cleaner has enough scheduled hours to finish properly without cutting corners.",
+        ],
+        links: [
+          { href: "/standard-cleaning-clovis", label: "Standard house cleaning in Clovis" },
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+        ],
+      },
+      {
+        heading: "New-build drywall dust and first-visit deep cleans in 93619 & 93611",
+        paragraphs: [
+          "One of the most frequent requests we see in Loma Vista and Heritage Grove is cleaning a brand-new home right after builder handoff or during the first year of occupancy. Builder rough cleanups rarely pull fine drywall dust out of return vents, window tracks, closet shelving, or tall baseboards, so dust keeps resettling for weeks if you start with a light wipe.",
+          "Booking a $235+ deep clean (or a $325+ move-in clean while the house is still empty) clears that fine dust from vents, sills, trim, and floors on Visit #1. From Visit #2 onward, switching to weekly (20% off), bi-weekly (15% off), or monthly (10% off) standard upkeep keeps the house consistently clean at a lower recurring rate.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-clovis", label: "Move-in & move-out cleaning in Clovis" },
+        ],
+      },
+      {
+        heading: "What is included vs. optional in your Clovis flat rate",
+        paragraphs: [
+          "Every visit includes our own cleaning supplies and general liability insurance. Standard and deep visits cover kitchens, bathrooms, reachable dusting, and all floors, with deep cleaning adding shower buildup scrubbing, hand-wiped baseboards, door frames, switch plates, vent covers, and ceiling fan blades.",
+          "Optional add-ons are priced individually before arrival so you never pay for extras you do not need: inside oven (+$45), inside refrigerator (+$35), cabinet interiors on furnished homes (included when empty on move-in/move-out), reachable interior window glass and tracks (+$6 to +$9 per window), and carpet shampooing (+$60/room). Laundry, dishes, bed making, decluttering, heavy furniture moving, and exterior windows are not offered. If anything in your agreed scope is missed, let us know within 24 hours and we return to make it right at no charge.",
+        ],
+        links: [
+          { href: "/blog/house-cleaning-cost-fresno", label: "Compare Fresno & Clovis pricing" },
+          { href: "/book-now?city=Clovis", label: "Request your Clovis quote" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apartment-move-out-cleaning-fresno",
+    title: "Apartment & rental move-out cleaning cost in Fresno & Clovis, CA",
+    metaTitle: "Apartment & Rental Move-Out Cleaning Cost in Fresno & Clovis",
+    metaDescription:
+      "Apartment and rental move-out cleaning in Fresno, Clovis, and Madera starts at $325, including empty cabinets, drawers, and closets. See add-on prices and lease prep tips.",
+    excerpt:
+      "Exact starting prices ($325+), included cabinet and closet wipe-outs, optional oven/fridge/window/carpet rates, and practical lease turnover rules for Fresno and Clovis apartments.",
+    category: "Pricing guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "Moving out of a Fresno or Clovis apartment?",
+    ctaQuoteHref: "/book-now?service=move-out-cleaning",
+    relatedLinks: [
+      { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/move-out-cleaning-north-fresno", label: "Move-out cleaning in North Fresno" },
+      { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Rental turnover checklist" },
+    ],
+    costGuide: {
+      defaultService: "Move-in / move-out cleaning",
+      priceSource: "organic_cost_guide_apartment_moveout",
+      leadLine:
+        "Put in your apartment ZIP code to see your real Fresno, Clovis, or Madera move-out price. Empty cabinets, drawers, and closets are included.",
+      snapshotCards: [
+        {
+          label: "Apartment move-out floor",
+          price: "From $325",
+          detail: "Empty studios, 1-bed & 2-bed apartments in normal condition",
+        },
+        {
+          label: "Cabinets, drawers & closets",
+          price: "Included",
+          detail: "Cleared kitchen/bath cabinets, drawers & closet shelves wiped inside",
+        },
+        {
+          label: "Lease checklist add-ons",
+          price: "Optional",
+          detail: "Oven +$45 · Fridge +$35 · Windows +$6-$9 · Carpet +$60/rm",
+        },
+      ],
+      comparisonTable: {
+        caption: "Fresno & Clovis apartment and rental move-out pricing breakdown",
+        headers: ["Apartment move-out item", "Price", "What it covers"],
+        rows: [
+          [
+            "Empty studio / 1-bed / 2-bed base clean",
+            "$325+",
+            "Full kitchen, bathrooms, baseboards, door frames, vents, light blind dusting, empty microwave/dishwasher, and edge-to-edge floors",
+          ],
+          [
+            "Empty cabinets, drawers & closets",
+            "Included",
+            "Inside all cleared kitchen boxes, bathroom vanities, drawers, closet shelves, and hanging rods",
+          ],
+          [
+            "3-bed apartment, townhome, or duplex",
+            "Scaled by size & baths",
+            "Priced up front from square footage, bathroom count, stairs, and condition",
+          ],
+          [
+            "Inside oven / inside refrigerator",
+            "+$45 / +$35",
+            "Optional interior appliance degreasing and shelf/bin wipe-out (must be empty; oven cool)",
+          ],
+          [
+            "Interior windows & sliding-door tracks",
+            "+$6 / +$9 per window",
+            "Optional reachable interior glass (+$6) or glass plus dusty tracks (+$9)",
+          ],
+          [
+            "Carpet shampooing",
+            "+$60/room · +$45/stairway · +$30/hallway",
+            "Optional hot-water carpet shampooing for carpeted bedrooms, living rooms, or stairs",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Apartment and rental move-out cleaning in Fresno, Clovis, and Madera starts at $325 at New Star Cleaning. That $325 visit minimum applies to empty studios, one-bedroom units, and compact two-bedroom apartments in normal lived-in condition, and automatically includes wiping the insides of all cleared cabinets, drawers, and closets alongside full kitchen, bathroom, baseboard, and floor detailing.",
+          "Larger two-story townhomes, three-bedroom duplexes, or units with heavy kitchen grease, soap scum, or pet hair scale up based on bathroom count, square footage, and condition, with your exact total confirmed before booking.",
+        ],
+        links: [
+          { href: "/services/move-out-cleaning#apartments", label: "See apartment move-out scope" },
+          { href: "/blog/move-out-cleaning-cost-fresno", label: "Whole-home move-out cost guide" },
+        ],
+      },
+      {
+        heading: "Why empty apartments still take real crew hours",
+        paragraphs: [
+          "Renters are sometimes surprised that a 750-to-1,000-square-foot apartment starts at $325 rather than a standard maintenance rate. In an empty apartment turnover, most of the labor sits inside the kitchen and bathrooms, plus every cabinet box, vanity drawer, closet shelf, baseboard, switch plate, vent cover, and floor corner that furniture normally hides.",
+          "Whether the unit is an older upstairs walk-up in the Tower District or Fig Garden or a newer gated apartment near River Park, Herndon, Champlain, or Shaw Avenue in Clovis, property managers check the exact same high-scrutiny spots: stove drip pans and range hoods, tub surrounds, toilet bases, cabinet shelves, and bathroom exhaust vents.",
+        ],
+      },
+      {
+        heading: "Matching optional add-ons to your property manager's sheet",
+        paragraphs: [
+          "Most Fresno and Clovis apartment communities give outgoing tenants a move-out instruction sheet. Compare that list against our four optional add-ons before booking so you neither overpay nor skip a required item:",
+          "1. Inside the oven (+$45) and inside the refrigerator (+$35): Almost every apartment lease checks inside appliances that stay with the unit. Empty the fridge and leave the oven off and cool before we arrive.",
+          "2. Reachable interior window glass and tracks (+$6 glass / +$9 glass + tracks): Helpful when patio sliders or bedroom tracks have collected Central Valley dust.",
+          "3. Carpet shampooing (+$60/room, +$45/stairway, +$30/hallway): Convenient if your lease requests carpet cleaning alongside surface cleaning.",
+        ],
+        links: [
+          { href: "/checklist", label: "Compare base scope vs. optional add-ons" },
+        ],
+      },
+      {
+        heading: "Access, utilities, and an honest note on security deposits",
+        paragraphs: [
+          "Before your appointment, remove all furniture, food, hangers, and trash, and keep electricity and running water active through the end of the visit. Share your apartment number, building floor, stair or elevator access, parking instructions, and gate code when booking, and schedule the clean before turning keys back in to the leasing office.",
+          "We keep expectations honest on every rental clean: landlords and property managers make all security-deposit decisions, and cleaning cannot fix worn carpet, nail holes, scuffed paint, or damaged blinds. What we stand behind is our written scope: if anything included in your agreed move-out checklist was missed, tell us within 24 hours of completion and we return to make it right at no charge.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fresno", label: "Book Fresno move-out cleaning" },
+          { href: "/move-out-cleaning-clovis", label: "Book Clovis move-out cleaning" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "commercial-cleaning-cost-fresno",
+    title: "Commercial, office & group-home cleaning cost in Fresno & Clovis, CA",
+    metaTitle: "Commercial, Office & Group-Home Cleaning Cost in Fresno & Clovis",
+    metaDescription:
+      "How commercial, office, clinic, and residential group-home cleaning is priced in Fresno and Clovis, CA: walkthrough scoping, flat-rate proposals, and recurring options.",
+    excerpt:
+      "How office suites, outpatient clinics, behavioral-health and recovery residences, and multi-site facilities are scoped and priced in Fresno, Clovis, and Madera.",
+    category: "Pricing guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 7,
+    ctaHeadline: "Need a written commercial or facility proposal?",
+    ctaQuoteHref: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=blog_commercial_cost",
+    relatedLinks: [
+      { href: "/services/commercial-cleaning", label: "Office & commercial cleaning scope" },
+      { href: "/commercial-quote", label: "Request a facility walkthrough" },
+      { href: "/services/post-construction-cleaning", label: "Post-construction & tenant improvements" },
+      { href: "/cleaning-services-fresno", label: "Fresno cleaning services" },
+    ],
+    body: [
+      {
+        paragraphs: [
+          "Commercial, office, and group-home cleaning in Fresno and Clovis is priced as a written per-visit or monthly flat-rate proposal after a quick walkthrough or photo review rather than a blind online guess. Small single-suite professional offices with light restroom and breakroom traffic require far fewer labor hours than high-occupancy clinics, multi-restroom workplaces, or staffed residential care and recovery homes with full kitchens, multiple showers, and five or more bedrooms.",
+          "Across Fresno, Clovis, North Fresno (Palm Bluffs, Shaw, Herndon, and River Park corridors), and Madera, New Star Cleaning builds every commercial quote around your exact task list, square footage, restroom and kitchen count, visit frequency, and access window so there are zero surprise add-on bills.",
+        ],
+        table: {
+          caption: "Fresno & Clovis commercial and facility cleaning pricing models",
+          headers: ["Facility type", "How it is priced", "Primary cost drivers"],
+          rows: [
+            [
+              "Small offices & professional suites",
+              "Written per-visit or monthly flat rate",
+              "Square footage, restroom count, breakroom use, trash volume, and weekly vs. bi-weekly cadence",
+            ],
+            [
+              "Outpatient clinics, dental & therapy offices",
+              "Walkthrough-scoped flat rate",
+              "Lobby traffic, exam/treatment room surfaces, restroom count, and after-hours access (no regulated medical waste)",
+            ],
+            [
+              "Group homes, behavioral-health & recovery residences",
+              "Per-property deep, turnover, or recurring rate",
+              "Bedrooms/baths (often 4-6+ beds), full residential kitchens, showers, staff offices, and multi-site routing",
+            ],
+            [
+              "Property-management common areas & leasing offices",
+              "Per-visit or bundled site proposal",
+              "Clubhouses, hallways, shared laundry rooms, restrooms, and vacant unit turnovers",
+            ],
+            [
+              "One-time commercial deep clean or paid trial visit",
+              "Standalone flat-rate project quote",
+              "Initial buildup reset on baseboards, vents, restrooms, breakrooms, and hard floors before recurring upkeep",
+            ],
+          ],
+        },
+        links: [
+          { href: "/services/commercial-cleaning", label: "View office & commercial cleaning details" },
+          { href: "/commercial-quote", label: "Request a walkthrough proposal" },
+        ],
+      },
+      {
+        heading: "Why offices and residential care homes price differently",
+        paragraphs: [
+          "Generic national cost calculators quote $0.08 to $0.20 per square foot, which misleads local facility managers because square footage alone hides what takes real crew time. A 2,500-square-foot law or accounting suite off Herndon Avenue with two restrooms, carpeted offices, and a dry coffee bar cleans much faster than a 2,500-square-foot recovery residence, group home, or clinic with three full shower bathrooms, daily stove cooking, and continuous hard floors.",
+          "For behavioral-health groups, sober-living and recovery residences, and residential care operators running multiple houses across Fresno and Clovis, we scope both deep resets (kitchens, multiple bathrooms, baseboards, vents, and detached or garage staff offices) and ongoing weekly, bi-weekly, or monthly maintenance across each address.",
+        ],
+      },
+      {
+        heading: "Five factors we confirm during your walkthrough",
+        paragraphs: [
+          "1. Restroom, shower, and kitchen density: Wet rooms and shared kitchens account for most sanitation and scrubbing hours.",
+          "2. Visit frequency: Multi-day and weekly schedules stay cleaner between visits and carry a lower per-visit labor load than monthly catch-up cleans.",
+          "3. Initial condition vs. ongoing maintenance: Facilities with built-up grout grime, dusty vents, or neglected breakrooms often start with a one-time deep reset before moving onto a recurring rate.",
+          "4. Daytime vs. after-hours access: We review alarm codes, lockboxes, parking, and staff hours so our crew works smoothly around your operations.",
+          "5. Consumables and optional extras: Most workplaces keep their own paper towels, toilet tissue, trash liners, and hand soap on site for our crew to restock from your supply closet, or we can quote supply management separately. Optional carpet shampooing and reachable interior glass can also be priced into your proposal.",
+        ],
+      },
+      {
+        heading: "Insurance, scope boundaries, and starting with one paid clean",
+        paragraphs: [
+          "New Star Cleaning carries general liability insurance and brings our own commercial-grade cleaning supplies and equipment. To keep expectations clear, regulated medical waste, sharps, biohazards, mold remediation, exterior high-rise glass, and machine floor stripping or waxing sit outside our scope.",
+          "You never have to sign a blind long-term contract to test our team. Many Fresno office managers, clinic administrators, and multi-site facility coordinators book one paid initial cleaning first, inspect the result in person, and then lock in a recurring schedule.",
+        ],
+        links: [
+          { href: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=blog_commercial_cost", label: "Schedule a commercial walkthrough" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "post-construction-cleaning-cost-fresno",
+    title: "Post-construction & remodel final cleaning cost in Fresno & Clovis, CA",
+    metaTitle: "Post-Construction & Remodel Cleaning Cost in Fresno & Clovis",
+    metaDescription:
+      "How post-construction and remodel final cleaning is priced in Fresno and Clovis, CA: rough vs. final vs. touch-up phases, drywall dust detail, and GC walkthroughs.",
+    excerpt:
+      "How general contractors, custom home builders, remodelers, and homeowners budget for post-construction and remodel final cleaning across Fresno, Clovis, and Madera.",
+    category: "Pricing guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 7,
+    ctaHeadline: "Need a post-construction walkthrough or proposal?",
+    ctaQuoteHref: "/commercial-quote?service=Post-construction%20cleaning&source=blog_post_construction_cost",
+    relatedLinks: [
+      { href: "/services/post-construction-cleaning", label: "Post-construction cleaning scope" },
+      { href: "/commercial-quote?service=Post-construction%20cleaning", label: "Request a project walkthrough" },
+      { href: "/services/commercial-cleaning", label: "Commercial & tenant-improvement cleaning" },
+      { href: "/deep-cleaning-clovis", label: "New-build deep cleaning in Clovis" },
+    ],
+    body: [
+      {
+        paragraphs: [
+          "Post-construction and remodel final cleaning in Fresno, Clovis, and Madera is quoted per project after a site walkthrough or photo review rather than residential bedroom pricing, because fine drywall dust, cabinet sawdust, sticker removal, and trade traffic take two to three times the labor of an ordinary empty-home clean. While industry benchmarks for post-construction final detail typically land between $0.25 and $0.50+ per square foot depending on phases and glass count, New Star Cleaning gives general contractors, remodelers, and homeowners a fixed written price before putting a crew on the calendar.",
+          "Whether you are handing over a custom build in Clovis or Copper River, wrapping up a kitchen and bath remodel in Fig Garden, or preparing a commercial tenant improvement in North Fresno for opening day, scoping the right phase prevents blown handoff deadlines.",
+        ],
+        table: {
+          caption: "Post-construction & remodel cleaning phases in Fresno & Clovis",
+          headers: ["Project phase or type", "When it happens", "What drives the written quote"],
+          rows: [
+            [
+              "Final interior detail clean",
+              "After dusty trades finish, surfaces cure, and bulk debris is hauled",
+              "Square footage, cabinet/drawer box count, bathroom tile, vents, trim, baseboards, and multi-pass floor vacuuming/mopping",
+            ],
+            [
+              "Presentation & glass/sticker detail",
+              "Paired with final clean before buyer walkthrough or leasing photos",
+              "Reachable interior window glass, dusty tracks, manufacturer labels on appliances/plumbing, and light adhesive residue",
+            ],
+            [
+              "Punch-return touch-up pass",
+              "After final trade touch-ups or walkthrough punch-list repairs",
+              "Targeted second pass on rooms where painters, electricians, or finish carpenters re-entered after the final clean",
+            ],
+            [
+              "Kitchen, bath, or partial-home remodel",
+              "Once containment plastic comes down and remodel work is complete",
+              "Remodeled rooms plus migrated drywall dust in adjacent hallways, return vents, and living spaces",
+            ],
+            [
+              "Commercial tenant improvement (TI)",
+              "Before furniture delivery, health/building sign-off, and grand opening",
+              "Restroom fixtures, breakroom millwork, interior storefront/partition glass, high-dust ledges, and hard/carpeted floors",
+            ],
+          ],
+        },
+        links: [
+          { href: "/services/post-construction-cleaning", label: "See full post-construction scope" },
+          { href: "/commercial-quote?service=Post-construction%20cleaning", label: "Send project specs or photos" },
+        ],
+      },
+      {
+        heading: "Why construction dust cannot be priced like a standard move-out",
+        paragraphs: [
+          "Drywall compound dust, grout haze residue, and fine millwork sawdust behave nothing like household dust. A single damp pass smears gypsum dust into cabinet hinges, LVP grooves, and textured baseboards unless surfaces are dry-vacuumed and wiped systematically from upper vents, fan blades, and door tops down to the floor edges.",
+          "On whole-home builds and gut remodels across 93611, 93619, 93720, and 93711, crews also spend substantial time inside every new cabinet box, vanity drawer, pantry shelf, and closet rod where installation sawdust collects.",
+        ],
+      },
+      {
+        heading: "Site readiness rules that keep your quote lower",
+        paragraphs: [
+          "The fastest way to blow a post-construction cleaning budget is bringing cleaners onto an active job site while drywall sanders, painters, or flooring crews are still working. To keep your project to one clean final pass:",
+          "1. Clear bulk construction waste first: Lumber scraps, drywall offcuts, cardboard boxes, paint cans, and sharp debris remain the contractor's responsibility so our crew focuses 100% on fine interior detailing.",
+          "2. Confirm utilities and cured finishes: Working electricity, lighting, and running water must be active, and fresh paint, caulk, sealer, and grout must be fully cured before wet wiping.",
+          "3. Separate punch-return visits up front: If punch-list trades are scheduled after the initial clean, let us price a short return touch-up pass in advance rather than expecting one visit to cover later trade dust.",
+        ],
+      },
+      {
+        heading: "Insurance, safety boundaries, and GC scheduling",
+        paragraphs: [
+          "We carry general liability insurance and coordinate directly with superintendents, project managers, designers, and homeowners on site entry and handoff deadlines. Hazardous materials (lead, asbestos, silica abatement, biohazards, or mold remediation), bulk debris hauling, exterior high-elevation windows, lifts, pressure washing, and acid/chemical masonry restoration remain separate specialty trades.",
+          "Builders and remodelers can start with one paid project, model home, or remodel phase to evaluate our finish quality before bringing us onto upcoming handoffs.",
+        ],
+        links: [
+          { href: "/commercial-quote?service=Post-construction%20cleaning&source=blog_post_construction_cost", label: "Request a post-construction proposal" },
         ],
       },
     ],

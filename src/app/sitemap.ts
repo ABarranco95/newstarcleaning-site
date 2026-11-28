@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
 import { blogPosts } from "@/lib/blogPosts";
+import { indexableServiceCityPaths } from "@/lib/serviceCityPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://newstarcleaning.com";
@@ -79,17 +80,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // The twelve city and North Fresno service pages that carry their own local
+  // content. Unenriched neighborhood combinations stay noindex and absent here.
+  const cityServicePages: MetadataRoute.Sitemap = indexableServiceCityPaths.map((path) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
   const blogIndexPosts: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly",
-    priority: 0.6,
+    priority: 0.65,
   }));
 
   return [
     ...top,
     ...cityPages,
     ...servicePages,
+    ...cityServicePages,
     ...blogIndexPosts,
   ];
 }

@@ -1,7 +1,9 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { business, businessAreaServed } from "@/lib/business";
+
+// Server-rendered on purpose. Keep this file free of "use client" and of client
+// hooks: Google has to see the LocalBusiness node in the HTML the server sends,
+// not in a client tree that only exists after hydration.
+const localBusinessId = `${business.siteUrl}/#localbusiness`;
 
 const businessDetails = {
   areaServed: businessAreaServed,
@@ -20,17 +22,16 @@ const services = [
 ];
 
 export function ContactSchema() {
+  // The LocalBusiness node is sitewide in the root layout; reference it instead
+  // of declaring a second, partial copy of the same @id on /contact.
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
     "@context": "https://schema.org", "@type": "ContactPage", url: `${business.siteUrl}/contact`, name: "Contact New Star Cleaning",
-    mainEntity: { "@type": "LocalBusiness", "@id": `${business.siteUrl}/#localbusiness`, name: business.name, ...businessDetails },
+    mainEntity: { "@id": localBusinessId },
   }) }} />;
 }
 
-export default function SchemaMarkup({ paid = false }: { paid?: boolean }) {
-  const pathname = usePathname();
-  if (pathname.startsWith("/google-ads") && !paid) return null;
+export default function SchemaMarkup() {
   const organizationId = `${business.siteUrl}/#organization`;
-  const localBusinessId = `${business.siteUrl}/#localbusiness`;
   const offerCatalog = {
     "@type": "OfferCatalog", "@id": `${business.siteUrl}/#cleaning-services`, name: "Cleaning Services",
     itemListElement: services.map((service) => ({

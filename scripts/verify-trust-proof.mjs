@@ -49,7 +49,8 @@ const reviewsModule = load("src/lib/googleReviews.ts");
 const { googleReviews, reviewsFor } = reviewsModule;
 const profileRead = read("src/lib/googleReviews.ts").match(/^\/\/ \((https:\/\/www\.google\.com\/maps\?cid=\d+)\), read (\d{4}-\d{2}-\d{2})\.$/m);
 assert(profileRead, "reviews retain their recorded profile provenance");
-assert([business.googleMapsUrl, ...(business.previousGoogleMapsUrls ?? [])].includes(profileRead[1]), "recorded reviews come from the business's own Google profile");
+assert((business.recordedProfileUrls ?? []).includes(profileRead[1]), "recorded reviews keep the profile they were read from");
+assert(!(business.recordedProfileUrls ?? []).includes(business.googleMapsUrl), "the public profile is not listed as a historical read");
 assert.equal(profileRead[2], googleRating.checkedOn, "reviews and rating share the recorded read date");
 assert(googleReviews.length >= 3, "at least three verbatim reviews are available");
 assert.equal(new Set(googleReviews.map((review) => review.id)).size, googleReviews.length, "review ids are unique");
@@ -74,7 +75,10 @@ const { default: GoogleRating } = load("src/components/GoogleRating.tsx", {
   "@/lib/googleRating": ratingModule,
   "@/components/Icon": StarRowModule,
 });
-assert.equal(business.googleMapsUrl, "https://www.google.com/maps?cid=13545152036473270457", "rating is backed by the current review-carrying profile");
+assert.equal(business.googleMapsUrl, "https://www.google.com/maps?cid=17160713985942079636", "the public profile is the current verified CID");
+assert.equal(business.googleReviewUrl, "https://g.page/r/CZTIJ-hyGifuEBM/review", "review asks point at the current profile's review link");
+assert(!JSON.stringify(business).includes("12575787905603463321"), "the retired Nees Ave profile is not used anywhere in the identity record");
+assert(!JSON.stringify(business).includes("CZnoJYR4LIauEBM"), "the retired review link is not used anywhere in the identity record");
 assert.equal(googleRating.reviewCount, 34, "canonical verified Google review count is recorded in googleRating.ts");
 // Angel's 2026-11-27 owner update: single unified horizontal trust banner + sleek Google 5-star lockup (no multi-box badges, no public review-count text).
 for (const badgeFile of [

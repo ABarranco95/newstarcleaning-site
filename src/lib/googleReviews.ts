@@ -1,4 +1,7 @@
-// Verbatim Google reviews from the New Star Business Profile
+// Verbatim Google reviews read on 2026-11-06 from the Madera candidate listing
+// recorded in business.recordedProfileUrls. That listing is not confirmed as
+// New Star's and is not the public profile; the public profile is CID
+// 17160713985942079636.
 // (https://www.google.com/maps?cid=13545152036473270457), read 2026-11-06.
 // Every excerpt segment is an exact substring of the recorded full text.
 // Names follow the site's first-name + initial presentation convention.

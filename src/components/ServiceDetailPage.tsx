@@ -258,8 +258,13 @@ export default function ServiceDetailPage({ service, h1, intro }: {
           <h2>Good to know before you book.</h2>
 
           <div className="site-links">
-            {["Fresno", "Clovis", "Madera"].map((city) => (
-              <Link key={city} href={`/cleaning-services-${city.toLowerCase()}${isDeep ? "#deep-cleaning" : isMoveOut ? "#move-out-cleaning" : ""}`} className="home-text-link">
+            {[
+              { city: "Fresno", href: `/${service.slug}-fresno` },
+              { city: "Clovis", href: `/${service.slug}-clovis` },
+              { city: "Madera", href: `/${service.slug}-madera` },
+              { city: "North Fresno", href: `/${service.slug}-north-fresno` },
+            ].map(({ city, href }) => (
+              <Link key={city} href={href} className="home-text-link">
                 {isDeep ? `Deep cleaning in ${city}` : isMoveOut ? `Move-in and move-out cleaning in ${city}` : `Recurring house cleaning in ${city}`}
               </Link>
             ))}

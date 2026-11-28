@@ -18,6 +18,7 @@ import TrustStrip from "@/components/TrustStrip";
 import WorkPhoto from "@/components/WorkPhoto";
 import type { ServiceArea } from "@/lib/serviceAreas";
 import { getServiceAreaSchema } from "@/lib/serviceAreas";
+import { isIndexableCity } from "@/lib/serviceCityPages";
 import { bathroomResultPhotos, cleanBathroomPhoto, emptyHomeResultPhotos, homeResultPhotos, kitchenSurfacesPhoto, vanityDetailPhoto, legacyShowerPair, ovenInteriorPair, refrigeratorFullPair, showerDetailPair, tubSurroundPair, ventDetailPair, pickUnusedPhoto, type RealWorkPhoto } from "@/lib/realWorkPhotos";
 import { googleReviews } from "@/lib/googleReviews";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
@@ -88,7 +89,13 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         <Suspense fallback={null}><HomeServices defaultCity={area.name} photos={servicePhotos}>
           <p className="home-service-notes">Oven and fridge interiors, interior window glass, and cabinet interiors on standard or deep cleans are optional add-ons. Move-in / move-out includes empty cabinet, drawer, and closet interiors.</p>
         </HomeServices></Suspense>
-        {isCity && <Link href="/services/standard-cleaning" className="home-text-link mt-6">Recurring house cleaning</Link>}
+        {isIndexableCity(area.slug) && (
+          <div className="site-links mt-6">
+            <Link href={`/standard-cleaning-${area.slug}`} className="home-text-link">Standard cleaning in {area.name}</Link>
+            <Link href={`/deep-cleaning-${area.slug}`} className="home-text-link">Deep cleaning in {area.name}</Link>
+            <Link href={`/move-out-cleaning-${area.slug}`} className="home-text-link">Move-out cleaning in {area.name}</Link>
+          </div>
+        )}
 
       </section>
 

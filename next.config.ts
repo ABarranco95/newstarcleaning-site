@@ -23,12 +23,51 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // /pricing was never a route here, but it is linked from outside the site
-      // (ads, GBP, old bookmarks). Prices live on the homepage hero, so send it
-      // there permanently instead of 404ing. Replace when the pricing page ships.
+      // /pricing links from ads, GBP, and bookmarks land directly on the
+      // canonical Fresno & Clovis house cleaning pricing guide.
       {
         source: "/pricing",
-        destination: "/",
+        destination: "/blog/house-cleaning-cost-fresno",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-cost-fresno",
+        destination: "/blog/house-cleaning-cost-fresno",
+        permanent: true,
+      },
+      {
+        source: "/deep-cleaning-cost-fresno",
+        destination: "/blog/deep-cleaning-cost-fresno",
+        permanent: true,
+      },
+      {
+        source: "/move-out-cleaning-cost-fresno",
+        destination: "/blog/move-out-cleaning-cost-fresno",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-cost-clovis",
+        destination: "/blog/house-cleaning-cost-clovis",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-fresno",
+        destination: "/cleaning-services-fresno",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-clovis",
+        destination: "/cleaning-services-clovis",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-madera",
+        destination: "/cleaning-services-madera",
+        permanent: true,
+      },
+      {
+        source: "/house-cleaning-north-fresno",
+        destination: "/cleaning-services-north-fresno",
         permanent: true,
       },
       {

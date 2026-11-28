@@ -13,7 +13,8 @@ import { business } from "@/lib/business";
 const groups = [
   { label: "Home cleaning", links: [["Standard cleaning", "/services/standard-cleaning"], ["Deep cleaning", "/services/deep-cleaning"], ["Move-in / move-out", "/services/move-out-cleaning"], ["All services", "/services"], ["Service checklist", "/checklist"], ["Our work", "/our-work"]] },
   { label: "Service areas", links: [["Fresno", "/cleaning-services-fresno"], ["Clovis", "/cleaning-services-clovis"], ["Madera", "/cleaning-services-madera"], ["North Fresno", "/cleaning-services-north-fresno"], ["Woodward Park", "/cleaning-services-woodward-park"], ["Fig Garden", "/cleaning-services-fig-garden"], ["All service areas", "/service-areas"]] },
-  { label: "New Star", links: [["About", "/about"], ["Contact", "/contact"], ["Cleaning tips", "/blog"], ["Office & commercial", "/services/commercial-cleaning"], ["Post-construction", "/services/post-construction-cleaning"], ["Request a walkthrough", "/commercial-quote"]] },
+  { label: "Pricing & local", links: [["Fresno cleaning prices", "/blog/house-cleaning-cost-fresno"], ["Clovis cleaning prices", "/blog/house-cleaning-cost-clovis"], ["Deep cleaning cost", "/blog/deep-cleaning-cost-fresno"], ["Move-out cleaning cost", "/blog/move-out-cleaning-cost-fresno"], ["Deep cleaning Fresno", "/deep-cleaning-fresno"], ["Deep cleaning Clovis", "/deep-cleaning-clovis"], ["Move-out Fresno", "/move-out-cleaning-fresno"]] },
+  { label: "New Star", links: [["About", "/about"], ["Contact", "/contact"], ["All cleaning guides", "/blog"], ["Office & commercial", "/services/commercial-cleaning"], ["Post-construction", "/services/post-construction-cleaning"], ["Commercial cost guide", "/blog/commercial-cleaning-cost-fresno"], ["Request a walkthrough", "/commercial-quote"]] },
 ] as const;
 
 export default function HomeFooter() {

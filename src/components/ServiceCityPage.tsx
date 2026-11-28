@@ -13,16 +13,17 @@ import { Suspense } from "react";
 import GoogleRating from "@/components/GoogleRating";
 import { servicePresentation } from "@/lib/servicePresentation";
 import ServiceProof from "@/components/ServiceProof";
+import ServiceCityLocalCopy from "@/components/ServiceCityLocalCopy";
 
 import { getServiceAreaSchema, serviceAreas } from "@/lib/serviceAreas";
 import { services, getFullIncludedList, type ServiceDefinition } from "@/lib/services";
-
-
+import { getServiceCityContent } from "@/lib/serviceCityPages";
 
 const COMBO_CITY_SLUGS = [
   "fresno",
   "clovis",
   "madera",
+  "north-fresno",
   "tower-district",
   "fig-garden",
   "woodward-park",
@@ -83,14 +84,19 @@ export async function generateMetadata({
   const parsed = parseSlug(serviceCity);
   if (!parsed) return {};
 
-  const { service, cityName } = parsed;
-  const title = `${service.shortName} in ${cityName}, CA`;
-  const description = `Professional ${service.shortName.toLowerCase()} in ${cityName}, CA. Review included work, optional additions, and request pricing online.`;
+  const { service, citySlug, cityName } = parsed;
+  // Only the twelve pages that carry dedicated local content index. Unenriched
+  // neighborhood combinations stay noindex, follow and outside the sitemap.
+  const content = getServiceCityContent(service.slug, citySlug);
+  const title = content?.title ?? `${service.shortName} in ${cityName}, CA`;
+  const description =
+    content?.description ??
+    `Professional ${service.shortName.toLowerCase()} in ${cityName}, CA. Review included work, optional additions, and request pricing online.`;
 
   return {
     title,
     description,
-    robots: { index: false, follow: true },
+    robots: content ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: `/${serviceCity}` },
     ...socialMetadata({ title, description, url: `https://newstarcleaning.com/${serviceCity}` }),
   };
@@ -103,6 +109,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const { service, citySlug, cityName } = parsed;
   const area = serviceAreas.find((item) => item.slug === citySlug);
   const presentation = servicePresentation[service.slug];
+  const content = getServiceCityContent(service.slug, citySlug);
   const quoteHref = `/book-now?${new URLSearchParams({ service: quoteFormService(service), city: cityName })}`;
 
   const isStandard = service.slug === "standard-cleaning";
@@ -111,9 +118,10 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const reviews = reviewIds.map((id) => googleReviews.find((review) => review.id === id)!);
   return (
     <div className="site-reference">
-      <SiteHero title={`${service.shortName} in ${cityName}, CA`} description={presentation.summary} photo={presentation.photo} proof={<ProofRow tone="light" />} breadcrumbs={[{label: "Home", href: "/"}, {label: service.shortName, href: `/services/${service.slug}`}]}>
+      <SiteHero title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`} description={content?.heroDescription ?? presentation.summary} photo={content?.photo ?? presentation.photo} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }, { label: service.shortName, href: `/services/${service.slug}?city=${encodeURIComponent(cityName)}` }]}>
         <PricePicker id="price" service={quoteFormService(service)} source={`organic_${service.slug}_${citySlug}_price`} leadSource={`organic_${service.slug}_${citySlug}`} defaultCity={cityName} quoteHref={quoteHref} />
       </SiteHero>
+      {content ? <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} /> : null}
       <section id="whats-included" className="site-section scroll-mt-24" aria-labelledby="combo-included-title">
         <div className="ns-section-head"><div><h2 id="combo-included-title">What&apos;s included.</h2></div></div>
         <p className="site-intro">{presentation.boundary}</p><p className="site-note">Your quote depends on size, condition, and requested work. Laundry, dishes, bed making, organizing, packing, and personal household tasks are not included.</p>
@@ -124,13 +132,19 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       </section>
       <section className="site-muted"><div className="site-section"><div className="ns-section-head"><div><h2>Our {service.shortName.toLowerCase()} work.</h2></div><Link href="/our-work" className="home-text-link">More of our work ↗</Link></div><ServiceProof service={service} />{isMove ? <p className="site-note">Inside the fridge and oven are add-ons. Pick them when you book and they&apos;re in your price.</p> : null}</div></section><div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
       <section className="site-muted"><div className="ns-section"><div className="ns-section-head"><h2 className="ns-h2">What customers say.</h2><GoogleRating prominent /></div><ReviewCards reviews={reviews} lead /></div></section>
-      {area ? <section className="site-section site-split"><h2>Planning a visit in {cityName}.</h2><div><p className="site-intro">{area.bookingNote}</p><p className="site-note">Areas include {area.neighborhoods.slice(0,3).join(", ")}. Ask us about your address.</p><div className="site-links"><Link href={`/services/${service.slug}`}>Full service details</Link><Link href={`/cleaning-services-${citySlug}`}>All {cityName} services</Link><Link href="/checklist">Service checklist</Link></div><Suspense fallback={<Link href={quoteHref} className="home-text-link">Request your {cityName} quote ↗</Link>}><HomeQuoteLink className="home-text-link">Request your {cityName} quote ↗</HomeQuoteLink></Suspense></div></section> : null}
+      {area ? <section className="site-section site-split"><h2>Planning a visit in {cityName}.</h2><div><p className="site-intro">{area.bookingNote}</p><p className="site-note">Areas include {area.neighborhoods.slice(0, 3).join(", ")}. Ask us about your address.</p><div className="site-links"><Link href={`/services/${service.slug}?city=${encodeURIComponent(cityName)}`}>Full service details</Link><Link href={`/cleaning-services-${citySlug}?service=${service.slug}`}>All {cityName} services</Link><Link href="/checklist">Service checklist</Link></div><Suspense fallback={<Link href={quoteHref} className="home-text-link">Request your {cityName} quote ↗</Link>}><HomeQuoteLink className="home-text-link">Request your {cityName} quote ↗</HomeQuoteLink></Suspense></div></section> : null}
+      {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "Service", name: `${service.name} in ${cityName}, CA`,
+        url: `https://newstarcleaning.com/${serviceCity}`,
         serviceType: service.schemaServiceType, description: `${service.description} Available across ${cityName}, CA.`,
         provider: { "@id": "https://newstarcleaning.com/#localbusiness" },
         areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
       }) }} />
+      {content ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: content.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+      }) }} /> : null}
     </div>
   );
 }

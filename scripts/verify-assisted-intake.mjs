@@ -791,7 +791,7 @@ for (const params of comboPage.generateStaticParams()) {
   const tree = flattenElements(await comboPage.default({ params: Promise.resolve(params) }));
   const picker = tree.find((node) => node.type === "PricePicker");
   assert(picker, `${params.serviceCity} has its hero form`);
-  const area = areas.find((candidate) => params.serviceCity.endsWith(`-${candidate.slug}`));
+  const area = [...areas].sort((a, b) => b.slug.length - a.slug.length).find((candidate) => params.serviceCity.endsWith(`-${candidate.slug}`));
   assert(area, "combo area exists");
   const serviceSlug = params.serviceCity.slice(0, -(area.slug.length + 1));
   const expectedService = serviceSlug === "standard-cleaning" ? "Standard recurring cleaning" : serviceSlug === "deep-cleaning" ? "Deep cleaning" : "Move-in / move-out cleaning";

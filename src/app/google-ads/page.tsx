@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import SchemaMarkup from "@/components/SchemaMarkup";
 import GoogleAdsLandingPageClient from "./GoogleAdsLandingPageClient";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
@@ -66,7 +65,6 @@ export default async function GoogleAdsLandingPage({ searchParams }: PaidPagePro
   const params = await searchParams;
   return (
     <div data-paid-layout-version="photo-led-v5-continuity">
-      <SchemaMarkup paid />
       <GoogleAdsLandingPageClient
         directBookingUrl={directBookingUrl}
         service={firstParam(params.service)}
