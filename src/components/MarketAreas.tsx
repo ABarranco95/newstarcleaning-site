@@ -19,21 +19,21 @@ export function MarketCoverage({ booking = false }: { booking?: boolean }) {
 }
 
 export function MarketBusinessNote() {
-  return <div className="site-disclosures mt-8"><details><summary>Office or construction cleaning in the Fresno area?</summary><p>We look at the property and the task list, then send a written proposal.</p><Link href="/commercial-quote" className="home-text-link">Request a walkthrough →</Link></details></div>;
+  return <div className="site-disclosures mt-8"><details><summary>Office or construction cleaning in the Fresno area?</summary><p>We look at the property and the task list, then send a written proposal.</p><div className="site-links"><Link href="/services/commercial-cleaning" className="home-text-link">Commercial cleaning services in Fresno →</Link><Link href="/commercial-quote" className="home-text-link">Request a walkthrough →</Link></div></details></div>;
 }
 
 export default function MarketAreas({ home = false, directory = false }: { home?: boolean; directory?: boolean }) {
   const headingId = home ? "home-local-title" : "market-areas-title";
   return (
     <section id={home ? "areas" : directory ? "cities" : undefined} className="ns-section scroll-mt-24" aria-labelledby={headingId}>
-      <div className="ns-section-head"><div><h2 id={headingId} className="ns-h2">{home ? "Where we clean." : `${business.serviceAreaName}.`}</h2><p className="ns-lead">{home ? "Choose your city for local cleaning details. We confirm coverage for your address before you book." : <MarketCoverage />}</p></div></div>
+      <div className="ns-section-head"><div><h2 id={headingId} className="ns-h2">{home ? "Where our local house cleaners work." : `${business.serviceAreaName}.`}</h2><p className="ns-lead">{home ? "Choose your city or Fresno neighborhood for local cleaning services and pricing. We confirm coverage for your address before you book." : <MarketCoverage />}</p></div></div>
       <div className="mb-8">
         <nav className="ns-city-links" aria-label={`${business.serviceAreaName} cleaning areas`}>
-          {business.cities.map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>House cleaning in {city}, CA<span aria-hidden="true">↗</span></Link>)}
-          {directory ? ["North Fresno", "Woodward Park", "Fig Garden", "Tower District"].map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>House cleaning in {city}<span aria-hidden="true">↗</span></Link>) : null}
+          {business.cities.map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>{city} house cleaning services<span aria-hidden="true">↗</span></Link>)}
+          {(home || directory) ? ["North Fresno", "Woodward Park", "Fig Garden", "Tower District"].map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>House cleaning in {city}<span aria-hidden="true">↗</span></Link>) : null}
         </nav>
       </div>
-      {!directory ? <Link href="/service-areas" className="home-text-link">Service areas →</Link> : null}
+      {!directory ? <Link href="/service-areas" className="home-text-link">All Fresno &amp; Clovis service areas →</Link> : null}
       <MarketBusinessNote />
     </section>
   );

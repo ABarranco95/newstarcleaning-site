@@ -26,12 +26,14 @@ import "./fresno-flagship.css";
 const directBookingUrl = resolveDirectBookingUrl();
 
 export const metadata: Metadata = {
-  title: { absolute: "Fresno, Clovis & Madera House Cleaning | New Star Cleaning" },
-  description: "House cleaning in Fresno, Clovis and Madera. Standard, deep and move-out cleaning. See your flat-rate price upfront before you book.",
+  title: { absolute: "Fresno House Cleaning Services | New Star Cleaning" },
+  description:
+    "Fresno house cleaning services from local house cleaners serving Fresno, Clovis & Madera. Standard, deep & move-out cleaning priced upfront before you book.",
   alternates: { canonical: "/" },
   ...socialMetadata({
-    title: "Fresno, Clovis & Madera House Cleaning | New Star Cleaning",
-    description: "House cleaning in Fresno, Clovis and Madera. Standard, deep and move-out cleaning. See your flat-rate price upfront before you book.",
+    title: "Fresno House Cleaning Services | New Star Cleaning",
+    description:
+      "Fresno house cleaning services from local house cleaners serving Fresno, Clovis & Madera. Standard, deep & move-out cleaning priced upfront before you book.",
     url: "https://newstarcleaning.com",
   }),
 };
@@ -58,13 +60,13 @@ export default function Home() {
           <div className="fresno-hero-copy min-w-0">
             <p className="fresno-eyebrow">Fresno, Clovis &amp; Madera</p>
 
-            <h1 id="home-title">House cleaning in Fresno &amp; Clovis, priced upfront.</h1>
+            <h1 id="home-title">Fresno house cleaning services, priced upfront.</h1>
 
             <ProofRow tone="light" />
 
             <p className="fresno-hero-lead">
-              Recurring upkeep, deep cleans, and empty-home move-outs across Fresno, Clovis, and
-              Madera with supplies and liability insurance included.
+              Local house cleaners in Fresno, Clovis, and Madera for recurring upkeep, deep cleans,
+              and empty-home move-outs, with supplies and liability insurance included.
             </p>
           </div>
 
@@ -182,8 +184,12 @@ export default function Home() {
           <div className="fresno-section-head">
             <div>
               <h2 id="home-services-title" className="fresno-h2">
-                Three ways we clean.
+                Fresno house cleaning services for every visit.
               </h2>
+              <p className="fresno-sublead">
+                Compare standard recurring upkeep, deep cleaning resets, and empty-home move-out
+                cleaning from our local house cleaners.
+              </p>
             </div>
             <Link href="/checklist" className="home-text-link">
               Compare 45-point checklist <span aria-hidden="true">→</span>
@@ -203,7 +209,7 @@ export default function Home() {
 
           <div className="home-commercial-band">
             <div>
-              <h3>Offices, commercial spaces &amp; post-construction cleanups</h3>
+              <h3>Commercial &amp; office cleaning services in Fresno</h3>
               <p>
                 Need recurring janitorial work or a final clean after a remodel or build? We walk
                 the space first and put the scope, schedule, and price in writing.
@@ -211,10 +217,10 @@ export default function Home() {
             </div>
             <div className="home-commercial-actions">
               <Link href="/services/commercial-cleaning" className="home-text-link">
-                Office &amp; commercial <span aria-hidden="true">→</span>
+                Commercial cleaning services in Fresno <span aria-hidden="true">→</span>
               </Link>
               <Link href="/services/post-construction-cleaning" className="home-text-link">
-                Post-construction <span aria-hidden="true">→</span>
+                Post-construction cleaning <span aria-hidden="true">→</span>
               </Link>
               <Link href="/commercial-quote" className="home-service-book">
                 Request a walkthrough

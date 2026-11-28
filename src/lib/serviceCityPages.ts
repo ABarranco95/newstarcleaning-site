@@ -1,5 +1,6 @@
 import {
   bathroomResultPhotos,
+  cleanBathroomPhoto,
   emptyHomeResultPhotos,
   homeResultPhotos,
   kitchenSurfacesPhoto,
@@ -9,24 +10,26 @@ import {
 import type { ServiceDefinition } from "@/lib/services";
 
 /**
- * Unique content for the twelve city and North Fresno service pages that are
- * allowed to index: standard / deep / move-out cleaning in Fresno, Clovis,
- * Madera, and North Fresno (93720 / 93711 / Woodward Park / Copper River /
- * Champlain & Perrin corridors).
- *
- * The remaining close-in neighborhood combinations (Tower District, Fig Garden,
- * Woodward Park) are not listed here and stay `noindex, follow`, out of the
- * sitemap, because they have no standalone service-level local copy.
+ * Unique content for all twenty-one city and Fresno neighborhood service pages
+ * that are allowed to index: standard / deep / move-out cleaning in Fresno,
+ * Clovis, Madera, North Fresno, Woodward Park, Fig Garden, and Tower District.
  *
  * Rules for this file:
- * - Every page's copy is written for that city/corridor and that service; no
+ * - Every page's copy is written for that city/neighborhood and that service; no
  *   paragraph is reused with a city name swapped in.
  * - Prices are the published floors ($165 / $235 / $325) only. No invented
  *   ratings, review counts, guarantees, response times or job counts.
  * - Photos are real New Star work with no city provenance, so captions and alt
  *   text make no city claim.
  */
-export type IndexableCitySlug = "fresno" | "clovis" | "madera" | "north-fresno";
+export type IndexableCitySlug =
+  | "fresno"
+  | "clovis"
+  | "madera"
+  | "north-fresno"
+  | "woodward-park"
+  | "fig-garden"
+  | "tower-district";
 
 export interface ServiceCityContent {
   citySlug: IndexableCitySlug;
@@ -177,7 +180,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
   {
     citySlug: "north-fresno",
     serviceSlug: "standard-cleaning",
-    title: "Standard House Cleaning in North Fresno, CA",
+    title: "Standard Cleaning in North Fresno, CA",
     description:
       "Standard house cleaning in North Fresno (93720, 93711, 93730) from $165. Weekly, bi-weekly or monthly kitchen, bathroom and floor upkeep. Get a quote.",
     heroTitle: "Standard house cleaning in North Fresno, CA.",
@@ -561,6 +564,393 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     ],
     photo: emptyHomeResultPhotos[5],
   },
+  {
+    citySlug: "woodward-park",
+    serviceSlug: "standard-cleaning",
+    title: "Standard Cleaning in Woodward Park, CA",
+    description:
+      "Standard house cleaning in Woodward Park, Fresno (93720) from $165. Recurring upkeep for Woodward Lake, Copper River Ranch, and Fort Washington homes.",
+    heroTitle: "Standard house cleaning in Woodward Park, Fresno.",
+    heroDescription:
+      "Woodward Park and 93720 sit in the middle of our busiest North Fresno route, covering Woodward Lake, Copper River Ranch, and the Friant and Fort Washington corridors with steady weekly, bi-weekly, and monthly upkeep.",
+    localHeading: "What standard cleaning looks like in Woodward Park homes.",
+    local: [
+      "Most Woodward Park houses are two-story family floor plans with three or four bathrooms, granite or quartz kitchen islands, walk-in glass showers, and long runs of travertine, porcelain tile, or wide-plank LVP. Even when the rooms stay tidy, keeping up with multiple bathrooms and 2,400 to 3,600 square feet of hard flooring takes consistent scheduled hours rather than a rushed surface pass.",
+      "Along Friant Road, Audubon Drive, and Shepherd Avenue we also clean townhomes and patio homes that need lighter recurring visits. Bi-weekly cleaning is our most popular rhythm in 93720, while households with active kids, dogs, or daily cooking often prefer weekly visits.",
+    ],
+    homeNotes: [
+      "Travertine, porcelain tile, and LVP floors across open downstairs living areas are vacuumed and damp-mopped edge to edge.",
+      "Granite and quartz islands, gas cooktops, range hoods, and stainless exteriors are wiped clean every visit.",
+      "For gated streets in Woodward Lake and Copper River Ranch, share your guest gate code or call-box instructions ahead of arrival.",
+    ],
+    faqs: [
+      {
+        question: "Which Woodward Park neighborhoods and streets do you serve?",
+        answer:
+          "We serve all of 93720 and surrounding 93730 pockets, including Woodward Lake, Copper River Ranch, Fort Washington, Champlain and Perrin corridors, Shepherd Avenue, and townhomes near Friant Road and River Park.",
+      },
+      {
+        question: "How much does recurring standard cleaning cost in Woodward Park?",
+        answer:
+          "Standard house cleaning starts at $165 for condos and smaller patio homes, and scales up front with bedroom count, bathroom count, and square footage on larger two-story 93720 houses. Weekly, bi-weekly, and monthly plans save 10% to 20% starting on Visit #2.",
+      },
+      {
+        question: "How do you care for travertine, natural stone, and glass showers?",
+        answer:
+          "Let us know if your counters or floors are travertine or unsealed natural stone so our crew uses surface-safe neutral cleaners rather than acidic products. Frameless shower glass and chrome fixtures are wiped dry to limit Fresno water spotting between visits.",
+      },
+      {
+        question: "Do Woodward Park homes need a deep clean before starting bi-weekly service?",
+        answer:
+          "If it has been more than a month or two since shower glass, tall baseboards, and return vents were thoroughly scrubbed, starting with a one-time deep clean resets the house so ongoing standard visits stay smooth and predictable.",
+      },
+    ],
+    photo: homeResultPhotos[1],
+  },
+  {
+    citySlug: "woodward-park",
+    serviceSlug: "deep-cleaning",
+    title: "Deep Cleaning in Woodward Park, Fresno",
+    description:
+      "Deep house cleaning in Woodward Park, Fresno (93720) from $235. Extra crew time for frameless glass showers, travertine edges, shutters, vents, and baseboards.",
+    heroTitle: "Deep cleaning in Woodward Park, Fresno.",
+    heroDescription:
+      "Two-story homes around Woodward Lake, Fort Washington, and Copper River Ranch have extra bathrooms, plantation shutters, and tall baseboards where Valley dust and hard-water film settle first. Our deep clean tackles that buildup in one structured visit.",
+    localHeading: "Where the time goes in a Woodward Park deep clean.",
+    local: [
+      "In 93720 homes, bathrooms and high-volume AC circulation create most of the heavy detail work. Walk-in glass shower enclosures and soaking tubs collect Fresno hard-water mineral haze, double vanities build up residue around faucets, and summer air conditioning pulls fine bluff and trail dust onto return vents, plantation shutters, and ceiling fan blades.",
+      "In open-concept kitchens off Champlain, Perrin, and Copper River, cooking film settles along range-hood baffles, upper cabinet trim, and stone backsplashes. A deep clean reserves dedicated scrubbing and hand-wiping hours for those surfaces alongside every bedroom, stairway, and floor.",
+    ],
+    homeNotes: [
+      "Frameless glass showers, tile surrounds, soaking tubs, and reachable grout lines receive extended scrubbing time.",
+      "Tall baseboards, door casings, switch plates, return vents, and reachable fan blades are wiped throughout both stories.",
+      "Inside the oven, inside the refrigerator, reachable interior windows, and carpet shampooing are optional add-ons priced up front.",
+    ],
+    faqs: [
+      {
+        question: "What does a deep clean cost for a two-story home in 93720?",
+        answer:
+          "Deep cleaning starts at $235 for smaller condos and patio homes, and scales by square footage, full and half bathroom count, and current buildup on larger 3-to-5-bedroom Woodward Park houses. Enter your 93720 ZIP above to see your exact flat rate.",
+      },
+      {
+        question: "Can a deep clean remove mineral spots on Woodward Park glass shower doors?",
+        answer:
+          "We scrub soap film, hard-water mineral deposits, and tile grout during every deep clean. If years of untreated hard water have permanently etched the glass surface itself, we will let you know what comes clean versus what is permanent wear.",
+      },
+      {
+        question: "Do you hand-wipe plantation shutters and stair railings?",
+        answer:
+          "Yes. Accessible window sills, shutter louvers, stair balusters, handrails, door frames, and baseboards are wiped during a deep clean rather than skipped with a quick feather duster.",
+      },
+      {
+        question: "Can we book a one-time deep clean before hosting or listing a home in Copper River?",
+        answer:
+          "Yes. Many 93720 homeowners book a standalone deep clean before holiday guests, open houses, or listing photography, with no recurring contract required.",
+      },
+    ],
+    photo: cleanBathroomPhoto,
+  },
+  {
+    citySlug: "woodward-park",
+    serviceSlug: "move-out-cleaning",
+    title: "Move-Out Cleaning in Woodward Park, CA",
+    description:
+      "Move-out and move-in cleaning in Woodward Park, Fresno (93720) from $325. Empty-home detail with cleared cabinets, drawers, and walk-in closets included.",
+    heroTitle: "Move-out cleaning in Woodward Park, Fresno.",
+    heroDescription:
+      "Closing escrow near Woodward Lake or Copper River Ranch, or turning over a townhome off Friant or Shepherd? We clean the empty property on your handoff timeline, including cleared cabinets, drawers, and closets.",
+    localHeading: "How a Woodward Park move-out clean is scoped.",
+    local: [
+      "Empty-home turnovers in 93720 range from two-bedroom condos near River Park and Audubon Drive to four- and five-bedroom two-story houses with butler's pantries, laundry cabinetry, and oversized walk-in closets. Once the furniture is out, every dusty baseboard, drawer box, closet shelf, and tile edge shows in daylight during the final walkthrough.",
+      "Our $325+ move-in and move-out scope covers full kitchen and bathroom scrubbing, baseboards, door frames, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Inside the oven, inside the refrigerator, reachable interior window glass and tracks, and room-by-room carpet shampooing can be added up front.",
+    ],
+    homeNotes: [
+      "Walk-in closets, pantry shelving, kitchen cabinets, and vanity drawers are wiped inside when completely emptied.",
+      "Share HOA gate codes, realtor lockbox instructions, and escrow or lease deadlines when booking.",
+      "Keep water and electricity on through the end of the visit; trash hauling and deposit guarantees are outside cleaning scope.",
+    ],
+    faqs: [
+      {
+        question: "How much does move-out or move-in cleaning cost in Woodward Park?",
+        answer:
+          "Empty-home move-in and move-out cleaning starts at $325 for condos and smaller layouts, and scales with square footage, bathroom count, condition, and optional add-ons on larger two-story 93720 homes.",
+      },
+      {
+        question: "Are walk-in closets and butler's pantry cabinets included?",
+        answer:
+          "Yes. As long as shelves, drawers, and cabinets are cleared of personal items beforehand, wiping the interiors of kitchen cabinets, pantries, bathroom vanities, and closets is included in the base move-out price.",
+      },
+      {
+        question: "Can you clean a Woodward Lake or Copper River home between closing and moving trucks?",
+        answer:
+          "Yes. Many buyers schedule a move-in clean right after keys transfer and before movers unload boxes. Share the gate code and lockbox details so our crew can start on time.",
+      },
+      {
+        question: "Can we add carpet shampooing or oven and fridge interiors for a 93720 rental?",
+        answer:
+          "Yes. Inside the oven (+$45), inside an empty refrigerator (+$35), reachable interior window glass and tracks (+$6 to +$9 per window), and carpet shampooing (+$60/room, +$45/stairway) can all be added when you book.",
+      },
+    ],
+    photo: emptyHomeResultPhotos[4],
+  },
+  {
+    citySlug: "fig-garden",
+    serviceSlug: "standard-cleaning",
+    title: "Standard Cleaning in Fig Garden, Fresno",
+    description:
+      "Standard house cleaning in Old Fig Garden & 93704 from $165. Weekly, bi-weekly, or monthly care for custom ranch homes, oak hardwood, and vintage tile.",
+    heroTitle: "Standard house cleaning in Fig Garden, Fresno.",
+    heroDescription:
+      "From tree-lined custom ranch estates along Van Ness Boulevard and Christmas Tree Lane to classic 93704 family homes near Shaw and Palm, we keep Fig Garden kitchens, bathrooms, woodwork, and floors on a steady routine.",
+    localHeading: "What standard cleaning looks like in Fig Garden homes.",
+    local: [
+      "Old Fig Garden and surrounding 93704 streets clean differently than newer tract subdivisions. Mature redwoods, pines, and sycamores drop fine outdoor dust around entryways and deep window sills, while sprawling single-story ranch footprints spread formal living rooms, dens, dining rooms, and sunrooms across wide oak hardwood and custom tile floors.",
+      "Our recurring weekly, bi-weekly, and monthly standard visits cover kitchens, bathrooms, reachable dusting, and careful floor vacuuming and damp mopping suited to sealed wood, brick pavers, and glazed tile. We price from your actual square footage and bathroom count rather than guessing from the neighborhood name.",
+    ],
+    homeNotes: [
+      "Original oak hardwood, parquet, and custom glazed tile are vacuumed and damp-mopped carefully without overwetting.",
+      "Wide ranch layouts with second dens, sunrooms, or guest baths are priced transparently from the rooms in use.",
+      "Outdoor canopy dust around entries, hearths, and accessible sills is cleared on every recurring visit.",
+    ],
+    faqs: [
+      {
+        question: "Do you clean homes in Old Fig Garden and along Van Ness Boulevard?",
+        answer:
+          "Yes. We regularly serve Old Fig Garden, Van Ness Boulevard (Christmas Tree Lane), the Shaw and Palm corridors, Bullard-area 93704 streets, and Fig Garden Loop.",
+      },
+      {
+        question: "How do your cleaners handle original hardwood and custom tile in 93704?",
+        answer:
+          "We vacuum hard floors thoroughly before using a controlled damp mop, and we never flood wood seams. If your home has oiled hardwood, unsealed stone, or vintage tile that requires a specific cleaner, tell us before the visit.",
+      },
+      {
+        question: "What does standard house cleaning cost in Fig Garden?",
+        answer:
+          "Standard cleaning starts at $165 for smaller maintained 93704 cottages and condos, and scales with square footage and bathroom count on larger custom ranch estates. Recurring schedules save 10% to 20% starting on Visit #2.",
+      },
+      {
+        question: "Can we exclude an unused guest wing or detached pool house?",
+        answer:
+          "Tell us how many bedrooms, bathrooms, and square feet are included in the scope you want cleaned before booking so we confirm an accurate flat-rate quote in writing.",
+      },
+    ],
+    photo: kitchenSurfacesPhoto,
+  },
+  {
+    citySlug: "fig-garden",
+    serviceSlug: "deep-cleaning",
+    title: "Deep Cleaning in Fig Garden, Fresno, CA",
+    description:
+      "Deep house cleaning in Fig Garden, Fresno (93704) from $235. Detailed hand-wiping for custom millwork, built-ins, shutters, vintage tile baths, and baseboards.",
+    heroTitle: "Deep cleaning in Fig Garden, Fresno.",
+    heroDescription:
+      "Custom ranch homes and mid-century houses in 93704 feature paneled doors, built-in bookcases, shutters, and vintage tile bathrooms that need patient hand detail rather than a fast wipe. Our deep clean is built for that reset.",
+    localHeading: "Where the time goes in a Fig Garden deep clean.",
+    local: [
+      "In Old Fig Garden and surrounding 93704 homes, detail time goes into architectural woodwork and older wet rooms. Built-in shelving, wainscoting, louvered shutters, thick baseboards, and brass or chrome door hardware trap fine Central Valley dust over time, while vintage tiled showers and cast-iron tubs need careful scrubbing along grout lines and glass tracks.",
+      "Many Fig Garden homeowners book a deep clean ahead of holiday entertaining along Van Ness, after remodel work wraps up, or as Visit #1 before transitioning onto bi-weekly standard upkeep.",
+    ],
+    homeNotes: [
+      "Paneled doors, baseboards, window casings, shutters, and accessible built-in ledges are hand-wiped room by room.",
+      "Vintage and remodeled tile showers, tubs, double vanities, and kitchen range hoods get dedicated buildup scrubbing.",
+      "Optional add-ons include inside oven, inside refrigerator, empty cabinet interiors, reachable interior windows, and carpet shampooing.",
+    ],
+    faqs: [
+      {
+        question: "How much does a deep clean cost in Old Fig Garden (93704)?",
+        answer:
+          "Deep cleaning starts at $235 for smaller 1-to-2-bedroom homes and scales with square footage, bathroom count, trim detail, and buildup on larger 93704 ranch properties. Check your exact flat rate in the calculator above.",
+      },
+      {
+        question: "Is vintage colored bathroom tile safe during a deep clean?",
+        answer:
+          "Yes. Older glazed ceramic tile and porcelain tubs common in 93704 homes are scrubbed without harsh abrasives or acid cleaners that could dull vintage glaze or fixture plating. Age-related grout staining or crazing is noted honestly.",
+      },
+      {
+        question: "Do you clean inside built-in cabinets or china hutches during a deep clean?",
+        answer:
+          "Exterior cabinet faces, handles, and open accessible ledges are wiped in a deep clean. Cleaning inside closed cabinets or drawers is available as an optional add-on when those shelves are cleared ahead of time.",
+      },
+      {
+        question: "When is the best season to book a Fig Garden deep clean?",
+        answer:
+          "Late spring after heavy tree pollen drops and autumn ahead of holiday gatherings (and Christmas Tree Lane season) are the two most popular windows for 93704 deep cleans.",
+      },
+    ],
+    photo: vanityDetailPhoto,
+  },
+  {
+    citySlug: "fig-garden",
+    serviceSlug: "move-out-cleaning",
+    title: "Move-Out Cleaning in Fig Garden, Fresno",
+    description:
+      "Move-out and move-in cleaning in Fig Garden, Fresno (93704) from $325. Empty-home cleaning for ranch estates, townhomes, and rentals with cabinets included.",
+    heroTitle: "Move-out cleaning in Fig Garden, Fresno.",
+    heroDescription:
+      "Preparing an Old Fig Garden ranch home for listing photos, closing escrow on a 93704 property, or turning over a duplex near Shaw and Palm? We detail the empty house on a confirmed schedule.",
+    localHeading: "How a Fig Garden move-out clean is scoped.",
+    local: [
+      "93704 move-in and move-out cleans frequently involve custom homes with deep kitchen pantries, hallway linen built-ins, cedar or walk-in closets, and multiple tiled bathrooms, alongside townhomes and apartments near Palm, Bullard, and Fig Garden Village. When decades of furniture come out, dust lines along hardwood edges, baseboards, and cabinet shelves need a thorough reset.",
+      "Every $325+ move-in and move-out clean includes full kitchen and bathroom detailing, baseboards, door frames, switch plates, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Oven and fridge interiors, interior window glass and tracks, and carpet shampooing are optional priced extras.",
+    ],
+    homeNotes: [
+      "Cleared hallway linen built-ins, kitchen pantries, vanity drawers, and closets are wiped inside as part of base scope.",
+      "Hardwood, brick, and custom tile floors are vacuumed along every baseboard edge and damp-mopped cleanly.",
+      "Property must be empty with water and power active; we do not move furniture, haul debris, or guarantee deposit outcomes.",
+    ],
+    faqs: [
+      {
+        question: "What does move-out or estate-prep cleaning cost in Fig Garden?",
+        answer:
+          "Move-in and move-out cleaning starts at $325 for empty apartments and compact cottages in 93704, and scales by square footage, bathroom count, condition, and selected add-ons on larger Fig Garden ranch homes.",
+      },
+      {
+        question: "Are hallway linen drawers and built-in storage included when empty?",
+        answer:
+          "Yes. All cleared built-in drawers, kitchen and bath cabinets, pantry shelves, and closet interiors are wiped inside during a move-in or move-out clean.",
+      },
+      {
+        question: "Can you clean a 93704 house before real-estate listing photos?",
+        answer:
+          "Yes. If the home is already vacant, booking a move-out clean (plus optional interior window glass and appliance interiors) gets kitchens, baths, floors, and cabinetry photo-ready before open houses.",
+      },
+      {
+        question: "What if we just remodeled part of a Fig Garden house before moving in?",
+        answer:
+          "If contractors left heavy drywall sanding dust, paint splatter, or millwork sawdust across the rooms, let us quote post-construction cleaning instead so our crew brings the extra multi-pass vacuuming hours required.",
+      },
+    ],
+    photo: emptyHomeResultPhotos[1],
+  },
+  {
+    citySlug: "tower-district",
+    serviceSlug: "standard-cleaning",
+    title: "Standard Cleaning in Tower District, CA",
+    description:
+      "Standard house cleaning in Fresno's Tower District (93728) from $165. Weekly, bi-weekly, or monthly care for Craftsman bungalows, duplexes, and apartments.",
+    heroTitle: "Standard house cleaning in Tower District, Fresno.",
+    heroDescription:
+      "From 1920s and 1930s Craftsman bungalows near Olive, Wishon, and Wilson Island to apartments and duplexes across 93728, we keep Tower District kitchens, vintage baths, and hardwood floors cleanly maintained.",
+    localHeading: "What standard cleaning looks like in Tower District homes.",
+    local: [
+      "Tower District properties pack a lot of character into tighter footprints: narrow-plank oak hardwood, hex and subway bathroom tile, built-in dining buffets, coved ceilings, and compact kitchens with older porcelain sinks. Because streets around Olive, Wishon, Echo, and Palm stay lively year-round, fine street dust settles quickly on front window sills, porch entries, and wood floors.",
+      "Weekly, bi-weekly, and monthly standard visits cover your kitchen counters, sink, stovetop, microwave interior (when empty), bathrooms, accessible dusting, and full floor vacuuming and damp mopping, starting at $165.",
+    ],
+    homeNotes: [
+      "Original 1920s-1940s oak floors and vintage bathroom tile get careful vacuuming and low-moisture damp mopping.",
+      "Compact bungalows, upstairs walk-up apartments, and duplexes are priced fairly from actual size and bath count.",
+      "Share driveway, alley, or street-parking notes and any gate or porch-entry instructions when booking.",
+    ],
+    faqs: [
+      {
+        question: "Which Tower District streets and pockets do you clean?",
+        answer:
+          "We clean houses, duplexes, and apartments throughout 93728 and adjacent central streets, including the Olive, Wishon, Echo, Fulton, Van Ness, and Palm corridors plus Wilson Island and Fresno High.",
+      },
+      {
+        question: "How much does standard cleaning cost for a Tower District bungalow or apartment?",
+        answer:
+          "Standard cleaning starts at $165 for maintained 1-to-2-bedroom apartments, duplexes, and smaller bungalows, with 10% to 20% recurring savings starting on Visit #2 for monthly, bi-weekly, or weekly schedules.",
+      },
+      {
+        question: "Are your supplies safe on old wood floors and vintage porcelain?",
+        answer:
+          "Yes. We avoid harsh scouring powders on older porcelain tubs and sinks and use controlled damp mopping on original hardwood. Let us know if you have a specialty finish you want treated a specific way.",
+      },
+      {
+        question: "How do you handle tight parking or upstairs duplex access in 93728?",
+        answer:
+          "Just include a quick note on whether driveway space is open, if street permits apply, and whether your unit uses an outside staircase or shared courtyard gate so our crew arrives prepared.",
+      },
+    ],
+    photo: homeResultPhotos[2],
+  },
+  {
+    citySlug: "tower-district",
+    serviceSlug: "deep-cleaning",
+    title: "Deep Cleaning in Tower District, Fresno",
+    description:
+      "Deep house cleaning in Fresno's Tower District (93728) from $235. Hand detail for historic Craftsman trim, built-ins, vintage tile grout, vents, and baseboards.",
+    heroTitle: "Deep cleaning in Tower District, Fresno.",
+    heroDescription:
+      "Older 93728 Craftsman and Spanish Revival homes collect buildup along thick window casings, picture rails, floor vents, and vintage bathroom tile. Our deep clean puts dedicated hand work into those details.",
+    localHeading: "Where the time goes in a Tower District deep clean.",
+    local: [
+      "Historic homes and long-term rentals near Olive Avenue, Palm, and Fresno High have far more trim ledges than modern drywall construction. Tall profiled baseboards, five-panel doors, dining-room built-ins, window sills, and floor or wall registers trap layers of dust, while older compact kitchens and single-bath tile surrounds see heavy daily wear.",
+      "A deep clean starts at $235 and gives our crew the extra hours needed to hand-wipe baseboards, door frames, switch plates, vents, and reachable ceiling fans while thoroughly scrubbing shower tile, cast-iron tubs, stovetops, and cabinet faces.",
+    ],
+    homeNotes: [
+      "Thick Craftsman baseboards, door casings, window sills, and accessible built-in shelves are wiped by hand.",
+      "Vintage hex tile, subway surrounds, pedestal or vanity sinks, and kitchen stovetops get heavy detail scrubbing.",
+      "Aged grout wear, chipped enamel, or painted-over hardware is cleaned carefully without promising restoration.",
+    ],
+    faqs: [
+      {
+        question: "How much does a deep clean cost in the Tower District?",
+        answer:
+          "Deep cleaning starts at $235 for apartments, duplexes, and smaller 1-to-2-bedroom 93728 bungalows, and scales with square footage, bathroom count, and buildup level on larger two-story historic homes.",
+      },
+      {
+        question: "What is the difference between deep cleaning and restoration on a 1930s bathroom?",
+        answer:
+          "Deep cleaning removes soap scum, surface mildew, grease, and loose grime from tile, grout, and tubs. Permanent porcelain chips, rust stains under old glaze, or failing caulk are age-related wear rather than removable dirt.",
+      },
+      {
+        question: "Can we add inside the oven, fridge, or interior windows to a 93728 deep clean?",
+        answer:
+          "Yes. Inside the oven (+$45), inside the refrigerator (+$35), reachable interior window glass and tracks (+$6 to +$9 per window), and carpet shampooing (+$60/room) can all be selected before your appointment.",
+      },
+      {
+        question: "Should a newly rented or purchased Tower bungalow get a deep clean first?",
+        answer:
+          "Yes. If the property is already furnished, book a deep clean; if the bungalow or apartment is still completely empty, book our move-in/move-out clean ($325+) so cleared cabinet, drawer, and closet interiors are wiped too.",
+      },
+    ],
+    photo: bathroomResultPhotos[2],
+  },
+  {
+    citySlug: "tower-district",
+    serviceSlug: "move-out-cleaning",
+    title: "Move-Out Cleaning in Tower District, CA",
+    description:
+      "Move-out and move-in cleaning in Fresno's Tower District (93728) from $325. Empty bungalow, duplex, and apartment turnovers with cabinets and closets included.",
+    heroTitle: "Move-out cleaning in Tower District, Fresno.",
+    heroDescription:
+      "Moving out of a 93728 apartment, turning a duplex between tenants near Olive or Wishon, or prepping an empty historic bungalow before keys change hands? We clean the vacant unit to a clear written checklist.",
+    localHeading: "How a Tower District move-out clean is scoped.",
+    local: [
+      "Tower District rental turnovers move fast, especially on studio and one- or two-bedroom courtyard apartments, carriage units, duplexes, and older single-family bungalows. Landlords and incoming tenants look closely inside built-in hallway drawers, vintage kitchen cupboards, narrow closets, stove tops, and tiled tub surrounds.",
+      "Starting at $325 for empty units in normal condition, our move-in and move-out clean covers full kitchen and bathroom scrubbing, baseboards, door frames, vents, light blind dusting, edge-to-edge hardwood and tile floors, plus wiping the insides of all cleared cabinets, drawers, and closets.",
+    ],
+    homeNotes: [
+      "Cleared vintage kitchen cupboards, built-in drawers, medicine cabinets, and closets are wiped inside at no extra charge.",
+      "Include unit number, upstairs/downstairs stair access, gate codes, and parking details with your quote request.",
+      "Oven (+$45) and fridge (+$35) interiors are popular lease add-ons; keep utilities active until the clean finishes.",
+    ],
+    faqs: [
+      {
+        question: "What does apartment or duplex move-out cleaning cost in 93728?",
+        answer:
+          "Move-in and move-out cleaning starts at $325 for empty studios, 1-bedroom, and compact 2-bedroom Tower District apartments or bungalows in normal condition, scaling up for larger houses or heavy grease and buildup.",
+      },
+      {
+        question: "Are built-in dining hutches and hallway linen drawers included?",
+        answer:
+          "Yes. When the property is empty and all built-in drawers, shelves, cupboards, and closets are cleared of belongings, wiping their interiors is included in our move-out scope.",
+      },
+      {
+        question: "Do you work with Tower District landlords and small-plex owners on turnovers?",
+        answer:
+          "Yes. Duplex, fourplex, and rental-home owners across 93728 book us between tenants. Make sure painters or handymen finish dusty repair work first and leave water and power turned on for our crew.",
+      },
+      {
+        question: "Does move-out cleaning guarantee my security deposit back?",
+        answer:
+          "No cleaning service can guarantee a landlord's deposit decision because worn paint, floor scratches, and repairs sit outside cleaning scope. If anything in our agreed move-out checklist is missed, tell us within 24 hours and we return to fix it at no charge.",
+      },
+    ],
+    photo: emptyHomeResultPhotos[3],
+  },
 ];
 
 export function getServiceCityContent(
@@ -577,10 +967,13 @@ export function isIndexableCity(citySlug: string): citySlug is IndexableCitySlug
     citySlug === "fresno" ||
     citySlug === "clovis" ||
     citySlug === "madera" ||
-    citySlug === "north-fresno"
+    citySlug === "north-fresno" ||
+    citySlug === "woodward-park" ||
+    citySlug === "fig-garden" ||
+    citySlug === "tower-district"
   );
 }
 
-/** Sitemap entries for the twelve indexable city and North Fresno service pages. */
+/** Sitemap entries for all twenty-one content-backed city and Fresno neighborhood service pages. */
 export const indexableServiceCityPaths: readonly string[] =
   indexableServiceCityPages.map((page) => `/${page.serviceSlug}-${page.citySlug}`);

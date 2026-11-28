@@ -44,6 +44,7 @@ export interface BlogPost {
   ctaQuoteHref?: string;
   relatedLinks?: BlogLink[];
   costGuide?: CostGuideConfig;
+  faqs?: Array<{ question: string; answer: string }>;
   body: BlogSection[];
 }
 
@@ -55,17 +56,17 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Real 2026 house cleaning prices in Fresno, Clovis, and Madera: standard cleaning from $165, deep cleaning from $235, move-out from $325, plus what changes your total.",
     excerpt:
-      "A plain breakdown of Fresno and Clovis house cleaning prices — starting floors, how recurring frequency works, and which add-ons cost extra.",
+      "A plain breakdown of Fresno and Clovis house cleaning prices: starting floors, how recurring frequency works, and which add-ons cost extra.",
     category: "Pricing guides",
     publishedAt: "2026-11-25",
     readMinutes: 6,
     ctaHeadline: "Want your exact price?",
     ctaQuoteHref: "/book-now",
     relatedLinks: [
-      { href: "/services/standard-cleaning", label: "Recurring & standard house cleaning" },
-      { href: "/services/deep-cleaning", label: "Deep house cleaning scope" },
-      { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
-      { href: "/cleaning-services-clovis", label: "House cleaning in Clovis" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
+      { href: "/cleaning-services-fig-garden", label: "House cleaning in Fig Garden" },
     ],
     costGuide: {
       defaultService: "Standard recurring cleaning",
@@ -137,7 +138,7 @@ export const blogPosts: BlogPost[] = [
         heading: "What each tier starts at in Fresno & Clovis",
         paragraphs: [
           "Standard house cleaning starts at $165. It is built for a home that is already maintained and covers kitchens, bathrooms, dusting of accessible surfaces, and floors. Most weekly, bi-weekly, and monthly clients stay on standard cleaning once the home is caught up.",
-          "Deep house cleaning starts at $235. It includes the full kitchen, bathroom, and floor clean plus extra time for shower glass and tile buildup, hand-wiped baseboards, door frames, vent covers, switch plates, ceiling fan blades, and floor edges. If a home has not been professionally cleaned in several months — or if Central Valley dust and hard-water spots have built up — starting with a deep clean sets the baseline cleanly.",
+          "Deep house cleaning starts at $235. It includes the full kitchen, bathroom, and floor clean plus extra time for shower glass and tile buildup, hand-wiped baseboards, door frames, vent covers, switch plates, ceiling fan blades, and floor edges. If a home has not been professionally cleaned in several months, or if Central Valley dust and hard-water spots have built up, starting with a deep clean sets the baseline cleanly.",
           "Move-in and move-out cleaning starts at $325 for empty homes. It covers kitchens, bathrooms, floors, baseboards, fixtures, light blind dusting, and the insides of empty cabinets, drawers, and closets.",
         ],
         links: [
@@ -163,15 +164,41 @@ export const blogPosts: BlogPost[] = [
         ],
         links: [
           { href: "/services/standard-cleaning", label: "View recurring & standard cleaning details" },
-          { href: "/cleaning-services-fresno", label: "Fresno house cleaning" },
-          { href: "/cleaning-services-clovis", label: "Clovis house cleaning" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "House cleaners in Clovis, CA" },
         ],
       },
       {
         heading: "How to check your exact price in under a minute",
         paragraphs: [
-          "Enter your ZIP code, bedrooms, bathrooms, and approximate square footage in our online price calculator to see your real price right away — with no card charged until after the cleaning is complete, and no long-term contracts on recurring visits. If your home is over 3,500 square feet or needs custom work, send us a quick quote request or call (559) 785-2822 and we will confirm the exact number with you first.",
+          "Enter your ZIP code, bedrooms, bathrooms, and approximate square footage in our online price calculator to see your real price right away, with no card charged until after the cleaning is complete and no long-term contracts on recurring visits. If your home is over 3,500 square feet or needs custom work, send us a quick quote request or call (559) 785-2822 and we will confirm the exact number with you first.",
         ],
+        links: [
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does house cleaning cost in Fresno and Clovis in 2026?",
+        answer:
+          "Flat-rate house cleaning starts at $165 for standard maintenance cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning across Fresno, Clovis, and Madera. Your exact price scales with square footage, bathroom count, condition, and any optional add-ons.",
+      },
+      {
+        question: "Do recurring weekly or bi-weekly cleaning plans cost less?",
+        answer:
+          "Yes. Visit #1 is priced at the initial rate so our crew has full time to bring every room up to baseline, and starting on Visit #2 you save 20% on weekly service, 15% on every-two-weeks service, or 10% on monthly service.",
+      },
+      {
+        question: "When is my card charged when I book online?",
+        answer:
+          "Nothing is charged at booking. Within 24 hours before your arrival window we place a payment authorization hold for your confirmed total, and the charge is captured only after the cleaning is completed.",
+      },
+      {
+        question: "Are cleaning supplies and general liability insurance included in the price?",
+        answer:
+          "Yes. Our local house cleaners bring their own supplies and equipment, and New Star Cleaning carries general liability insurance on every residential visit.",
       },
     ],
   },
@@ -180,7 +207,7 @@ export const blogPosts: BlogPost[] = [
     title: "Deep cleaning cost in Fresno & Clovis: what affects your price",
     metaTitle: "Deep Cleaning Cost in Fresno & Clovis (2026 Pricing)",
     metaDescription:
-      "What does a deep house cleaning cost in Fresno and Clovis? Starting from $235 — learn how home size, bathrooms, buildup, and add-ons determine your quote.",
+      "What does a deep house cleaning cost in Fresno and Clovis? Starting from $235: learn how home size, bathrooms, buildup, and add-ons determine your quote.",
     excerpt:
       "Why deep cleaning costs more than a regular visit, what starts at $235 in Fresno and Clovis, and how to decide if you need one before recurring service.",
     category: "Pricing guides",
@@ -189,10 +216,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "Ready to price your deep clean?",
     ctaQuoteHref: "/book-now?service=deep-cleaning",
     relatedLinks: [
-      { href: "/services/deep-cleaning", label: "Deep house cleaning scope" },
-      { href: "/blog/house-cleaning-vs-deep-cleaning-whats-the-difference", label: "Standard vs. deep cleaning" },
-      { href: "/cleaning-services-fresno", label: "Deep cleaning in Fresno" },
-      { href: "/cleaning-services-clovis", label: "Deep cleaning in Clovis" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+      { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
+      { href: "/cleaning-services-fig-garden", label: "House cleaning in Fig Garden" },
     ],
     costGuide: {
       defaultService: "Deep cleaning",
@@ -248,7 +275,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       {
         paragraphs: [
-          "A real deep cleaning is not a quick once-over — it is the detail visit that tackles the baseboards, shower glass, vent covers, switch plates, door frames, and kitchen grease that regular upkeep leaves behind. In Fresno, Clovis, and Madera, our deep cleanings start at $235 and scale with the size and condition of your home.",
+          "A real deep cleaning is not a quick once-over: it is the detail visit that tackles the baseboards, shower glass, vent covers, switch plates, door frames, and kitchen grease that regular upkeep leaves behind. In Fresno, Clovis, and Madera, our deep cleanings start at $235 and scale with the size and condition of your home.",
           "If you are comparing quotes across local cleaners, knowing what actually drives a deep-cleaning price helps you avoid lowball estimates that end with rushed bathrooms and skipped trim.",
         ],
         links: [
@@ -278,13 +305,36 @@ export const blogPosts: BlogPost[] = [
         heading: "Starting with a deep clean before recurring service",
         paragraphs: [
           "Many Fresno and Clovis clients book a deep clean as Visit #1, then switch to weekly, bi-weekly, or monthly standard cleaning at a lower ongoing rate. Starting with a proper reset means your recurring visits stay faster, smoother, and consistently sharp instead of playing catch-up every two weeks.",
-          "Not sure whether your home needs a deep clean or can start right on standard cleaning? Tell us when the home was last detailed and which rooms bother you most — we will give you a straight answer before you book.",
+          "Not sure whether your home needs a deep clean or can start right on standard cleaning? Tell us when the home was last detailed and which rooms bother you most, and we will give you a straight answer before you book.",
         ],
         links: [
           { href: "/services/standard-cleaning", label: "Explore recurring house cleaning" },
-          { href: "/cleaning-services-clovis", label: "Clovis house cleaning" },
-          { href: "/cleaning-services-madera", label: "Madera house cleaning" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/deep-cleaning-woodward-park", label: "Deep cleaning in Woodward Park" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the starting price for a deep house cleaning in Fresno and Clovis?",
+        answer:
+          "Deep house cleaning starts at $235 for 1-to-2-bedroom apartments and smaller homes, and scales up front with square footage, bathroom count, and buildup level on larger Fresno and Clovis houses.",
+      },
+      {
+        question: "What does a deep clean include that standard cleaning skips?",
+        answer:
+          "Beyond full kitchen, bathroom, dusting, and floor care, deep cleaning adds dedicated scrubbing for shower glass and tile buildup plus hand-wiped baseboards, door frames, switch plates, return vents, reachable ceiling fan blades, and window sills.",
+      },
+      {
+        question: "Are inside the oven and refrigerator included in the $235+ deep clean?",
+        answer:
+          "Inside the oven (+$45) and inside an empty refrigerator (+$35) are optional priced add-ons so you only pay for appliance interiors when you need them. Empty microwave exterior and interior are already included.",
+      },
+      {
+        question: "Can I book a one-time deep clean without signing up for recurring service?",
+        answer:
+          "Yes. You can book a standalone one-time deep clean anytime with no contract, or use your deep clean as Visit #1 before switching to discounted weekly, bi-weekly, or monthly upkeep.",
       },
     ],
   },
@@ -302,10 +352,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "Need a move-out or move-in price?",
     ctaQuoteHref: "/book-now?service=move-out-cleaning",
     relatedLinks: [
-      { href: "/services/move-out-cleaning", label: "Move-out & move-in cleaning scope" },
-      { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Fresno rental turnover checklist" },
-      { href: "/cleaning-services-fresno", label: "Move-out cleaning in Fresno" },
-      { href: "/cleaning-services-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
     ],
     costGuide: {
       defaultService: "Move-in / move-out cleaning",
@@ -371,7 +421,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What is already included in our $325+ move-out scope",
         paragraphs: [
-          "Unlike some services that charge extra for every cabinet box, our move-in and move-out cleaning automatically includes wiping the insides of empty kitchen and bathroom cabinets, drawers, and closet shelves and rods — alongside full kitchen and bathroom scrubbing, baseboards, door frames, switch plates, vent covers, reachable ceiling fans, light fixtures, accessible blind dusting, and edge-to-edge floor vacuuming and mopping.",
+          "Unlike some services that charge extra for every cabinet box, our move-in and move-out cleaning automatically includes wiping the insides of empty kitchen and bathroom cabinets, drawers, and closet shelves and rods, alongside full kitchen and bathroom scrubbing, baseboards, door frames, switch plates, vent covers, reachable ceiling fans, light fixtures, accessible blind dusting, and edge-to-edge floor vacuuming and mopping.",
           "Empty microwave interiors, dishwasher interiors and filters (where accessible), and range hood filters are also part of our move-out checklist.",
         ],
       },
@@ -382,7 +432,7 @@ export const blogPosts: BlogPost[] = [
           "Inside the oven: Recommended whenever baked-on grease is visible on racks or door glass (oven must be cool and empty).",
           "Inside the refrigerator: Recommended if a fridge stays with the home or rental unit (must be emptied before arrival).",
           "Interior window glass and reachable tracks: Great for dusty sills and sliding-door glass before a listing or final walkthrough.",
-          "Carpet shampooing: Available as an optional priced add-on by room, hallway, or stairway — handy when a lease asks for freshly cleaned carpets alongside your move-out clean. Basic empty garage or patio sweeping can also be quoted.",
+          "Carpet shampooing: Available as an optional priced add-on by room, hallway, or stairway, handy when a lease asks for freshly cleaned carpets alongside your move-out clean. Basic empty garage or patio sweeping can also be quoted.",
         ],
         links: [
           { href: "/checklist", label: "Full included vs. add-on checklist" },
@@ -391,22 +441,45 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What changes the final move-out total",
         paragraphs: [
-          "Square footage and bathroom count set the baseline — a 1-to-2-bedroom apartment sits near $325, while a 4-bedroom house in North Fresno or Clovis with three bathrooms and heavy kitchen buildup takes a larger crew window.",
+          "Square footage and bathroom count set the baseline: a 1-to-2-bedroom apartment sits near $325, while a 4-bedroom house in North Fresno or Clovis with three bathrooms and heavy kitchen buildup takes a larger crew window.",
           "Property condition matters too. Homes with heavy grease, heavy pet hair, or years of soap scum need extra labor time quoted upfront. Also plan to have all belongings, food, and trash removed and utilities (water and electricity) left on so our crew can work safely and thoroughly.",
           "One honest note for tenants: no cleaning company can guarantee a landlord's security deposit decision because wall scuffs, carpet wear, paint, and repairs sit outside cleaning scope. What we do is clean to a clear written checklist and come back at no charge within 24 hours if anything in the agreed scope was missed.",
         ],
         links: [
           { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Read the full Fresno turnover checklist" },
-          { href: "/cleaning-services-fresno", label: "Fresno cleaning services" },
-          { href: "/cleaning-services-clovis", label: "Clovis cleaning services" },
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does empty-home move-out cleaning cost in Fresno and Clovis?",
+        answer:
+          "Move-in and move-out cleaning starts at $325 for empty apartments and smaller homes across Fresno, Clovis, and Madera, and scales with square footage, bathroom count, property condition, and optional lease add-ons.",
+      },
+      {
+        question: "Are empty kitchen cabinets, drawers, and closets included in the base price?",
+        answer:
+          "Yes. Unlike cleaners who charge extra per cabinet box, wiping the insides of all cleared kitchen cabinets, bathroom vanities, drawers, and closet shelves is included in our $325+ move-out scope.",
+      },
+      {
+        question: "How much extra are oven, fridge, window, and carpet add-ons?",
+        answer:
+          "Inside the oven is +$45, inside an empty refrigerator is +$35, reachable interior window glass is +$6 per window (+$9 with tracks), and hot-water carpet shampooing is +$60 per room (+$45 stairway, +$30 hallway).",
+      },
+      {
+        question: "Does move-out cleaning guarantee my security deposit will be returned?",
+        answer:
+          "No. Landlords and property managers decide deposit returns based on paint, carpet wear, repairs, and lease terms outside cleaning scope. If any item in your agreed cleaning checklist is missed, report it within 24 hours and we return to fix it at no charge.",
       },
     ],
   },
   {
     slug: "house-cleaning-cost-clovis",
     title: "House cleaning cost in Clovis, CA: 2026 flat-rate pricing guide",
-    metaTitle: "House Cleaning Cost in Clovis, CA: 2026 Flat-Rate Pricing Guide",
+    metaTitle: "House Cleaning Cost in Clovis, CA (2026 Price Guide)",
     metaDescription:
       "2026 Clovis, CA house cleaning prices (93611, 93612, 93619): standard cleaning from $165, deep cleaning from $235, move-out from $325 across Old Town, Harlan Ranch, and Loma Vista.",
     excerpt:
@@ -417,10 +490,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "See your exact Clovis cleaning price",
     ctaQuoteHref: "/book-now?city=Clovis",
     relatedLinks: [
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
       { href: "/standard-cleaning-clovis", label: "Standard house cleaning in Clovis" },
       { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
       { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
-      { href: "/cleaning-services-clovis", label: "All Clovis cleaning services" },
     ],
     costGuide: {
       defaultService: "Standard recurring cleaning",
@@ -488,7 +561,7 @@ export const blogPosts: BlogPost[] = [
           "Smaller townhomes and two-bedroom houses near Old Town Clovis or Tarpey Village sit closest to our starting floors, while larger two-story family homes in Harlan Ranch, Loma Vista, Heritage Grove, and Clovis North price higher because of additional bathrooms, wide continuous hard flooring, and larger island kitchens.",
         ],
         links: [
-          { href: "/cleaning-services-clovis", label: "Explore Clovis house cleaning" },
+          { href: "/cleaning-services-clovis", label: "House cleaners in Clovis, CA" },
           { href: "/checklist", label: "Review the room-by-room checklist" },
         ],
       },
@@ -521,15 +594,38 @@ export const blogPosts: BlogPost[] = [
         ],
         links: [
           { href: "/blog/house-cleaning-cost-fresno", label: "Compare Fresno & Clovis pricing" },
-          { href: "/book-now?city=Clovis", label: "Request your Clovis quote" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much do house cleaners in Clovis, CA charge per visit?",
+        answer:
+          "Flat-rate house cleaning in Clovis (93611, 93612, and 93619) starts at $165 for standard upkeep, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Your total is confirmed up front from square footage, bathroom count, condition, and optional extras.",
+      },
+      {
+        question: "Do you serve Loma Vista, Harlan Ranch, Heritage Grove, and Old Town Clovis?",
+        answer:
+          "Yes. Our Clovis route covers Old Town Clovis, Tarpey Village, Harlan Ranch, Loma Vista, Heritage Grove, Clovis North, and Clovis East across ZIP codes 93611, 93612, and 93619.",
+      },
+      {
+        question: "Should a brand-new home in 93619 book standard or deep cleaning first?",
+        answer:
+          "Start with a $235+ deep clean (or a $325+ move-in clean while the house is still vacant) to remove fine drywall dust from vents, window tracks, and baseboards before switching to recurring weekly or bi-weekly standard cleaning.",
+      },
+      {
+        question: "Are recurring house cleaning plans in Clovis locked into a contract?",
+        answer:
+          "No. Recurring weekly (20% off), bi-weekly (15% off), and monthly (10% off) schedules have no contract and can be paused or canceled with 24 hours' notice.",
       },
     ],
   },
   {
     slug: "apartment-move-out-cleaning-fresno",
     title: "Apartment & rental move-out cleaning cost in Fresno & Clovis, CA",
-    metaTitle: "Apartment & Rental Move-Out Cleaning Cost in Fresno & Clovis",
+    metaTitle: "Apartment Move-Out Cleaning Cost in Fresno & Clovis",
     metaDescription:
       "Apartment and rental move-out cleaning in Fresno, Clovis, and Madera starts at $325, including empty cabinets, drawers, and closets. See add-on prices and lease prep tips.",
     excerpt:
@@ -542,8 +638,8 @@ export const blogPosts: BlogPost[] = [
     relatedLinks: [
       { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
       { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
-      { href: "/move-out-cleaning-north-fresno", label: "Move-out cleaning in North Fresno" },
-      { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Rental turnover checklist" },
+      { href: "/move-out-cleaning-tower-district", label: "Move-out cleaning in Tower District" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
     ],
     costGuide: {
       defaultService: "Move-in / move-out cleaning",
@@ -641,16 +737,40 @@ export const blogPosts: BlogPost[] = [
           "We keep expectations honest on every rental clean: landlords and property managers make all security-deposit decisions, and cleaning cannot fix worn carpet, nail holes, scuffed paint, or damaged blinds. What we stand behind is our written scope: if anything included in your agreed move-out checklist was missed, tell us within 24 hours of completion and we return to make it right at no charge.",
         ],
         links: [
-          { href: "/move-out-cleaning-fresno", label: "Book Fresno move-out cleaning" },
-          { href: "/move-out-cleaning-clovis", label: "Book Clovis move-out cleaning" },
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/services/commercial-cleaning", label: "Property management & commercial cleaning in Fresno" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does apartment move-out cleaning cost in Fresno and Clovis?",
+        answer:
+          "Apartment and rental move-out cleaning starts at $325 for empty studios, 1-bedroom, and compact 2-bedroom units in normal condition across Fresno, Clovis, and Madera, with cleared cabinet, drawer, and closet interiors included.",
+      },
+      {
+        question: "Should I add oven and refrigerator cleaning for an apartment lease inspection?",
+        answer:
+          "Most Fresno and Clovis apartment communities inspect inside the oven and fridge at key handoff. You can add inside-oven cleaning (+$45) and inside-refrigerator cleaning (+$35) up front when booking.",
+      },
+      {
+        question: "Do water and electricity need to stay on for a move-out clean?",
+        answer:
+          "Yes. Keep running water, lighting, and electricity active through the end of the cleaning appointment, and remove all furniture, trash, and personal items beforehand.",
+      },
+      {
+        question: "What if the leasing office points out a missed cleaning item?",
+        answer:
+          "Let us know within 24 hours of the completed service and we will come back to address any missed item from the agreed cleaning checklist at no charge. Wear, paint, carpet damage, and deposit decisions remain with the landlord.",
       },
     ],
   },
   {
     slug: "commercial-cleaning-cost-fresno",
     title: "Commercial, office & group-home cleaning cost in Fresno & Clovis, CA",
-    metaTitle: "Commercial, Office & Group-Home Cleaning Cost in Fresno & Clovis",
+    metaTitle: "Commercial & Office Cleaning Cost in Fresno & Clovis",
     metaDescription:
       "How commercial, office, clinic, and residential group-home cleaning is priced in Fresno and Clovis, CA: walkthrough scoping, flat-rate proposals, and recurring options.",
     excerpt:
@@ -661,10 +781,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "Need a written commercial or facility proposal?",
     ctaQuoteHref: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=blog_commercial_cost",
     relatedLinks: [
-      { href: "/services/commercial-cleaning", label: "Office & commercial cleaning scope" },
+      { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
       { href: "/commercial-quote", label: "Request a facility walkthrough" },
       { href: "/services/post-construction-cleaning", label: "Post-construction & tenant improvements" },
-      { href: "/cleaning-services-fresno", label: "Fresno cleaning services" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
     ],
     body: [
       {
@@ -732,15 +852,39 @@ export const blogPosts: BlogPost[] = [
           "You never have to sign a blind long-term contract to test our team. Many Fresno office managers, clinic administrators, and multi-site facility coordinators book one paid initial cleaning first, inspect the result in person, and then lock in a recurring schedule.",
         ],
         links: [
+          { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
           { href: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=blog_commercial_cost", label: "Schedule a commercial walkthrough" },
+          { href: "/cleaning-services-clovis", label: "Clovis house & office cleaning services" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How are commercial and office cleaning services in Fresno priced?",
+        answer:
+          "We provide a written per-visit or monthly flat-rate proposal after an on-site walkthrough or photo review, factoring in square footage, restroom and breakroom count, floor types, visit frequency, and access hours.",
+      },
+      {
+        question: "Do you clean outpatient clinics, recovery residences, and group homes?",
+        answer:
+          "Yes. Alongside professional office suites and retail spaces, we clean outpatient clinics, behavioral-health offices, and residential care or recovery homes across Fresno, Clovis, and Madera (excluding regulated medical waste or biohazards).",
+      },
+      {
+        question: "Can our facility test New Star Cleaning with one paid visit first?",
+        answer:
+          "Yes. Facility directors and office managers can book a single paid initial cleaning or deep reset to inspect our crew's work before setting up recurring weekly or multi-day service.",
+      },
+      {
+        question: "Does New Star Cleaning carry general liability insurance for commercial buildings?",
+        answer:
+          "Yes. We carry general liability insurance and bring our own cleaning supplies and equipment. Let us know during the walkthrough if property management requires insurance documentation before start.",
       },
     ],
   },
   {
     slug: "post-construction-cleaning-cost-fresno",
     title: "Post-construction & remodel final cleaning cost in Fresno & Clovis, CA",
-    metaTitle: "Post-Construction & Remodel Cleaning Cost in Fresno & Clovis",
+    metaTitle: "Post-Construction Cleaning Cost in Fresno & Clovis",
     metaDescription:
       "How post-construction and remodel final cleaning is priced in Fresno and Clovis, CA: rough vs. final vs. touch-up phases, drywall dust detail, and GC walkthroughs.",
     excerpt:
@@ -752,9 +896,9 @@ export const blogPosts: BlogPost[] = [
     ctaQuoteHref: "/commercial-quote?service=Post-construction%20cleaning&source=blog_post_construction_cost",
     relatedLinks: [
       { href: "/services/post-construction-cleaning", label: "Post-construction cleaning scope" },
-      { href: "/commercial-quote?service=Post-construction%20cleaning", label: "Request a project walkthrough" },
-      { href: "/services/commercial-cleaning", label: "Commercial & tenant-improvement cleaning" },
+      { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
       { href: "/deep-cleaning-clovis", label: "New-build deep cleaning in Clovis" },
+      { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
     ],
     body: [
       {
@@ -822,27 +966,52 @@ export const blogPosts: BlogPost[] = [
         ],
         links: [
           { href: "/commercial-quote?service=Post-construction%20cleaning&source=blog_post_construction_cost", label: "Request a post-construction proposal" },
+          { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden remodel & house cleaning" },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How is post-construction final cleaning priced in Fresno and Clovis?",
+        answer:
+          "Post-construction and remodel cleaning is quoted as a fixed written project price after a walkthrough or photo review, based on square footage, cabinet and drawer count, drywall dust levels, interior glass, and whether a follow-up punch pass is needed.",
+      },
+      {
+        question: "When should general contractors or homeowners schedule the final clean?",
+        answer:
+          "Schedule the final interior detail clean after drywall sanding, painting, flooring, and trim work are finished, bulk construction debris is hauled off, paint and grout have cured, and water and electricity are active.",
+      },
+      {
+        question: "Does post-construction cleaning include hauling lumber or job-site trash?",
+        answer:
+          "No. Bulk construction debris, scrap materials, paint cans, hazardous dust abatement, exterior high glass, and chemical masonry restoration remain separate contractor or specialty trades.",
+      },
+      {
+        question: "Do you clean remodeled kitchens and custom builds in Clovis and North Fresno?",
+        answer:
+          "Yes. We work with builders, remodelers, designers, and homeowners across Fresno, Clovis (93611, 93619), Woodward Park (93720), Fig Garden (93704), and Madera on single-room remodels, custom homes, and commercial tenant improvements.",
       },
     ],
   },
   {
     slug: "how-often-should-you-deep-clean-your-house",
     title: "How often should you deep clean your house?",
-    metaTitle: "How Often Should You Deep Clean Your House? (Fresno Guide)",
+    metaTitle: "How Often Should You Deep Clean Your House? (Fresno)",
     metaDescription:
       "How often should a Fresno or Clovis home be deep cleaned? Realistic quarterly and seasonal schedules for kitchens, bathrooms, Valley dust, and baseboards.",
     excerpt:
-      "A realistic deep-cleaning cadence for Fresno and Clovis households — how Valley dust, pets, and hard water affect how often you need a deeper reset.",
+      "A realistic deep-cleaning cadence for Fresno and Clovis households: how Valley dust, pets, and hard water affect how often you need a deeper reset.",
     category: "Cleaning guides",
     publishedAt: "2026-04-15",
     readMinutes: 5,
     ctaHeadline: "Ready to schedule a deep clean?",
     ctaQuoteHref: "/book-now?service=deep-cleaning",
     relatedLinks: [
-      { href: "/services/deep-cleaning", label: "See the deep-cleaning scope" },
-      { href: "/blog/deep-cleaning-cost-fresno", label: "Deep cleaning cost in Fresno & Clovis" },
-      { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
     ],
     body: [
       {
@@ -865,11 +1034,13 @@ export const blogPosts: BlogPost[] = [
         heading: "Busy homes with pets, kids, or heavy cooking: every 6 to 8 weeks",
         paragraphs: [
           "Households with shedding dogs or cats, young kids, allergy sensitivities, or daily home cooking build up residue much faster. Pet hair settles along baseboards and under couches, while frequent stove use leaves a thin grease film on range hoods, backsplashes, and upper cabinet faces.",
-          "For high-traffic homes in Clovis, Woodward Park, or Fig Garden, bumping deep detail work up to every 6 to 8 weeks — or pairing bi-weekly standard cleaning with targeted quarterly add-ons like inside the oven and refrigerator — keeps the house feeling genuinely fresh.",
+          "For high-traffic homes in Clovis, Woodward Park, or Fig Garden, bumping deep detail work up to every 6 to 8 weeks, or pairing bi-weekly standard cleaning with targeted quarterly add-ons like inside the oven and refrigerator, keeps the house feeling genuinely fresh.",
         ],
         links: [
           { href: "/services/standard-cleaning", label: "Recurring weekly & bi-weekly cleaning" },
-          { href: "/cleaning-services-clovis", label: "House cleaning in Clovis" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning services" },
         ],
       },
       {
@@ -882,11 +1053,12 @@ export const blogPosts: BlogPost[] = [
         heading: "Two seasonal anchors that pay off most in the Valley",
         paragraphs: [
           "Late spring (after heavy Valley pollen and before summer AC runs daily) and late fall (right before Thanksgiving and holiday guests) are the two highest-leverage times of year to book a deep clean in Fresno and Clovis. Cleaning vents, ceiling fans, window sills, bathrooms, and kitchens right before those seasons gives you the biggest visible difference.",
-          "If your home has not had a professional clean in six months or more, start with one deep clean first so every room gets reset properly — then switch to recurring maintenance if you want it to stay that way.",
+          "If your home has not had a professional clean in six months or more, start with one deep clean first so every room gets reset properly, then switch to recurring maintenance if you want it to stay that way.",
         ],
         links: [
           { href: "/blog/deep-cleaning-cost-fresno", label: "Check deep cleaning prices in Fresno & Clovis" },
-          { href: "/blog/house-cleaning-vs-deep-cleaning-whats-the-difference", label: "Compare standard vs. deep cleaning" },
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
         ],
       },
     ],
@@ -894,7 +1066,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "house-cleaning-vs-deep-cleaning-whats-the-difference",
     title: "House cleaning vs. deep cleaning: what's the difference?",
-    metaTitle: "House Cleaning vs. Deep Cleaning — What's the Difference?",
+    metaTitle: "House Cleaning vs. Deep Cleaning: What's the Difference?",
     metaDescription:
       "Standard house cleaning vs. deep cleaning in Fresno and Clovis: exact checklist differences, starting prices ($165 vs. $235), and how to pick the right tier.",
     excerpt:
@@ -905,10 +1077,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "Not sure which tier fits your home?",
     ctaQuoteHref: "/book-now?service=deep-cleaning",
     relatedLinks: [
-      { href: "/services/standard-cleaning", label: "Recurring & standard cleaning scope" },
-      { href: "/services/deep-cleaning", label: "Deep cleaning scope" },
-      { href: "/checklist", label: "Side-by-side comparison table" },
-      { href: "/blog/house-cleaning-cost-fresno", label: "Fresno house cleaning cost guide" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
     ],
     body: [
       {
@@ -923,7 +1095,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Standard cleaning: keeping a maintained home comfortable (from $165)",
         paragraphs: [
-          "Standard cleaning is built for ongoing weekly, bi-weekly, or monthly upkeep — or a one-time visit in a home that is already in good shape. Our crew wipes cleared kitchen counters and backsplashes, cleans the stovetop, sink, and range hood, wipes an empty microwave interior, spot-cleans cabinet fronts, scrubs and disinfects bathrooms, dusts accessible surfaces and reachable fans, empties trash, and vacuums and mops all accessible floors.",
+          "Standard cleaning is built for ongoing weekly, bi-weekly, or monthly upkeep, or a one-time visit in a home that is already in good shape. Our crew wipes cleared kitchen counters and backsplashes, cleans the stovetop, sink, and range hood, wipes an empty microwave interior, spot-cleans cabinet fronts, scrubs and disinfects bathrooms, dusts accessible surfaces and reachable fans, empties trash, and vacuums and mops all accessible floors.",
           "It is designed for routine maintenance rather than removing months of soap scum, heavy grease, or dusty trim.",
         ],
         links: [
@@ -933,7 +1105,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Deep cleaning: resetting buildup and detail areas (from $235)",
         paragraphs: [
-          "Deep cleaning covers kitchens, bathrooms, bedrooms, living areas, and floors — plus the extra scrubbing and detail pass that brings a home back to baseline. That includes extra time on shower glass, tubs, and reachable grout; detailing cabinet fronts, handles, and small-appliance exteriors; wiping baseboards, door frames, switch plates, vent covers, and trim; detailing reachable ceiling fan blades and light fixtures; vacuuming accessible floor edges and under reachable furniture; and cleaning window sills.",
+          "Deep cleaning covers kitchens, bathrooms, bedrooms, living areas, and floors, plus the extra scrubbing and detail pass that brings a home back to baseline. That includes extra time on shower glass, tubs, and reachable grout; detailing cabinet fronts, handles, and small-appliance exteriors; wiping baseboards, door frames, switch plates, vent covers, and trim; detailing reachable ceiling fan blades and light fixtures; vacuuming accessible floor edges and under reachable furniture; and cleaning window sills.",
           "Optional extras such as inside the oven, inside the refrigerator, empty cabinet interiors, interior window glass and tracks, and carpet shampooing are priced separately so you only pay for what you want.",
         ],
         links: [
@@ -945,12 +1117,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Pick standard cleaning if your home has been thoroughly cleaned in the last 30 days, your showers and baseboards do not have visible buildup, and you want consistent upkeep.",
           "Pick deep cleaning if this is your first professional visit, it has been more than a month or two since a thorough scrub, you are prepping for guests or a seasonal reset, or you want to start recurring service from a genuinely clean baseline.",
-          "Still unsure? Put your home details into our quote form or call (559) 785-2822 — we will recommend the honest fit before you commit.",
+          "Still unsure? Put your home details into our quote form or call (559) 785-2822 and we will recommend the honest fit before you commit.",
         ],
         links: [
           { href: "/blog/deep-cleaning-cost-fresno", label: "Deep cleaning cost breakdown" },
-          { href: "/cleaning-services-fresno", label: "Fresno cleaning services" },
-          { href: "/cleaning-services-clovis", label: "Clovis cleaning services" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "House cleaners in Clovis, CA" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning services" },
         ],
       },
     ],
@@ -958,7 +1131,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "move-out-cleaning-checklist-before-inspection",
     title: "Fresno move-out and rental turnover cleaning checklist",
-    metaTitle: "Fresno Move-Out & Rental Turnover Checklist",
+    metaTitle: "Fresno Move-Out & Rental Turnover Cleaning Checklist",
     metaDescription:
       "A room-by-room Fresno rental turnover and move-out cleaning checklist for tenants, owners, realtors, and property managers before the final walkthrough.",
     excerpt:
@@ -969,9 +1142,10 @@ export const blogPosts: BlogPost[] = [
     ctaHeadline: "Planning a move or rental turnover?",
     ctaQuoteHref: "/book-now?service=move-out-cleaning",
     relatedLinks: [
-      { href: "/services/move-out-cleaning", label: "Move-out & move-in cleaning scope" },
+      { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
       { href: "/blog/move-out-cleaning-cost-fresno", label: "Move-out cleaning cost in Fresno & Clovis" },
-      { href: "/commercial-quote", label: "Property manager & multi-unit inquiry" },
     ],
     body: [
       {
@@ -1000,7 +1174,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "3. Kitchen turnover checklist",
         paragraphs: [
-          "Review empty cabinet and drawer interiors, appliance exteriors, counters and backsplash, sink and faucet, stovetop, range hood and filter, cabinet fronts, reachable fixtures, baseboards, floor edges, and the full kitchen floor — plus inside the empty microwave and accessible dishwasher interior. At New Star Cleaning, empty cabinets and drawers are included in move-out cleaning; inside the oven and refrigerator are optional priced add-ons when requested ahead of time.",
+          "Review empty cabinet and drawer interiors, appliance exteriors, counters and backsplash, sink and faucet, stovetop, range hood and filter, cabinet fronts, reachable fixtures, baseboards, floor edges, and the full kitchen floor, plus inside the empty microwave and accessible dishwasher interior. At New Star Cleaning, empty cabinets and drawers are included in move-out cleaning; inside the oven and refrigerator are optional priced add-ons when requested ahead of time.",
           "Heavy appliances must remain in a safe position unless a qualified party moves them before the cleaning. Cleaners should not be expected to disconnect appliances or reach unsafe areas behind them.",
         ],
       },
@@ -1038,8 +1212,9 @@ export const blogPosts: BlogPost[] = [
           "New Star Cleaning quotes Fresno, Clovis, and Madera empty-home turnovers individually. Multi-unit, office, common-area, and ongoing commercial work begins with a walkthrough so frequency, occupancy, trash volume, flooring, access, and security requirements are defined before a written proposal.",
         ],
         links: [
-          { href: "/blog/move-out-cleaning-cost-fresno", label: "See move-out cleaning pricing" },
-          { href: "/services/commercial-cleaning", label: "Property management & commercial cleaning" },
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/services/commercial-cleaning", label: "Commercial cleaning services in Fresno" },
         ],
       },
     ],
@@ -1047,25 +1222,26 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-prepare-your-home-for-a-cleaning-service",
     title: "How to prepare your home for a cleaning service",
-    metaTitle: "How to Prepare Your Home for a Cleaning Service",
+    metaTitle: "How to Prepare Your Home for a Cleaning Service | Fresno",
     metaDescription:
       "Simple 10-minute prep steps before your Fresno or Clovis house cleaning so your crew spends 100% of the visit cleaning kitchens, bathrooms, and floors.",
     excerpt:
-      "You don't need to clean before the cleaners arrive — just a few quick prep steps so every minute goes into actual scrubbing and detail.",
+      "You don't need to clean before the cleaners arrive: just a few quick prep steps so every minute goes into actual scrubbing and detail.",
     category: "Tips",
     publishedAt: "2026-03-22",
     readMinutes: 4,
     ctaHeadline: "Ready to book your visit?",
     ctaQuoteHref: "/book-now",
     relatedLinks: [
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
       { href: "/checklist", label: "See our full cleaning checklist" },
-      { href: "/services/standard-cleaning", label: "Recurring & standard house cleaning" },
-      { href: "/services/deep-cleaning", label: "Deep house cleaning" },
     ],
     body: [
       {
         paragraphs: [
-          "One of the most common things homeowners ask before their first appointment is, 'Do I have to clean before the cleaners come?' No — you are hiring a cleaning crew so you do not have to scrub bathrooms or mop floors. What helps most is a quick 10-minute pickup so your crew can reach every counter, tub, and floor cleanly.",
+          "One of the most common things homeowners ask before their first appointment is, 'Do I have to clean before the cleaners come?' No: you are hiring a cleaning crew so you do not have to scrub bathrooms or mop floors. What helps most is a quick 10-minute pickup so your crew can reach every counter, tub, and floor cleanly.",
           "Because New Star Cleaning focuses strictly on cleaning (not organizing personal items, washing dishes, or doing laundry), clearing surfaces up front lets every minute go directly toward cleaning your home.",
         ],
         links: [
@@ -1082,7 +1258,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "2. Share your priority rooms and surface notes",
         paragraphs: [
-          "Every household has one or two spots that bother them most — maybe it is the primary shower glass, hard-water marks around kitchen faucets, or dog hair on living-room baseboards. Mention those priorities when you book or when the crew arrives.",
+          "Every household has one or two spots that bother them most, whether it is the primary shower glass, hard-water marks around kitchen faucets, or dog hair on living-room baseboards. Mention those priorities when you book or when the crew arrives.",
           "Also let us know about delicate finishes like unsealed natural stone, oiled hardwood, or any scent sensitivities. We bring our own supplies, and knowing about specialty surfaces beforehand helps us use the right products from the start.",
         ],
       },
@@ -1103,8 +1279,10 @@ export const blogPosts: BlogPost[] = [
           "We love pets, and we also want them safe and stress-free while vacuums and doors are moving. Let us know if you have dogs or indoor cats and whether they will be crated, in a closed room, or out in the yard during the cleaning.",
         ],
         links: [
-          { href: "/cleaning-services-fresno", label: "Fresno house cleaning" },
-          { href: "/cleaning-services-clovis", label: "Clovis house cleaning" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "House cleaners in Clovis, CA" },
+          { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
+          { href: "/cleaning-services-fig-garden", label: "House cleaning in Fig Garden" },
         ],
       },
     ],
@@ -1112,26 +1290,27 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "is-professional-house-cleaning-worth-it",
     title: "Is professional house cleaning worth it?",
-    metaTitle: "Is Professional House Cleaning Worth It? (Honest Fresno Guide)",
+    metaTitle: "Is Professional House Cleaning Worth It? (Fresno Guide)",
     metaDescription:
-      "An honest look at whether hiring a house cleaner in Fresno or Clovis is worth the cost — time saved, consistency, realistic pricing, and what to look for.",
+      "An honest look at whether hiring a house cleaner in Fresno or Clovis is worth the cost: time saved, consistency, realistic pricing, and what to look for.",
     excerpt:
-      "Time back, weekend peace of mind, and consistent upkeep — an honest look at when hiring a local Fresno cleaning team makes sense and when it doesn't.",
+      "Time back, weekend peace of mind, and consistent upkeep: an honest look at when hiring a local Fresno cleaning team makes sense and when it doesn't.",
     category: "Tips",
     publishedAt: "2026-03-12",
     readMinutes: 5,
     ctaHeadline: "Want to see what it costs for your home?",
     ctaQuoteHref: "/book-now",
     relatedLinks: [
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
       { href: "/blog/house-cleaning-cost-fresno", label: "House cleaning cost in Fresno & Clovis" },
-      { href: "/services/standard-cleaning", label: "Recurring weekly & bi-weekly cleaning" },
-      { href: "/about", label: "Meet Angel & New Star Cleaning" },
+      { href: "/blog/house-cleaning-cost-clovis", label: "House cleaning cost in Clovis, CA" },
     ],
     body: [
       {
         paragraphs: [
-          "Hiring a cleaning service is not the right spend for every household — if you enjoy cleaning on Saturdays and have the hours free, doing it yourself saves money. But for busy families, working professionals, and homeowners juggling kids, commutes, or a larger house in Fresno or Clovis, the real question is what your weekends and energy are worth.",
-          "Here is an honest breakdown of why most recurring clients stick with professional cleaning once they try it — and how to tell if it fits your budget.",
+          "Hiring a cleaning service is not the right spend for every household: if you enjoy cleaning on Saturdays and have the hours free, doing it yourself saves money. But for busy families, working professionals, and homeowners juggling kids, commutes, or a larger house in Fresno or Clovis, the real question is what your weekends and energy are worth.",
+          "Here is an honest breakdown of why most recurring clients stick with professional cleaning once they try it, and how to tell if it fits your budget.",
         ],
         links: [
           { href: "/blog/house-cleaning-cost-fresno", label: "See real Fresno & Clovis pricing" },
@@ -1140,14 +1319,14 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "1. Four to six hours of your weekend back",
         paragraphs: [
-          "Thoroughly cleaning a 3-bedroom, 2-bath house — scrubbing showers, toilets, sinks, kitchen counters, stovetop, dusting every room, and vacuuming and mopping floors — easily eats four to six hours of a weekend. Most clients tell us the biggest relief is not just skipping the chores, it is losing the mental nagging of 'we really need to scrub the bathrooms this Sunday.'",
+          "Thoroughly cleaning a 3-bedroom, 2-bath house (scrubbing showers, toilets, sinks, kitchen counters, stovetop, dusting every room, and vacuuming and mopping floors) easily eats four to six hours of a weekend. Most clients tell us the biggest relief is not just skipping the chores, it is losing the mental nagging of 'we really need to scrub the bathrooms this Sunday.'",
           "When standard recurring visits start at $165 (with ongoing frequency savings after Visit #1), many Fresno households compare that against giving up half a day off every two weeks and realize the trade is an easy yes.",
         ],
       },
       {
         heading: "2. Consistent upkeep prevents expensive buildup",
         paragraphs: [
-          "DIY cleaning tends to happen in bursts when you finally have time — which means baseboards, shower glass, kitchen hood grease, and bathroom grout often get pushed off for months. In Fresno's dusty, hard-water climate, neglected buildup eventually turns into permanent mineral etching on glass or stained caulk.",
+          "DIY cleaning tends to happen in bursts when you finally have time, which means baseboards, shower glass, kitchen hood grease, and bathroom grout often get pushed off for months. In Fresno's dusty, hard-water climate, neglected buildup eventually turns into permanent mineral etching on glass or stained caulk.",
           "A recurring every-two-weeks or monthly schedule keeps high-use rooms consistently clean all year instead of swinging between spotless and overwhelmed.",
         ],
         links: [
@@ -1157,7 +1336,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "3. Even a one-time reset can be worth it",
         paragraphs: [
-          "You do not need to commit to a recurring plan to get value out of a local crew. Plenty of our Fresno, Clovis, and Madera clients use us two or three times a year — a spring deep clean, a pre-holiday reset before family visits, or an empty-home move-out clean so they can focus on packing and closing paperwork.",
+          "You do not need to commit to a recurring plan to get value out of a local crew. Plenty of our Fresno, Clovis, and Madera clients use us two or three times a year: a spring deep clean, a pre-holiday reset before family visits, or an empty-home move-out clean so they can focus on packing and closing paperwork.",
           "At New Star Cleaning there are no contracts: you pay visit by visit, and recurring plans can be paused or stopped anytime with 24 hours' notice.",
         ],
         links: [
@@ -1172,6 +1351,8 @@ export const blogPosts: BlogPost[] = [
           "If something in the agreed scope is ever missed on a New Star visit, tell us within 24 hours and we come back to make it right at no charge.",
         ],
         links: [
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
           { href: "/about", label: "About New Star Cleaning" },
           { href: "/our-work", label: "See real before-and-after work photos" },
         ],

@@ -89,28 +89,39 @@ const cityServiceContentCities = [
 const cityServiceContentServices = [
   ...cityServiceContent.matchAll(/serviceSlug:\s*"([^"]+)"/g),
 ].map((match) => match[1]);
-const indexedCitySlugs = ["fresno", "clovis", "madera", "north-fresno"];
+const indexedCitySlugs = [
+  "fresno",
+  "clovis",
+  "madera",
+  "north-fresno",
+  "woodward-park",
+  "fig-garden",
+  "tower-district",
+];
 const indexedServiceSlugs = ["standard-cleaning", "deep-cleaning", "move-out-cleaning"];
 const cityServicePairs = new Set(
   cityServiceContentCities.map((city, index) => `${cityServiceContentServices[index]}-${city}`),
 );
+const blogPostsSource = read("src/lib/blogPosts.ts");
+const blogSlugCount = [...blogPostsSource.matchAll(/slug:\s*"([^"]+)"/g)].length;
+const expectedSitemapUrlCount = 11 + expectedAreaSlugs.length + indexedServiceSlugs.length + cityServicePairs.size + blogSlugCount;
 
 assert(
-  cityServiceContentCities.length === 12 &&
-    cityServicePairs.size === 12 &&
+  cityServiceContentCities.length === 21 &&
+    cityServicePairs.size === 21 &&
     cityServiceContentCities.every((slug) => indexedCitySlugs.includes(slug)) &&
-    cityServiceContentServices.length === 12 &&
+    cityServiceContentServices.length === 21 &&
     cityServiceContentServices.every((slug) => indexedServiceSlugs.includes(slug)) &&
     [...cityServicePairs].every((combo) => existsSync(path.join(root, `src/app/${combo}/page.tsx`))),
-  "unique local content and route wrappers exist for all twelve Fresno, Clovis, Madera and North Fresno service pages",
+  "unique local content and route wrappers exist for all twenty-one city and Fresno neighborhood service pages",
 );
 
 assert(
   sitemap.includes("indexableServiceCityPaths") &&
     sitemap.includes("...cityServicePages") &&
     !sitemap.includes("COMBO_CITY_SLUGS") &&
-    !/tower-district|fig-garden|woodward-park/.test(sitemap),
-  "the sitemap lists the twelve content-backed city service pages and no unenriched neighborhood combination",
+    expectedSitemapUrlCount === 54,
+  "the sitemap lists all twenty-one content-backed Service×Area pages within the 54 total indexed URLs",
 );
 
 assert(
@@ -127,7 +138,7 @@ assert(
     serviceCityPage.includes("FAQPage") &&
     !sitemap.includes("...sanJoseServices") &&
     !sitemap.includes("${service.slug}-san-jose"),
-  "only city service pages with their own local content index; unenriched neighborhood combinations stay noindex, follow",
+  "only service-city pages with dedicated local content index and emit FAQPage schema",
 );
 
 assert(
@@ -235,6 +246,20 @@ for (const href of [
 for (const href of ["/services", "/service-areas"]) {
   assert(header.includes(`"${href}"`) && header.includes("href={link.href}"), `header links ${href}`);
 }
+
+const blogPostPage = read("src/app/blog/[slug]/page.tsx");
+const blogMetaTitles = [...blogPostsSource.matchAll(/metaTitle:\s*"([^"]+)"/g)].map((m) => m[1]);
+const blogFaqBlocks = [...blogPostsSource.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
+assert(
+  blogMetaTitles.length === blogSlugCount &&
+    blogMetaTitles.every((title) => title.length <= 60 && !title.includes("\u2014")) &&
+    !blogPostsSource.includes("\u2014") &&
+    !cityServiceContent.includes("\u2014") &&
+    blogPostPage.includes("title: { absolute: post.metaTitle }") &&
+    blogFaqBlocks >= 7 &&
+    blogPostPage.includes('"@type": "FAQPage"'),
+  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service content, and all 7 cost/commercial guides emit FAQPage JSON-LD",
+);
 
 assert(
   robots.includes('disallow: ["/api/"]') &&

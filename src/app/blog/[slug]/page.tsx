@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.metaTitle,
+    title: { absolute: post.metaTitle },
     description: post.metaDescription,
     alternates: {
       canonical: `/blog/${post.slug}`,
@@ -146,6 +146,11 @@ export default async function BlogPostPage({ params }: RouteParams) {
                       </li>
                     ) : null,
                   )}
+                  {post.faqs && post.faqs.length > 0 ? (
+                    <li>
+                      <a href="#guide-faqs">Frequently asked questions</a>
+                    </li>
+                  ) : null}
                 </ul>
               </details>
             </nav>
@@ -166,6 +171,19 @@ export default async function BlogPostPage({ params }: RouteParams) {
                 ) : null}
               </section>
             ))}
+            {post.faqs && post.faqs.length > 0 ? (
+              <section id="guide-faqs" aria-labelledby="guide-faqs-title">
+                <h2 id="guide-faqs-title">Frequently asked questions</h2>
+                <div className="site-disclosures">
+                  {post.faqs.map((faq) => (
+                    <details key={faq.question}>
+                      <summary>{faq.question}</summary>
+                      <p>{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
             <aside className="site-cta-card">
               <GoogleRating />
               <h2>{ctaHeadline}</h2>
@@ -212,6 +230,11 @@ export default async function BlogPostPage({ params }: RouteParams) {
                     </li>
                   ) : null,
                 )}
+                {post.faqs && post.faqs.length > 0 ? (
+                  <li>
+                    <a href="#guide-faqs">Frequently asked questions</a>
+                  </li>
+                ) : null}
               </ul>
             </details>
           </nav>
@@ -262,6 +285,19 @@ export default async function BlogPostPage({ params }: RouteParams) {
               ) : null}
             </section>
           ))}
+          {post.faqs && post.faqs.length > 0 ? (
+            <section id="guide-faqs" aria-labelledby="guide-faqs-title">
+              <h2 id="guide-faqs-title">Frequently asked questions</h2>
+              <div className="site-disclosures">
+                {post.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <aside className="site-cta-card">
             <GoogleRating />
             <h2>{ctaHeadline}</h2>
@@ -325,6 +361,25 @@ export default async function BlogPostPage({ params }: RouteParams) {
           }),
         }}
       />
+      {post.faqs && post.faqs.length > 0 ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: post.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            }),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -6,16 +6,16 @@ import { serviceAreas } from "@/lib/serviceAreas";
 const area = serviceAreas.find((a) => a.slug === "clovis")!;
 
 export const metadata: Metadata = {
-  title: "House Cleaning Services in Clovis, CA",
+  title: { absolute: "House Cleaning Services & Cleaners in Clovis, CA | New Star" },
   description:
-    "House cleaning in Clovis, from Old Town to Harlan Ranch and Loma Vista. Compare recurring, deep and empty-home cleaning, then request your quote.",
+    "House cleaning services and local house cleaners in Clovis, CA (93611, 93612, 93619). Serving Old Town Clovis, Harlan Ranch, and Loma Vista. Upfront pricing.",
   alternates: {
     canonical: "/cleaning-services-clovis",
   },
   ...socialMetadata({
-    title: "House Cleaning Services in Clovis, CA | New Star Cleaning",
+    title: "House Cleaning Services & Cleaners in Clovis, CA | New Star",
     description:
-      "House cleaning in Clovis, from Old Town to Harlan Ranch and Loma Vista. Compare recurring, deep and empty-home cleaning, then request your quote.",
+      "House cleaning services and local house cleaners in Clovis, CA (93611, 93612, 93619). Serving Old Town Clovis, Harlan Ranch, and Loma Vista. Upfront pricing.",
     url: "https://newstarcleaning.com/cleaning-services-clovis",
   }),
 };

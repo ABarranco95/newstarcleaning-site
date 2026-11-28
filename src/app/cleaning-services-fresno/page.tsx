@@ -6,16 +6,16 @@ import { serviceAreas } from "@/lib/serviceAreas";
 const area = serviceAreas.find((a) => a.slug === "fresno")!;
 
 export const metadata: Metadata = {
-  title: "House Cleaning Services in Fresno, CA",
+  title: { absolute: "House Cleaning Services & Cleaners in Fresno, CA | New Star" },
   description:
-    "Recurring, deep, and move-in/move-out house cleaning in Fresno, CA. Review services, included work, and request current availability.",
+    "House cleaning services and local house cleaners in Fresno, CA. Standard, deep, and move-out cleaning across Woodward Park, Fig Garden, and Tower District.",
   alternates: {
     canonical: "/cleaning-services-fresno",
   },
   ...socialMetadata({
-    title: "House Cleaning Services in Fresno, CA | New Star Cleaning",
+    title: "House Cleaning Services & Cleaners in Fresno, CA | New Star",
     description:
-      "Fresno house cleaning for recurring care, detailed resets, and empty-home moves. Request pricing and current availability.",
+      "House cleaning services and local house cleaners in Fresno, CA. Standard, deep, and move-out cleaning across Woodward Park, Fig Garden, and Tower District.",
     url: "https://newstarcleaning.com/cleaning-services-fresno",
   }),
 };

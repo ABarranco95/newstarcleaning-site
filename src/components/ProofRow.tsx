@@ -21,7 +21,7 @@ export default function ProofRow({ tone }: ProofRowProps) {
         <source media="(max-width: 639px)" srcSet={mobileSrc} width={358} height={78} />
         <img
           src={desktopSrc}
-          alt=""
+          alt="New Star Cleaning trust banner: Google rated, locally owned since 2020, general liability insured"
           aria-hidden="true"
           width={724}
           height={50}

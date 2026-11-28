@@ -80,8 +80,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // The twelve city and North Fresno service pages that carry their own local
-  // content. Unenriched neighborhood combinations stay noindex and absent here.
+  // All twenty-one city and Fresno neighborhood service pages backed by
+  // dedicated local copy and FAQs in src/lib/serviceCityPages.ts.
   const cityServicePages: MetadataRoute.Sitemap = indexableServiceCityPaths.map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "monthly",

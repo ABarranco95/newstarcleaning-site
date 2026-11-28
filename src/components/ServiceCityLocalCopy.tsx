@@ -9,10 +9,10 @@ const serviceLabels: Record<ServiceCityContent["serviceSlug"], string> = {
 };
 
 /**
- * The unique local block for the twelve indexable city and North Fresno service
- * pages: where the work differs locally, what the cleaner spends time on, and
- * the internal links that tie the sibling services and area hub together.
- * Unenriched neighborhood combinations never render this block.
+ * The unique local block for all twenty-one indexable city and Fresno
+ * neighborhood service pages: where the work differs locally, what the cleaner
+ * spends time on, and the internal links that tie the sibling services and area
+ * hub together. Unenriched combinations never render this block.
  */
 export function ServiceCityLocalIntro({
   content,

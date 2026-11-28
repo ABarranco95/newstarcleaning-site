@@ -85,8 +85,8 @@ export async function generateMetadata({
   if (!parsed) return {};
 
   const { service, citySlug, cityName } = parsed;
-  // Only the twelve pages that carry dedicated local content index. Unenriched
-  // neighborhood combinations stay noindex, follow and outside the sitemap.
+  // Only service-area combinations backed by dedicated local content in
+  // serviceCityPages.ts index; any unenriched combination stays noindex, follow.
   const content = getServiceCityContent(service.slug, citySlug);
   const title = content?.title ?? `${service.shortName} in ${cityName}, CA`;
   const description =

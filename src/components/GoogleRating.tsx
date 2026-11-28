@@ -29,7 +29,7 @@ export default function GoogleRating({
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
           src={src}
-          alt=""
+          alt={`Rated ${googleRating.score} out of ${googleRating.scale} on Google`}
           aria-hidden="true"
           width={256}
           height={48}

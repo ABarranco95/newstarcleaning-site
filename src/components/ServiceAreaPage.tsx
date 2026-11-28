@@ -76,7 +76,7 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
 
   return (
     <div className="site-reference">
-      <SiteHero title={`House cleaning in ${area.name}, ${heroLocation}.`} description={area.description} photo={heroPhoto} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service areas", href: "/service-areas" }]}>
+      <SiteHero title={`House cleaning services in ${area.name}, ${heroLocation}.`} description={area.description} photo={heroPhoto} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service areas", href: "/service-areas" }]}>
         <PricePicker id="price" source={`organic_${area.slug}_price`} leadSource={`organic_${area.slug}_service_area`} defaultCity={area.name} quoteHref="#quote" />
       </SiteHero>
 

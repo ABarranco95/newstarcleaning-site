@@ -10,16 +10,16 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { business, businessAreaServed } from "@/lib/business";
 
 const pageDescription =
-  "Office and commercial cleaning in Fresno, Clovis, and Madera for professional offices, clinics, behavioral-health and recovery residences, retail, and shared spaces. General liability insured.";
+  "Commercial and office cleaning services in Fresno, Clovis, and Madera for offices, clinics, behavioral-health and recovery residences, retail, and shared spaces.";
 
 export const metadata: Metadata = {
-  title: "Office & Commercial Cleaning in Fresno & Clovis",
+  title: { absolute: "Commercial & Office Cleaning Services in Fresno, CA" },
   description: pageDescription,
   alternates: { canonical: "/services/commercial-cleaning" },
   ...socialMetadata({
-    title: "Office & Commercial Cleaning in Fresno & Clovis | New Star Cleaning",
+    title: "Commercial & Office Cleaning Services in Fresno, CA | New Star",
     description:
-      "Walkthrough-based office, clinic, and commercial cleaning proposals for Fresno, Clovis, and Madera. We carry general liability insurance.",
+      "Walkthrough-based commercial, office, clinic, and facility cleaning proposals for Fresno, Clovis, and Madera. General liability insured.",
     url: "https://newstarcleaning.com/services/commercial-cleaning",
   }),
 };
@@ -33,7 +33,7 @@ const scopes = [
   {
     title: "Restrooms and breakrooms",
     description:
-      "Toilets, sinks, counters, mirrors, breakroom tables, appliance exteriors, touchpoints, trash liners, and floors — scheduled around your daily staff and visitor traffic.",
+      "Toilets, sinks, counters, mirrors, breakroom tables, appliance exteriors, touchpoints, trash liners, and floors, scheduled around your daily staff and visitor traffic.",
   },
   {
     title: "Recurring floor care",
@@ -92,7 +92,7 @@ const faqs = [
   {
     question: "Which commercial properties do you clean in Fresno and Clovis?",
     answer:
-      "We clean offices, professional suites, retail spaces, property-management common areas, and residential-style commercial facilities across Fresno, Clovis, and Madera. Medical, dental, behavioral-health, and recovery residences are welcome to reach out — during the walkthrough we confirm the exact task list and verify we are the right fit. Industrial, food-production, and biohazard environments require specialty vendors.",
+      "We clean offices, professional suites, retail spaces, property-management common areas, and residential-style commercial facilities across Fresno, Clovis, and Madera. Medical, dental, behavioral-health, and recovery residences are welcome to reach out; during the walkthrough we confirm the exact task list and verify we are the right fit. Industrial, food-production, and biohazard environments require specialty vendors.",
   },
   {
     question: "Are you insured for commercial buildings?",
@@ -126,7 +126,7 @@ const boundaries = [
 const heroPoints = [
   "We carry general liability insurance",
   "Walkthrough or photo review before we quote",
-  "Written task list, schedule, and price — no surprises",
+  "Written task list, schedule, and price with no surprises",
   "Start with one paid cleaning before any recurring plan",
 ];
 
@@ -139,9 +139,9 @@ export default function CommercialCleaningPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Office & facility cleaning"
-        title="Office & commercial cleaning in Fresno & Clovis."
-        description="Consistent, walkthrough-scoped cleaning for Fresno, Clovis, and Madera offices, clinics, behavioral-health and recovery residences, retail spaces, and shared facilities."
+        eyebrow="Commercial & office cleaning"
+        title="Commercial & office cleaning services in Fresno, CA."
+        description="Consistent, walkthrough-scoped commercial cleaning services across Fresno, Clovis, and Madera for offices, clinics, behavioral-health and recovery residences, retail spaces, and shared facilities."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
         proof={<ProofRow tone="light" />}
         aside={
@@ -255,11 +255,12 @@ export default function CommercialCleaningPage() {
           <h2 id="commercial-faq-title">Before the walkthrough.</h2>
           <p className="site-note">We serve workplaces across our core Central Valley footprint:</p>
           <div className="site-links">
-            <Link href="/cleaning-services-fresno">Cleaning services in Fresno</Link>
-            <Link href="/cleaning-services-clovis">Cleaning services in Clovis</Link>
-            <Link href="/cleaning-services-madera">Cleaning services in Madera</Link>
+            <Link href="/cleaning-services-fresno">Fresno house cleaning services</Link>
+            <Link href="/cleaning-services-clovis">Clovis house cleaning services</Link>
+            <Link href="/cleaning-services-madera">Madera house cleaning services</Link>
           </div>
           <div className="site-links">
+            <Link href="/blog/commercial-cleaning-cost-fresno">Commercial cleaning cost guide ↗</Link>
             <Link href="/services/post-construction-cleaning">Finishing a build or renovation? ↗</Link>
           </div>
         </div>

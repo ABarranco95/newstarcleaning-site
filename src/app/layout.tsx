@@ -25,27 +25,27 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://newstarcleaning.com"),
   title: {
-    default: "Fresno, Clovis & Madera House Cleaning | New Star Cleaning",
+    default: "Fresno House Cleaning Services | New Star Cleaning",
     template: "%s | New Star Cleaning",
   },
   description:
-    "Professional house cleaning services in Fresno, Clovis, Madera, and nearby Fresno neighborhoods. Request fast pricing and availability for recurring, deep, and move-out cleaning.",
-  keywords: ["house cleaning Fresno", "cleaning service Fresno CA", "recurring house cleaning Clovis", "house cleaning Madera", "deep cleaning Fresno", "move out cleaning Fresno", "house cleaners near me", "professional cleaning Fresno CA"],
+    "Fresno house cleaning services from local house cleaners serving Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning.",
+  keywords: ["house cleaning Fresno", "fresno house cleaning services", "cleaning service Fresno CA", "house cleaners in Clovis CA", "recurring house cleaning Clovis", "house cleaning Madera", "deep cleaning Fresno", "move out cleaning Fresno", "commercial cleaning Fresno"],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://newstarcleaning.com",
     siteName: "New Star Cleaning",
-    title: "Fresno, Clovis & Madera House Cleaning | New Star Cleaning",
+    title: "Fresno House Cleaning Services | New Star Cleaning",
     description:
-      "Request clear pricing for professional house cleaning in Fresno, Clovis, Madera, and nearby Fresno neighborhoods.",
+      "Fresno house cleaning services and local house cleaners for Fresno, Clovis, Madera, and nearby Fresno neighborhoods.",
     images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fresno, Clovis & Madera House Cleaning | New Star Cleaning",
+    title: "Fresno House Cleaning Services | New Star Cleaning",
     description:
-      "Request clear pricing for professional house cleaning in Fresno, Clovis, Madera, and nearby Fresno neighborhoods.",
+      "Fresno house cleaning services and local house cleaners for Fresno, Clovis, Madera, and nearby Fresno neighborhoods.",
     images: [SOCIAL_IMAGE.url],
   },
   icons: {
