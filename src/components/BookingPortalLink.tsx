@@ -6,6 +6,16 @@ import { readFirstPaidTouch, type FirstPaidTouchRecord } from "@/lib/attribution
 import { paidSessionId, trackFunnelEvent } from "@/lib/conversionTracking";
 import { createSubmissionId } from "@/lib/submissionId";
 import { normalizedZip } from "@/lib/markets";
+import {
+  applyReferralHintsToSearchParams,
+  normalizeNeighborhoodHood,
+  normalizeReferralCode,
+  normalizeReferralDay,
+  parseReferralUrlHints,
+  readStoredReferralUrlHints,
+  resolveZipWithNeighborhoodHint,
+  zipForNeighborhoodHood,
+} from "@/lib/bookingUrlHints";
 
 const TRACKING_PARAMS = [
   "utm_source",
@@ -30,6 +40,9 @@ type BookingPortalLinkProps = {
   bedrooms?: string;
   bathrooms?: string;
   addons?: readonly string[] | string;
+  refCode?: string;
+  hood?: string;
+  day?: string;
   sourcePage?: string;
   ctaLocation?: string;
   label?: string;
@@ -102,6 +115,9 @@ export default function BookingPortalLink({
   bedrooms,
   bathrooms,
   addons,
+  refCode,
+  hood,
+  day,
   sourcePage,
   ctaLocation,
   label = "Start my booking",
@@ -127,6 +143,13 @@ export default function BookingPortalLink({
     const resolvedBeds = bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
     const resolvedBaths = bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
     const resolvedAddons = normalizePortalAddons(addons || searchParams.get("nsc_addons") || searchParams.get("addons") || undefined);
+    const urlReferral = parseReferralUrlHints(searchParams);
+    const explicitPropRef = normalizeReferralCode(refCode);
+    const resolvedRef = explicitPropRef ?? urlReferral.ref;
+    const resolvedHood =
+      normalizeNeighborhoodHood(hood) ?? (explicitPropRef ? undefined : urlReferral.hood);
+    const resolvedDay =
+      normalizeReferralDay(day) ?? (explicitPropRef ? undefined : urlReferral.day);
 
     if (resolvedService) url.searchParams.set("nsc_service", resolvedService);
     if (resolvedCity) url.searchParams.set("nsc_city", resolvedCity);
@@ -135,9 +158,15 @@ export default function BookingPortalLink({
     if (resolvedBeds && /^\d+$/.test(resolvedBeds.trim())) url.searchParams.set("nsc_beds", resolvedBeds.trim());
     if (resolvedBaths && /^\d+(?:\.5)?$/.test(resolvedBaths.trim())) url.searchParams.set("nsc_baths", resolvedBaths.trim());
     if (resolvedAddons) url.searchParams.set("nsc_addons", resolvedAddons);
-    const postal = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
+    const explicitPostal = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
+    const postal = resolveZipWithNeighborhoodHint(explicitPostal, resolvedHood);
     for (const key of ["zip", "nsc_zip", "market", "nsc_market"]) url.searchParams.delete(key);
     if (postal) { url.searchParams.set("zip", postal); url.searchParams.set("nsc_zip", postal); }
+    applyReferralHintsToSearchParams(url.searchParams, {
+      ref: resolvedRef,
+      hood: resolvedHood,
+      day: resolvedDay,
+    });
     url.searchParams.set("market", "fresno");
     url.searchParams.set("nsc_market", "fresno");
     url.searchParams.set(
@@ -145,7 +174,7 @@ export default function BookingPortalLink({
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
     );
     return url.toString();
-  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons]);
+  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day]);
 
   // The correlation ID is minted at click time and stamped onto the anchor
   // before navigation, so the analytics event and the booking URL carry
@@ -155,6 +184,25 @@ export default function BookingPortalLink({
     const sessionId = typeof paidSessionId === "function" ? paidSessionId() : "";
     try {
       const url = new URL(event.currentTarget.href);
+      if (!url.searchParams.get("ref")) {
+        const storedReferral = readStoredReferralUrlHints();
+        if (storedReferral.ref) {
+          const carryHood = url.searchParams.get("hood") ?? storedReferral.hood;
+          const carryDay = url.searchParams.get("day") ?? storedReferral.day;
+          applyReferralHintsToSearchParams(url.searchParams, {
+            ref: storedReferral.ref,
+            hood: carryHood,
+            day: carryDay,
+          });
+          if (!url.searchParams.get("zip")) {
+            const mappedZip = zipForNeighborhoodHood(carryHood);
+            if (mappedZip) {
+              url.searchParams.set("zip", mappedZip);
+              url.searchParams.set("nsc_zip", mappedZip);
+            }
+          }
+        }
+      }
       url.searchParams.set("nsc_handoff", handoffId);
       if (sessionId) url.searchParams.set("funnelSessionId", sessionId);
       event.currentTarget.href = url.toString();

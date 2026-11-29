@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
@@ -51,7 +51,7 @@ const reviews = ["merle-f", "daumdatta", "joel-s"].map((id) => googleReviews.fin
 // North Fresno already carries the city in its name and keeps ", CA".
 const FRESNO_NEIGHBORHOODS = new Set(["tower-district", "fig-garden", "woodward-park"]);
 
-export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
+export default function ServiceAreaPage({ area, comparison }: { area: ServiceArea; comparison?: ReactNode }) {
   const isCity = ["fresno", "clovis", "madera"].includes(area.slug);
   const isFresnoNeighborhood = FRESNO_NEIGHBORHOODS.has(area.slug);
   const heroLocation = isFresnoNeighborhood ? "Fresno" : "CA";
@@ -101,6 +101,14 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
       </section>
 
       <TrustStrip />
+
+      {comparison ? (
+        <section id="why-new-star" className="border-t border-line bg-white" aria-labelledby="area-compare-title">
+          <div className="site-section">
+            {comparison}
+          </div>
+        </section>
+      ) : null}
 
       <section className="site-muted" aria-labelledby="area-local-title"><div className="site-section">
         {area.planCards ? <><div className="ns-section-head"><h2 id="area-local-title" className="ns-h2">{`Cleaning for ${area.name} homes.`}</h2></div><div className="site-plan-cards">{area.planCards.map((card) => <article className="site-plan-card" key={card.title}><div className="site-plan-frame" data-work-photo="detail"><Image src={card.photo.src} alt={card.photo.alt} fill sizes="(min-width: 1024px) 400px, 40vw" /></div><div><h3>{card.title}</h3><p>{card.body}</p></div></article>)}</div></> : planPhoto ? <div className="site-local-plan"><div><h2 id="area-local-title" className="ns-h2">{`Cleaning for ${area.name} homes.`}</h2><p>{area.localProof}</p></div><WorkPhoto photo={planPhoto} caption={`${planPhoto.caption} · New Star job`} /></div> : null}

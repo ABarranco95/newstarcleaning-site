@@ -22,10 +22,11 @@ function load(path, imports = {}) {
 const markets = {};
 vm.runInNewContext(ts.transpileModule(read("src/lib/markets.ts"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { exports: markets, URL, process: { env: {} } });
 const context = load("src/lib/homeQuoteContext.ts");
+const urlHints = load("src/lib/bookingUrlHints.ts", { "@/lib/markets": markets });
 const siteContext = load("src/lib/siteQuoteContext.ts", { "@/lib/homeQuoteContext": context, "@/lib/markets": markets });
 const navImports = (pathname, search) => {
   const navigation = { usePathname: () => pathname, useSearchParams: () => new URLSearchParams(search) };
-  return { "next/navigation": navigation, "@/lib/homeQuoteContext": context, "@/lib/siteQuoteContext": siteContext, "@/lib/markets": markets };
+  return { "next/navigation": navigation, "@/lib/homeQuoteContext": context, "@/lib/siteQuoteContext": siteContext, "@/lib/markets": markets, "@/lib/bookingUrlHints": urlHints };
 };
 const bookingServiceNames = {
   "standard-cleaning": "Standard recurring cleaning",

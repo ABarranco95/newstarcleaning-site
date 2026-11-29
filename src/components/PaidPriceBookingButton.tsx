@@ -13,6 +13,10 @@ import {
 } from "@/lib/bookingPrefill";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { completedHome, paidSessionId, trackFunnelEvent } from "@/lib/conversionTracking";
+import {
+  resolveReferralUrlHints,
+  resolveZipWithNeighborhoodHint,
+} from "@/lib/bookingUrlHints";
 
 const messages: Record<PrefillSendStatus, string> = {
   waiting: "Booking opened in a new tab. Waiting to transfer your home details.",
@@ -34,6 +38,9 @@ export default function PaidPriceBookingButton({
   squareFeet,
   zip,
   frequency,
+  refCode,
+  hood,
+  day,
   primary = false,
   source = "google-ads",
   ctaLocation = "paid_live_price",
@@ -45,6 +52,9 @@ export default function PaidPriceBookingButton({
   squareFeet: string;
   zip?: string;
   frequency?: string;
+  refCode?: string;
+  hood?: string;
+  day?: string;
   primary?: boolean;
   source?: string;
   ctaLocation?: string;
@@ -83,8 +93,15 @@ export default function PaidPriceBookingButton({
           let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
           try { internal ||= window.localStorage.getItem("ns_internal") === "1"; } catch { /* URL flag still works without storage. */ }
           const attribution = bookingAttributionSnapshot({ ...captureFirstPaidTouch(), funnelSessionId: paidSessionId(), ...(internal ? { nsinternal: "1" } : {}) });
+          const referral = resolveReferralUrlHints(window.location.search, {
+            ref: refCode,
+            hood,
+            day,
+            explicitZip: zip,
+          });
+          const effectiveZip = resolveZipWithNeighborhoodHint(zip, referral.hood);
           const snapshot: BookingPrefillPayload = Object.freeze({
-            service, bedrooms, bathrooms, squareFeet, ...(zip ? { zip } : {}), market: "fresno",
+            service, bedrooms, bathrooms, squareFeet, ...(effectiveZip ? { zip: effectiveZip } : {}), market: "fresno",
             frequency: frequency || "one-time", condition: "normal",
             ...(service === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
             ...attribution,
@@ -94,8 +111,11 @@ export default function PaidPriceBookingButton({
             bedrooms,
             bathrooms,
             squareFeet,
-            zip,
+            zip: effectiveZip,
             frequency,
+            ref: referral.ref,
+            hood: referral.hood,
+            day: referral.day,
             internal,
             attribution,
           });

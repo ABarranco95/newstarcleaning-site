@@ -7,6 +7,7 @@ import HomeBookingLink from "@/components/HomeBookingLink";
 import FaqList from "@/components/FaqList";
 import HowItWorks from "@/components/HowItWorks";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
+import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
@@ -63,7 +64,7 @@ export default function BookNow() {
         <PricePicker id="price" source="organic_book_now_price" leadSource="organic_quote_page" quoteHref="#quote-form" />
       </SiteHero>
       <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
-      <section id="whats-included" className="border-t border-line bg-white" aria-labelledby="book-now-scope-title">
+      <section id="whats-included" className="border-t border-line bg-cream-2" aria-labelledby="book-now-scope-title">
         <div className="site-section">
           <div className="mb-6 max-w-2xl">
             <p className="ns-kicker">Room-by-room clarity</p>
@@ -71,6 +72,11 @@ export default function BookNow() {
             <p className="site-intro">Compare Standard, Deep Clean, and Empty Move-Out room by room before you choose a time. Every supply and tool comes with our crew.</p>
           </div>
           <InteractiveScopeExplorer />
+        </div>
+      </section>
+      <section id="why-new-star" className="border-t border-line bg-white" aria-labelledby="book-now-compare-title">
+        <div className="site-section">
+          <WhyNewStarComparison headingId="book-now-compare-title" />
         </div>
       </section>
       <section id="quote-form" className="site-muted"><div className="site-section site-quote-layout"><div className="site-copy"><p className="ns-kicker">Your price</p><h2>See your price. We&apos;ll text you the rest.</h2><p className="site-intro">Put in your ZIP and the price shows here. Send it to yourself and we&apos;ll confirm the exact number and the days we have open. If the house needs more than a standard visit, we&apos;ll say so up front.</p><ul className="site-list"><li>One-time or recurring: weekly, every other week or monthly.</li><li>Missed something in the agreed scope? Tell us within 24 hours and we come back and make it right at no charge.</li></ul><div className="site-links"><MarketPhone location="book_now_hero" /><HomeBookingLink placement="footer" /></div><div className="mt-8 [&_.ns-reviews]:grid-cols-1"><ReviewCards reviews={[featuredReview]} /></div></div><QuickQuoteForm title="Your cleaning quote" subtitle="Start with the basics. We'll help with anything you're unsure about." source="organic_quote_page" directBookingUrl={directBookingUrl} compact /></div></section>

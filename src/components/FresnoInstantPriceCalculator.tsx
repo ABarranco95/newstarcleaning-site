@@ -21,6 +21,13 @@ import {
   parseFresnoFrequencyParam,
   parseFresnoSqftPresetParam,
 } from "@/lib/quoteShare";
+import { normalizedZip } from "@/lib/markets";
+import {
+  applyReferralHintsToSearchParams,
+  captureReferralUrlHints,
+  formatNeighborInviteBadge,
+  type ReferralUrlHints,
+} from "@/lib/bookingUrlHints";
 
 export interface FresnoInstantPriceCalculatorProps {
   defaultService?: "STANDARD" | "DEEP" | "MOVE_OUT";
@@ -91,6 +98,7 @@ export default function FresnoInstantPriceCalculator({
   const [sqftId, setSqftId] = useState<string>("1200-1799");
   const [urlCity, setUrlCity] = useState<string>("");
   const [urlZip, setUrlZip] = useState<string>("");
+  const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const hasTrackedRef = useRef<boolean>(false);
 
   useEffect(() => {
@@ -102,8 +110,11 @@ export default function FresnoInstantPriceCalculator({
     const params = new URLSearchParams(window.location.search);
     const incomingCity = params.get("city") || params.get("nsc_city");
     if (incomingCity) setUrlCity(incomingCity.trim());
-    const incomingZip = params.get("zip") || params.get("nsc_zip");
-    if (incomingZip) setUrlZip(incomingZip.trim());
+    const hints = captureReferralUrlHints(params);
+    setReferralHints(hints);
+    const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip"));
+    const effectiveZip = explicitZip ? explicitZip.slice(0, 5) : hints.resolvedZip || "";
+    if (effectiveZip) setUrlZip(effectiveZip);
 
     const incomingService = params.get("service") || params.get("nsc_service");
     if (incomingService) {
@@ -209,8 +220,20 @@ export default function FresnoInstantPriceCalculator({
     query.set("service", activeTabMeta.slug);
     if (effectiveCity) query.set("city", effectiveCity);
     if (portalFrequency) query.set("frequency", portalFrequency);
+    if (referralHints.explicitZip) query.set("zip", referralHints.explicitZip);
+    applyReferralHintsToSearchParams(query, referralHints);
     return `/book-now?${query.toString()}`;
-  }, [activeTabMeta.slug, effectiveCity, portalFrequency]);
+  }, [activeTabMeta.slug, effectiveCity, portalFrequency, referralHints]);
+
+  const neighborBadgeText = useMemo(
+    () =>
+      formatNeighborInviteBadge({
+        ref: referralHints.ref,
+        hood: referralHints.hood,
+        zip: urlZip || referralHints.resolvedZip,
+      }),
+    [referralHints.hood, referralHints.ref, referralHints.resolvedZip, urlZip],
+  );
 
   const recordInteraction = (nextService = service) => {
     if (hasTrackedRef.current) return;
@@ -247,6 +270,35 @@ export default function FresnoInstantPriceCalculator({
       data-testid="fresno-instant-calculator"
       className="fresno-starter-card w-full rounded-[8px] border border-line-strong border-t-[3px] border-t-primary bg-white p-4 text-ink sm:p-5"
     >
+      {neighborBadgeText ? (
+        <div
+          role="status"
+          data-testid="neighbor-invite-badge"
+          className="mb-3.5 flex items-start gap-2.5 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#8d4607]"
+          >
+            <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
+          </svg>
+          <div className="min-w-0">
+            <p className="font-semibold text-ink">{neighborBadgeText}</p>
+            {referralHints.dayLabel ? (
+              <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+                Local route day: crews in your corridor on {referralHints.dayLabel}.
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {/* 1. Grounded Service Type Segmented Bar */}
       <div
         role="group"
@@ -436,6 +488,9 @@ export default function FresnoInstantPriceCalculator({
                 bedrooms={String(beds)}
                 bathrooms={String(baths)}
                 sqft={String(activePreset.sqft)}
+                refCode={referralHints.ref}
+                hood={referralHints.hood}
+                day={referralHints.day}
                 sourcePage={pathname}
                 ctaLocation="instant_calculator"
                 label={ctaLabel}
@@ -471,6 +526,9 @@ export default function FresnoInstantPriceCalculator({
               sqft={sqftId}
               zip={urlZip || undefined}
               freq={bookingHandoffFrequency}
+              refCode={referralHints.ref}
+              hood={referralHints.hood}
+              day={referralHints.day}
             />
           ) : null}
           <a

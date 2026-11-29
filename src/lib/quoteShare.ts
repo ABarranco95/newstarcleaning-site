@@ -5,6 +5,10 @@ import {
   type FresnoResidentialService,
 } from "@/lib/fresnoPricingEngine";
 import { PAID_HOME_SIZES } from "@/lib/paidHomeSize";
+import {
+  applyReferralHintsToSearchParams,
+  parseReferralUrlHints,
+} from "@/lib/bookingUrlHints";
 
 export interface ShareQuoteUrlInput {
   baseHref: string;
@@ -14,6 +18,9 @@ export interface ShareQuoteUrlInput {
   sqft: string | number;
   zip?: string;
   freq?: string;
+  ref?: string;
+  hood?: string;
+  day?: string;
 }
 
 export type ShareQuoteOutcome = "shared" | "copied" | "cancelled" | "failed";
@@ -203,6 +210,16 @@ export function buildShareQuoteUrl(input: ShareQuoteUrlInput): string {
   if (cleanFreq) {
     next.searchParams.set("freq", cleanFreq);
   }
+
+  const currentReferral = parseReferralUrlHints(current.searchParams);
+  const resolvedRef = input.ref ?? currentReferral.ref;
+  const resolvedHood = input.hood ?? (input.ref ? undefined : currentReferral.hood);
+  const resolvedDay = input.day ?? (input.ref ? undefined : currentReferral.day);
+  applyReferralHintsToSearchParams(next.searchParams, {
+    ref: resolvedRef,
+    hood: resolvedHood,
+    day: resolvedDay,
+  });
 
   return next.toString();
 }

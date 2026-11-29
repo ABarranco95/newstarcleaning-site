@@ -3,6 +3,10 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import {
+  resolveReferralUrlHints,
+  resolveZipWithNeighborhoodHint,
+} from "@/lib/bookingUrlHints";
+import {
   bookingAttributionSnapshot,
   bookableUrlSqft,
   buildPaidBookingTargetUrl,
@@ -102,15 +106,27 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
           if (!snapshot) return;
           cancelRef.current?.();
           const attribution = bookingAttributionSnapshot(snapshot as Record<string, unknown>);
+          const referral = resolveReferralUrlHints(
+            typeof window !== "undefined" ? window.location.search : null,
+            { explicitZip: snapshot.zip },
+          );
+          const resolvedZip = resolveZipWithNeighborhoodHint(snapshot.zip, referral.hood);
+          const hydratedSnapshot: BookingPrefillPayload =
+            resolvedZip && resolvedZip !== snapshot.zip
+              ? Object.freeze({ ...snapshot, zip: resolvedZip })
+              : snapshot;
           const targetUrl = buildPaidBookingTargetUrl(baseUrl, {
-            service: snapshot.service,
-            bedrooms: snapshot.bedrooms,
-            bathrooms: snapshot.bathrooms,
-            squareFeet: snapshot.squareFeet,
-            zip: snapshot.zip,
-            frequency: snapshot.frequency,
-            moveOutAddons: snapshot.moveOutAddons,
-            internal: snapshot.nsinternal === "1",
+            service: hydratedSnapshot.service,
+            bedrooms: hydratedSnapshot.bedrooms,
+            bathrooms: hydratedSnapshot.bathrooms,
+            squareFeet: hydratedSnapshot.squareFeet,
+            zip: resolvedZip,
+            frequency: hydratedSnapshot.frequency,
+            moveOutAddons: hydratedSnapshot.moveOutAddons,
+            ref: referral.ref,
+            hood: referral.hood,
+            day: referral.day,
+            internal: hydratedSnapshot.nsinternal === "1",
             attribution,
           });
           if (shouldNavigateSameTabOnMobile(window)) {
@@ -120,7 +136,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
           }
           // Synchronous user activation opens the tab; targetUrl carries non-PII
           // nsc_* fallback hints in case Referer/opener is stripped by the browser.
-          cancelRef.current = startBookingPrefill(window, targetUrl, snapshot, (next) => {
+          cancelRef.current = startBookingPrefill(window, targetUrl, hydratedSnapshot, (next) => {
             setStatus(next);
             if (["sent", "applied", "review", "rejected", "cancelled"].includes(next)) onRelease();
           });

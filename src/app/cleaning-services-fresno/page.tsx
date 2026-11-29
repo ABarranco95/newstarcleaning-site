@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import ServiceAreaPage from "@/components/ServiceAreaPage";
+import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "fresno")!;
@@ -21,5 +22,10 @@ export const metadata: Metadata = {
 };
 
 export default function FresnoPage() {
-  return <ServiceAreaPage area={area} />;
+  return (
+    <ServiceAreaPage
+      area={area}
+      comparison={<WhyNewStarComparison headingId="area-compare-title" />}
+    />
+  );
 }

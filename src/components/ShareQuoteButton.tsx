@@ -10,6 +10,9 @@ export interface ShareQuoteButtonProps {
   sqft: string | number;
   zip?: string;
   freq?: string;
+  refCode?: string;
+  hood?: string;
+  day?: string;
   className?: string;
 }
 
@@ -20,6 +23,9 @@ export default function ShareQuoteButton({
   sqft,
   zip,
   freq,
+  refCode,
+  hood,
+  day,
   className,
 }: ShareQuoteButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -44,6 +50,9 @@ export default function ShareQuoteButton({
       sqft,
       zip,
       freq,
+      ref: refCode,
+      hood,
+      day,
     };
     const result = await shareOrCopyQuoteLink(payload);
     if (result.outcome === "copied" || result.outcome === "shared") {

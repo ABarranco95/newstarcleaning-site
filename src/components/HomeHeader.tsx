@@ -10,6 +10,7 @@ import HomeBookingLink from "@/components/HomeBookingLink";
 import Icon from "@/components/Icon";
 import { business } from "@/lib/business";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import { captureReferralUrlHints } from "@/lib/bookingUrlHints";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
@@ -72,6 +73,10 @@ export default function HomeHeader() {
   const panel = useRef<HTMLDivElement>(null);
   const areasPanel = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    captureReferralUrlHints();
+  }, [pathname]);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");

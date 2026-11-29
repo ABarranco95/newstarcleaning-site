@@ -17,11 +17,33 @@ const marketsModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/markets.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { module: marketsModule, exports: marketsModule.exports, URL, process: { env: {} } });
+const urlHintsModule = { exports: {} };
+let sessionStore = new Map();
+const referralWindow = {
+  location: { pathname: "/google-ads", search: "" },
+  sessionStorage: {
+    getItem: (key) => sessionStore.get(key) ?? null,
+    setItem: (key, val) => sessionStore.set(key, String(val)),
+  },
+};
+vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/bookingUrlHints.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, {
+  module: urlHintsModule,
+  exports: urlHintsModule.exports,
+  URL,
+  URLSearchParams,
+  window: referralWindow,
+  require(name) {
+    if (name === "@/lib/markets") return marketsModule.exports;
+    throw new Error(`Unexpected bookingUrlHints dependency: ${name}`);
+  },
+});
 vm.runInNewContext(emitted, {
   module: runtimeModule,
   exports: runtimeModule.exports,
   URL,
-  window: { location: { pathname: "/google-ads" } },
+  window: referralWindow,
   require(name) {
     if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
     if (name === "react") return { useMemo: (fn) => fn() };
@@ -30,6 +52,7 @@ vm.runInNewContext(emitted, {
     if (name === "@/lib/conversionTracking") return { trackFunnelEvent: (event, payload) => events.push({ event, payload }), paidSessionId: () => "11111111-1111-4111-8111-111111111111" };
     if (name === "@/lib/submissionId") return { createSubmissionId: () => `handoff-test-${++sequence}` };
     if (name === "@/lib/markets") return marketsModule.exports;
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
     if (name === "@/components/MarketProvider") return { useMarket: (id) => marketsModule.exports.markets[id || "fresno"] };
     throw new Error(`Unexpected booking-link dependency: ${name}`);
   },
@@ -102,7 +125,16 @@ check(organicForms.length > 0 && organicForms.every(node => node.attributes.prop
 const prefillModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/bookingPrefill.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-}).outputText, { module: prefillModule, exports: prefillModule.exports, URL });
+}).outputText, {
+  module: prefillModule,
+  exports: prefillModule.exports,
+  URL,
+  URLSearchParams,
+  require(name) {
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
+    throw new Error(`Unexpected bookingPrefill dependency: ${name}`);
+  },
+});
 for (const frequency of ["weekly", "bi-weekly", "monthly"]) {
   const submitted = { service: "Standard recurring cleaning", frequency, city: "Clovis", sqft: "1500-1999" };
   const snapshot = prefillModule.exports.acceptedPrefillSnapshot(submitted, true, true);
@@ -133,6 +165,7 @@ check(prefill.validPayload({ service: "Deep cleaning", ...attribution }) && !pre
 // Execute each paid click with the real allowlist; transport is an inert
 // boundary here. Browser proof separately exercises real origin/nonce/ACK.
 let paidInternal = false;
+let paidCustomSearch = "";
 let storageInternal = false;
 let storageBlocked = false;
 const transfers = [];
@@ -141,13 +174,14 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/components/PaidPriceBook
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 },
 }).outputText, {
   module: paidModule, exports: paidModule.exports, URL, URLSearchParams,
-  window: { location: { origin: "https://newstarcleaning.com", pathname: "/google-ads", get search() { return paidInternal ? "?nsinternal=1" : ""; } }, localStorage: { getItem() { if (storageBlocked) throw new Error("blocked"); return storageInternal ? "1" : null; } } },
+  window: { location: { origin: "https://newstarcleaning.com", pathname: "/google-ads", get search() { return paidCustomSearch || (paidInternal ? "?nsinternal=1" : ""); } }, localStorage: { getItem() { if (storageBlocked) throw new Error("blocked"); return storageInternal ? "1" : null; } } },
   require(name) {
     if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
     if (name === "react") return { useEffect() {}, useRef: current => ({ current }), useState: initial => [typeof initial === "function" ? initial() : initial, () => {}] };
     if (name === "@/lib/bookingPrefill") return { ...prefill, startBookingPrefill: (_win, destination, snapshot) => { transfers.push({ destination, snapshot }); return () => {}; } };
     if (name === "@/lib/attribution") return { captureFirstPaidTouch: () => ({ ...attributionInput, name: "excluded" }) };
     if (name === "@/lib/conversionTracking") return { paidSessionId: () => "11111111-1111-4111-8111-111111111111", completedHome: () => ({}), trackFunnelEvent: (event, payload) => events.push({ event, payload }) };
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
     throw new Error(`Unexpected paid booking dependency: ${name}`);
   },
 });
@@ -190,6 +224,7 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/components/PaidPriceBook
     if (name === "@/lib/bookingPrefill") return prefill;
     if (name === "@/lib/attribution") return { captureFirstPaidTouch: () => ({ ...attributionInput, name: "excluded" }) };
     if (name === "@/lib/conversionTracking") return { paidSessionId: () => "11111111-1111-4111-8111-111111111111", completedHome: () => ({}), trackFunnelEvent: (event, payload) => events.push({ event, payload }) };
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
     throw new Error(`Unexpected paid booking dependency: ${name}`);
   },
 });
@@ -204,6 +239,7 @@ check(mobileUrl.searchParams.get("nsc_beds") === "4" && mobileUrl.searchParams.g
 const prefillLinkTransfers = [];
 const prefillLinkAssigned = [];
 let prefillLinkMobile = false;
+let prefillLinkSearch = "";
 const prefillLinkModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(readFileSync("src/components/BookingPrefillLink.tsx", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
@@ -218,7 +254,7 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/components/BookingPrefil
     location: {
       origin: "https://newstarcleaning.com",
       pathname: "/google-ads",
-      search: "",
+      get search() { return prefillLinkSearch; },
       assign: (nextUrl) => prefillLinkAssigned.push(nextUrl),
     },
   },
@@ -231,6 +267,7 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/components/BookingPrefil
       useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
     };
     if (name === "@/components/BookingPortalLink") return { default: (props) => render(props), __esModule: true };
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
     if (name === "@/lib/bookingPrefill") return {
       ...prefill,
       startBookingPrefill: (_win, destination, snap, onStatus) => {
@@ -321,4 +358,158 @@ check(
 );
 
 check(form.includes("Text me this quote") && /<PaidPriceBookingButton[^>]*\sprimary\b/.test(form) && !form.includes("primary={false}"), "the price step offers booking as the primary action and text as the outline action");
+
+// --- Same-Street Neighbor Drop (?ref=NSC-...&hood=...&day=...) Carryover & Corridor ZIP Mapping ---
+const hints = urlHintsModule.exports;
+const expectedCorridors = [
+  ["woodward-park", "93720", "Woodward Park"],
+  ["copper-river", "93730", "Copper River"],
+  ["harlan-ranch", "93619", "Harlan Ranch"],
+  ["tesoro-viejo", "93636", "Tesoro Viejo"],
+  ["old-fig-garden", "93704", "Old Fig Garden"],
+  ["bullard", "93711", "Bullard"],
+  ["clovis", "93611", "Clovis"],
+];
+for (const [slug, expectedZip, expectedLabel] of expectedCorridors) {
+  const parsed = hints.parseReferralUrlHints(`?ref=nsc-sara-2525&hood=${slug}&day=thu`);
+  check(
+    parsed.ref === "NSC-SARA-2525" &&
+    parsed.hood === slug &&
+    parsed.day === "thu" &&
+    parsed.resolvedZip === expectedZip &&
+    parsed.neighborhoodLabel === expectedLabel &&
+    hints.formatNeighborInviteBadge({ ref: parsed.ref, hood: parsed.hood, zip: parsed.resolvedZip }) ===
+      `${expectedLabel} Neighbor Invite Applied: $25 off your first cleaning (Code NSC-SARA-2525, $165/$235/$325 minimum respected)`,
+    `hood=${slug} maps deterministically to ${expectedZip} (${expectedLabel}) and renders exact Neighbor Invite badge`,
+  );
+  // Explicit zip param always overrides hood fallback while preserving hood/ref/day.
+  const explicitOverride = hints.parseReferralUrlHints(`?ref=NSC-TEST-99&hood=${slug}&zip=93704&day=mon`);
+  check(
+    explicitOverride.explicitZip === "93704" && explicitOverride.resolvedZip === "93704" && explicitOverride.hood === slug,
+    `explicit zip=93704 takes precedence over hood=${slug} fallback`,
+  );
+}
+for (const dayCode of ["mon", "tue", "wed", "thu", "fri", "sat"]) {
+  check(hints.normalizeReferralDay(dayCode) === dayCode, `referral weekday ${dayCode} validates cleanly`);
+}
+check(
+  hints.normalizeReferralCode("INVALID-25") === undefined &&
+  hints.normalizeReferralCode("<script>alert(1)</script>") === undefined &&
+  hints.normalizeReferralDay("sun") === undefined &&
+  hints.formatNeighborInviteBadge({ ref: "NOT-NSC", hood: "woodward-park" }) === null,
+  "malformed referral codes and unsupported days fail closed",
+);
+
+// BookingPortalLink carries ref/hood/day straight to book.newstarcleaning.com/book and maps hood -> zip when zip omitted
+sessionStore.clear();
+params = new URLSearchParams("ref=nsc-sara-2525&hood=woodward-park&day=thu");
+const neighborPortalAnchor = render({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  service: "Deep cleaning",
+  sourcePage: "/cleaning-services-woodward-park",
+  ctaLocation: "neighbor_test",
+});
+const neighborPortalUrl = new URL(neighborPortalAnchor.props.href);
+check(
+  neighborPortalUrl.searchParams.get("ref") === "NSC-SARA-2525" &&
+  neighborPortalUrl.searchParams.get("hood") === "woodward-park" &&
+  neighborPortalUrl.searchParams.get("day") === "thu" &&
+  neighborPortalUrl.searchParams.get("zip") === "93720" &&
+  neighborPortalUrl.searchParams.get("nsc_zip") === "93720",
+  "BookingPortalLink maps hood=woodward-park -> 93720 and passes ref, hood, and day straight through",
+);
+const neighborClickEvent = { currentTarget: { href: neighborPortalAnchor.props.href } };
+neighborPortalAnchor.props.onClick(neighborClickEvent);
+const clickedNeighborUrl = new URL(neighborClickEvent.currentTarget.href);
+check(
+  clickedNeighborUrl.searchParams.get("ref") === "NSC-SARA-2525" &&
+  clickedNeighborUrl.searchParams.get("hood") === "woodward-park" &&
+  clickedNeighborUrl.searchParams.get("day") === "thu" &&
+  clickedNeighborUrl.searchParams.get("zip") === "93720" &&
+  Boolean(clickedNeighborUrl.searchParams.get("nsc_handoff")),
+  "BookingPortalLink click stamping preserves ref, hood, day, and mapped 93720 alongside nsc_handoff",
+);
+
+// Session carryover across internal navigation when next page URL has no query params
+referralWindow.location.search = "?ref=NSC-COPPER-25&hood=copper-river&day=tue";
+hints.captureReferralUrlHints();
+referralWindow.location.search = "";
+params = new URLSearchParams("");
+const afterInternalNavAnchor = render({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  service: "Standard recurring cleaning",
+  sourcePage: "/book-now",
+  ctaLocation: "internal_nav_test",
+});
+const navClickEvent = { currentTarget: { href: afterInternalNavAnchor.props.href } };
+afterInternalNavAnchor.props.onClick(navClickEvent);
+const afterNavUrl = new URL(navClickEvent.currentTarget.href);
+check(
+  afterNavUrl.searchParams.get("ref") === "NSC-COPPER-25" &&
+  afterNavUrl.searchParams.get("hood") === "copper-river" &&
+  afterNavUrl.searchParams.get("day") === "tue" &&
+  afterNavUrl.searchParams.get("zip") === "93730" &&
+  afterNavUrl.searchParams.get("nsc_zip") === "93730",
+  "sessionStorage referral carryover preserves ref, hood, day, and mapped 93730 across internal navigation",
+);
+sessionStore.clear();
+
+// PaidPriceBookingButton + BookingPrefillLink carry ref, hood, day + mapped ZIP straight to /book while keeping postMessage payload Apex-valid
+paidInternal = false;
+paidCustomSearch = "?ref=NSC-HARLAN-25&hood=harlan-ranch&day=fri";
+const referralPaidTree = paidModule.exports.default({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  service: "Deep cleaning",
+  bedrooms: "4",
+  bathrooms: "2.5",
+  squareFeet: "2000",
+  primary: true,
+});
+referralPaidTree.props.children[0].props.onClick();
+const { destination: referralPaidDest, snapshot: referralPaidSnap } = transfers.at(-1);
+const referralPaidUrl = new URL(referralPaidDest);
+check(
+  referralPaidUrl.searchParams.get("ref") === "NSC-HARLAN-25" &&
+  referralPaidUrl.searchParams.get("hood") === "harlan-ranch" &&
+  referralPaidUrl.searchParams.get("day") === "fri" &&
+  referralPaidUrl.searchParams.get("zip") === "93619" &&
+  referralPaidUrl.searchParams.get("nsc_zip") === "93619" &&
+  referralPaidSnap.zip === "93619" &&
+  prefill.validPayload(referralPaidSnap),
+  "PaidPriceBookingButton maps hood=harlan-ranch -> 93619, carries ref/hood/day in booking URL, and keeps Apex postMessage payload valid",
+);
+paidCustomSearch = "";
+
+prefillLinkMobile = false;
+prefillLinkSearch = "?ref=NSC-TESORO-25&hood=tesoro-viejo&day=wed";
+const referralStep2Snapshot = Object.freeze({
+  ...prefill.acceptedPrefillSnapshot({
+    name: "Neighbor Test",
+    phone: "559-555-0188",
+    service: "Deep cleaning",
+    frequency: "one-time",
+    bedrooms: "3",
+    bathrooms: "2",
+    sqft: "1500-1999",
+    market: "fresno",
+  }, true, false),
+});
+const referralStep2Card = prefillLinkModule.exports.default({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  snapshot: referralStep2Snapshot,
+  onRelease: () => {},
+});
+[referralStep2Card.props.children].flat()[0].props.onClick();
+const step2ReferralUrl = new URL(prefillLinkTransfers.at(-1).destination);
+check(
+  step2ReferralUrl.searchParams.get("ref") === "NSC-TESORO-25" &&
+  step2ReferralUrl.searchParams.get("hood") === "tesoro-viejo" &&
+  step2ReferralUrl.searchParams.get("day") === "wed" &&
+  step2ReferralUrl.searchParams.get("zip") === "93636" &&
+  step2ReferralUrl.searchParams.get("nsc_zip") === "93636" &&
+  prefill.validPayload(prefillLinkTransfers.at(-1).snapshot),
+  "Step-2 BookingPrefillLink carries ref/hood/day + mapped 93636 straight to /book",
+);
+prefillLinkSearch = "";
+
 console.log(`Booking continuity: ${checks}/${checks} checks passed (inert module tests; no network or live booking).`);

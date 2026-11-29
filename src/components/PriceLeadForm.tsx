@@ -34,6 +34,11 @@ import {
   parseDraftSqftParam,
   shareOrCopyQuoteLink,
 } from "@/lib/quoteShare";
+import {
+  captureReferralUrlHints,
+  formatNeighborInviteBadge,
+  type ReferralUrlHints,
+} from "@/lib/bookingUrlHints";
 
 export type ResidentialService = "Standard recurring cleaning" | "Deep cleaning" | "Move-in / move-out cleaning";
 
@@ -353,6 +358,7 @@ function PriceLeadFormContent({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [prefillFrequency, setPrefillFrequency] = useState("");
   const [quoteLinkCopied, setQuoteLinkCopied] = useState(false);
+  const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const containerRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -402,7 +408,10 @@ function PriceLeadFormContent({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const queryZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";
+    const hints = captureReferralUrlHints(params);
+    setReferralHints(hints);
+    const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";
+    const queryZip = explicitZip || hints.resolvedZip || "";
     const queryService = normalizeServiceParam(params.get("service") || params.get("nsc_service") || params.get("lane") || null);
     const queryBeds = parseDraftBedsParam(params.get("beds") || params.get("bedrooms") || params.get("nsc_beds"));
     const queryBaths = parseDraftBathsParam(params.get("baths") || params.get("bathrooms") || params.get("nsc_baths"));
@@ -814,8 +823,11 @@ function PriceLeadFormContent({
       bedrooms: draft.bedrooms,
       bathrooms: draft.bathrooms,
       squareFeet: ready.bookableSqft,
-      zip: postal || undefined,
+      zip: postal || referralHints.resolvedZip || undefined,
       frequency: leadFrequency || undefined,
+      ref: referralHints.ref,
+      hood: referralHints.hood,
+      day: referralHints.day,
       internal,
       attribution,
     });
@@ -919,6 +931,13 @@ function PriceLeadFormContent({
 
   const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
+  const neighborBadgeText = walkthrough
+    ? null
+    : formatNeighborInviteBadge({
+        ref: referralHints.ref,
+        hood: referralHints.hood,
+        zip: postal || referralHints.resolvedZip,
+      });
 
   const recurringPreview = (() => {
     if (!ready || openEnded || ready.onlineBookingBlocked || !sizeBand || sizeBand.max === null || sizeBand.min >= 3500) {
@@ -952,6 +971,9 @@ function PriceLeadFormContent({
       sqft: draft.size,
       zip: postal || undefined,
       freq: leadFrequency || "one-time",
+      ref: referralHints.ref,
+      hood: referralHints.hood,
+      day: referralHints.day,
     }).then((result) => {
       if (result.outcome === "copied" || result.outcome === "shared") {
         setQuoteLinkCopied(true);
@@ -1072,6 +1094,9 @@ function PriceLeadFormContent({
               squareFeet={ready.bookableSqft!}
               zip={postal}
               frequency={leadFrequency || undefined}
+              refCode={referralHints.ref}
+              hood={referralHints.hood}
+              day={referralHints.day}
               source={source}
               ctaLocation={paidSearch ? "paid_live_price" : "organic_live_price"}
             />
@@ -1203,6 +1228,15 @@ function PriceLeadFormContent({
         </div>
       ) : (
         <>
+          {neighborBadgeText ? (
+            <div
+              role="status"
+              data-testid="neighbor-invite-badge"
+              className="mb-3 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2 text-xs font-semibold leading-5 text-ink"
+            >
+              {neighborBadgeText}
+            </div>
+          ) : null}
           <div className="nq-summary">
             <div>
               <p className="nq-summary-line">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}{postal ? ` · ${postal}` : ""}</p>
@@ -1485,6 +1519,34 @@ function PriceLeadFormContent({
       data-market-price="fresno"
     >
       {walkthrough ? null : <div data-quote-step="1" hidden={step !== "price"}>
+        {neighborBadgeText ? (
+          <div
+            role="status"
+            data-testid="neighbor-invite-badge"
+            className="mb-3 flex items-start gap-2.5 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#8d4607]"
+            >
+              <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
+            </svg>
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">{neighborBadgeText}</p>
+              {referralHints.dayLabel ? (
+                <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+                  Local route day: crews in your corridor on {referralHints.dayLabel}.
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
         <fieldset className="ns-price-services">
           <legend className="ns-sr">Cleaning type</legend>
           <div className="ns-price-segments" hidden={Boolean(pinnedService)}>

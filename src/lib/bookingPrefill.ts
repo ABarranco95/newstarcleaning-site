@@ -1,3 +1,8 @@
+import {
+  applyReferralHintsToSearchParams,
+  resolveZipWithNeighborhoodHint,
+} from "@/lib/bookingUrlHints";
+
 // Private customer details travel only in memory, after an accepted lead and
 // an explicit click. Paid-price clicks may send home inputs and allowlisted attribution,
 // without a lead. Keep this wire contract in sync with Apex booking-prefill.
@@ -162,6 +167,9 @@ export function buildPaidBookingTargetUrl(
     zip?: string;
     frequency?: string;
     moveOutAddons?: readonly string[];
+    ref?: string;
+    hood?: string;
+    day?: string;
     internal?: boolean;
     attribution?: Readonly<BookingAttribution>;
   },
@@ -179,15 +187,26 @@ export function buildPaidBookingTargetUrl(
     "nsc_frequency",
     "nsc_addons",
     "nsinternal",
+    "ref",
+    "nsc_ref",
+    "hood",
+    "nsc_hood",
+    "day",
+    "nsc_day",
     ...URL_BOOKING_ATTRIBUTION_KEYS,
   ]) {
     url.searchParams.delete(key);
   }
-  const cleanZip = input.zip?.trim();
-  if (cleanZip && /^\d{5}(?:-\d{4})?$/.test(cleanZip)) {
-    url.searchParams.set("zip", cleanZip.slice(0, 5));
-    url.searchParams.set("nsc_zip", cleanZip.slice(0, 5));
+  const cleanZip = resolveZipWithNeighborhoodHint(input.zip, input.hood);
+  if (cleanZip) {
+    url.searchParams.set("zip", cleanZip);
+    url.searchParams.set("nsc_zip", cleanZip);
   }
+  applyReferralHintsToSearchParams(url.searchParams, {
+    ref: input.ref,
+    hood: input.hood,
+    day: input.day,
+  });
   url.searchParams.set("market", "fresno");
   url.searchParams.set("nsc_market", "fresno");
   if (input.service?.trim()) {

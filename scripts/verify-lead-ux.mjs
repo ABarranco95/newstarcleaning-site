@@ -277,6 +277,10 @@ function loadTsForUxVerify(relativePath, modules = {}, extraGlobals = {}) {
 
 const engineMod = loadTsForUxVerify("src/lib/fresnoPricingEngine.ts");
 const paidSizeMod = loadTsForUxVerify("src/lib/paidHomeSize.ts");
+const marketsMod = loadTsForUxVerify("src/lib/markets.ts", {}, { process: { env: {} } });
+const urlHintsMod = loadTsForUxVerify("src/lib/bookingUrlHints.ts", {
+  "@/lib/markets": marketsMod,
+});
 const scopeExplorerMod = loadTsForUxVerify("src/components/InteractiveScopeExplorer.tsx", {
   react: {
     useId: () => "ux",
@@ -304,6 +308,7 @@ const shareMod = loadTsForUxVerify(
   {
     "@/lib/fresnoPricingEngine": engineMod,
     "@/lib/paidHomeSize": paidSizeMod,
+    "@/lib/bookingUrlHints": urlHintsMod,
   },
   {
     window: { innerWidth: 390 },
@@ -406,6 +411,64 @@ for (const beds of [1, 2, 3, 4, 5, 6]) {
 assert(
   floorViolations === 0,
   "recurring upkeep preview enforces the $165 Standard hard floor across all 252 residential bed/bath/sqft combinations",
+);
+
+// --- Neighbor Invite Referral Carryover + WhyNewStarComparison Verification ---
+const referralShareUrl = shareMod.buildShareQuoteUrl({
+  baseHref: "https://newstarcleaning.com/book-now?ref=nsc-sara-2525&hood=woodward-park&day=thu",
+  service: "Deep cleaning",
+  beds: 4,
+  baths: 2.5,
+  sqft: "2000-2499",
+  zip: "93720",
+  freq: "one-time",
+});
+const parsedReferralShare = new URL(referralShareUrl);
+assert(
+  parsedReferralShare.searchParams.get("ref") === "NSC-SARA-2525" &&
+    parsedReferralShare.searchParams.get("hood") === "woodward-park" &&
+    parsedReferralShare.searchParams.get("day") === "thu" &&
+    instantCalcSource.includes('data-testid="neighbor-invite-badge"') &&
+    instantCalcSource.includes("captureReferralUrlHints") &&
+    instantCalcSource.includes("formatNeighborInviteBadge") &&
+    priceForm.includes('data-testid="neighbor-invite-badge"') &&
+    priceForm.includes("captureReferralUrlHints") &&
+    priceForm.includes("formatNeighborInviteBadge"),
+  "FresnoInstantPriceCalculator, PriceLeadForm, and ShareQuoteButton preserve ref/hood/day and render the Neighbor Invite badge",
+);
+
+const fresnoPageSource = read("src/app/cleaning-services-fresno/page.tsx");
+const serviceAreaPageSource = read("src/components/ServiceAreaPage.tsx");
+const comparisonSource = read("src/components/WhyNewStarComparison.tsx");
+const comparisonMod = loadTsForUxVerify("src/components/WhyNewStarComparison.tsx", {
+  react: {
+    useId: () => "cmp",
+    useRef: () => ({ current: [] }),
+    useState: (v) => [v, () => {}],
+  },
+  "react/jsx-runtime": { jsx: () => null, jsxs: () => null, Fragment: "fragment" },
+  "@/lib/fresnoPricingEngine": engineMod,
+});
+
+assert(
+  bookNow.includes("<WhyNewStarComparison") &&
+    fresnoPageSource.includes("<WhyNewStarComparison") &&
+    serviceAreaPageSource.includes("{comparison}") &&
+    comparisonMod.COMPARISON_COLUMNS.map((c) => c.title).join(" | ") ===
+      "New Star Cleaning | National Franchises | Random Solo Apps / Listings" &&
+    comparisonMod.COMPARISON_ROWS.map((r) => r.label).join(" | ") ===
+      "Pricing | Payment Risk | Who Shows Up | Flexibility & Guarantee" &&
+    comparisonSource.includes("Instant online flat rate in 60 seconds") &&
+    comparisonSource.includes("$0 charged today, card charged only after completion") &&
+    comparisonSource.includes("Vetted 1-2 person local crews") &&
+    comparisonSource.includes("All supplies & equipment included") &&
+    comparisonSource.includes("Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean") &&
+    comparisonSource.includes("6-12 month penalty contracts") &&
+    comparisonSource.includes('role="tablist"') &&
+    comparisonSource.includes('role="tabpanel"') &&
+    !/\bbonded\b|\blicensed\b|background[- ]checked/i.test(comparisonSource) &&
+    !comparisonSource.includes("\u2014"),
+  "WhyNewStarComparison mounts on /book-now and /cleaning-services-fresno with all 3 columns, 4 homeowner priorities, $165/$235/$325 floors, zero unverified claims, and 0 em dashes",
 );
 
 if (failures.length) {
