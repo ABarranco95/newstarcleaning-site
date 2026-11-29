@@ -122,6 +122,15 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
               </Link>
             ))}
           </div>
+          {area.guideLinks && area.guideLinks.length > 0 && (
+            <div className="site-links mt-4">
+              {area.guideLinks.map((guide) => (
+                <Link key={guide.href} href={guide.href} className="home-text-link">
+                  {guide.label} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
         <GoogleMapEmbed areaName={area.name} />
       </section>

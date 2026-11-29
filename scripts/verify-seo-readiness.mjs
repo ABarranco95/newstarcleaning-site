@@ -120,8 +120,8 @@ assert(
   sitemap.includes("indexableServiceCityPaths") &&
     sitemap.includes("...cityServicePages") &&
     !sitemap.includes("COMBO_CITY_SLUGS") &&
-    expectedSitemapUrlCount === 56,
-  "the sitemap lists all twenty-one content-backed Service×Area pages within the 56 total indexed URLs",
+    expectedSitemapUrlCount === 64,
+  "the sitemap lists all twenty-one content-backed Service×Area pages within the 64 total indexed URLs",
 );
 
 assert(
@@ -273,17 +273,31 @@ assert(
 const blogPostPage = read("src/app/blog/[slug]/page.tsx");
 const blogMetaTitles = [...blogPostsSource.matchAll(/metaTitle:\s*"([^"]+)"/g)].map((m) => m[1]);
 const blogFaqBlocks = [...blogPostsSource.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
+const areaFaqBlocks = [...serviceAreas.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
+const wave4Slugs = [
+  "house-cleaning-tesoro-viejo-riverstone-madera",
+  "house-cleaning-madera-ranchos-bonadelle-ranchos",
+  "house-cleaning-copper-river-fort-washington-fresno",
+  "house-cleaning-harlan-ranch-loma-vista-clovis",
+  "house-cleaning-sunnyside-tarpey-village-fresno",
+  "house-cleaning-old-fig-garden-van-ness-extension",
+  "molly-maid-merry-maids-alternative-fresno-clovis",
+  "same-week-move-out-deep-cleaning-fresno-clovis",
+];
 assert(
   blogMetaTitles.length === blogSlugCount &&
     blogMetaTitles.every((title) => title.length <= 60 && !title.includes("\u2014")) &&
     blogPostsSource.includes('slug: "best-house-cleaners-fresno-clovis"') &&
     blogPostsSource.includes('slug: "janitorial-franchise-vs-local-commercial-cleaning-fresno"') &&
+    wave4Slugs.every((slug) => blogPostsSource.includes(`slug: "${slug}"`)) &&
     !blogPostsSource.includes("\u2014") &&
     !cityServiceContent.includes("\u2014") &&
+    !serviceAreas.includes("\u2014") &&
+    areaFaqBlocks === expectedAreaSlugs.length &&
     blogPostPage.includes("title: { absolute: post.metaTitle }") &&
-    blogFaqBlocks >= 9 &&
+    blogFaqBlocks >= 17 &&
     blogPostPage.includes('"@type": "FAQPage"'),
-  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service content, and all 9 cost/commercial/comparison guides emit FAQPage JSON-LD",
+  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service/area content, all 7 area hubs carry explicit FAQs, and all 17 cost/commercial/comparison/corridor guides emit FAQPage JSON-LD",
 );
 
 assert(

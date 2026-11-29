@@ -41,13 +41,13 @@ Key facts:
 ## Service areas
 
 - [All service areas](https://newstarcleaning.com/service-areas): coverage directory for Fresno, Clovis, Madera, and close-in Fresno neighborhoods
-- [Fresno](https://newstarcleaning.com/cleaning-services-fresno)
-- [Clovis](https://newstarcleaning.com/cleaning-services-clovis)
-- [Madera](https://newstarcleaning.com/cleaning-services-madera)
-- [North Fresno](https://newstarcleaning.com/cleaning-services-north-fresno)
-- [Woodward Park](https://newstarcleaning.com/cleaning-services-woodward-park)
-- [Fig Garden](https://newstarcleaning.com/cleaning-services-fig-garden)
-- [Tower District](https://newstarcleaning.com/cleaning-services-tower-district)
+- [Fresno](https://newstarcleaning.com/cleaning-services-fresno): 93720, 93730, 93711, 93704, 93727, and 93728 residential & commercial routes
+- [Clovis](https://newstarcleaning.com/cleaning-services-clovis): Old Town Clovis, Harlan Ranch, Loma Vista, Quail Lake, Heritage Grove, and Tarpey Village (93611, 93612, 93619)
+- [Madera](https://newstarcleaning.com/cleaning-services-madera): Tesoro Viejo, Riverstone, Madera Ranchos, Rolling Hills (93636), Parkwood, and Downtown Madera (93637)
+- [North Fresno](https://newstarcleaning.com/cleaning-services-north-fresno): Copper River, Bullard, Palm Bluffs, Van Ness Extension, Champlain, and Perrin
+- [Woodward Park](https://newstarcleaning.com/cleaning-services-woodward-park): Woodward Lake, Friant Road, River Park, and 93720 / 93730 corridors
+- [Fig Garden](https://newstarcleaning.com/cleaning-services-fig-garden): Old Fig Garden (93704), Van Ness Boulevard, and Shaw/Palm
+- [Tower District](https://newstarcleaning.com/cleaning-services-tower-district): 93728 historic bungalows, apartments, and duplex turnovers
 
 ## City and neighborhood service pages (21 indexed Service x Area pages)
 
@@ -57,9 +57,9 @@ Key facts:
 - [Standard house cleaning in Clovis](https://newstarcleaning.com/standard-cleaning-clovis): recurring house cleaning across Old Town Clovis, Harlan Ranch, Loma Vista, and Heritage Grove (from $165)
 - [Deep cleaning in Clovis](https://newstarcleaning.com/deep-cleaning-clovis): new-build drywall dust and deep home resets in Clovis (from $235)
 - [Move-out cleaning in Clovis](https://newstarcleaning.com/move-out-cleaning-clovis): pre-closing and lease-end empty-home cleaning in Clovis (from $325)
-- [Standard house cleaning in Madera](https://newstarcleaning.com/standard-cleaning-madera): planned-route recurring cleaning in Downtown Madera and Parkwood (from $165)
-- [Deep cleaning in Madera](https://newstarcleaning.com/deep-cleaning-madera): one-time and first-visit deep house cleaning in Madera (from $235)
-- [Move-out cleaning in Madera](https://newstarcleaning.com/move-out-cleaning-madera): empty-home move-in and move-out cleaning in Madera (from $325)
+- [Standard house cleaning in Madera](https://newstarcleaning.com/standard-cleaning-madera): planned-route recurring cleaning in Tesoro Viejo, Riverstone, Madera Ranchos (93636), Downtown Madera, and Parkwood (from $165)
+- [Deep cleaning in Madera](https://newstarcleaning.com/deep-cleaning-madera): post-builder dust, hard-water shower scale, and first-visit deep house cleaning in Madera & 93636 (from $235)
+- [Move-out cleaning in Madera](https://newstarcleaning.com/move-out-cleaning-madera): empty-home move-in and move-out cleaning in Madera, Tesoro Viejo, and Riverstone (from $325)
 - [Standard house cleaning in North Fresno](https://newstarcleaning.com/standard-cleaning-north-fresno): recurring upkeep across 93720, 93711, 93730, Woodward Park, Champlain, Perrin, and Copper River (from $165)
 - [Deep cleaning in North Fresno](https://newstarcleaning.com/deep-cleaning-north-fresno): detailed shower glass, baseboard, and vent resets for North Fresno homes (from $235)
 - [Move-out cleaning in North Fresno](https://newstarcleaning.com/move-out-cleaning-north-fresno): empty-home escrow and rental turnovers in North Fresno (from $325)
@@ -73,8 +73,16 @@ Key facts:
 - [Deep cleaning in Tower District](https://newstarcleaning.com/deep-cleaning-tower-district): historic trim, baseboard, radiator/vent, and bathroom resets in Tower District (from $235)
 - [Move-out cleaning in Tower District](https://newstarcleaning.com/move-out-cleaning-tower-district): empty cottage, duplex, and rental turnovers in Tower District, Fresno (from $325)
 
-## Local pricing, buyer-comparison & preparation guides (14 indexed guides)
+## Local corridor, pricing, buyer-comparison & preparation guides (22 indexed guides across 64 total sitemap URLs)
 
+- [House cleaning in Tesoro Viejo & Riverstone, CA (93636)](https://newstarcleaning.com/blog/house-cleaning-tesoro-viejo-riverstone-madera): Hwy 41 & Ave 12 master-planned communities, post-builder dust on LVP/quartz/shutters, recurring bi-weekly routes ($187-$330), deep cleans ($235+), and empty move-ins ($325+)
+- [House cleaning in Madera Ranchos, Bonadelle Ranchos & Rolling Hills (93636)](https://newstarcleaning.com/blog/house-cleaning-madera-ranchos-bonadelle-ranchos): ranch-style and acreage homes along Ave 12, hard-water shower mineral scale, valley dust, pet hair, and flat-rate pricing ($165 / $235 / $325+)
+- [House cleaning in Copper River, Alicante & Fort Washington, Fresno (93730 & 93720)](https://newstarcleaning.com/blog/house-cleaning-copper-river-fort-washington-fresno): luxury and golf-course estates, travertine/stone-safe pH-neutral care, gated entry coordination, and 2-to-3-person vetted crews
+- [House cleaning in Harlan Ranch, Loma Vista & Quail Lake, Clovis CA (93619)](https://newstarcleaning.com/blog/house-cleaning-harlan-ranch-loma-vista-clovis): East and North Clovis 93619 two-story family layouts, nearby construction dust, and 15-20% recurring weekly/bi-weekly savings
+- [House cleaning in Sunnyside & Tarpey Village, Fresno CA (93727 & 93612)](https://newstarcleaning.com/blog/house-cleaning-sunnyside-tarpey-village-fresno): Sunnyside Country Club estates, custom 93727 ranch homes, and Tarpey Village Fresno-Clovis border neighborhoods
+- [House cleaning in Old Fig Garden, Van Ness Extension & Palm Bluffs (93704 & 93711)](https://newstarcleaning.com/blog/house-cleaning-old-fig-garden-van-ness-extension): mature tree-canopy dust, site-finished hardwood and natural-stone care, and large ranch floor plans
+- [National maid franchises vs. local house cleaners in Fresno & Clovis](https://newstarcleaning.com/blog/molly-maid-merry-maids-alternative-fresno-clovis): factual comparison of national maid chains vs. local published flat rates ($165 / $235 / $325+), zero contracts, and pay-after-completion billing
+- [Same-week move-out & deep cleaning in Fresno, Clovis & 93636 Madera](https://newstarcleaning.com/blog/same-week-move-out-deep-cleaning-fresno-clovis): short-notice escrow closings, tenant lease handoffs ($325+ empty move-out, +$45 oven, +$35 fridge), pre-guest deep resets ($235+), and honest window confirmation
 - [How to compare house cleaners in Fresno & Clovis (2026)](https://newstarcleaning.com/blog/best-house-cleaners-fresno-clovis): transparent rubric comparing local insured flat-rate crews ($165 / $235 / $325+), national maid franchises, and solo cash cleaners
 - [Janitorial franchise vs. local commercial cleaning in Fresno & Clovis](https://newstarcleaning.com/blog/janitorial-franchise-vs-local-commercial-cleaning-fresno): comparing master-franchise lock-in contracts and broker fee splits against $55-$65/PH flat-quoted local month-to-month teams and paid weekend deep resets
 - [House cleaning cost in Fresno & Clovis](https://newstarcleaning.com/blog/house-cleaning-cost-fresno)

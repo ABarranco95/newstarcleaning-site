@@ -8,14 +8,14 @@ const area = serviceAreas.find((a) => a.slug === "madera")!;
 export const metadata: Metadata = {
   title: "House Cleaning Services in Madera, CA",
   description:
-    "Recurring, deep, and move-in/move-out house cleaning in Madera, CA. Request pricing online.",
+    "House cleaning in Madera, CA (93636 & 93637), serving Tesoro Viejo, Riverstone, Madera Ranchos, Parkwood, and Downtown Madera. Upfront pricing from $165.",
   alternates: {
     canonical: "/cleaning-services-madera",
   },
   ...socialMetadata({
     title: "House Cleaning Services in Madera, CA | New Star Cleaning",
     description:
-      "Madera house cleaning for recurring care, detailed resets, and empty-home moves. Request pricing online.",
+      "Madera house cleaning across Tesoro Viejo, Riverstone, Madera Ranchos (93636), Parkwood, and Downtown Madera (93637). Request upfront pricing online.",
     url: "https://newstarcleaning.com/cleaning-services-madera",
   }),
 };

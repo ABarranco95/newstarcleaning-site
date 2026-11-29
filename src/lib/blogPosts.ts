@@ -176,6 +176,8 @@ export const blogPosts: BlogPost[] = [
         links: [
           { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
           { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/blog/house-cleaning-tesoro-viejo-riverstone-madera", label: "Tesoro Viejo & Riverstone (93636) pricing guide" },
+          { href: "/blog/house-cleaning-copper-river-fort-washington-fresno", label: "Copper River & Fort Washington cleaning guide" },
         ],
       },
     ],
@@ -312,6 +314,7 @@ export const blogPosts: BlogPost[] = [
           { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
           { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
           { href: "/deep-cleaning-woodward-park", label: "Deep cleaning in Woodward Park" },
+          { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos & Rolling Hills (93636) deep cleaning" },
         ],
       },
     ],
@@ -449,7 +452,7 @@ export const blogPosts: BlogPost[] = [
           { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Read the full Fresno turnover checklist" },
           { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
           { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
-          { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
+          { href: "/blog/same-week-move-out-deep-cleaning-fresno-clovis", label: "Same-week move-out & deep cleaning scheduling" },
         ],
       },
     ],
@@ -595,7 +598,8 @@ export const blogPosts: BlogPost[] = [
         links: [
           { href: "/blog/house-cleaning-cost-fresno", label: "Compare Fresno & Clovis pricing" },
           { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
-          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
+          { href: "/blog/house-cleaning-harlan-ranch-loma-vista-clovis", label: "Harlan Ranch & Loma Vista (93619) cleaning guide" },
+          { href: "/blog/house-cleaning-sunnyside-tarpey-village-fresno", label: "Sunnyside & Tarpey Village cleaning guide" },
         ],
       },
     ],
@@ -1111,6 +1115,8 @@ export const blogPosts: BlogPost[] = [
         links: [
           { href: "/services/commercial-cleaning", label: "Office & commercial cleaning in Fresno" },
           { href: "/blog/house-cleaning-cost-fresno", label: "Full 2026 Fresno & Clovis pricing breakdown" },
+          { href: "/blog/molly-maid-merry-maids-alternative-fresno-clovis", label: "Franchise maid chains vs. local Fresno cleaners" },
+          { href: "/blog/house-cleaning-old-fig-garden-van-ness-extension", label: "Old Fig Garden & Van Ness Extension guide" },
         ],
       },
     ],
@@ -1259,6 +1265,1089 @@ export const blogPosts: BlogPost[] = [
         question: "What types of commercial properties do you clean in Fresno, Clovis, and Madera?",
         answer:
           "We clean professional offices, dental and outpatient clinic suites, behavioral-health and recovery residences, group homes, property-management common areas, and post-construction tenant improvements (excluding regulated medical waste, sharps, biohazards, and machine floor waxing).",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-tesoro-viejo-riverstone-madera",
+    title: "House cleaning in Tesoro Viejo & Riverstone, CA (93636 pricing & scope)",
+    metaTitle: "House Cleaning in Tesoro Viejo & Riverstone, CA (93636)",
+    metaDescription:
+      "Flat-rate house cleaning in Tesoro Viejo and Riverstone, CA (93636): standard upkeep from $165, new-build deep cleans from $235, and empty move-in cleans from $325.",
+    excerpt:
+      "Upfront 2026 house cleaning prices and new-build surface care for Tesoro Viejo and Riverstone homeowners along the Highway 41 and Avenue 12 corridor in 93636.",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "See your exact 93636 flat rate",
+    ctaQuoteHref: "/book-now?city=Madera",
+    relatedLinks: [
+      { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning services" },
+      { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera & 93636" },
+      { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning" },
+      { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_corridor_tesoro_riverstone",
+      leadLine:
+        "Enter 93636 to check your flat-rate price for Tesoro Viejo or Riverstone. Supplies are included and nothing is charged until your cleaning is finished.",
+      snapshotCards: [
+        {
+          label: "Bi-weekly family routes",
+          price: "$187-$330",
+          detail: "Typical recurring Visit #2+ range across 3-to-5-bed 93636 floor plans (from $165 floor)",
+        },
+        {
+          label: "New-build deep clean",
+          price: "From $235",
+          detail: "Post-builder dust reset on tall baseboards, LVP, quartz, vents & shutters",
+        },
+        {
+          label: "Empty move-in / move-out",
+          price: "From $325",
+          detail: "Vacant closing handoffs with empty cabinets, drawers & closets included",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Tesoro Viejo & Riverstone (93636) house cleaning rates",
+        headers: ["93636 service or home profile", "Typical flat rate", "What is included"],
+        rows: [
+          [
+            "Standard cleaning visit minimum",
+            "$165+",
+            "Kitchens, bathrooms, reachable dusting, and continuous LVP or tile floors in maintained homes",
+          ],
+          [
+            "Bi-weekly recurring family homes (Visit #2+)",
+            "$187-$330",
+            "Typical 3-bed/2-bath to 5-bed/3.5-bath Tesoro Viejo & Riverstone layouts with 15% bi-weekly or 20% weekly savings",
+          ],
+          [
+            "First-visit or seasonal deep clean",
+            "$235+",
+            "Full clean plus shower glass scrubbing, hand-wiped tall baseboards, return vents, switch plates, door frames, and fans",
+          ],
+          [
+            "Empty move-in or move-out clean",
+            "$325+",
+            "Vacant new-build or resale handoff including inside cleared kitchen cabinets, vanities, drawers, and closets",
+          ],
+          [
+            "Optional appliance & window add-ons",
+            "Oven +$45 · Fridge +$35 · Glass +$6-$9",
+            "Confirmed before arrival so you only pay for interior extras your home needs",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "In Tesoro Viejo and Riverstone (ZIP code 93636 along the Highway 41 and Avenue 12 corridor), flat-rate house cleaning at New Star Cleaning starts at $165 for standard upkeep, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Most 3-to-5-bedroom master-planned family homes in Hillside Village, Creekside, the Lodge district, and Lodgepole sit between $187 and $330 per visit on recurring weekly or every-two-weeks schedules once Visit #1 brings the house to baseline.",
+          "Because our North Fresno crews run straight up Highway 41 past Woodward Park and Copper River every week, 93636 homeowners get consistent route windows, upfront online pricing, general liability insurance, and cleaners who bring their own supplies.",
+        ],
+        links: [
+          { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning services" },
+          { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera & 93636" },
+          { href: "/move-out-cleaning-madera", label: "Move-in & move-out cleaning in Madera" },
+        ],
+      },
+      {
+        heading: "Clearing post-builder dust on 93636 LVP, quartz, and shutters",
+        paragraphs: [
+          "Active homebuilding across Riverstone and Tesoro Viejo means fine gypsum drywall dust, stucco grit, and grading dust keep drifting into return vents, sliding-door tracks, plantation shutters, and 5-inch modern baseboards long after builder walkthrough day. Running a wet mop directly over fine drywall dust leaves a dull chalk haze in textured luxury vinyl plank (LVP) grooves.",
+          "Our crews dry-capture fine dust from upper vents, ceiling fan blades, shutters, window sills, and baseboards first, then damp-mop continuous LVP and tile floors and polish waterfall quartz islands and frameless shower glass with non-abrasive, pH-safe cleaners. If you are closing on a brand-new 93636 build before furniture arrives, booking a $325+ empty move-in clean lets us wipe inside every cabinet box, vanity drawer, and pantry shelf before you unpack.",
+        ],
+        links: [
+          { href: "/services/post-construction-cleaning", label: "Custom builder & post-construction final cleans" },
+          { href: "/checklist", label: "See the full room-by-room residential checklist" },
+        ],
+      },
+      {
+        heading: "How recurring bi-weekly routes work off Hwy 41 & Ave 12",
+        paragraphs: [
+          "Busy households commuting down Highway 41 toward Valley Children's Healthcare, North Fresno medical plazas, or Clovis schools rarely want to spend Saturday scrubbing three full bathrooms and mopping 2,600 square feet of open great-room flooring. After your initial visit sets a clean baseline, ongoing weekly plans save 20%, bi-weekly plans save 15%, and monthly plans save 10% starting on Visit #2.",
+          "There are zero long-term contracts, nothing is charged at booking (your card is captured only after completion), and if any item in your agreed scope is missed, tell us within 24 hours and we return to make it right at no charge.",
+        ],
+        links: [
+          { href: "/standard-cleaning-madera", label: "Recurring standard cleaning in Madera" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning (93720)" },
+          { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning" },
+          { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos & Rolling Hills (93636) cleaning guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you charge an extra travel fee for Tesoro Viejo or Riverstone (93636)?",
+        answer:
+          "No. Tesoro Viejo and Riverstone sit directly off Highway 41 and Avenue 12 just north of our Woodward Park and Copper River routes, so 93636 homes use the exact same flat-rate pricing table as Fresno and Clovis ($165 standard, $235 deep, $325 move-in/out floors).",
+      },
+      {
+        question: "What does bi-weekly house cleaning cost for a 3-to-4-bedroom home in Riverstone or Tesoro Viejo?",
+        answer:
+          "Depending on square footage and bathroom count, most maintained 3-to-5-bedroom homes in 93636 land between $187 and $330 per visit on weekly (20% off) or bi-weekly (15% off) schedules starting on Visit #2. Enter 93636 in the calculator above for your exact total.",
+      },
+      {
+        question: "Should we book move-in cleaning or deep cleaning for a new 93636 build?",
+        answer:
+          "If the house is still empty before movers arrive, book move-in cleaning (from $325) because it includes wiping inside all cleared kitchen cabinets, drawers, bathroom vanities, and closets. If furniture is already in place, book a $235+ deep clean.",
+      },
+      {
+        question: "Are your cleaners insured and safe for quartz counters and LVP floors?",
+        answer:
+          "Yes. New Star Cleaning carries general liability insurance, brings our own supplies, and uses non-abrasive microfiber and neutral floor cleaners safe for luxury vinyl plank, sealed stone, quartz, and matte black or brushed brass fixtures.",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-madera-ranchos-bonadelle-ranchos",
+    title: "House cleaning in Madera Ranchos, Bonadelle Ranchos & Rolling Hills (93636)",
+    metaTitle: "House Cleaning in Madera Ranchos & Rolling Hills (93636)",
+    metaDescription:
+      "Local house cleaning in Madera Ranchos, Bonadelle Ranchos, and Rolling Hills, CA (93636): standard cleaning from $165, hard-water & dust deep cleans from $235, move-outs from $325.",
+    excerpt:
+      "Upfront flat-rate house cleaning for ranch-style and acreage homes in Madera Ranchos, Bonadelle Ranchos, and Rolling Hills (93636) along Avenue 12.",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "Check your Madera Ranchos (93636) price",
+    ctaQuoteHref: "/book-now?city=Madera",
+    relatedLinks: [
+      { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning services" },
+      { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera & 93636" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning" },
+    ],
+    costGuide: {
+      defaultService: "Deep cleaning",
+      priceSource: "organic_corridor_madera_ranchos",
+      leadLine:
+        "Put in ZIP code 93636 to see your upfront flat-rate quote for Madera Ranchos, Bonadelle Ranchos, or Rolling Hills. Supplies and insurance are included.",
+      snapshotCards: [
+        {
+          label: "Standard upkeep",
+          price: "From $165",
+          detail: "Maintained ranch homes & recurring plans (save 10-20% starting Visit #2)",
+        },
+        {
+          label: "Hard-water & dust deep clean",
+          price: "From $235",
+          detail: "Shower mineral buildup, window sills, baseboards, ceiling fans & vents",
+        },
+        {
+          label: "Empty-home move-in/out",
+          price: "From $325",
+          detail: "Includes cleared kitchen cabinets, drawers & closets for 93636 closings",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Madera Ranchos, Bonadelle Ranchos & Rolling Hills (93636) pricing",
+        headers: ["Cleaning service or add-on", "Starting price", "93636 ranch-home scope"],
+        rows: [
+          [
+            "Standard house cleaning",
+            "$165+",
+            "Kitchens, bathrooms, reachable dusting, and hard/carpeted floor care for maintained ranch layouts",
+          ],
+          [
+            "Deep house cleaning",
+            "$235+",
+            "Full clean plus shower glass mineral scrubbing, hand-wiped baseboards, window sills, door frames, vents, and ceiling fans",
+          ],
+          [
+            "Move-in / move-out cleaning",
+            "$325+",
+            "Empty-home turnover including inside cleared cabinets, vanities, drawers, and closets",
+          ],
+          [
+            "Multi-pet hair & acreage dust care",
+            "Quoted upfront",
+            "Transparent pet and condition adjustments confirmed before booking so crews never rush",
+          ],
+          [
+            "Optional oven, fridge & interior windows",
+            "+$45 / +$35 / +$6-$9",
+            "Optional interior oven, empty refrigerator, and dusty window track detailing",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Homeowners in Madera Ranchos, Bonadelle Ranchos, and Rolling Hills (ZIP code 93636 along the Avenue 12 corridor in Madera County) often struggle to find reliable local house cleaners because national directories confuse 93636 ranch neighborhoods with out-of-area cities or skip unincorporated streets altogether. At New Star Cleaning, we serve Madera Ranchos, Bonadelle Ranchos, and Rolling Hills with published flat-rate floors starting at $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning.",
+          "Your price is calculated up front from your home's square footage, bedroom and bathroom count, pet details, and current buildup rather than an unpredictable hourly clock.",
+        ],
+        links: [
+          { href: "/cleaning-services-madera", label: "Madera house cleaning services" },
+          { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+        ],
+      },
+      {
+        heading: "Why 93636 ranch & acreage homes need specific detail time",
+        paragraphs: [
+          "Single-story ranch homes on half-acre to two-acre lots across Madera Ranchos, Bonadelle Ranchos, and Rolling Hills face three Central Valley challenges every month: fine orchard and agricultural dust blowing across open lots onto window sills and baseboards, mineral-heavy well or municipal water spotting shower doors and chrome faucets, and indoor-outdoor dogs tracking grit across tile, laminate, and entry rugs.",
+          "Booking a $235+ deep clean for Visit #1 gives our crew the scheduled labor hours to scrub shower enclosures and tub surrounds, hand-wipe baseboards, door frames, switch plates, and return vents, dust ceiling fan blades, and edge-vacuum pet hair along trim before mopping.",
+        ],
+        links: [
+          { href: "/services/deep-cleaning", label: "See full deep cleaning scope" },
+          { href: "/blog/deep-cleaning-cost-fresno", label: "How deep cleaning quotes are calculated" },
+        ],
+      },
+      {
+        heading: "Supplies included, driveway access, and recurring savings",
+        paragraphs: [
+          "You do not need to stock products or haul vacuums out before we arrive: our crews bring commercial-grade HEPA-filtered vacuums and cleaning supplies, and New Star Cleaning carries general liability insurance on every visit. Just share gate codes, long-driveway instructions, and where dogs or indoor pets will be secured while doors are opening.",
+          "Once your home has had its initial reset, switching to recurring weekly (20% off), bi-weekly (15% off), or monthly (10% off) standard upkeep keeps valley dust and hard-water rings from building back up, with zero contracts and payment captured only after your cleaning is completed.",
+        ],
+        links: [
+          { href: "/standard-cleaning-madera", label: "Recurring standard cleaning in Madera" },
+          { href: "/move-out-cleaning-madera", label: "Move-out cleaning in Madera & 93636" },
+          { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning" },
+          { href: "/blog/house-cleaning-tesoro-viejo-riverstone-madera", label: "Tesoro Viejo & Riverstone (93636) cleaning guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you serve unincorporated Madera Ranchos, Bonadelle Ranchos, and Rolling Hills in 93636?",
+        answer:
+          "Yes. Our crews clean throughout 93636 along Avenue 12, Road 36, Road 37, and Highway 41, covering Madera Ranchos, Bonadelle Ranchos, Rolling Hills, Tesoro Viejo, and Riverstone, plus Parkwood and Downtown Madera (93637).",
+      },
+      {
+        question: "How much does a deep clean cost for a ranch-style home in Madera Ranchos?",
+        answer:
+          "Deep cleaning starts at $235 for smaller homes and scales up front with square footage, bathroom count, pet hair, and shower or kitchen buildup. Enter 93636 in our calculator above to see your exact flat-rate quote before booking.",
+      },
+      {
+        question: "Can your cleaners remove hard-water buildup from well water on shower glass?",
+        answer:
+          "Deep cleaning includes dedicated scrubbing for normal-to-moderate hard-water soap scum and mineral spots on glass and tile. Note that permanent mineral etching inside older glass is surface wear rather than removable residue, and we always set honest expectations up front.",
+      },
+      {
+        question: "How do you handle indoor-outdoor dogs and acreage dust during a visit?",
+        answer:
+          "Let us know about pets when quoting so we allocate proper floor and baseboard vacuuming time, and share whether dogs will be in a yard, crate, or closed room while our crew brings supplies inside.",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-copper-river-fort-washington-fresno",
+    title: "House cleaning in Copper River, Alicante & Fort Washington, Fresno (93730 & 93720)",
+    metaTitle: "House Cleaning in Copper River & Fort Washington, Fresno",
+    metaDescription:
+      "Vetted local house cleaning for Copper River, Alicante, and Fort Washington estates in North Fresno (93730 & 93720). Flat rates from $165 standard, $235 deep, $325 move-out.",
+    excerpt:
+      "Multi-bath estate, travertine/stone, and gated-community house cleaning across Copper River, Alicante, Fort Washington, and Friant Road in 93730 and 93720.",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "See your 93730 or 93720 cleaning quote",
+    ctaQuoteHref: "/book-now?city=North%20Fresno",
+    relatedLinks: [
+      { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning services" },
+      { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_corridor_copper_river",
+      leadLine:
+        "Enter 93730 or 93720 to check instant pricing up to 3,500 sq ft, or request a fast custom flat quote for larger Copper River and Fort Washington estates.",
+      snapshotCards: [
+        {
+          label: "Standard & recurring",
+          price: "From $165",
+          detail: "2-to-3-person vetted crews; save 15% bi-weekly or 20% weekly Visit #2+",
+        },
+        {
+          label: "Multi-bath deep clean",
+          price: "From $235",
+          detail: "Frameless shower glass, stone-safe care, baseboards, vents & fans",
+        },
+        {
+          label: "Luxury & custom 3,500+ sq ft",
+          price: "Custom flat quote",
+          detail: "Confirmed upfront from square footage, bath count & quick photo check",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Copper River & Fort Washington (93730 / 93720) cleaning tiers",
+        headers: ["Home size or service tier", "Pricing structure", "Crew & surface protocol"],
+        rows: [
+          [
+            "Condos, townhomes & patio homes (<2,000 sq ft)",
+            "$165+ standard · $235+ deep",
+            "1-to-2-cleaner route window covering kitchens, baths, dusting, and hard floors",
+          ],
+          [
+            "3-to-4-bed golf-course & family homes (2,000-3,499 sq ft)",
+            "Instant flat rate by beds/baths/sqft",
+            "2-person crew; 15% bi-weekly or 20% weekly discount starting on Visit #2",
+          ],
+          [
+            "Custom estates (3,500-5,500+ sq ft, 4+ baths)",
+            "Confirmed flat quote before booking",
+            "2-to-3-person vetted crew sized so a multi-bath estate finishes in one smooth window",
+          ],
+          [
+            "Empty-home move-in / move-out turnover",
+            "$325+ scaled by layout",
+            "Includes wiped interiors of cleared custom cabinetry, pantry shelves, vanities, and walk-in closets",
+          ],
+          [
+            "Optional interior glass, oven & fridge",
+            "+$6-$9/window · +$45 oven · +$35 fridge",
+            "Reachable interior panes/tracks and luxury dual-oven or built-in refrigerator interiors",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Across Copper River, Alicante, Fort Washington, and the Friant Road corridor in North Fresno (ZIP codes 93730 and 93720), New Star Cleaning provides flat-rate residential cleaning starting at $165 for standard maintenance, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Patio homes and townhomes near Friant Road price near the lower tiers, while 3,000-to-5,000-square-foot golf-course estates with three to five bathrooms are staffed with 2-to-3-person crews so your home is detailed thoroughly in a single afternoon rather than dragging out all day.",
+          "Every visit is backed by general liability insurance, supplies included, zero long-term contracts, and a 24-hour make-it-right return on your agreed checklist.",
+        ],
+        links: [
+          { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning services" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning services" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+        ],
+      },
+      {
+        heading: "Travertine, natural stone, hardwood, and frameless shower glass care",
+        paragraphs: [
+          "Custom homes around Copper River Country Club and Fort Washington Country Club frequently combine honed travertine or marble primary baths, wide-plank engineered hardwood, oversized quartz or granite islands, and floor-to-ceiling frameless glass shower enclosures. Using generic acidic bathroom sprays on natural stone etches the finish permanently.",
+          "When you note stone showers, oiled wood, or specialty fixtures on your quote request, our crew uses pH-neutral stone-safe cleaners and clean microfiber cloths while still tackling North Fresno hard-water spots on glass doors and chrome hardware.",
+        ],
+        links: [
+          { href: "/deep-cleaning-north-fresno", label: "Deep cleaning in North Fresno" },
+          { href: "/deep-cleaning-woodward-park", label: "Deep cleaning in Woodward Park" },
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+        ],
+      },
+      {
+        heading: "Gated community entry, multi-cleaner efficiency, and custom 3,500+ sq ft quotes",
+        paragraphs: [
+          "Gated enclaves in Alicante, Copper River Ranch, and Woodward Lake run smoothly when gate codes, guardhouse call-in names, and guest-lane instructions are saved to your client profile ahead of arrival. We confirm your arrival window before booking and never charge your card until the visit is complete.",
+          "Homes up to 3,499 square feet calculate instantly online. For estates 3,500 square feet and above on deep or move-out cleans, a quick photo or scope check lets us assign a 2-to-3-person crew and lock a guaranteed flat rate with zero surprise upcharges.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning services" },
+          { href: "/cleaning-services-madera", label: "Tesoro Viejo & Riverstone (93636) cleaning" },
+          { href: "/blog/house-cleaning-tesoro-viejo-riverstone-madera", label: "Tesoro Viejo & Riverstone corridor guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you clean gated communities in Copper River, Alicante, and Fort Washington (93730 & 93720)?",
+        answer:
+          "Yes. Copper River, Alicante, Fort Washington, Woodward Lake, and the Friant Road corridor are core weekly and bi-weekly routes for our North Fresno teams. Share your gate code or guardhouse instructions when booking.",
+      },
+      {
+        question: "How many cleaners do you send for a 3,000+ sq ft home in 93730?",
+        answer:
+          "Larger multi-bath homes in 93730 and 93720 are typically staffed with a vetted 2-to-3-person crew so three or four full bathrooms, stairs, baseboards, and wide hard-floor areas are completed efficiently in one window.",
+      },
+      {
+        question: "Are your products safe for travertine, marble, and custom hardwood?",
+        answer:
+          "Yes. Let us know which bathrooms or floors have natural stone, marble, travertine, or hardwood so we avoid acidic descalers on stone and use pH-neutral surface care.",
+      },
+      {
+        question: "How are homes over 3,500 square feet priced in Copper River?",
+        answer:
+          "Standard, deep, and move-out visits start from our $165 / $235 / $325 floors and scale by square footage and bathroom count. For deep or empty-home cleans at 3,500+ sq ft, we review layout details and quick room photos first so your flat quote is locked accurately before arrival.",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-harlan-ranch-loma-vista-clovis",
+    title: "House cleaning in Harlan Ranch, Loma Vista & Quail Lake, Clovis CA (93619)",
+    metaTitle: "House Cleaning in Harlan Ranch & Loma Vista, Clovis CA",
+    metaDescription:
+      "Local house cleaners for Harlan Ranch, Loma Vista, Heritage Grove, and Quail Lake in Clovis, CA (93619): standard from $165, deep from $235, move-out from $325.",
+    excerpt:
+      "Flat-rate 2026 pricing, new-construction dust care, and recurring family plans for Harlan Ranch, Loma Vista, Heritage Grove, and Quail Lake in 93619 Clovis.",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "See your 93619 Clovis cleaning price",
+    ctaQuoteHref: "/book-now?city=Clovis",
+    relatedLinks: [
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_corridor_harlan_loma_vista",
+      leadLine:
+        "Put in Clovis ZIP 93619 (or 93611) to check your exact flat rate for Harlan Ranch, Loma Vista, Heritage Grove, or Quail Lake. Nothing is charged today.",
+      snapshotCards: [
+        {
+          label: "Standard & recurring",
+          price: "From $165",
+          detail: "Save 20% weekly, 15% bi-weekly, or 10% monthly starting on Visit #2",
+        },
+        {
+          label: "93619 dust & bath deep clean",
+          price: "From $235",
+          detail: "Clears nearby construction dust on baseboards, vents, sills & shower glass",
+        },
+        {
+          label: "Empty move-in / move-out",
+          price: "From $325",
+          detail: "Builder handoffs & escrow closings with empty cabinets & closets included",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Harlan Ranch, Loma Vista & Quail Lake (93619) pricing guide",
+        headers: ["Clovis 93619 service tier", "Flat-rate price", "What it covers"],
+        rows: [
+          [
+            "Standard house cleaning (Visit #1 or 1-time)",
+            "$165+",
+            "Kitchen counters/stovetop/appliances, bathrooms, reachable dusting, and continuous tile or LVP mopping",
+          ],
+          [
+            "Weekly / Bi-weekly recurring (Visit #2+)",
+            "20% off / 15% off ($165 floor)",
+            "Ongoing family-home upkeep across two-story 93619 layouts with zero contract lock-in",
+          ],
+          [
+            "Deep house cleaning",
+            "$235+",
+            "Full clean plus shower glass/grout scrubbing, hand-wiped baseboards, return vents, door frames, switch plates, and ceiling fans",
+          ],
+          [
+            "Move-in / move-out empty-home clean",
+            "$325+",
+            "Vacant Clovis turnover including inside cleared kitchen cabinets, vanities, drawers, and closets",
+          ],
+          [
+            "Optional oven, fridge, windows & carpet",
+            "+$45 / +$35 / +$6-$9 / +$60 rm",
+            "Priced individually before arrival for lease checklists or seasonal resets",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Homeowners searching for actual house cleaning in Harlan Ranch, Loma Vista, Heritage Grove, and Quail Lake (Clovis ZIP code 93619) often find carpet-cleaning trucks or exterior pressure washers ranking where dedicated interior house cleaners should be. New Star Cleaning is a dedicated residential cleaning company serving 93619 and 93611 daily, with upfront flat-rate floors of $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning.",
+          "Whether you live near Harlan Ranch's community park, along Shaw and Leonard in Loma Vista, in gated Quail Lake, or near Clovis North in Heritage Grove, you see your confirmed visit total before anything is booked.",
+        ],
+        links: [
+          { href: "/cleaning-services-clovis", label: "House cleaners in Clovis, CA" },
+          { href: "/standard-cleaning-clovis", label: "Recurring standard cleaning in Clovis" },
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+        ],
+      },
+      {
+        heading: "Why East & North Clovis 93619 homes collect dust so fast",
+        paragraphs: [
+          "Even when a home in Loma Vista or Heritage Grove is brand new, ongoing tract grading, foothill breezes along Highway 168, and nearby construction push fine dust through HVAC return vents, window tracks, stair banisters, and tall white baseboards every week. Combine that with 2,200 to 3,600 square feet of continuous tile or LVP flooring, large quartz islands, and three full bathrooms, and weekend chores quickly take half a Saturday.",
+          "Starting with a $235+ deep clean resets baseboards, vents, fan blades, switch plates, and hard-water shower doors on Visit #1 so ongoing upkeep stays effortless.",
+        ],
+        links: [
+          { href: "/blog/house-cleaning-cost-clovis", label: "Full 2026 Clovis pricing breakdown" },
+          { href: "/checklist", label: "Compare standard vs. deep checklists" },
+        ],
+      },
+      {
+        heading: "Saving 15% to 20% on recurring Clovis family routes",
+        paragraphs: [
+          "After Visit #1 establishes a clean baseline, switching to weekly service saves 20% and every-two-weeks service saves 15% starting on Visit #2 (monthly saves 10%, always respecting the $165 visit floor). There are no long-term contracts: pause for summer travel or reschedule with 24 hours' notice.",
+          "Moving into a new Loma Vista build or closing escrow in Quail Lake? Our $325+ empty-home move-in/move-out tier automatically includes wiping inside cleared kitchen cabinets, drawers, bathroom vanities, and closets, and your card is charged only after completion.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-clovis", label: "Move-in & move-out cleaning in Clovis" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning" },
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/blog/house-cleaning-sunnyside-tarpey-village-fresno", label: "Tarpey Village & Sunnyside cleaning guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do your Clovis house cleaners cover Harlan Ranch, Loma Vista, Heritage Grove, and Quail Lake?",
+        answer:
+          "Yes. Our daily Clovis routes cover all of 93619, 93611, and 93612, including Harlan Ranch, Loma Vista, Quail Lake, Heritage Grove, Clovis North, Clovis East, and Old Town Clovis.",
+      },
+      {
+        question: "How do recurring weekly and bi-weekly discounts work in 93619?",
+        answer:
+          "Visit #1 is priced at the initial rate so our crew has full time to bring your home to baseline. Starting on Visit #2, you save 20% on weekly visits, 15% on bi-weekly visits, or 10% on monthly visits (with a $165 visit minimum) and zero contract lock-in.",
+      },
+      {
+        question: "Do you offer interior house cleaning or just carpet cleaning?",
+        answer:
+          "Full interior house cleaning (kitchens, bathrooms, dusting, baseboards, and hard/carpeted floors) is our core business. Hot-water carpet shampooing (+$60/room, +$45/stairway) is also available as an optional add-on alongside your house cleaning.",
+      },
+      {
+        question: "How do gated entries work in Quail Lake?",
+        answer:
+          "Share your guest gate code or guardhouse arrival instructions when booking so we can register our crew smoothly for your confirmed Clovis arrival window.",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-sunnyside-tarpey-village-fresno",
+    title: "House cleaning in Sunnyside & Tarpey Village (Fresno & Clovis 93727 / 93612)",
+    metaTitle: "House Cleaning in Sunnyside & Tarpey Village, Fresno CA",
+    metaDescription:
+      "Flat-rate house cleaning in Sunnyside (93727) and Tarpey Village (93612 / 93727) on the Fresno-Clovis border: standard from $165, deep from $235, move-out from $325.",
+    excerpt:
+      "Upfront house cleaning pricing and surface care for Sunnyside Country Club estates, custom 93727 ranch homes, and Tarpey Village neighborhoods on the Fresno-Clovis border.",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "Check your 93727 or 93612 flat rate",
+    ctaQuoteHref: "/book-now?city=Fresno",
+    relatedLinks: [
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_corridor_sunnyside_tarpey",
+      leadLine:
+        "Put in ZIP 93727 or 93612 to see your exact flat-rate price for Sunnyside or Tarpey Village. Supplies are included and your card is charged only after completion.",
+      snapshotCards: [
+        {
+          label: "Standard & recurring",
+          price: "From $165",
+          detail: "Maintained homes & recurring upkeep (save 10-20% starting Visit #2)",
+        },
+        {
+          label: "Ranch & estate deep clean",
+          price: "From $235",
+          detail: "Woodwork, tile grout, shower glass, baseboards, fans & window sills",
+        },
+        {
+          label: "Empty move-in / move-out",
+          price: "From $325",
+          detail: "93727 & 93612 closings with cleared cabinets, drawers & closets included",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Sunnyside (93727) & Tarpey Village (93612 / 93727) pricing",
+        headers: ["Service or property profile", "Starting price", "Included work"],
+        rows: [
+          [
+            "Standard house cleaning",
+            "$165+",
+            "Kitchens, bathrooms, reachable dusting, and floor care for maintained Tarpey Village & Sunnyside homes",
+          ],
+          [
+            "Recurring weekly / bi-weekly / monthly",
+            "20% / 15% / 10% off Visit #2+",
+            "Consistent route upkeep after your Visit #1 baseline clean ($165 visit floor)",
+          ],
+          [
+            "Deep house cleaning",
+            "$235+",
+            "Full clean plus shower buildup, hand-wiped baseboards, trim, door frames, vents, switch plates, and ceiling fans",
+          ],
+          [
+            "Empty-home move-in or move-out",
+            "$325+",
+            "Vacant turnover including inside cleared kitchen cabinets, bathroom vanities, drawers, and closets",
+          ],
+          [
+            "Optional oven, fridge, windows & carpet",
+            "+$45 / +$35 / +$6-$9 / +$60 rm",
+            "Confirmed up front when requested for seasonal resets or lease checklists",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Across Sunnyside (ZIP code 93727) and Tarpey Village on the Fresno-Clovis border (93612 and 93727), flat-rate house cleaning at New Star Cleaning starts at $165 for standard maintenance, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Instead of running into restoration contractors when you just want reliable interior house cleaners, you can check your exact residential quote online before booking.",
+          "Our crews travel the Clovis Avenue, Peach, Minnewawa, Kings Canyon, and Ashlan corridors every week, serving compact single-story homes in Tarpey Village as well as custom ranch estates around Sunnyside Country Club.",
+        ],
+        links: [
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+        ],
+      },
+      {
+        heading: "Custom ranch layouts in Sunnyside vs. Tarpey Village family homes",
+        paragraphs: [
+          "Sunnyside Country Club streets and Southeast Fresno's custom ranch pockets in 93727 feature wide single-story footprints, mature trees, brick or Saltillo-style tile, wood paneling, multiple living areas, and large sliding glass doors opening onto patios. Mature landscaping and open East Fresno breezes deposit steady dust on window sills, louvered shutters, and ceiling fans.",
+          "North toward Ashlan and Gettysburg, Tarpey Village blends established ranch lots in unincorporated county islands with nearby Clovis family subdivisions across 93612 and 93727. Because we price by actual bedrooms, bathrooms, square footage, and buildup level, neither neighborhood gets stuck with a generic city-wide guess.",
+        ],
+        links: [
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+          { href: "/standard-cleaning-clovis", label: "Recurring standard cleaning in Clovis" },
+        ],
+      },
+      {
+        heading: "Insurance, supplies, and empty-home turnovers in 93727 & 93612",
+        paragraphs: [
+          "Every Sunnyside and Tarpey Village appointment includes our own cleaning supplies and general liability insurance. Note any specialty tile, hardwood, or gated driveway instructions on your request so our team preps the right products.",
+          "Selling an estate in Sunnyside or turning a rental near Clovis East and Tarpey Village? Move-in and move-out cleaning starts at $325 for empty homes, automatically includes cleared cabinet, drawer, and closet interiors, charges your card only after completion, and carries our 24-hour make-it-right promise on the agreed checklist.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/blog/house-cleaning-harlan-ranch-loma-vista-clovis", label: "Harlan Ranch & Loma Vista Clovis guide" },
+          { href: "/blog/same-week-move-out-deep-cleaning-fresno-clovis", label: "Same-week move-out & deep cleaning guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you serve unincorporated Tarpey Village and Sunnyside (93727 & 93612)?",
+        answer:
+          "Yes. We serve all of Sunnyside, Sunnyside Country Club, Clovis East, and Tarpey Village across 93727 and 93612 with the same flat-rate pricing as the rest of Fresno and Clovis.",
+      },
+      {
+        question: "How much does house cleaning cost in Sunnyside and Tarpey Village?",
+        answer:
+          "Flat-rate residential visits start at $165 for standard upkeep, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with 10% to 20% recurring discounts starting on Visit #2.",
+      },
+      {
+        question: "Can your crew clean large custom ranch homes around Sunnyside Country Club?",
+        answer:
+          "Yes. Homes up to 3,499 sq ft calculate instantly online, and estates 3,500 sq ft and larger receive a confirmed flat-rate quote after a quick scope or photo review so we assign a multi-cleaner crew.",
+      },
+      {
+        question: "Are supplies included and when do I pay?",
+        answer:
+          "Our cleaners bring all supplies and equipment, and we carry general liability insurance. Nothing is charged at booking: payment is captured only after your cleaning is completed.",
+      },
+    ],
+  },
+  {
+    slug: "house-cleaning-old-fig-garden-van-ness-extension",
+    title: "House cleaning in Old Fig Garden, Van Ness Extension & Palm Bluffs (93704 & 93711)",
+    metaTitle: "House Cleaning in Old Fig Garden & Van Ness Ext, Fresno",
+    metaDescription:
+      "Careful local house cleaning for Old Fig Garden (93704), Van Ness Extension, Bullard, and Palm Bluffs (93711): standard from $165, deep from $235, move-out from $325.",
+    excerpt:
+      "pH-neutral hardwood and natural-stone care, mature-canopy dust resets, and upfront flat-rate pricing across Old Fig Garden (93704) and Van Ness Extension / Palm Bluffs (93711).",
+    category: "Local guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "See your 93704 or 93711 flat rate",
+    ctaQuoteHref: "/book-now?city=Fig%20Garden",
+    relatedLinks: [
+      { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning services" },
+      { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning services" },
+      { href: "/deep-cleaning-fig-garden", label: "Deep cleaning in Fig Garden" },
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_corridor_fig_vanness",
+      leadLine:
+        "Enter 93704 or 93711 to check your upfront quote for Old Fig Garden, Van Ness Extension, Bullard, or Palm Bluffs. Supplies and general liability insurance are included.",
+      snapshotCards: [
+        {
+          label: "Hardwood & stone upkeep",
+          price: "From $165",
+          detail: "pH-neutral surface care; save 10-20% on recurring schedules Visit #2+",
+        },
+        {
+          label: "Woodwork & shutter deep clean",
+          price: "From $235",
+          detail: "Hand-wiped baseboards, trim, shutters, vents & multi-bath scrubbing",
+        },
+        {
+          label: "Remodel & closing handoffs",
+          price: "From $325",
+          detail: "Empty-home move-in/out with cleared custom cabinetry & closets included",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Old Fig Garden (93704) & Van Ness Extension / Palm Bluffs (93711) pricing",
+        headers: ["Service or home profile", "Flat-rate price", "93704 & 93711 surface focus"],
+        rows: [
+          [
+            "Standard house cleaning",
+            "$165+",
+            "Kitchens, bathrooms, reachable dusting, and pH-appropriate hardwood, stone, or tile floor care",
+          ],
+          [
+            "Weekly / Bi-weekly recurring (Visit #2+)",
+            "20% off / 15% off ($165 floor)",
+            "Consistent upkeep for busy 93704 & 93711 households with zero contract lock-in",
+          ],
+          [
+            "Deep house cleaning",
+            "$235+",
+            "Full clean plus shower glass/tile buildup, detailed wood trim, baseboards, door frames, vents, and fans",
+          ],
+          [
+            "Empty-home move-in / move-out",
+            "$325+",
+            "Escrow closings including inside cleared kitchen cabinets, butler pantries, vanities, and closets",
+          ],
+          [
+            "Custom estates (3,500+ sq ft) & post-remodel",
+            "Confirmed flat quote",
+            "2-to-3-person crews scoped from layout details or a walkthrough after kitchen/bath renovations",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Homeowners in Old Fig Garden (93704) and north along Van Ness Extension, Bullard, and the San Joaquin River bluffs around Palm Bluffs (93711) care deeply about how cleaners treat custom finishes inside the home. At New Star Cleaning, residential visits across 93704 and 93711 start at published flat-rate floors of $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with every quote calculated up front before you book.",
+          "From classic ranch estates along Christmas Tree Lane and Fig Garden Loop to gated bluff properties off Van Ness Extension and Bullard Avenue, our local crews bring pH-safe supplies, carry general liability insurance, and follow a clear room-by-room checklist.",
+        ],
+        links: [
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning services" },
+          { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning services" },
+          { href: "/deep-cleaning-fig-garden", label: "Deep cleaning in Fig Garden" },
+        ],
+      },
+      {
+        heading: "Protecting site-finished hardwood, vintage tile, and natural stone",
+        paragraphs: [
+          "Unlike tract builds that use uniform vinyl plank throughout, homes in Old Fig Garden and Van Ness Extension frequently feature site-finished oak or walnut hardwood, honed marble or travertine showers, glazed mid-century bathroom tile, plantation shutters, and custom stained millwork. Over-wetting wood floors or spraying harsh vinegar or bleach cleaners on natural stone dulls expensive finishes.",
+          "Share your surface notes when booking so our crew uses damp microfiber mopping on hardwood and pH-neutral cleaners on natural stone while still scrubbing soap scum, kitchen range hoods, and hard-water spots where safe.",
+        ],
+        links: [
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+          { href: "/deep-cleaning-north-fresno", label: "Deep cleaning in North Fresno" },
+          { href: "/services/post-construction-cleaning", label: "Kitchen & bath post-remodel final cleaning" },
+        ],
+      },
+      {
+        heading: "Mature tree-canopy dust and large single-story ranch footprints",
+        paragraphs: [
+          "The dense deodar cedars, pines, and mature oaks that make 93704 and 93711 iconic also drop heavy seasonal pollen and fine canopy dust around entryways, window sills, shutter louvers, and brick hearths. Starting with a $235+ deep clean clears built-up trim, vents, and baseboards before switching to weekly (20% off) or bi-weekly (15% off) maintenance on Visit #2.",
+          "Preparing an Old Fig Garden or Palm Bluffs property for escrow or unpacking? Move-in and move-out cleaning ($325+) wipes inside all empty cabinets, drawers, and closets, charges your card only after completion, and includes our 24-hour make-it-right promise.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fig-garden", label: "Move-out cleaning in Fig Garden" },
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning" },
+          { href: "/blog/house-cleaning-copper-river-fort-washington-fresno", label: "Copper River & Fort Washington estate guide" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you serve Old Fig Garden (93704), Van Ness Extension, Bullard, and Palm Bluffs (93711)?",
+        answer:
+          "Yes. Our Fresno teams run weekly and bi-weekly routes throughout 93704 and 93711, including Old Fig Garden, Van Ness Boulevard, Fig Garden Loop, Bullard, Palm Bluffs, and Van Ness Extension.",
+      },
+      {
+        question: "How do your cleaners protect hardwood floors and marble or travertine showers?",
+        answer:
+          "Tell us about hardwood, marble, travertine, slate, or vintage tile on your quote request. Our crew avoids harsh acidic or abrasive sprays on stone and uses controlled damp microfiber care on wood floors.",
+      },
+      {
+        question: "Should I book a deep clean after a Fig Garden kitchen or bathroom remodel?",
+        answer:
+          "For single-room lived-in refreshes with light dust, a $235+ deep clean works well. If contractors sanded drywall across multiple rooms or remodeled empty cabinetry, request a walkthrough-scoped post-construction clean so fine gypsum dust is removed properly.",
+      },
+      {
+        question: "Are recurring house cleaning visits locked into a contract?",
+        answer:
+          "No. Weekly (20% off), bi-weekly (15% off), and monthly (10% off) plans have zero contracts and can be paused or adjusted with 24 hours' notice.",
+      },
+    ],
+  },
+  {
+    slug: "molly-maid-merry-maids-alternative-fresno-clovis",
+    title: "National maid franchises vs. local house cleaners in Fresno & Clovis (2026)",
+    metaTitle: "Franchise Maid Chains vs Local House Cleaners in Fresno",
+    metaDescription:
+      "Comparing national maid franchises (such as Molly Maid, Merry Maids, or Two Maids) vs. local flat-rate house cleaners in Fresno & Clovis? Compare quotes, contracts & scope.",
+    excerpt:
+      "A factual, side-by-side guide for Fresno, Clovis, and Madera homeowners comparing national residential maid franchises against local insured flat-rate companies.",
+    category: "Buyer guides",
+    publishedAt: "2026-11-28",
+    readMinutes: 7,
+    ctaHeadline: "Compare your instant Fresno or Clovis flat rate",
+    ctaQuoteHref: "/book-now",
+    relatedLinks: [
+      { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+      { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+      { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning services" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+    ],
+    costGuide: {
+      defaultService: "Standard recurring cleaning",
+      priceSource: "organic_intercept_maid_franchise",
+      leadLine:
+        "Check your exact Fresno, Clovis, or Madera price online in 30 seconds without waiting for an in-home sales callback. Nothing is charged today.",
+      snapshotCards: [
+        {
+          label: "Published flat floors",
+          price: "$165 / $235 / $325",
+          detail: "Standard $165+, Deep $235+, Move-out $325+ shown online before booking",
+        },
+        {
+          label: "Contracts & billing",
+          price: "Pay after clean",
+          detail: "Zero long-term contracts; card captured only after completion",
+        },
+        {
+          label: "Direct local access",
+          price: "(559) 785-2822",
+          detail: "Text or call our local Fresno team directly; 24-hr scoped return promise",
+        },
+      ],
+      comparisonTable: {
+        caption: "Comparing national maid franchises vs. local flat-rate cleaners in Fresno & Clovis",
+        headers: ["Comparison point", "Typical national maid franchise model", "New Star Cleaning (local Fresno LLC)"],
+        rows: [
+          [
+            "How you get a price",
+            "Often requires a callback form, phone intake, or in-home estimator visit before quoting a dollar figure",
+            "Published $165 / $235 / $325 starting floors and instant online ZIP calculator up to 3,499 sq ft",
+          ],
+          [
+            "Cost structure",
+            "Local franchisee incorporates national brand royalties and corporate marketing fees into visit rates",
+            "Independent Fresno company with zero national franchise royalties; budget goes into crew pay and time on site",
+          ],
+          [
+            "Payment timing",
+            "Varies by franchise office; pre-visit deposits or day-of pre-charges are common",
+            "$0 charged at booking; card hold within 24 hrs of arrival and captured only after completion",
+          ],
+          [
+            "Contracts & scheduling",
+            "Recurring service agreements vary by local franchise territory",
+            "No long-term contracts; save 10-20% Visit #2+ and pause or cancel with 24 hours' notice",
+          ],
+          [
+            "Insurance, supplies & follow-up",
+            "Insured crews with branded supplies; support routed through franchise office desk",
+            "General liability insurance, supplies included, direct local phone/text, and 24-hr make-it-right return",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Homeowners researching well-known national maid franchises in Fresno, Clovis, and Madera (such as Molly Maid, Merry Maids, or Two Maids) usually want three things: an insured team they can trust inside their home, consistent checklists, and reliable backup if a cleaner is out sick. At New Star Cleaning, an independent locally owned Fresno company, you get those exact professional safeguards with upfront published floors starting at $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, without waiting for a sales callback just to see a price.",
+          "Note: Molly Maid, Merry Maids, and Two Maids are registered trademarks of their respective owners. New Star Cleaning LLC is an independent local company not affiliated with or endorsed by any franchise chain. Because every franchise office sets its own local policies, use the factual checklist below to compare any two quotes side by side.",
+        ],
+        links: [
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning" },
+        ],
+      },
+      {
+        heading: "1. Instant online flat rates vs. callback-only estimates",
+        paragraphs: [
+          "Many national franchise websites ask for your name, phone number, email, and home details, then route your inquiry to a call queue or schedule an in-home estimate before sharing actual numbers. If you have a 4,500-square-foot custom estate or a commercial building, a walkthrough makes total sense; if you have a standard 3-bedroom home in Woodward Park, Loma Vista, or Riverstone, you should be able to see your price in 30 seconds.",
+          "Our online calculator shows real flat-rate totals up front from your ZIP code, bedrooms, bathrooms, square footage, and service tier, plus clear per-item add-on prices (+$45 inside oven, +$35 inside refrigerator, +$6 to +$9 per interior window, +$60/room carpet shampooing).",
+        ],
+        links: [
+          { href: "/blog/house-cleaning-cost-fresno", label: "See 2026 Fresno & Clovis pricing tables" },
+          { href: "/checklist", label: "Read our room-by-room cleaning checklist" },
+        ],
+      },
+      {
+        heading: "2. Where your cleaning dollar goes (royalty overhead vs. room time)",
+        paragraphs: [
+          "National residential franchises provide recognizable branding and standardized training systems, and franchise owners pay ongoing national royalty and brand-fund percentages out of every visit collected. As an independent Fresno operator serving Fresno, Clovis, and Madera directly, New Star Cleaning carries zero franchise royalty overhead.",
+          "That lets us keep pricing straightforward while scheduling realistic crew hours for Central Valley hard-water shower glass, tall baseboards, and continuous tile or LVP floors rather than rushing a two-person timer out the door.",
+        ],
+        links: [
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+          { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera" },
+        ],
+      },
+      {
+        heading: "3. Direct local accountability across Fresno, Clovis & 93636 Madera",
+        paragraphs: [
+          "Franchise territories sometimes split along strict ZIP-code lines, leaving border communities like Tesoro Viejo (93636), Madera Ranchos, Tarpey Village, or Copper River outside a given office's primary zone. New Star Cleaning covers Fresno (Woodward Park, North Fresno, Fig Garden, Sunnyside, Tower District), all of Clovis (93611, 93612, 93619), and Madera (93636 and 93637) under one local dispatch desk.",
+          "You never sign a long-term residential contract, your card is captured only after your cleaning is completed, and if any item in your agreed scope is missed, text or call us directly at (559) 785-2822 within 24 hours and we return to make it right at no charge.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How does New Star Cleaning compare to national maid franchises in Fresno and Clovis?",
+        answer:
+          "Both provide general liability insurance, cleaning supplies, and multi-cleaner backup. Unlike national franchises that often require a phone callback or in-home estimate and carry national royalty fees, New Star Cleaning publishes upfront online pricing ($165 standard, $235 deep, $325 move-out floors), charges only after completion, and connects you directly with our local Fresno team.",
+      },
+      {
+        question: "Do I have to sign a recurring contract to get bi-weekly or weekly discounts?",
+        answer:
+          "No. You save 20% on weekly visits, 15% on bi-weekly visits, or 10% on monthly visits starting on Visit #2 with zero long-term contracts. Pause, reschedule, or cancel with 24 hours' notice.",
+      },
+      {
+        question: "Do you bring your own cleaning supplies and equipment?",
+        answer:
+          "Yes. Our crews bring commercial-grade vacuums, microfiber cloths, and cleaning supplies on every visit, and can accommodate pH-neutral stone or hardwood care when noted on your booking.",
+      },
+      {
+        question: "What happens if a spot in my agreed checklist is missed?",
+        answer:
+          "Reach out to our local team at (559) 785-2822 within 24 hours of service completion and we will return to re-clean any missed item from your confirmed scope at no extra charge.",
+      },
+    ],
+  },
+  {
+    slug: "same-week-move-out-deep-cleaning-fresno-clovis",
+    title: "Same-week move-out & deep cleaning in Fresno, Clovis & 93636 Madera",
+    metaTitle: "Same-Week Move-Out & Deep Cleaning in Fresno & Clovis",
+    metaDescription:
+      "Need fast-turnaround deep cleaning ($235+) or empty move-out cleaning ($325+) in Fresno, Clovis, or 93636 Madera? See upfront pricing, add-ons, and window confirmation.",
+    excerpt:
+      "How to line up short-notice escrow closings, tenant lease handoffs, and pre-guest deep cleans across Fresno, Clovis, and 93636 Madera with upfront flat-rate pricing.",
+    category: "Move-out",
+    publishedAt: "2026-11-28",
+    readMinutes: 6,
+    ctaHeadline: "Check open dates & upfront flat-rate pricing",
+    ctaQuoteHref: "/book-now?service=move-out-cleaning",
+    relatedLinks: [
+      { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+      { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+      { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+      { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+    ],
+    costGuide: {
+      defaultService: "Move-in / move-out cleaning",
+      priceSource: "organic_corridor_same_week_turnover",
+      leadLine:
+        "Check your exact Fresno, Clovis, or Madera price right now, then share your deadline so our dispatch desk confirms an open arrival window before booking.",
+      snapshotCards: [
+        {
+          label: "Deep clean resets",
+          price: "From $235",
+          detail: "Pre-guest, pre-listing & buildup resets for lived-in homes",
+        },
+        {
+          label: "Empty move-out / move-in",
+          price: "From $325",
+          detail: "Vacant homes & rentals; cleared cabinets, drawers & closets included",
+        },
+        {
+          label: "Appliance & lease add-ons",
+          price: "+$45 oven · +$35 fridge",
+          detail: "Optional oven, empty fridge, interior windows (+$6-$9) & carpet (+$60/rm)",
+        },
+      ],
+      comparisonTable: {
+        caption: "2026 Fresno, Clovis & Madera fast-turnaround cleaning guide",
+        headers: ["Turnaround scenario", "Starting flat rate", "Scope & scheduling notes"],
+        rows: [
+          [
+            "Empty-home lease handoff or escrow closing",
+            "$325+",
+            "Full empty-home clean including inside cleared cabinets, drawers, and closets; confirm utilities stay active",
+          ],
+          [
+            "Pre-guest or seasonal lived-in deep reset",
+            "$235+",
+            "Kitchens, bathrooms, shower buildup, hand-wiped baseboards, vents, switch plates, door frames, and ceiling fans",
+          ],
+          [
+            "Maintained home refresh (cleaned within 30 days)",
+            "$165+",
+            "Standard kitchen, bath, dusting, and floor clean for already well-kept homes",
+          ],
+          [
+            "Lease-sheet appliance add-ons",
+            "+$45 oven · +$35 fridge",
+            "Optional interior degreasing and shelf wipe-out when appliances are empty (oven off and cool)",
+          ],
+          [
+            "Interior windows & carpet shampooing",
+            "+$6-$9/window · +$60/room",
+            "Optional reachable interior glass/tracks and room-by-room hot-water carpet shampooing",
+          ],
+        ],
+      },
+    },
+    body: [
+      {
+        paragraphs: [
+          "Escrow closing dates move up, movers finish late, tenants get short walkthrough notices, and out-of-town family visits come together with only a few days to spare. Across Fresno, Clovis, and 93636/93637 Madera, New Star Cleaning prices short-notice residential visits from our standard published floors: $165 for maintained standard cleaning, $235 for lived-in deep cleaning, and $325 for empty-home move-in or move-out cleaning (with empty cabinets, drawers, and closets included, plus optional +$45 inside-oven and +$35 inside-refrigerator add-ons).",
+          "Because appointment availability depends on crew routing, home size, and the day of the week, we always confirm your exact arrival window before anything is locked in rather than overpromising blind instant slots.",
+        ],
+        links: [
+          { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },
+          { href: "/move-out-cleaning-clovis", label: "Move-out cleaning in Clovis" },
+          { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
+          { href: "/deep-cleaning-clovis", label: "Deep cleaning in Clovis" },
+        ],
+      },
+      {
+        heading: "How multi-cleaner crews help hit tight escrow & lease deadlines",
+        paragraphs: [
+          "A solo cleaner trying to turn a vacant 2,400-square-foot four-bedroom home in Woodward Park, Loma Vista, or Tesoro Viejo in one afternoon inevitably runs out of daylight before reaching baseboards, closet shelves, or master shower glass. By dispatching 2-to-3-person crews across Fresno, Clovis, and Highway 41 North, we compress 8 to 12 person-hours of turnover detail into a single 3.5-to-5-hour on-site window.",
+          "Mid-week Tuesday through Thursday slots typically have the widest short-notice flexibility, while end-of-month Fridays and Saturdays book fastest. If you are inside a 48-to-72-hour deadline, check your price in the calculator above and call or text (559) 785-2822 right away so we can check live crew capacity for your ZIP code.",
+        ],
+        links: [
+          { href: "/cleaning-services-fresno", label: "Fresno house cleaning services" },
+          { href: "/cleaning-services-clovis", label: "Clovis house cleaning services" },
+          { href: "/cleaning-services-madera", label: "Madera & 93636 house cleaning" },
+          { href: "/cleaning-services-north-fresno", label: "North Fresno house cleaning" },
+        ],
+      },
+      {
+        heading: "Four readiness steps so a fast turnover never stalls on site",
+        paragraphs: [
+          "1. Confirm the home is 100% empty before arrival on move-out bookings: movers, boxes, trash bags, and painters need to be completely finished so our crew does not clean around obstacles or re-dust rooms.",
+          "2. Keep water, lighting, and electricity on: hot water, lights, and working outlets for HEPA vacuums are essential through the end of the walkthrough.",
+          "3. Select lease add-ons up front: empty cabinets, drawers, and closets are included in our $325+ move-out base, while inside the oven (+$45), inside an empty refrigerator (+$35), reachable interior windows (+$6 glass / +$9 glass + tracks), and carpet shampooing (+$60/room) are added before dispatch so we budget the extra minutes.",
+          "4. Share lockbox or gate codes clearly: whether the property is in Old Fig Garden, Copper River, Harlan Ranch, or Riverstone, clear entry instructions keep arrival right on schedule. Your card is charged only after completion, and any missed item in your agreed scope reported within 24 hours is fixed at no charge.",
+        ],
+        links: [
+          { href: "/cleaning-services-woodward-park", label: "Woodward Park house cleaning" },
+          { href: "/cleaning-services-fig-garden", label: "Fig Garden house cleaning" },
+          { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera & 93636" },
+          { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Full Fresno move-out inspection checklist" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I book a same-week move-out or deep clean in Fresno, Clovis, or Madera?",
+        answer:
+          "Often yes, especially on Tuesday through Thursday route windows, though availability depends on your address, home size, and current schedule. Check your flat rate online or text/call (559) 785-2822 with your deadline so we can confirm an exact open window before booking.",
+      },
+      {
+        question: "What does a fast-turnaround move-out or deep clean cost?",
+        answer:
+          "Deep cleaning starts at $235 and empty-home move-in or move-out cleaning starts at $325 (including cleared cabinets, drawers, and closets). Optional inside-oven (+$45) and inside-refrigerator (+$35) add-ons are priced transparently before arrival.",
+      },
+      {
+        question: "Can your crew clean while movers or painters are still inside the house?",
+        answer:
+          "For empty-home move-out cleaning, movers, painters, and punch-list trades should be completely finished and all belongings and trash removed before our arrival window so dust does not resettle on cleaned floors and cabinets.",
+      },
+      {
+        question: "When is payment captured on a short-notice booking?",
+        answer:
+          "Nothing is captured before the work is done. A standard authorization hold is placed within 24 hours of your confirmed window, and your card is charged only after the cleaning is completed.",
       },
     ],
   },
