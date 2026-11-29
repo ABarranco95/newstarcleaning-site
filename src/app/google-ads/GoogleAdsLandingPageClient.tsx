@@ -9,6 +9,7 @@ import ProofRow from "@/components/ProofRow";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import TrustStrip from "@/components/TrustStrip";
 import ReviewCards from "@/components/ReviewCards";
+import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
 import Icon from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
@@ -376,34 +377,29 @@ function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> })
   );
 }
 
-function ZeroSurpriseScopeSummary({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> }) {
+function ZeroSurpriseScopeSummary({
+  scope,
+  defaultTier,
+}: {
+  scope: NonNullable<PaidIntentConfig["scope"]>;
+  defaultTier: ScopeTier;
+}) {
   return (
     <section className="border-b border-line bg-cream-2" aria-labelledby="paid-scope-summary-title">
       <div className="home-wrap py-6 md:py-8">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <h2 id="paid-scope-summary-title" className="text-lg font-extrabold text-primary sm:text-xl">
-            Zero-surprise scope summary
+            What&apos;s included vs. optional add-ons
           </h2>
           <p className="text-xs font-semibold text-ink-soft">
-            Our crew brings every cleaning supply and tool.
+            Included every visit: our crew brings every supply and tool.
           </p>
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          <div className="rounded-[8px] border border-line bg-white p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">Included every visit</p>
-            <p className="mt-1.5 text-sm leading-6 text-ink">{scope.included}</p>
-          </div>
-          <div className="rounded-[8px] border border-line bg-white p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">Optional add-ons</p>
-            <p className="mt-1.5 text-sm leading-6 text-ink">{scope.addOns}</p>
-          </div>
-          <div className="rounded-[8px] border border-line bg-white p-3.5">
-            <p className="text-xs font-bold uppercase tracking-wide text-primary">24-hour make-it-right promise</p>
-            <p className="mt-1.5 text-sm leading-6 text-ink">
-              If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge.
-            </p>
-          </div>
-        </div>
+        <InteractiveScopeExplorer defaultTier={defaultTier} compact />
+        <p className="mt-3 text-xs leading-5 text-ink-soft">
+          <strong className="font-semibold text-primary">24-hour make-it-right promise:</strong>{" "}
+          If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Popular add-ons: {scope.addOns}.
+        </p>
       </div>
     </section>
   );
@@ -847,7 +843,12 @@ export default function GoogleAdsLandingPageClient({
         </div>
       </section>
 
-      {!isBusinessRequest && intent.scope ? <ZeroSurpriseScopeSummary scope={intent.scope} /> : null}
+      {!isBusinessRequest && intent.scope ? (
+        <ZeroSurpriseScopeSummary
+          scope={intent.scope}
+          defaultTier={intentKey === "deep" ? "DEEP" : intentKey === "move" ? "MOVE_OUT" : "STANDARD"}
+        />
+      ) : null}
       {!isBusinessRequest ? <TrustStrip links={false} /> : null}
       <ReviewStrip intent={intentKey} excludeReviewId={decisionReview?.id} />
       {!isBusinessRequest ? <BeforeAfterGallery order={intent.proofOrder} /> : null}
@@ -857,7 +858,6 @@ export default function GoogleAdsLandingPageClient({
         <div className="site-section grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-16">
           <div>
             <h2 className="text-primary">{isBusinessRequest ? "Before we propose the work." : "Before you book."}</h2>
-            {compactResidentialHero && intent.scope ? <ScopeNote scope={intent.scope} /> : null}
             <div className="mt-6">
               <FAQAccordion faqs={intent.faqs} />
             </div>

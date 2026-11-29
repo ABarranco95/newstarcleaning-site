@@ -4,15 +4,23 @@ import Link from "next/link";
 import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import BookingPortalLink from "@/components/BookingPortalLink";
+import ShareQuoteButton from "@/components/ShareQuoteButton";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import {
+  buildRecurringUpkeepPreview,
   calculateFresnoInstantEstimate,
   FRESNO_SQFT_PRESETS,
   normalizeFresnoServiceParam,
   type FresnoFrequency,
   type FresnoResidentialService,
 } from "@/lib/fresnoPricingEngine";
+import {
+  parseFresnoBathsParam,
+  parseFresnoBedsParam,
+  parseFresnoFrequencyParam,
+  parseFresnoSqftPresetParam,
+} from "@/lib/quoteShare";
 
 export interface FresnoInstantPriceCalculatorProps {
   defaultService?: "STANDARD" | "DEEP" | "MOVE_OUT";
@@ -102,13 +110,28 @@ export default function FresnoInstantPriceCalculator({
       setService(normalizeFresnoServiceParam(incomingService, defaultService));
     }
 
-    const incomingFreq = (params.get("frequency") || params.get("nsc_frequency") || "")
-      .trim()
-      .toLowerCase();
-    if (incomingFreq === "weekly") setFrequency("WEEKLY");
-    else if (incomingFreq === "biweekly" || incomingFreq === "bi-weekly") setFrequency("BIWEEKLY");
-    else if (incomingFreq === "monthly") setFrequency("MONTHLY");
-    else if (incomingFreq === "one-time" || incomingFreq === "one_time") setFrequency("ONE_TIME");
+    const parsedBeds = parseFresnoBedsParam(
+      params.get("beds") || params.get("bedrooms") || params.get("nsc_beds"),
+    );
+    if (parsedBeds !== null) setBeds(parsedBeds);
+
+    const parsedBaths = parseFresnoBathsParam(
+      params.get("baths") || params.get("bathrooms") || params.get("nsc_baths"),
+    );
+    if (parsedBaths !== null) setBaths(parsedBaths);
+
+    const parsedSqftPreset = parseFresnoSqftPresetParam(
+      params.get("sqft") || params.get("size") || params.get("nsc_sqft"),
+    );
+    if (parsedSqftPreset) setSqftId(parsedSqftPreset);
+
+    const parsedFreq = parseFresnoFrequencyParam(
+      params.get("freq") ||
+        params.get("frequency") ||
+        params.get("nsc_freq") ||
+        params.get("nsc_frequency"),
+    );
+    if (parsedFreq) setFrequency(parsedFreq);
   }, [defaultService]);
 
   const activePreset = useMemo(
@@ -154,6 +177,18 @@ export default function FresnoInstantPriceCalculator({
 
   const effectiveCity = (defaultCity || urlCity || "").trim();
   const isCustomLarge = Boolean(activePreset.isCustom);
+
+  const recurringPreview = useMemo(() => {
+    if (isCustomLarge) return null;
+    const isOneTimeClean =
+      service === "DEEP" || (service === "STANDARD" && frequency === "ONE_TIME");
+    if (!isOneTimeClean) return null;
+    return buildRecurringUpkeepPreview({
+      beds,
+      baths,
+      sqft: activePreset.sqft,
+    });
+  }, [baths, beds, frequency, isCustomLarge, activePreset.sqft, service]);
 
   const activeFrequencyMeta = useMemo(
     () =>
@@ -416,14 +451,35 @@ export default function FresnoInstantPriceCalculator({
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-mute">
-        <span>Customize add-ons &amp; pick your open date next · Nothing charged today.</span>
-        <a
-          href={pathname === "/" ? "#quote" : fallbackQuoteHref}
-          className="font-semibold text-primary underline underline-offset-4 hover:text-primary-light"
+      {recurringPreview ? (
+        <p
+          data-testid="recurring-savings-preview"
+          className="mt-3 rounded-[6px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
         >
-          Prefer a text quote?
-        </a>
+          {recurringPreview.message}
+        </p>
+      ) : null}
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-mute">
+        <span>Customize add-ons &amp; pick your open date next · Nothing charged today.</span>
+        <div className="flex flex-wrap items-center gap-3">
+          {!isCustomLarge ? (
+            <ShareQuoteButton
+              service={activeTabMeta.slug}
+              beds={beds}
+              baths={baths}
+              sqft={sqftId}
+              zip={urlZip || undefined}
+              freq={bookingHandoffFrequency}
+            />
+          ) : null}
+          <a
+            href={pathname === "/" ? "#quote" : fallbackQuoteHref}
+            className="font-semibold text-primary underline underline-offset-4 hover:text-primary-light"
+          >
+            Prefer a text quote?
+          </a>
+        </div>
       </div>
     </div>
   );

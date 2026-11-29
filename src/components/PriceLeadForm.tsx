@@ -27,6 +27,13 @@ import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import usePaidPriceRange from "@/lib/usePaidPriceRange";
 import { PAID_HOME_SIZES, paidHomeSize, paidLeadHomeSize } from "@/lib/paidHomeSize";
 import { claimFormStart, claimPriceView, ensureQuoteDraft, updateQuoteDraft, useQuoteDraft } from "@/lib/quoteDraft";
+import { buildRecurringUpkeepPreview } from "@/lib/fresnoPricingEngine";
+import {
+  parseDraftBathsParam,
+  parseDraftBedsParam,
+  parseDraftSqftParam,
+  shareOrCopyQuoteLink,
+} from "@/lib/quoteShare";
 
 export type ResidentialService = "Standard recurring cleaning" | "Deep cleaning" | "Move-in / move-out cleaning";
 
@@ -94,7 +101,14 @@ export function normalizeServiceParam(value: string | null): string {
 export function normalizeFrequencyParam(value: string | null): string {
   if (!value) return "";
   const normalized = value.trim().toLowerCase().replace(/_/g, "-");
-  const frequencies: Record<string, string> = { weekly: "weekly", biweekly: "bi-weekly", "bi-weekly": "bi-weekly", monthly: "monthly" };
+  const frequencies: Record<string, string> = {
+    weekly: "weekly",
+    biweekly: "bi-weekly",
+    "bi-weekly": "bi-weekly",
+    monthly: "monthly",
+    "one-time": "one-time",
+    onetime: "one-time",
+  };
   return frequencies[normalized] || "";
 }
 
@@ -200,6 +214,47 @@ function LockIcon() {
   );
 }
 
+function ShareQuoteAction({
+  copied,
+  onShare,
+}: {
+  copied: boolean;
+  onShare: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      data-testid="share-quote-button"
+      onClick={onShare}
+      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-line-strong bg-cream-2 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-selected"
+    >
+      <svg
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.9}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="h-3.5 w-3.5 shrink-0"
+      >
+        {copied ? (
+          <path d="M16.5 5.5 8.25 13.75 4 9.5" />
+        ) : (
+          <>
+            <path d="M10 3v9.5" />
+            <path d="m6.5 6.5 3.5-3.5 3.5 3.5" />
+            <path d="M4.5 11.5v4a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-4" />
+          </>
+        )}
+      </svg>
+      <span role="status" aria-live="polite">
+        {copied ? "Link copied!" : "Share / copy quote link"}
+      </span>
+    </button>
+  );
+}
+
 function firstInvalidControl(root: ParentNode | null): FormControl | null {
   if (!root) return null;
   const controls = root.querySelectorAll<FormControl>("input, select, textarea");
@@ -297,17 +352,22 @@ function PriceLeadFormContent({
   const [tracking, setTracking] = useState<Record<string, string>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [prefillFrequency, setPrefillFrequency] = useState("");
+  const [quoteLinkCopied, setQuoteLinkCopied] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const zipRef = useRef<HTMLInputElement>(null);
   const smsConsentRef = useRef<HTMLInputElement>(null);
   const stickyBookCancelRef = useRef<(() => void) | null>(null);
+  const copyFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const submissionIdRef = useRef("");
   const submitInFlightRef = useRef(false);
 
   useEffect(() => () => {
     stickyBookCancelRef.current?.();
+    if (copyFeedbackTimerRef.current !== null) {
+      clearTimeout(copyFeedbackTimerRef.current);
+    }
   }, []);
 
   const pinnedService = paidSearch && service && service !== "Not sure yet" ? service : "";
@@ -343,7 +403,10 @@ function PriceLeadFormContent({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const queryZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";
-    const queryService = normalizeServiceParam(params.get("service") || params.get("lane") || null);
+    const queryService = normalizeServiceParam(params.get("service") || params.get("nsc_service") || params.get("lane") || null);
+    const queryBeds = parseDraftBedsParam(params.get("beds") || params.get("bedrooms") || params.get("nsc_beds"));
+    const queryBaths = parseDraftBathsParam(params.get("baths") || params.get("bathrooms") || params.get("nsc_baths"));
+    const querySqft = parseDraftSqftParam(params.get("sqft") || params.get("size") || params.get("nsc_sqft"));
     // The page's own service wins over ?service=, as both old forms did. A
     // commercial ?service= opens the walkthrough on the page placement only;
     // the shared price draft (and so the hero) stays residential.
@@ -354,8 +417,19 @@ function PriceLeadFormContent({
     ensureQuoteDraft(pathname, {
       ...(draftService ? { service: draftService } : {}),
       ...(queryZip ? { zip: queryZip } : {}),
+      ...(queryBeds ? { bedrooms: queryBeds } : {}),
+      ...(queryBaths ? { bathrooms: queryBaths } : {}),
+      ...(querySqft ? { size: querySqft } : {}),
     });
-    setPrefillFrequency(normalizeFrequencyParam(params.get("frequency") || null));
+    setPrefillFrequency(
+      normalizeFrequencyParam(
+        params.get("frequency") ||
+          params.get("freq") ||
+          params.get("nsc_frequency") ||
+          params.get("nsc_freq") ||
+          null,
+      ),
+    );
     const capture: Record<string, string> = {};
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"].forEach((key) => {
       const value = params.get(key);
@@ -846,6 +920,47 @@ function PriceLeadFormContent({
   const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
 
+  const recurringPreview = (() => {
+    if (!ready || openEnded || ready.onlineBookingBlocked || !sizeBand || sizeBand.max === null || sizeBand.min >= 3500) {
+      return null;
+    }
+    const isOneTimeEligible =
+      draft.service === "Deep cleaning" ||
+      ((draft.service === "Standard recurring cleaning" || draft.service === "Not sure yet") &&
+        (!leadFrequency || leadFrequency === "one-time"));
+    if (!isOneTimeEligible) return null;
+    const numericBeds = Number(draft.bedrooms);
+    const numericBaths = Number(draft.bathrooms);
+    const previewSqft = Number(ready.bookableSqft || (sizeBand.value === "under-1000" ? 850 : sizeBand.min));
+    if (!Number.isFinite(numericBeds) || !Number.isFinite(numericBaths) || !Number.isFinite(previewSqft)) {
+      return null;
+    }
+    return buildRecurringUpkeepPreview({
+      beds: numericBeds,
+      baths: numericBaths,
+      sqft: previewSqft,
+    });
+  })();
+
+  const handleShareQuote = () => {
+    const baseHref = typeof window !== "undefined" ? window.location.href : "https://newstarcleaning.com/";
+    void shareOrCopyQuoteLink({
+      baseHref,
+      service: bookableService,
+      beds: draft.bedrooms,
+      baths: draft.bathrooms,
+      sqft: draft.size,
+      zip: postal || undefined,
+      freq: leadFrequency || "one-time",
+    }).then((result) => {
+      if (result.outcome === "copied" || result.outcome === "shared") {
+        setQuoteLinkCopied(true);
+        if (copyFeedbackTimerRef.current !== null) clearTimeout(copyFeedbackTimerRef.current);
+        copyFeedbackTimerRef.current = setTimeout(() => setQuoteLinkCopied(false), 2600);
+      }
+    });
+  };
+
   const renderPriceOutput = () => {
     if (outOfArea) {
       return (
@@ -879,7 +994,16 @@ function PriceLeadFormContent({
           <p className="ns-price-label">Your price</p>
           <p className="ns-price-value">{ready.range ?? ready.low}</p>
           <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
-          {ready.biweekly ? <p className="ns-price-recurring">Every other week: <strong>{ready.biweekly}</strong> a visit</p> : null}
+          {recurringPreview ? (
+            <p
+              data-testid="recurring-savings-preview"
+              className="mt-2.5 rounded-[6px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+            >
+              {recurringPreview.message}
+            </p>
+          ) : ready.biweekly ? (
+            <p className="ns-price-recurring">Every other week: <strong>{ready.biweekly}</strong> a visit</p>
+          ) : null}
           {ready.onlineBookingBlocked ? (
             <p className="ns-price-help">Homes 3,500 sq ft and up are confirmed directly with our team before booking.</p>
           ) : ready.range ? (
@@ -959,13 +1083,16 @@ function PriceLeadFormContent({
           </button>
           <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
         </div>
-        <a
-          href={BUSINESS.phoneHref}
-          className="home-text-link justify-center"
-          data-phone-location={paidSearch ? "paid_live_price" : "organic_live_price"}
-        >
-          Call
-        </a>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <ShareQuoteAction copied={quoteLinkCopied} onShare={handleShareQuote} />
+          <a
+            href={BUSINESS.phoneHref}
+            className="home-text-link justify-center"
+            data-phone-location={paidSearch ? "paid_live_price" : "organic_live_price"}
+          >
+            Call
+          </a>
+        </div>
       </div>
     );
   };

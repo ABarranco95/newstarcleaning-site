@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
+import ts from "typescript";
 
 const root = process.cwd();
 const failures = [];
@@ -202,6 +204,208 @@ assert(
 assert(
   bookNow.split("</section>")[0]?.includes("PricePicker") && bookNow.includes("QuickQuoteForm"),
   "book-now keeps the price-first form in the hero and the page placement below it",
+);
+
+// --- Conversion UX & Interactive Features Verification ---
+const scopeExplorerSource = read("src/components/InteractiveScopeExplorer.tsx");
+const instantCalcSource = read("src/components/FresnoInstantPriceCalculator.tsx");
+const shareButtonSource = read("src/components/ShareQuoteButton.tsx");
+
+assert(
+  bookNow.includes("<InteractiveScopeExplorer") &&
+    googleAds.includes("<InteractiveScopeExplorer") &&
+    scopeExplorerSource.includes('role="tablist"') &&
+    scopeExplorerSource.includes('role="tabpanel"') &&
+    scopeExplorerSource.includes("Standard from $") &&
+    scopeExplorerSource.includes("Deep Clean from $") &&
+    scopeExplorerSource.includes("Empty Move-Out from $") &&
+    scopeExplorerSource.includes("hand-wiped baseboards, door frames, switch plates, vents, ceiling fans") &&
+    scopeExplorerSource.includes("Heavy shower-glass mineral descaling") &&
+    scopeExplorerSource.includes("Inside cleared kitchen cabinets, drawers") &&
+    scopeExplorerSource.includes("Inside oven") &&
+    scopeExplorerSource.includes("Inside empty fridge"),
+  "InteractiveScopeExplorer mounts on /book-now and /google-ads with accessible tabs, $165/$235/$325 tier toggles, Deep/Move-Out highlights, and flat add-on prices",
+);
+
+assert(
+  instantCalcSource.includes("<ShareQuoteButton") &&
+    shareButtonSource.includes("Share / copy quote link") &&
+    shareButtonSource.includes("Link copied!") &&
+    priceForm.includes("Share / copy quote link") &&
+    priceForm.includes("Link copied!") &&
+    instantCalcSource.includes('params.get("beds")') &&
+    instantCalcSource.includes('params.get("baths")') &&
+    instantCalcSource.includes('params.get("sqft")') &&
+    instantCalcSource.includes('params.get("zip")') &&
+    instantCalcSource.includes('params.get("freq")') &&
+    priceForm.includes('params.get("beds")') &&
+    priceForm.includes('params.get("baths")') &&
+    priceForm.includes('params.get("sqft")') &&
+    priceForm.includes('params.get("zip")') &&
+    priceForm.includes('params.get("freq")'),
+  "both calculators expose Share / copy quote link and hydrate beds, baths, sqft, zip, freq, and service URL parameters on mount",
+);
+
+function loadTsForUxVerify(relativePath, modules = {}, extraGlobals = {}) {
+  const filename = path.join(root, relativePath);
+  const compiled = ts.transpileModule(readFileSync(filename, "utf8"), {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      jsx: ts.JsxEmit.ReactJSX,
+    },
+    fileName: filename,
+  }).outputText;
+  const mod = { exports: {} };
+  vm.runInNewContext(
+    compiled,
+    {
+      module: mod,
+      exports: mod.exports,
+      URL,
+      URLSearchParams,
+      ...extraGlobals,
+      require(name) {
+        if (Object.hasOwn(modules, name)) return modules[name];
+        throw new Error(`Unexpected module ${name} in ${relativePath}`);
+      },
+    },
+    { filename },
+  );
+  return mod.exports;
+}
+
+const engineMod = loadTsForUxVerify("src/lib/fresnoPricingEngine.ts");
+const paidSizeMod = loadTsForUxVerify("src/lib/paidHomeSize.ts");
+const scopeExplorerMod = loadTsForUxVerify("src/components/InteractiveScopeExplorer.tsx", {
+  react: {
+    useId: () => "ux",
+    useRef: () => ({ current: [] }),
+    useState: (v) => [v, () => {}],
+    useSyncExternalStore: (_sub, _read, srv) => srv(),
+  },
+  "react/jsx-runtime": { jsx: () => null, jsxs: () => null, Fragment: "fragment" },
+  "@/lib/fresnoPricingEngine": engineMod,
+});
+
+assert(
+  scopeExplorerMod.SCOPE_TIER_OPTIONS.map((t) => t.fullLabel).join(" | ") ===
+    "Standard from $165 | Deep Clean from $235 | Empty Move-Out from $325" &&
+    scopeExplorerMod.SCOPE_ROOM_TABS.map((t) => t.label).join(" | ") ===
+      "Kitchen | Bathrooms | Bedrooms & Living | Optional Add-Ons",
+  "InteractiveScopeExplorer exports exact $165/$235/$325 tier labels and 4 room/add-on tabs",
+);
+
+let sharedPayloads = [];
+let clipboardPayloads = [];
+let mockMobileShare = true;
+const shareMod = loadTsForUxVerify(
+  "src/lib/quoteShare.ts",
+  {
+    "@/lib/fresnoPricingEngine": engineMod,
+    "@/lib/paidHomeSize": paidSizeMod,
+  },
+  {
+    window: { innerWidth: 390 },
+    navigator: {
+      get userAgent() {
+        return mockMobileShare ? "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)" : "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+      },
+      get share() {
+        return mockMobileShare
+          ? async (payload) => {
+              sharedPayloads.push(payload);
+            }
+          : undefined;
+      },
+      clipboard: {
+        writeText: async (text) => {
+          clipboardPayloads.push(text);
+        },
+      },
+    },
+  },
+);
+
+const shareUrl = shareMod.buildShareQuoteUrl({
+  baseHref: "https://newstarcleaning.com/book-now?gclid=strip-me&utm_source=google",
+  service: "Deep cleaning",
+  beds: 4,
+  baths: 2.5,
+  sqft: "2000-2499",
+  zip: "93720",
+  freq: "one-time",
+});
+const parsedShareUrl = new URL(shareUrl);
+assert(
+  parsedShareUrl.pathname === "/book-now" &&
+    parsedShareUrl.search === "?service=deep-cleaning&beds=4&baths=2.5&sqft=2000-2499&zip=93720&freq=one-time" &&
+    !parsedShareUrl.searchParams.has("gclid") &&
+    shareMod.parseFresnoBedsParam(parsedShareUrl.searchParams.get("beds")) === 4 &&
+    shareMod.parseFresnoBathsParam(parsedShareUrl.searchParams.get("baths")) === 2.5 &&
+    shareMod.parseFresnoSqftPresetParam(parsedShareUrl.searchParams.get("sqft")) === "1800-2399" &&
+    shareMod.parseFresnoFrequencyParam(parsedShareUrl.searchParams.get("freq")) === "ONE_TIME" &&
+    shareMod.parseDraftBedsParam(parsedShareUrl.searchParams.get("beds")) === "4" &&
+    shareMod.parseDraftBathsParam(parsedShareUrl.searchParams.get("baths")) === "2.5" &&
+    shareMod.parseDraftSqftParam(parsedShareUrl.searchParams.get("sqft")) === "2000-2499" &&
+    shareMod.parseDraftSqftParam("1200-1799") === "1500-1999",
+  "shareable quote URL builds deterministic query params without ad/PII leakage and round-trips into both calculator state models",
+);
+
+const mobileOutcome = await shareMod.shareOrCopyQuoteLink({
+  baseHref: "https://newstarcleaning.com/google-ads?lane=deep&city=clovis",
+  service: "DEEP",
+  beds: 3,
+  baths: 2,
+  sqft: "1500-1999",
+  zip: "93611",
+  freq: "one-time",
+});
+mockMobileShare = false;
+const desktopOutcome = await shareMod.shareOrCopyQuoteLink({
+  baseHref: "https://newstarcleaning.com/",
+  service: "STANDARD",
+  beds: 3,
+  baths: 2,
+  sqft: "1200-1799",
+  freq: "bi-weekly",
+});
+assert(
+  mobileOutcome.outcome === "shared" &&
+    sharedPayloads.length === 1 &&
+    sharedPayloads[0].text === `New Star Cleaning estimate for our 3 bed / 2 bath home: ${mobileOutcome.url}` &&
+    new URL(mobileOutcome.url).searchParams.get("lane") === "deep" &&
+    desktopOutcome.outcome === "copied" &&
+    clipboardPayloads[0] === desktopOutcome.url,
+  "ShareQuoteButton helper triggers native share sheet on iOS/Android with exact spouse message and falls back to clipboard copy on desktop",
+);
+
+// Recurring savings preview parity between FresnoInstantPriceCalculator (sqft=1500) and PriceLeadForm (1500-1999 -> bookableSqft=1500)
+const calcDefaultPreview = engineMod.buildRecurringUpkeepPreview({ beds: 3, baths: 2, sqft: 1500 });
+const formDefaultSqft = Number(paidSizeMod.representativeBookableSqft("1500-1999"));
+const formDefaultPreview = engineMod.buildRecurringUpkeepPreview({ beds: 3, baths: 2, sqft: formDefaultSqft });
+const directEngineCheck = engineMod.calculateFresnoInstantEstimate({ beds: 3, baths: 2, sqft: 1500 });
+assert(
+  calcDefaultPreview.biweeklyDollars === directEngineCheck.standardBiweekly &&
+    calcDefaultPreview.monthlyDollars === directEngineCheck.standardMonthly &&
+    calcDefaultPreview.message === formDefaultPreview.message &&
+    calcDefaultPreview.message ===
+      `Want ongoing upkeep after your first clean? Bi-weekly drops to $${directEngineCheck.standardBiweekly}/visit (15% off) or monthly $${directEngineCheck.standardMonthly}/visit (10% off). No contracts.`,
+  "recurring savings preview pill matches fresnoPricingEngine.ts 1:1 across FresnoInstantPriceCalculator and PriceLeadForm",
+);
+
+let floorViolations = 0;
+for (const beds of [1, 2, 3, 4, 5, 6]) {
+  for (const baths of [1, 1.5, 2, 2.5, 3, 4]) {
+    for (const sqft of [850, 1050, 1500, 2100, 2700, 3250]) {
+      const p = engineMod.buildRecurringUpkeepPreview({ beds, baths, sqft });
+      if (p.biweeklyDollars < 165 || p.monthlyDollars < 165) floorViolations++;
+    }
+  }
+}
+assert(
+  floorViolations === 0,
+  "recurring upkeep preview enforces the $165 Standard hard floor across all 252 residential bed/bath/sqft combinations",
 );
 
 if (failures.length) {

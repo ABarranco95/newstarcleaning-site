@@ -1102,3 +1102,45 @@ export function normalizeFresnoServiceParam(
   }
   return fallback;
 }
+
+export interface RecurringUpkeepPreview {
+  biweeklyDollars: number;
+  monthlyDollars: number;
+  oneTimeDollars: number;
+  floorClamped: boolean;
+  message: string;
+}
+
+/**
+ * Computes the calm 1-line "First Reset -> Keep It Spotless" recurring value
+ * preview directly from the canonical Fresno rate card & hard floors ($165 min).
+ */
+export function buildRecurringUpkeepPreview(input: {
+  beds: number;
+  baths: number;
+  sqft: number;
+}): RecurringUpkeepPreview {
+  const estimate = calculateFresnoInstantEstimate({
+    beds: input.beds,
+    baths: input.baths,
+    sqft: input.sqft,
+    condition: "lived_in",
+    serviceType: "STANDARD",
+  });
+  const floorDollars = FRESNO_RATE_CARD.STANDARD.floor;
+  const floorClamped =
+    estimate.standardBiweekly <= floorDollars &&
+    estimate.standardBiweekly === estimate.standardMonthly;
+
+  const message = floorClamped
+    ? `Want ongoing upkeep after your first clean? Ongoing bi-weekly or monthly upkeep is $${estimate.standardBiweekly}/visit ($${floorDollars} minimum). No contracts.`
+    : `Want ongoing upkeep after your first clean? Bi-weekly drops to $${estimate.standardBiweekly}/visit (15% off) or monthly $${estimate.standardMonthly}/visit (10% off). No contracts.`;
+
+  return {
+    biweeklyDollars: estimate.standardBiweekly,
+    monthlyDollars: estimate.standardMonthly,
+    oneTimeDollars: estimate.standardOneTime,
+    floorClamped,
+    message,
+  };
+}

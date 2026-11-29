@@ -62,6 +62,11 @@ assert(page.includes('<div id="booking-form"'), "paid hero wrapper owns the quot
 assert(!form.includes('id="booking-form"'), "paid form does not duplicate the hero quote anchor ID");
 assert(form.includes("Add details (optional)"), "form keeps optional details quiet and explicit");
 assert(form.includes("quote_details_open"), "optional details are disclosed only on an explicit open");
+assert(
+  page.includes("<InteractiveScopeExplorer") &&
+    page.includes('intentKey === "deep" ? "DEEP" : intentKey === "move" ? "MOVE_OUT" : "STANDARD"'),
+  "paid landing mounts intent-matched InteractiveScopeExplorer without increasing direct section walls",
+);
 
 if (failures.length) {
   console.error("Paid page density verification failed:");
