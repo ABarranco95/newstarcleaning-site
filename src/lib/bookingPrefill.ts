@@ -113,36 +113,110 @@ export function startBookingPrefill(win: Window, destination: string, snapshot: 
   return cancel;
 }
 
+const EXACT_URL_ADDON_MAP: Record<string, string> = {
+  "Inside oven": "inside_oven",
+  inside_oven: "inside_oven",
+  "Inside refrigerator": "inside_fridge",
+  inside_fridge: "inside_fridge",
+};
+
+export function mapUrlBookingAddons(addons?: readonly string[]): string | undefined {
+  if (!Array.isArray(addons) || addons.length === 0) return undefined;
+  const mapped = Array.from(
+    new Set(
+      addons.flatMap((item) => {
+        const key = typeof item === "string" ? item.trim() : "";
+        return Object.prototype.hasOwnProperty.call(EXACT_URL_ADDON_MAP, key)
+          ? [EXACT_URL_ADDON_MAP[key]]
+          : [];
+      }),
+    ),
+  );
+  return mapped.length > 0 ? mapped.join(",") : undefined;
+}
+
+export function bookableUrlSqft(value?: string): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  if (/^\d+$/.test(trimmed)) {
+    const num = Number(trimmed);
+    return num >= 100 && num < 3500 ? trimmed : undefined;
+  }
+  if (trimmed === "under-1000") return "850";
+  const bandMatch = /^(\d{4})-\d{4}$/.exec(trimmed);
+  if (bandMatch) {
+    const min = Number(bandMatch[1]);
+    if (min >= 1000 && min < 3500) return String(min);
+  }
+  return undefined;
+}
+
 export function buildPaidBookingTargetUrl(
   destination: string,
   input: {
-    service: string;
-    bedrooms: string;
-    bathrooms: string;
-    squareFeet: string;
+    service?: string;
+    bedrooms?: string;
+    bathrooms?: string;
+    squareFeet?: string;
     zip?: string;
     frequency?: string;
+    moveOutAddons?: readonly string[];
     internal?: boolean;
-    attribution: Readonly<BookingAttribution>;
+    attribution?: Readonly<BookingAttribution>;
   },
 ): string {
   const url = new URL(destination);
-  if (input.zip) {
-    url.searchParams.set("zip", input.zip);
-    url.searchParams.set("nsc_zip", input.zip);
+  for (const key of [
+    "zip",
+    "nsc_zip",
+    "market",
+    "nsc_market",
+    "nsc_service",
+    "nsc_sqft",
+    "nsc_beds",
+    "nsc_baths",
+    "nsc_frequency",
+    "nsc_addons",
+    "nsinternal",
+    ...URL_BOOKING_ATTRIBUTION_KEYS,
+  ]) {
+    url.searchParams.delete(key);
+  }
+  const cleanZip = input.zip?.trim();
+  if (cleanZip && /^\d{5}(?:-\d{4})?$/.test(cleanZip)) {
+    url.searchParams.set("zip", cleanZip.slice(0, 5));
+    url.searchParams.set("nsc_zip", cleanZip.slice(0, 5));
   }
   url.searchParams.set("market", "fresno");
   url.searchParams.set("nsc_market", "fresno");
-  url.searchParams.set("nsc_service", input.service);
-  url.searchParams.set("nsc_sqft", input.squareFeet);
-  url.searchParams.set("nsc_beds", input.bedrooms);
-  url.searchParams.set("nsc_baths", input.bathrooms);
-  url.searchParams.set("nsc_frequency", input.frequency || "one-time");
-  for (const key of URL_BOOKING_ATTRIBUTION_KEYS) {
-    const value = input.attribution[key];
-    if (value) url.searchParams.set(key, value);
+  if (input.service?.trim()) {
+    url.searchParams.set("nsc_service", input.service.trim());
   }
-  if (input.internal) url.searchParams.set("nsinternal", "1");
+  const resolvedSqft = bookableUrlSqft(input.squareFeet);
+  if (resolvedSqft) {
+    url.searchParams.set("nsc_sqft", resolvedSqft);
+  }
+  if (input.bedrooms?.trim() && /^\d+$/.test(input.bedrooms.trim())) {
+    url.searchParams.set("nsc_beds", input.bedrooms.trim());
+  }
+  if (input.bathrooms?.trim() && /^\d+(?:\.5)?$/.test(input.bathrooms.trim())) {
+    url.searchParams.set("nsc_baths", input.bathrooms.trim());
+  }
+  url.searchParams.set("nsc_frequency", input.frequency?.trim() || "one-time");
+  const mappedAddons = mapUrlBookingAddons(input.moveOutAddons);
+  if (mappedAddons) {
+    url.searchParams.set("nsc_addons", mappedAddons);
+  }
+  if (input.attribution) {
+    for (const key of URL_BOOKING_ATTRIBUTION_KEYS) {
+      const value = input.attribution[key];
+      if (value) url.searchParams.set(key, value);
+    }
+  }
+  if (input.internal || input.attribution?.nsinternal === "1") {
+    url.searchParams.set("nsinternal", "1");
+  }
   return url.toString();
 }
 

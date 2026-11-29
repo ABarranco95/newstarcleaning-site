@@ -199,5 +199,126 @@ check(assignedUrls.length === 1, "mobile viewport navigates in the same tab via 
 const mobileUrl = new URL(assignedUrls[0]);
 check(mobileUrl.searchParams.get("nsc_beds") === "4" && mobileUrl.searchParams.get("nsc_baths") === "2.5" && mobileUrl.searchParams.get("nsc_sqft") === "2000" && mobileUrl.searchParams.get("nsc_zip") === "93720" && mobileUrl.searchParams.get("nsc_service") === "Deep cleaning" && mobileUrl.searchParams.get("nsc_frequency") === "one-time" && mobileUrl.searchParams.get("nsc_handoff") === "22222222-2222-4222-8222-222222222222" && !mobileUrl.searchParams.has("nsc_prefill"), "mobile same-tab handoff carries all 6 deterministic nsc_* home hints + handoff correlation without a dead opener nonce");
 
+// Verify Step-2 success card BookingPrefillLink carries non-PII nsc_* + mapped nsc_addons
+// in BOTH startBookingPrefill targetUrl AND the fallback BookingPortalLink (even after onRelease).
+const prefillLinkTransfers = [];
+const prefillLinkAssigned = [];
+let prefillLinkMobile = false;
+const prefillLinkModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("src/components/BookingPrefillLink.tsx", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
+}).outputText, {
+  module: prefillLinkModule,
+  exports: prefillLinkModule.exports,
+  URL,
+  process: { env: { NEXT_PUBLIC_BOOKING_PREFILL_ENABLED: "true" } },
+  window: {
+    get innerWidth() { return prefillLinkMobile ? 390 : 1280; },
+    crypto: { randomUUID: () => "33333333-3333-4333-8333-333333333333" },
+    location: {
+      origin: "https://newstarcleaning.com",
+      pathname: "/google-ads",
+      search: "",
+      assign: (nextUrl) => prefillLinkAssigned.push(nextUrl),
+    },
+  },
+  require(name) {
+    if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
+    if (name === "react") return {
+      Suspense: ({ children }) => children,
+      useEffect() {},
+      useRef: (current) => ({ current }),
+      useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
+    };
+    if (name === "@/components/BookingPortalLink") return { default: (props) => render(props), __esModule: true };
+    if (name === "@/lib/bookingPrefill") return {
+      ...prefill,
+      startBookingPrefill: (_win, destination, snap, onStatus) => {
+        prefillLinkTransfers.push({ destination, snapshot: snap });
+        onStatus("sent");
+        return () => {};
+      },
+    };
+    throw new Error(`Unexpected BookingPrefillLink dependency: ${name}`);
+  },
+});
+const submittedLeadSnapshot = Object.freeze({
+  ...prefill.acceptedPrefillSnapshot({
+    name: "Sarah Private",
+    phone: "559-555-0199",
+    email: "sarah@example.invalid",
+    city: "Fresno",
+    zip: "93720",
+    market: "fresno",
+    service: "Move-in / move-out cleaning",
+    frequency: "one-time",
+    bedrooms: "4",
+    bathrooms: "2.5",
+    sqft: "2000-2499",
+    moveOutAddons: ["Inside oven", "Inside refrigerator", "Heavy Blind Cleaning"],
+  }, true, true),
+  gclid: "step2-gclid",
+  fbclid: "step2-fbclid",
+  funnelSessionId: "11111111-1111-4111-8111-111111111111",
+});
+let released = false;
+const prefillCard = prefillLinkModule.exports.default({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  snapshot: submittedLeadSnapshot,
+  onRelease: () => { released = true; },
+});
+const prefillChildren = [prefillCard.props.children].flat();
+const prefillButton = prefillChildren[0];
+const fallbackPortalElement = prefillChildren.at(-1).props.children;
+const fallbackAnchor = fallbackPortalElement.type(fallbackPortalElement.props);
+const fallbackUrl = new URL(fallbackAnchor.props.href);
+check(
+  fallbackUrl.searchParams.get("nsc_service") === "Move-in / move-out cleaning" &&
+  fallbackUrl.searchParams.get("nsc_zip") === "93720" &&
+  fallbackUrl.searchParams.get("nsc_beds") === "4" &&
+  fallbackUrl.searchParams.get("nsc_baths") === "2.5" &&
+  fallbackUrl.searchParams.get("nsc_sqft") === "2000" &&
+  fallbackUrl.searchParams.get("nsc_frequency") === "one-time" &&
+  fallbackUrl.searchParams.get("nsc_addons") === "inside_oven,inside_fridge" &&
+  !["name", "phone", "email", "nsc_city"].some((key) => fallbackUrl.searchParams.has(key)),
+  "Step-2 fallback BookingPortalLink carries non-PII home hints + mapped oven/fridge nsc_addons without PII",
+);
+prefillButton.props.onClick();
+check(released === true && prefillLinkTransfers.length === 1, "desktop Step-2 prefill launches with full snapshot and releases PII after send");
+const step2DesktopUrl = new URL(prefillLinkTransfers[0].destination);
+check(
+  step2DesktopUrl.searchParams.get("nsc_service") === "Move-in / move-out cleaning" &&
+  step2DesktopUrl.searchParams.get("nsc_zip") === "93720" &&
+  step2DesktopUrl.searchParams.get("nsc_beds") === "4" &&
+  step2DesktopUrl.searchParams.get("nsc_baths") === "2.5" &&
+  step2DesktopUrl.searchParams.get("nsc_sqft") === "2000" &&
+  step2DesktopUrl.searchParams.get("nsc_frequency") === "one-time" &&
+  step2DesktopUrl.searchParams.get("nsc_addons") === "inside_oven,inside_fridge" &&
+  step2DesktopUrl.searchParams.get("gclid") === "step2-gclid" &&
+  step2DesktopUrl.searchParams.get("fbclid") === "step2-fbclid" &&
+  !["name", "phone", "email", "city", "nsc_city", "smsConsent"].some((key) => step2DesktopUrl.searchParams.has(key)),
+  "Step-2 startBookingPrefill targetUrl includes non-PII nsc_* hints + mapped nsc_addons + attribution so stripped opener/Referer still hydrates /book",
+);
+prefillLinkMobile = true;
+let mobileReleased = false;
+const mobilePrefillCard = prefillLinkModule.exports.default({
+  baseUrl: "https://book.newstarcleaning.com/book",
+  snapshot: submittedLeadSnapshot,
+  onRelease: () => { mobileReleased = true; },
+});
+[mobilePrefillCard.props.children].flat()[0].props.onClick();
+check(mobileReleased === true && prefillLinkAssigned.length === 1, "mobile Step-2 prefill releases PII and navigates same-tab cleanly");
+const step2MobileUrl = new URL(prefillLinkAssigned[0]);
+check(
+  step2MobileUrl.searchParams.get("nsc_beds") === "4" &&
+  step2MobileUrl.searchParams.get("nsc_baths") === "2.5" &&
+  step2MobileUrl.searchParams.get("nsc_sqft") === "2000" &&
+  step2MobileUrl.searchParams.get("nsc_zip") === "93720" &&
+  step2MobileUrl.searchParams.get("nsc_addons") === "inside_oven,inside_fridge" &&
+  step2MobileUrl.searchParams.get("nsc_handoff") === "33333333-3333-4333-8333-333333333333" &&
+  !["name", "phone", "email", "nsc_prefill"].some((key) => step2MobileUrl.searchParams.has(key)),
+  "mobile Step-2 same-tab navigation carries all non-PII hints + mapped nsc_addons with zero PII",
+);
+
 check(form.includes("Text me this quote") && /<PaidPriceBookingButton[^>]*\sprimary\b/.test(form) && !form.includes("primary={false}"), "the price step offers booking as the primary action and text as the outline action");
 console.log(`Booking continuity: ${checks}/${checks} checks passed (inert module tests; no network or live booking).`);

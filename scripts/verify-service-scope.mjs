@@ -23,7 +23,6 @@ const serviceDetailPage = read("src/components/ServiceDetailPage.tsx");
 const serviceCityPage = read("src/components/ServiceCityPage.tsx");
 const servicesHub = read("src/app/services/page.tsx");
 const quickQuoteForm = read("src/components/PriceLeadForm.tsx");
-const contactForm = "";
 const layout = read("src/app/layout.tsx");
 const home = read("src/app/page.tsx");
 const googleAds = read("src/app/google-ads/GoogleAdsLandingPageClient.tsx");

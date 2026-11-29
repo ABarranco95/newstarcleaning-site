@@ -2,7 +2,17 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
-import { startBookingPrefill, type BookingPrefillPayload, type PrefillSendStatus } from "@/lib/bookingPrefill";
+import {
+  bookingAttributionSnapshot,
+  bookableUrlSqft,
+  buildPaidBookingTargetUrl,
+  mapUrlBookingAddons,
+  navigatePaidBookingSameTab,
+  shouldNavigateSameTabOnMobile,
+  startBookingPrefill,
+  type BookingPrefillPayload,
+  type PrefillSendStatus,
+} from "@/lib/bookingPrefill";
 
 const messages: Record<PrefillSendStatus, string> = {
   waiting: "Booking opened in a new tab. Waiting for that tab to request your details. If nothing arrives, continue there without them.",
@@ -16,33 +26,65 @@ const messages: Record<PrefillSendStatus, string> = {
   cancelled: "Detail carryover stopped. Check the booking tab; details already received there are not removed.",
 };
 
+type NonPiiBookingHints = Readonly<{
+  service?: string;
+  zip?: string;
+  sqft?: string;
+  bedrooms?: string;
+  bathrooms?: string;
+  frequency?: string;
+  addons?: string;
+}>;
+
+function extractNonPiiHints(snapshot: BookingPrefillPayload | null): NonPiiBookingHints {
+  if (!snapshot) return Object.freeze({});
+  return Object.freeze({
+    service: snapshot.service,
+    zip: snapshot.zip,
+    sqft: bookableUrlSqft(snapshot.squareFeet),
+    bedrooms: snapshot.bedrooms && /^\d+$/.test(snapshot.bedrooms.trim()) ? snapshot.bedrooms.trim() : undefined,
+    bathrooms: snapshot.bathrooms && /^\d+(?:\.5)?$/.test(snapshot.bathrooms.trim()) ? snapshot.bathrooms.trim() : undefined,
+    frequency: snapshot.frequency || "one-time",
+    addons: mapUrlBookingAddons(snapshot.moveOutAddons),
+  });
+}
+
 export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
   baseUrl: string;
   snapshot: BookingPrefillPayload | null;
   onRelease: () => void;
 }) {
+  // Retain strictly non-PII home hints so the fallback BookingPortalLink still
+  // pre-populates home size/ZIP/service/add-ons after onRelease() clears PII.
+  const [nonPiiHints] = useState<NonPiiBookingHints>(() => extractNonPiiHints(snapshot));
+  const activeHints = snapshot ? extractNonPiiHints(snapshot) : nonPiiHints;
   const [status, setStatus] = useState<PrefillSendStatus | null>(null);
   const cancelRef = useRef<(() => void) | null>(null);
   useEffect(() => () => { cancelRef.current?.(); }, []);
   const pending = status === "waiting" || status === "sent";
-  // Private detail carryover needs the Apex booking-tab receiver, which is not
-  // released yet. Until NEXT_PUBLIC_BOOKING_PREFILL_ENABLED is "true", offer
-  // the ordinary attributed booking link instead of a tab that never answers.
+  const sourcePage = typeof window !== "undefined" ? window.location.pathname : undefined;
+  const ctaLocation =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/google-ads")
+      ? "paid_success_card"
+      : "quote_success";
+
+  // Private detail carryover needs the Apex booking-tab receiver. When disabled,
+  // offer the attributed booking link carrying non-PII home hints.
   if (process.env.NEXT_PUBLIC_BOOKING_PREFILL_ENABLED !== "true") {
     return (
       <div className="mt-5">
         <Suspense fallback={<a href={baseUrl} className="home-button-secondary">Book online</a>}>
           <BookingPortalLink
             baseUrl={baseUrl}
-            service={snapshot?.service}
-            city={snapshot?.city}
-            frequency={snapshot?.frequency}
-            zip={snapshot?.zip}
-            sqft={snapshot?.squareFeet}
-            bedrooms={snapshot?.bedrooms}
-            bathrooms={snapshot?.bathrooms}
-            sourcePage={typeof window !== "undefined" ? window.location.pathname : undefined}
-            ctaLocation={typeof window !== "undefined" && window.location.pathname.startsWith("/google-ads") ? "paid_success_card" : "quote_success"}
+            service={activeHints.service}
+            frequency={activeHints.frequency}
+            zip={activeHints.zip}
+            sqft={activeHints.sqft}
+            bedrooms={activeHints.bedrooms}
+            bathrooms={activeHints.bathrooms}
+            addons={activeHints.addons}
+            sourcePage={sourcePage}
+            ctaLocation={ctaLocation}
             label="Book online"
             showIcon={false}
             className="home-button-secondary"
@@ -59,8 +101,26 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
         onClick={() => {
           if (!snapshot) return;
           cancelRef.current?.();
-          // Synchronous user activation opens the tab; no lead/conversion send.
-          cancelRef.current = startBookingPrefill(window, baseUrl, snapshot, (next) => {
+          const attribution = bookingAttributionSnapshot(snapshot as Record<string, unknown>);
+          const targetUrl = buildPaidBookingTargetUrl(baseUrl, {
+            service: snapshot.service,
+            bedrooms: snapshot.bedrooms,
+            bathrooms: snapshot.bathrooms,
+            squareFeet: snapshot.squareFeet,
+            zip: snapshot.zip,
+            frequency: snapshot.frequency,
+            moveOutAddons: snapshot.moveOutAddons,
+            internal: snapshot.nsinternal === "1",
+            attribution,
+          });
+          if (shouldNavigateSameTabOnMobile(window)) {
+            onRelease();
+            navigatePaidBookingSameTab(window, targetUrl);
+            return;
+          }
+          // Synchronous user activation opens the tab; targetUrl carries non-PII
+          // nsc_* fallback hints in case Referer/opener is stripped by the browser.
+          cancelRef.current = startBookingPrefill(window, targetUrl, snapshot, (next) => {
             setStatus(next);
             if (["sent", "applied", "review", "rejected", "cancelled"].includes(next)) onRelease();
           });
@@ -69,11 +129,25 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
       >
         Continue booking with my details
       </button>
-      <p className="mt-2 text-xs leading-relaxed text-ink-soft">Opens a new tab. Review your home details and price before booking.</p>
+      <p className="mt-2 text-xs leading-relaxed text-ink-soft">Review your home details and price before booking. $0 charged today.</p>
       {status ? <p role="status" className="mt-3 text-sm leading-relaxed text-ink-soft">{messages[status]}</p> : null}
       {pending ? <button type="button" onClick={() => cancelRef.current?.()} className="mt-3 min-h-10 text-sm font-semibold text-primary underline">Stop detail carryover</button> : null}
-      <Suspense fallback={<a href={baseUrl} className="mt-3 block min-h-10 text-sm font-semibold text-primary underline">Book without transferring details</a>}>
-        <BookingPortalLink baseUrl={baseUrl} label="Book without transferring details" showIcon={false} className="mt-3 block min-h-10 text-sm font-semibold text-primary underline" />
+      <Suspense fallback={<a href={baseUrl} className="mt-3 block min-h-10 text-sm font-semibold text-primary underline">Book without transferring personal details</a>}>
+        <BookingPortalLink
+          baseUrl={baseUrl}
+          service={activeHints.service}
+          frequency={activeHints.frequency}
+          zip={activeHints.zip}
+          sqft={activeHints.sqft}
+          bedrooms={activeHints.bedrooms}
+          bathrooms={activeHints.bathrooms}
+          addons={activeHints.addons}
+          sourcePage={sourcePage}
+          ctaLocation={ctaLocation}
+          label="Book without transferring personal details"
+          showIcon={false}
+          className="mt-3 block min-h-10 text-sm font-semibold text-primary underline"
+        />
       </Suspense>
     </div>
   );

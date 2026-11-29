@@ -29,6 +29,7 @@ type BookingPortalLinkProps = {
   sqft?: string;
   bedrooms?: string;
   bathrooms?: string;
+  addons?: readonly string[] | string;
   sourcePage?: string;
   ctaLocation?: string;
   label?: string;
@@ -46,11 +47,47 @@ const PORTAL_SERVICE_ALIASES: Record<string, string> = {
   "move-out": "Move-in / move-out cleaning",
 };
 
+const PORTAL_ADDON_ALIASES: Record<string, string> = {
+  "Inside oven": "inside_oven",
+  inside_oven: "inside_oven",
+  "Inside refrigerator": "inside_fridge",
+  inside_fridge: "inside_fridge",
+};
+
 function normalizePortalService(value: string | undefined): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim();
   if (!trimmed) return undefined;
   return PORTAL_SERVICE_ALIASES[trimmed] ?? trimmed;
+}
+
+function normalizePortalSqft(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  if (/^\d+$/.test(trimmed)) return trimmed;
+  if (trimmed === "under-1000") return "850";
+  const bandMatch = /^(\d{4})-\d{4}$/.exec(trimmed);
+  if (bandMatch && Number(bandMatch[1]) >= 1000 && Number(bandMatch[1]) < 3500) {
+    return bandMatch[1];
+  }
+  return undefined;
+}
+
+function normalizePortalAddons(value: readonly string[] | string | undefined): string | undefined {
+  if (!value) return undefined;
+  const items: readonly string[] = typeof value === "string" ? value.split(",") : value;
+  const mapped = Array.from(
+    new Set(
+      items.flatMap((entry: string) => {
+        const key = typeof entry === "string" ? entry.trim() : "";
+        return Object.prototype.hasOwnProperty.call(PORTAL_ADDON_ALIASES, key)
+          ? [PORTAL_ADDON_ALIASES[key]]
+          : [];
+      }),
+    ),
+  );
+  return mapped.length > 0 ? mapped.join(",") : undefined;
 }
 
 // An outbound click is a handoff start, never a completed booking.
@@ -64,6 +101,7 @@ export default function BookingPortalLink({
   sqft,
   bedrooms,
   bathrooms,
+  addons,
   sourcePage,
   ctaLocation,
   label = "Start my booking",
@@ -85,16 +123,18 @@ export default function BookingPortalLink({
     const resolvedService = normalizePortalService(service || searchParams.get("nsc_service") || undefined);
     const resolvedCity = city || searchParams.get("nsc_city") || undefined;
     const resolvedFrequency = frequency || searchParams.get("nsc_frequency") || undefined;
-    const resolvedSqft = sqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined;
+    const resolvedSqft = normalizePortalSqft(sqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined);
     const resolvedBeds = bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
     const resolvedBaths = bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
+    const resolvedAddons = normalizePortalAddons(addons || searchParams.get("nsc_addons") || searchParams.get("addons") || undefined);
 
     if (resolvedService) url.searchParams.set("nsc_service", resolvedService);
     if (resolvedCity) url.searchParams.set("nsc_city", resolvedCity);
     if (resolvedFrequency) url.searchParams.set("nsc_frequency", resolvedFrequency);
     if (resolvedSqft) url.searchParams.set("nsc_sqft", resolvedSqft);
-    if (resolvedBeds) url.searchParams.set("nsc_beds", resolvedBeds);
-    if (resolvedBaths) url.searchParams.set("nsc_baths", resolvedBaths);
+    if (resolvedBeds && /^\d+$/.test(resolvedBeds.trim())) url.searchParams.set("nsc_beds", resolvedBeds.trim());
+    if (resolvedBaths && /^\d+(?:\.5)?$/.test(resolvedBaths.trim())) url.searchParams.set("nsc_baths", resolvedBaths.trim());
+    if (resolvedAddons) url.searchParams.set("nsc_addons", resolvedAddons);
     const postal = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
     for (const key of ["zip", "nsc_zip", "market", "nsc_market"]) url.searchParams.delete(key);
     if (postal) { url.searchParams.set("zip", postal); url.searchParams.set("nsc_zip", postal); }
@@ -105,7 +145,7 @@ export default function BookingPortalLink({
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
     );
     return url.toString();
-  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms]);
+  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons]);
 
   // The correlation ID is minted at click time and stamped onto the anchor
   // before navigation, so the analytics event and the booking URL carry
