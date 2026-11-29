@@ -41,6 +41,7 @@ type ProofPair = {
   title: string;
   /** Interior-appliance work is an optional add-on; tag it at its caption. */
   optionalAddOn?: boolean;
+  addOnPrice?: string;
   before: { src: string; alt: string };
   after: { src: string; alt: string };
 };
@@ -99,6 +100,7 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   oven: {
     title: "Oven interior",
     optionalAddOn: true,
+    addOnPrice: "+$45",
     before: {
       src: "/photos/real-work/paid/oven-interior-before.webp",
       alt: "Oven interior with visible grease and buildup before cleaning",
@@ -111,6 +113,7 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   refrigerator: {
     title: "Full refrigerator interior",
     optionalAddOn: true,
+    addOnPrice: "+$35",
     before: {
       src: "/photos/real-work/paid/refrigerator-full-before.webp",
       alt: "Empty refrigerator interior with visible residue before cleaning",
@@ -123,6 +126,7 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   refrigeratorDetail: {
     title: "Refrigerator interior detail",
     optionalAddOn: true,
+    addOnPrice: "+$35",
     before: {
       src: "/photos/real-work/paid/refrigerator-detail-before.webp",
       alt: "Refrigerator interior surface with visible debris before cleaning",
@@ -152,9 +156,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     h1: (city) => `House cleaning in ${city}`,
     subhead: "Kitchen, bathrooms, dusting and floors, once or on a schedule.",
     serviceDefault: "Not sure yet",
-    formTitle: "Get a quote",
+    formTitle: "See your price & book",
     priceLine: "See your house-cleaning price for your ZIP and home. Total confirmed before you book.",
-
+    scope: {
+      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior windows +$9/window",
+    },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
@@ -172,11 +179,11 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     h1: (city) => `Move-out & move-in cleaning in ${city}`,
     subhead: "Empty cabinet, drawer and closet interiors included.",
     serviceDefault: "Move-in / move-out cleaning",
-    formTitle: "Get a quote",
+    formTitle: "See your price & book",
     priceLine: "See your move-in/out price for your ZIP and home. Total confirmed before you book.",
     scope: {
-      included: "Kitchen, bathrooms, floors and baseboards, plus empty cabinet, drawer and closet interiors.",
-      addOns: "Inside the oven and refrigerator, interior window glass, and reachable window tracks.",
+      included: "Empty kitchen, bathrooms, floors and baseboards, plus empty cabinet, drawer, and closet interiors.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior window glass and reachable window tracks +$9/window",
     },
     proofOrder: ["tub", "shower", "vent", "refrigerator", "refrigeratorDetail", "oven"],
     faqs: [
@@ -195,12 +202,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     h1: (city) => `Deep house cleaning in ${city}`,
     subhead: "Baseboards, fixtures and the buildup a regular clean skips.",
     serviceDefault: "Deep cleaning",
-    formTitle: "Get a quote",
+    formTitle: "See your price & book",
     priceLine: "See your deep-cleaning price for your ZIP and home. Total confirmed before you book.",
 
     scope: {
-      included: "Kitchen, bathrooms, dusting and floors, plus baseboards, fixtures and reachable detail areas, with extra time for buildup.",
-      addOns: "Inside the oven and fridge, cabinet interiors, and interior windows.",
+      included: "Kitchen, bathrooms, dusting and floors, plus baseboards, doors, trim, fixtures and reachable vents, with extra time for buildup.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Empty cabinet interiors · Interior windows +$9/window",
     },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
@@ -255,8 +262,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     h1: (city) => `Reliable recurring house cleaning for ${city} homes.`,
     subhead: "We’ll keep up with the kitchen, bathrooms, dusting, and floors. Choose weekly, every other week, or monthly cleaning.",
     serviceDefault: "Standard recurring cleaning",
-    formTitle: "Get a quote",
+    formTitle: "See your price & book",
     priceLine: "See your recurring cleaning price for your ZIP and home. Total confirmed before you book.",
+    scope: {
+      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped on your schedule.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Need baseboards & heavy buildup first? Choose Deep",
+    },
     proofOrder: ["shower", "tub", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
@@ -284,15 +295,45 @@ function normalizeCity(value: string | null): { key: CityKey; label: string; for
   };
 }
 
-function detectIntent(service: string | null, frequency: string | null): PaidIntent {
+function detectIntent(
+  service: string | null,
+  frequency: string | null,
+  lane: string | null = null,
+): PaidIntent {
+  const normalizedLane = (lane || "").trim().toLowerCase();
   const normalizedService = (service || "").trim().toLowerCase();
   const normalizedFrequency = (frequency || "").trim().toLowerCase();
 
-  if (normalizedService.includes("post")) return "postConstruction";
-  if (normalizedService.includes("commercial") || normalizedService.includes("office")) return "commercial";
-  if (normalizedService.includes("deep")) return "deep";
-  if (normalizedService.includes("move")) return "move";
+  if (normalizedLane.includes("post") || normalizedService.includes("post")) return "postConstruction";
   if (
+    normalizedLane === "commercial" ||
+    normalizedLane === "office" ||
+    normalizedLane.includes("commercial") ||
+    normalizedLane.includes("office") ||
+    normalizedService.includes("commercial") ||
+    normalizedService.includes("office")
+  ) {
+    return "commercial";
+  }
+  if (
+    normalizedLane === "deep" ||
+    normalizedLane === "deep-clean" ||
+    normalizedLane === "deep-cleaning" ||
+    normalizedService.includes("deep")
+  ) {
+    return "deep";
+  }
+  if (
+    normalizedLane === "move-out" ||
+    normalizedLane === "move" ||
+    normalizedLane === "move-in" ||
+    normalizedLane === "moveinout" ||
+    normalizedService.includes("move")
+  ) {
+    return "move";
+  }
+  if (
+    normalizedLane === "recurring" ||
     normalizedService.includes("recurring") ||
     ["recurring", "weekly", "biweekly", "bi-weekly", "monthly"].includes(normalizedFrequency)
   ) {
@@ -324,7 +365,7 @@ function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> })
   return (
     <dl className="paid-scope mt-6 grid gap-3 text-sm leading-6">
       <div>
-        <dt className="inline font-medium text-primary">Included: </dt>
+        <dt className="inline font-medium text-primary">Included every visit: </dt>
         <dd className="inline text-ink-soft">{scope.included}</dd>
       </div>
       <div>
@@ -332,6 +373,39 @@ function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> })
         <dd className="inline text-ink-soft">{scope.addOns}</dd>
       </div>
     </dl>
+  );
+}
+
+function ZeroSurpriseScopeSummary({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> }) {
+  return (
+    <section className="border-b border-line bg-cream-2" aria-labelledby="paid-scope-summary-title">
+      <div className="home-wrap py-6 md:py-8">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 id="paid-scope-summary-title" className="text-lg font-extrabold text-primary sm:text-xl">
+            Zero-surprise scope summary
+          </h2>
+          <p className="text-xs font-semibold text-ink-soft">
+            Our crew brings every cleaning supply and tool.
+          </p>
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <div className="rounded-[8px] border border-line bg-white p-3.5">
+            <p className="text-xs font-bold uppercase tracking-wide text-primary">Included every visit</p>
+            <p className="mt-1.5 text-sm leading-6 text-ink">{scope.included}</p>
+          </div>
+          <div className="rounded-[8px] border border-line bg-white p-3.5">
+            <p className="text-xs font-bold uppercase tracking-wide text-primary">Optional add-ons</p>
+            <p className="mt-1.5 text-sm leading-6 text-ink">{scope.addOns}</p>
+          </div>
+          <div className="rounded-[8px] border border-line bg-white p-3.5">
+            <p className="text-xs font-bold uppercase tracking-wide text-primary">24-hour make-it-right promise</p>
+            <p className="mt-1.5 text-sm leading-6 text-ink">
+              If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -396,7 +470,9 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
               <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 text-sm font-medium text-primary">
                 {pair.title}
                 {pair.optionalAddOn ? (
-                  <span className="border border-line px-1.5 py-0.5 text-xs font-normal text-ink-soft">Optional add-on</span>
+                  <span className="border border-line px-1.5 py-0.5 text-xs font-normal text-ink-soft">
+                    {pair.addOnPrice ? `Optional add-on · ${pair.addOnPrice}` : "Optional add-on"}
+                  </span>
                 ) : null}
               </h3>
             </article>
@@ -468,13 +544,13 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
     ["2", "Walkthrough & scope review"],
     ["3", "Review your written proposal"],
   ] : [
-    ["1", "Share size & timing"],
-    ["2", "We confirm scope & price"],
-    ["3", "You choose the date"],
+    ["1", "See your instant price"],
+    ["2", "Pick your open day online"],
+    ["3", "$0 due until clean is done"],
   ];
 
   return (
-    <section className="border-b border-line bg-white" aria-label="How the quote works">
+    <section className="border-b border-line bg-white" aria-label={commercial ? "How the proposal works" : "How online booking works"}>
       <div className="mx-auto grid max-w-5xl grid-cols-3 divide-x divide-line px-4 sm:px-6 lg:px-8">
         {steps.map(([number, label]) => (
           <div key={number} className="flex flex-col items-center gap-2 px-2 py-5 text-center sm:flex-row sm:justify-center sm:px-5 sm:text-left">
@@ -570,11 +646,13 @@ function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { on
 
 export default function GoogleAdsLandingPageClient({
   directBookingUrl = null,
+  lane = null,
   service = null,
   city: cityParam = null,
   frequency = null,
 }: {
   directBookingUrl?: string | null;
+  lane?: string | null;
   service?: string | null;
   city?: string | null;
   frequency?: string | null;
@@ -582,8 +660,8 @@ export default function GoogleAdsLandingPageClient({
   const hasTrackedLandingView = useRef(false);
   const city = useMemo(() => normalizeCity(cityParam), [cityParam]);
   const intentKey = useMemo(
-    () => detectIntent(service, frequency),
-    [service, frequency]
+    () => detectIntent(service, frequency, lane),
+    [service, frequency, lane]
   );
   const intent = INTENT_CONFIG[intentKey];
   const headline = intent.h1(city.formValue ? city.label : business.serviceAreaName);
@@ -601,7 +679,7 @@ export default function GoogleAdsLandingPageClient({
 
   useEffect(() => {
     captureFirstPaidTouch({
-      landingService: service || intentKey,
+      landingService: service || lane || intentKey,
       landingCity: cityParam || city.label,
     });
 
@@ -615,7 +693,7 @@ export default function GoogleAdsLandingPageClient({
         intent: intentKey,
       });
     }
-  }, [city.formValue, city.label, intent.serviceDefault, intentKey, service, cityParam]);
+  }, [city.formValue, city.label, intent.serviceDefault, intentKey, lane, service, cityParam]);
 
   usePaidDropOffTracking({ service: intent.serviceDefault, city: city.formValue || city.label, intent: intentKey });
 
@@ -659,6 +737,18 @@ export default function GoogleAdsLandingPageClient({
 
       <section className="paid-hero-dark" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
         <div className={compactResidentialHero ? "home-wrap py-4 md:py-12 lg:py-16" : "home-wrap py-5 sm:py-8 lg:py-10"}>
+          <div className="paid-hero-reassurance mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 text-xs">
+            <a
+              href={business.phoneHref.replace("tel:", "sms:")}
+              data-phone-location="paid_hero_text"
+              className="paid-text-pill"
+            >
+              {`Text ${business.phoneDisplay}`}
+            </a>
+            <span className="font-medium text-white/85">
+              {isBusinessRequest ? "Mon-Sat 8am-6pm" : "Mon-Sat 8am-6pm · $0 today"}
+            </span>
+          </div>
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
             <div className="paid-hero-copy min-w-0">
@@ -675,7 +765,7 @@ export default function GoogleAdsLandingPageClient({
                   <li key={point}><Icon name="check" />{point}</li>
                 ))}
               </ul>
-              <div className={compactResidentialHero ? "mt-3 hidden md:block" : "mt-3"}>
+              <div className="mt-3">
                 <TrustLine onDark />
               </div>
             </div>
@@ -757,6 +847,7 @@ export default function GoogleAdsLandingPageClient({
         </div>
       </section>
 
+      {!isBusinessRequest && intent.scope ? <ZeroSurpriseScopeSummary scope={intent.scope} /> : null}
       {!isBusinessRequest ? <TrustStrip links={false} /> : null}
       <ReviewStrip intent={intentKey} excludeReviewId={decisionReview?.id} />
       {!isBusinessRequest ? <BeforeAfterGallery order={intent.proofOrder} /> : null}
@@ -773,13 +864,13 @@ export default function GoogleAdsLandingPageClient({
           </div>
 
           <div id="paid-footer" className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <h2 className="text-primary">{isCommercialRequest ? "Let’s scope your facility." : isProjectRequest ? "Let’s scope your project." : "Tell us about your home."}</h2>
+            <h2 className="text-primary">{isCommercialRequest ? "Let’s scope your facility." : isProjectRequest ? "Let’s scope your project." : "Ready to check your price?"}</h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-ink-soft">
-              {isCommercialRequest ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal." : isProjectRequest ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work." : "Share the basics. We’ll confirm your price and available dates before you book."}
+              {isCommercialRequest ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal." : isProjectRequest ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work." : "Enter your ZIP above to see your price, pick an open day online, or request your quote by text."}
             </p>
             <div className="site-actions">
               <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="home-button">
-                {isBusinessRequest ? "Request a proposal" : "Get a quote"}
+                {isBusinessRequest ? "Request a proposal" : "See your price & book"}
                 <span aria-hidden="true">↗</span>
               </a>
               <a href={business.phoneHref} className="home-text-link">
@@ -793,7 +884,7 @@ export default function GoogleAdsLandingPageClient({
 
                   sourcePage="/google-ads"
                   ctaLocation="paid_closing"
-                  service={intent.serviceDefault}
+                  service={intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault}
                   city={city.formValue || undefined}
                   frequency={bookingFrequency}
                   label="Book online"

@@ -95,6 +95,25 @@ assert.equal(serviceEntry.gclid, "test-service-entry", "A paid service-page entr
 setLocation("https://newstarcleaning.com/contact");
 assert.equal(attribution.readFirstPaidTouch()?.gclid, "test-service-entry", "Arbitrary paid entry must survive later navigation");
 
+storage.clear();
+setLocation("https://newstarcleaning.com/google-ads?lane=deep&utm_source=meta&utm_medium=paid_social&utm_campaign=meta-deep&fbclid=test-meta-click");
+const metaEntry = attribution.captureFirstPaidTouch({ landingService: "deep", landingCity: "fresno" });
+assert.equal(metaEntry.fbclid, "test-meta-click", "Meta paid_social + fbclid entry must be captured");
+assert.equal(metaEntry.utm_medium, "paid_social");
+assert.equal(location.search, "?lane=deep", "Paid tracking params scrub after successful storage write");
+
+const throwingStorage = {
+  getItem: () => null,
+  setItem: () => { throw new Error("QuotaExceededError"); },
+  removeItem: () => {},
+};
+window.localStorage = throwingStorage;
+setLocation("https://newstarcleaning.com/google-ads?lane=move-out&utm_source=google&utm_medium=cpc&gclid=unpersisted-gclid");
+const unpersisted = attribution.captureFirstPaidTouch({ landingService: "move-out", landingCity: "clovis" });
+assert.equal(unpersisted.gclid, "unpersisted-gclid", "In-memory capture still returns when storage throws");
+assert(location.search.includes("gclid=unpersisted-gclid"), "Visible URL params must NOT be scrubbed if localStorage persistence failed");
+window.localStorage = localStorage;
+
 console.log(JSON.stringify({
   ok: true,
   delayedReturnPreserved: true,

@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { allowedPrefillPair, bookingAttributionSnapshot, startBookingPrefill, type BookingPrefillPayload, type PrefillSendStatus } from "@/lib/bookingPrefill";
+import {
+  allowedPrefillPair,
+  bookingAttributionSnapshot,
+  buildPaidBookingTargetUrl,
+  navigatePaidBookingSameTab,
+  shouldNavigateSameTabOnMobile,
+  startBookingPrefill,
+  type BookingPrefillPayload,
+  type PrefillSendStatus,
+} from "@/lib/bookingPrefill";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { completedHome, paidSessionId, trackFunnelEvent } from "@/lib/conversionTracking";
 
@@ -16,18 +25,6 @@ const messages: Record<PrefillSendStatus, string> = {
   unavailable: "Home-detail transfer is unavailable. Use the direct booking link below or request your price by text.",
   cancelled: "Home-detail transfer stopped. Nothing was booked or submitted.",
 };
-
-const URL_ATTRIBUTION_KEYS = [
-  "gclid",
-  "gbraid",
-  "wbraid",
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_term",
-  "utm_content",
-  "funnelSessionId",
-] as const;
 
 export default function PaidPriceBookingButton({
   baseUrl,
@@ -92,25 +89,33 @@ export default function PaidPriceBookingButton({
             ...(service === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
             ...attribution,
           });
-          const url = new URL(destination);
-          if (zip) {
-            url.searchParams.set("zip", zip);
-            url.searchParams.set("nsc_zip", zip);
-          }
-          url.searchParams.set("market", "fresno");
-          url.searchParams.set("nsc_market", "fresno");
-          url.searchParams.set("nsc_service", service);
-          url.searchParams.set("nsc_sqft", squareFeet);
-          url.searchParams.set("nsc_beds", bedrooms);
-          url.searchParams.set("nsc_baths", bathrooms);
-          if (frequency) url.searchParams.set("nsc_frequency", frequency);
-          for (const key of URL_ATTRIBUTION_KEYS) {
-            const value = attribution[key];
-            if (value) url.searchParams.set(key, value);
-          }
-          if (internal) url.searchParams.set("nsinternal", "1");
-          const targetUrl = url.toString();
+          const targetUrl = buildPaidBookingTargetUrl(destination, {
+            service,
+            bedrooms,
+            bathrooms,
+            squareFeet,
+            zip,
+            frequency,
+            internal,
+            attribution,
+          });
           setFallbackHref(targetUrl);
+          if (shouldNavigateSameTabOnMobile(window)) {
+            const handoffId = navigatePaidBookingSameTab(window, targetUrl);
+            try {
+              trackFunnelEvent("booking_cta_click", {
+                source, service, page: window.location.pathname,
+                ctaLocation,
+                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet }),
+              });
+              trackFunnelEvent("booking_handoff_started", {
+                source, service, page: window.location.pathname,
+                handoffId: handoffId || undefined,
+                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet }),
+              });
+            } catch { /* Analytics must not interrupt the synchronous handoff. */ }
+            return;
+          }
           cancelRef.current = startBookingPrefill(window, targetUrl, snapshot, setStatus);
           try {
             trackFunnelEvent("booking_cta_click", {
@@ -121,9 +126,9 @@ export default function PaidPriceBookingButton({
           } catch { /* Analytics must not interrupt the synchronous handoff. */ }
         }}
       >
-        Book this price <span aria-hidden="true">→</span><span className="ns-sr"> (opens in a new tab)</span>
+        Pick your day &amp; exact price <span aria-hidden="true">→</span>
       </button>
-      <p className="mt-2.5 text-xs leading-5 text-ink-soft">Continues to our online booking wizard to choose your day, time, and optional add-ons. Nothing charged today.</p>
+      <p className="mt-2.5 text-xs leading-5 text-ink-soft">Choose your open day, exact home size, and optional add-ons next. $0 charged today.</p>
       {status ? <p role="status" className="mt-1 text-xs leading-4 text-ink-soft">{messages[status]}</p> : null}
       {showDirectFallback && fallbackHref ? (
         <a

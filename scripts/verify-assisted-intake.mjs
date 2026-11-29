@@ -9,7 +9,7 @@ import { createHash, randomUUID } from "node:crypto";
 import ts from "typescript";
 
 const site = process.cwd();
-const apex = path.resolve(process.argv[2] || path.join(site, "../projects/apex-crm"));
+const apex = path.resolve(process.argv[2] || process.env.APEX_CRM_PATH || path.join(site, "../projects/apex-crm"));
 assert(existsSync(path.join(apex, "lib/lead-intake-contract.ts")), "Pass the read-only Apex checkout as the first argument");
 const now = "2026-09-20T06:30:00.000Z"; // Still September 19 in Pacific.
 class TestDate extends Date {
@@ -668,7 +668,9 @@ resetForm.change("timeline", "flexible"); await resetForm.submit();
 assert.notEqual(resetForm.submissions.at(-1).body.submissionId, priorId);
 
 const emailForm = mountForm({ defaultService: "Deep cleaning" });
-enterContact(emailForm); emailForm.openDetails();
+enterContact(emailForm);
+assert.equal(emailForm.field("email").props.type, "email", "optional email is surfaced directly on Step 2 before opening optional details");
+emailForm.openDetails();
 assert.equal(emailForm.field("email").props.type, "email");
 assert.equal(emailForm.field("phone").props.required, true);
 emailForm.change("email", "fixture@example.invalid"); emailForm.change("contactPreference", "text");
@@ -879,15 +881,29 @@ assert.equal(store.claimFormStart(), true); assert.equal(store.claimPriceView("s
 const formSource = readFileSync(path.join(site, "src/components/PriceLeadForm.tsx"), "utf8");
 assert(formSource.includes("const pathname = usePathname()") && formSource.includes("<PriceLeadFormContent key={pathname}"), "local form state remounts per client pathname");
 
-// F9: actual sticky click handler advances the price screen instead of submitting it.
+// F9: sticky click triggers online booking when bookable price is ready, opens contact when assisted quote is needed, and focuses ZIP when empty.
 const sticky = mountForm({ paidSearch: true, defaultService: "Deep cleaning", stickyPaidCta: true });
 const stickyNode = sticky.nodes().find((node) => node.type === "paid-sticky");
 assert.equal(stickyNode.props.formRef, sticky.nodes().find((node) => node.props.className?.split(/\s+/).includes("nq-form")).props.ref, "observer receives the whole card");
+assert.equal(stickyNode.props.bookingAvailable, true);
+assert.equal(stickyNode.props.label, "Pick your day & book →", "bookable ready sticky CTA promotes online booking");
 stickyNode.props.onClick();
-assert.equal(sticky.nodes().find((node) => node.type === "form").props.hidden, false);
-assert.equal(sticky.submissions.length, 0, "first sticky click opens contact; it does not post");
+assert.equal(sticky.nodes().find((node) => node.type === "form").props.hidden, true, "bookable sticky CTA triggers booking handoff instead of opening quote form");
+assert.equal(sticky.submissions.length, 0);
+assert(sticky.events.some(([event, payload]) => event === "booking_cta_click" && payload.ctaLocation === "sticky_paid_book"), "bookable sticky CTA emits booking_cta_click");
+
+const assistedSticky = mountForm({ paidSearch: true, defaultService: "Deep cleaning", stickyPaidCta: true, directBookingUrl: null });
+const assistedStickyNode = assistedSticky.nodes().find((node) => node.type === "paid-sticky");
+assert.equal(assistedStickyNode.props.bookingAvailable, false);
+assert.equal(assistedStickyNode.props.label, "Text me this quote");
+assistedStickyNode.props.onClick();
+assert.equal(assistedSticky.nodes().find((node) => node.type === "form").props.hidden, false, "assisted sticky click opens contact when online booking is unavailable");
+assert.equal(assistedSticky.submissions.length, 0, "assisted sticky click opens contact; it does not post");
+
 const emptySticky = mountForm({ paidSearch: true, stickyPaidCta: true, testSearch: "" });
-emptySticky.nodes().find((node) => node.type === "paid-sticky").props.onClick();
+const emptyStickyNode = emptySticky.nodes().find((node) => node.type === "paid-sticky");
+assert.equal(emptyStickyNode.props.label, "See your price →");
+emptyStickyNode.props.onClick();
 assert.equal(emptySticky.nodes().find((node) => node.type === "form").props.hidden, true);
 assert.equal(emptySticky.submissions.length, 0);
 const stickySource = readFileSync(path.join(site, "src/components/PaidQuoteStickyCTA.tsx"), "utf8");

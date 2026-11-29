@@ -123,8 +123,8 @@ vm.runInNewContext(compiled.outputText, {
   },
 });
 const { detectIntent, INTENT_CONFIG } = runtimeModule.exports.routingTest;
-const render = (service, frequency = "", directBookingUrl = "https://booking.example.test/", city = "clovis") => {
-  params = new URLSearchParams({ service: service || "", frequency, city, gclid: "regression-only" });
+const render = (service, frequency = "", directBookingUrl = "https://booking.example.test/", city = "clovis", lane = null) => {
+  params = new URLSearchParams({ ...(lane ? { lane } : {}), service: service || "", frequency, city, gclid: "regression-only" });
   const nodes = [];
   const text = [];
   function visit(node) {
@@ -135,7 +135,7 @@ const render = (service, frequency = "", directBookingUrl = "https://booking.exa
     nodes.push(node);
     visit(node.props?.children);
   }
-  visit(runtimeModule.exports.default({ directBookingUrl, service, frequency, city: params.get("city") }));
+  visit(runtimeModule.exports.default({ directBookingUrl, lane, service, frequency, city: params.get("city") }));
   return { nodes, text: text.join(" "), forms: nodes.filter((node) => /QuoteForm$/.test(node.props?.["data-boundary"] || "")) };
 };
 const commercialAliases = ["Office / commercial cleaning", "commercial-cleaning", "commercial", "office", "commercial cleaning", "office-cleaning", "  OFFICE CLEANING  ", "recurring office cleaning", "commercial deep cleaning"];
@@ -172,8 +172,11 @@ for (const [intent, priceLine] of Object.entries(expectedPriceLines)) {
   assert(result.nodes.find((node) => node.type === "h1")?.props.children === expectedClovisHeadlines[intent], `${intent}: exact dynamic city H1`);
   const hero = result.nodes.find((node) => node.type === "section" && node.props["aria-labelledby"] === "paid-title");
   assert(!JSON.stringify(hero).includes('"data-boundary":"BookingPortalLink"'), `${intent}: no competing self-book exit in the hero or form`);
+  assert(form.props.title === "See your price & book", `${intent}: residential card heading is booking-first ("See your price & book")`);
   assert(form.props.subtitle === priceLine && form.props.compact === true, `${intent}: approved price replaces the subtitle on the compact one-step form`);
   assert(form.props.submitLabel === "Text me this quote", `${intent}: approved price-first submit label`);
+  assert(result.text.includes("Text (559) 785-2822") && result.text.includes("Mon-Sat 8am-6pm · $0 today"), `${intent}: visible hero SMS pill and hours + $0 today reassurance`);
+  assert(result.text.includes("Included every visit") && result.text.includes("+$45") && result.text.includes("+$35") && result.text.includes("24-hour make-it-right promise"), `${intent}: zero-surprise scope summary renders above FAQ`);
   const call = form.props.submitAlternative;
   assert(call?.type === "a" && call.props.href === "tel:+1" + "559" + "785" + "2822" && call.props["data-phone-location"] === "paid_quote_submit" && !call.props.onClick, `${intent}: secondary call uses the customer number and existing delegated tel tracker without a duplicate click handler`);
   const proof = form.props.decisionProof;
@@ -203,7 +206,7 @@ for (const [service, frequency, expected] of [[null, "", "house"], ["unknown", "
   const photoName = expected === "deep" ? "glass-shower-freestanding-tub-new-star.webp" : expected === "move" ? "dining-kitchen-turnover-new-star.webp" : "kitchen-island-clean-new-star.webp";
   const photo = [...photosModule.exports.bathroomResultPhotos, ...photosModule.exports.emptyHomeResultPhotos, ...photosModule.exports.homeResultPhotos].find((item) => item.src.endsWith(`/${photoName}`));
   assert(result.nodes.filter((node) => node.props?.src === photo.src && node.props?.alt === photo.alt).length === 1, `${expected}: one genuine intent-matched hero photo with approved alt text`);
-  assert(result.nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink").every((node) => node.props.ctaLocation === "paid_closing" && node.props.label === "Book online" && node.props.frequency === (expected === "recurring" && ["weekly", "biweekly", "monthly"].includes(frequency) ? frequency : undefined)), `${expected}: lower date-selection exit retains its location and matching frequency`);
+  assert(result.nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink").every((node) => node.props.ctaLocation === "paid_closing" && node.props.label === "Book online" && node.props.service !== "Not sure yet" && (expected !== "house" || node.props.service === "Standard recurring cleaning") && node.props.frequency === (expected === "recurring" && ["weekly", "biweekly", "monthly"].includes(frequency) ? frequency : undefined)), `${expected}: lower date-selection exit retains valid bookable service and matching frequency`);
   const gallery = result.nodes.find((node) => node.props?.id === "paid-proof-gallery");
   assert(gallery?.props.role === "region" && gallery.props.tabIndex === 0 && gallery.props["aria-label"] && typeof gallery.props.onKeyDown === "function" && result.nodes.filter((node) => node.type === "button" && node.props["aria-controls"] === "paid-proof-gallery").length === 2, `${expected}: gallery exposes focus, keyboard handler, label and two controls`);
   const scrollCalls = [];
@@ -224,6 +227,21 @@ for (const frequency of ["", "weekly", "biweekly", "monthly", "bi-weekly", "recu
   const normalized = frequency.trim().toLowerCase().replace(/^bi-weekly$/, "biweekly");
   assert(bookingLinks.length === 1 && bookingLinks.every((node) => node.props.frequency === (["weekly", "biweekly", "monthly"].includes(normalized) ? normalized : undefined)), `recurring booking frequency ${frequency || "missing"}: explicit aliases become canonical, never forced`);
 }
+for (const [laneValue, serviceValue, expectedIntent] of [
+  ["move-out", null, "move"],
+  ["move-out", "move-out", "move"],
+  ["deep", null, "deep"],
+  ["deep", "deep", "deep"],
+  ["house", null, "house"],
+  ["house", "standard", "house"],
+  ["commercial", null, "commercial"],
+  ["commercial", "commercial", "commercial"],
+]) {
+  assert(detectIntent(serviceValue, "", laneValue) === expectedIntent, `?lane=${laneValue} (service=${serviceValue || "none"}) resolves cleanly to ${expectedIntent}`);
+  const laneRendered = render(serviceValue, "", "https://booking.example.test/", "fresno", laneValue);
+  assert(laneRendered.forms.length === 1, `?lane=${laneValue} renders single primary intake form`);
+}
+
 for (const intent of Object.keys(INTENT_CONFIG)) assert(INTENT_CONFIG[intent].faqs.length === 2, `${intent}: exactly two scoped FAQs`);
 assert(paidPage.includes("captureFirstPaidTouch({") && paidPage.includes("if (!hasTrackedLandingView.current)") && paidPage.includes('trackFunnelEvent("paid_landing_view"') && paidPage.includes('trackFunnelEvent("quote_cta_click"'), "first-touch and once-only paid attribution guards remain intact");
 

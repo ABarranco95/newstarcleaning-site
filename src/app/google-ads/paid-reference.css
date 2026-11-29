@@ -2,6 +2,8 @@
   .paid-reference .paid-wordmark { width: 156px; height: auto; }
   .paid-reference .home-header-quote { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; }
   .paid-reference .home-header-quote .ns-icon { width: 18px; height: 18px; flex-shrink: 0; }
+  .paid-text-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 6px; background: rgb(255 255 255 / 10%); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+  .paid-text-pill:hover { background: rgb(255 255 255 / 18%); border-color: rgb(255 255 255 / 60%); }
   .paid-hero-grid { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .paid-hero-story { display: contents; }
   .paid-hero-copy { order: 1; }
@@ -88,6 +90,9 @@
 @media (max-width: 639px) {
   .paid-flow .paid-hero-grid { gap: 16px; }
   .paid-flow .paid-flow-form { padding: 20px; }
+  .paid-flow-form .ns-price-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .paid-flow-form .ns-price-home { display: contents; }
+  .paid-flow-form .ns-price-home > div:last-child { grid-column: auto; }
   .paid-flow-form > form { margin-top: 12px; }
   .paid-flow-form .qf-head p { margin-top: 8px; }
   .paid-flow-form .qf-stack, .paid-flow-form .qf-row { gap: 12px; }

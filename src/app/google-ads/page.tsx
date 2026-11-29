@@ -32,25 +32,28 @@ function resolveCityTitleLabel(value: string | null): string {
 
 export async function generateMetadata({ searchParams }: PaidPageProps): Promise<Metadata> {
   const params = await searchParams;
+  const lane = (firstParam(params.lane) || "").trim().toLowerCase();
   const service = (firstParam(params.service) || "").trim().toLowerCase();
+  const intentSignal = lane || service;
   const frequency = (firstParam(params.frequency) || "").trim().toLowerCase();
   const region = resolveCityTitleLabel(firstParam(params.city));
   const isRecurring =
+    intentSignal === "recurring" ||
     service.includes("recurring") ||
     ["recurring", "weekly", "biweekly", "bi-weekly", "monthly"].includes(frequency);
-  const title = service.includes("post")
+  const title = intentSignal.includes("post")
     ? `Post-Construction Cleaning in ${region} | New Star Cleaning`
-    : service.includes("commercial") || service.includes("office")
+    : intentSignal.includes("commercial") || intentSignal.includes("office")
       ? `Commercial & Office Cleaning in ${region} | New Star Cleaning`
-      : service.includes("deep")
+      : intentSignal.includes("deep")
         ? `Deep Cleaning in ${region} | New Star Cleaning`
-        : service.includes("move")
+        : intentSignal.includes("move")
           ? `Move-Out & Move-In Cleaning in ${region} | New Star Cleaning`
           : isRecurring
             ? `Recurring House Cleaning in ${region} | New Star Cleaning`
             : `House Cleaning in ${region} | New Star Cleaning`;
 
-  const description = `See your cleaning price or request a quote in ${region}. Locally owned, insured, and confirmed before you book.`;
+  const description = `See your cleaning price and book online or request a quote in ${region}. Locally owned, insured, and confirmed before you book.`;
   return {
     title: { absolute: title },
     description,
@@ -67,6 +70,7 @@ export default async function GoogleAdsLandingPage({ searchParams }: PaidPagePro
     <div data-paid-layout-version="photo-led-v5-continuity">
       <GoogleAdsLandingPageClient
         directBookingUrl={directBookingUrl}
+        lane={firstParam(params.lane)}
         service={firstParam(params.service)}
         city={firstParam(params.city)}
         frequency={firstParam(params.frequency)}

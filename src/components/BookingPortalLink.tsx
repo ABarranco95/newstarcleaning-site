@@ -36,6 +36,23 @@ type BookingPortalLinkProps = {
   showIcon?: boolean;
 };
 
+const PORTAL_SERVICE_ALIASES: Record<string, string> = {
+  "Not sure yet": "Standard recurring cleaning",
+  "standard-cleaning": "Standard recurring cleaning",
+  standard: "Standard recurring cleaning",
+  "deep-cleaning": "Deep cleaning",
+  deep: "Deep cleaning",
+  "move-out-cleaning": "Move-in / move-out cleaning",
+  "move-out": "Move-in / move-out cleaning",
+};
+
+function normalizePortalService(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  return PORTAL_SERVICE_ALIASES[trimmed] ?? trimmed;
+}
+
 // An outbound click is a handoff start, never a completed booking.
 // Only the receiving booking application can verify booking completion.
 export default function BookingPortalLink({
@@ -65,12 +82,19 @@ export default function BookingPortalLink({
       if (value) url.searchParams.set(key, value);
     });
 
-    if (service) url.searchParams.set("nsc_service", service);
-    if (city) url.searchParams.set("nsc_city", city);
-    if (frequency) url.searchParams.set("nsc_frequency", frequency);
-    if (sqft) url.searchParams.set("nsc_sqft", sqft);
-    if (bedrooms) url.searchParams.set("nsc_beds", bedrooms);
-    if (bathrooms) url.searchParams.set("nsc_baths", bathrooms);
+    const resolvedService = normalizePortalService(service || searchParams.get("nsc_service") || undefined);
+    const resolvedCity = city || searchParams.get("nsc_city") || undefined;
+    const resolvedFrequency = frequency || searchParams.get("nsc_frequency") || undefined;
+    const resolvedSqft = sqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined;
+    const resolvedBeds = bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
+    const resolvedBaths = bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
+
+    if (resolvedService) url.searchParams.set("nsc_service", resolvedService);
+    if (resolvedCity) url.searchParams.set("nsc_city", resolvedCity);
+    if (resolvedFrequency) url.searchParams.set("nsc_frequency", resolvedFrequency);
+    if (resolvedSqft) url.searchParams.set("nsc_sqft", resolvedSqft);
+    if (resolvedBeds) url.searchParams.set("nsc_beds", resolvedBeds);
+    if (resolvedBaths) url.searchParams.set("nsc_baths", resolvedBaths);
     const postal = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
     for (const key of ["zip", "nsc_zip", "market", "nsc_market"]) url.searchParams.delete(key);
     if (postal) { url.searchParams.set("zip", postal); url.searchParams.set("nsc_zip", postal); }

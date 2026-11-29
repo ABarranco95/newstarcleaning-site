@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { mergeAttributionForSubmission, sanitizeReferrer } from "@/lib/attribution";
+import { captureFirstPaidTouch, mergeAttributionForSubmission, sanitizeReferrer } from "@/lib/attribution";
 import { completedHome, paidSessionId, trackFunnelEvent, trackLeadConversion } from "@/lib/conversionTracking";
 import { createSubmissionId } from "@/lib/submissionId";
 import { buildQuoteSmsConsent, QUOTE_SMS_DISCLOSURE } from "@/lib/quoteSmsConsent";
@@ -11,7 +11,16 @@ import { replyWindowExpectation, serviceAreaToday, specificDeadlineError } from 
 import BookingPrefillLink from "@/components/BookingPrefillLink";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
 import PaidPriceBookingButton from "@/components/PaidPriceBookingButton";
-import { acceptedPrefillSnapshot, allowedPrefillPair, bookingAttributionSnapshot, type BookingPrefillPayload } from "@/lib/bookingPrefill";
+import {
+  acceptedPrefillSnapshot,
+  allowedPrefillPair,
+  bookingAttributionSnapshot,
+  buildPaidBookingTargetUrl,
+  navigatePaidBookingSameTab,
+  shouldNavigateSameTabOnMobile,
+  startBookingPrefill,
+  type BookingPrefillPayload,
+} from "@/lib/bookingPrefill";
 import { business as BUSINESS } from "@/lib/business";
 import { isLocalCity, isNearbyAssistedZip, isServiceZip, normalizedZip } from "@/lib/markets";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
@@ -57,18 +66,28 @@ export function normalizeServiceParam(value: string | null): string {
   ) {
     return "Standard recurring cleaning";
   }
-  if (normalized === "deep-cleaning" || normalized === "deep") return "Deep cleaning";
+  if (normalized === "deep-cleaning" || normalized === "deep-clean" || normalized === "deep") return "Deep cleaning";
   if (
     normalized === "move-out-cleaning" ||
     normalized === "move-out cleaning" ||
+    normalized === "move-in-cleaning" ||
     normalized === "move-in / move-out cleaning" ||
     normalized === "move-out" ||
+    normalized === "move-in" ||
+    normalized === "move" ||
     normalized === "moveinout"
   ) {
     return "Move-in / move-out cleaning";
   }
   if (normalized === "post-construction-cleaning" || normalized === "post-construction") return "Post-construction cleaning";
-  if (normalized === "commercial-cleaning" || normalized === "office-cleaning" || normalized === "commercial") return "Office / commercial cleaning";
+  if (
+    normalized === "commercial-cleaning" ||
+    normalized === "office-cleaning" ||
+    normalized === "commercial" ||
+    normalized === "office"
+  ) {
+    return "Office / commercial cleaning";
+  }
   return ["Post-construction cleaning", "Office / commercial cleaning", "Not sure yet", ...RESIDENTIAL_SERVICES.map((item) => item.value)].includes(value) ? value : "";
 }
 
@@ -264,9 +283,10 @@ function PriceLeadFormContent({
   const walkthroughService = isCommercialService(service || "") ? service || "" : queryWalkthrough;
   const walkthrough = Boolean(walkthroughService);
   const [step, setStep] = useState<"price" | "contact" | "sent">(walkthrough ? "contact" : "price");
-  const [homeExpanded, setHomeExpanded] = useState(false);
+  const [homeExpanded, setHomeExpanded] = useState(paidSearch);
   const [contact, setContact] = useState<ContactState>(emptyContact);
   const [smsOptIn, setSmsOptIn] = useState(false);
+  const [smsNudgeShown, setSmsNudgeShown] = useState(false);
   const [moveOutAddonsSelected, setMoveOutAddonsSelected] = useState<string[]>([]);
   const [moveOutScopeConfirmed, setMoveOutScopeConfirmed] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -281,8 +301,14 @@ function PriceLeadFormContent({
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const zipRef = useRef<HTMLInputElement>(null);
+  const smsConsentRef = useRef<HTMLInputElement>(null);
+  const stickyBookCancelRef = useRef<(() => void) | null>(null);
   const submissionIdRef = useRef("");
   const submitInFlightRef = useRef(false);
+
+  useEffect(() => () => {
+    stickyBookCancelRef.current?.();
+  }, []);
 
   const pinnedService = paidSearch && service && service !== "Not sure yet" ? service : "";
   const leadService = walkthrough ? walkthroughService : draft.service;
@@ -317,7 +343,7 @@ function PriceLeadFormContent({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const queryZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";
-    const queryService = normalizeServiceParam(params.get("service") || null);
+    const queryService = normalizeServiceParam(params.get("service") || params.get("lane") || null);
     // The page's own service wins over ?service=, as both old forms did. A
     // commercial ?service= opens the walkthrough on the page placement only;
     // the shared price draft (and so the hero) stays residential.
@@ -401,6 +427,7 @@ function PriceLeadFormContent({
 
   const setContactField = (key: keyof ContactState, value: string) => {
     trackFormStart();
+    if (key === "email" && value.trim()) setSmsNudgeShown(false);
     setContact((current) => ({
       ...current,
       [key]: value,
@@ -607,7 +634,7 @@ function PriceLeadFormContent({
       }
 
       // Only fire conversion pixels for real Apex-accepted leads.
-      // Honeypot-filtered bot submissions return { filtered: true } — show the
+      // Honeypot-filtered bot submissions return { filtered: true } - show the
       // bot a success state but never fire a conversion or pollute attribution.
       const apexAccepted = data.filtered !== true && data.metadata?.apex?.success === true;
       if (paidSearch && !apexAccepted) throw new Error(SEND_FAILED_MESSAGE);
@@ -637,6 +664,7 @@ function PriceLeadFormContent({
       submissionIdRef.current = "";
       setContact(emptyContact);
       setSmsOptIn(false);
+      setSmsNudgeShown(false);
       setMoveOutAddonsSelected([]);
       setMoveOutScopeConfirmed(false);
       setShowDetails(false);
@@ -655,10 +683,127 @@ function PriceLeadFormContent({
     }
   };
 
+  const showBooking = Boolean(
+    ready?.bookableSqft &&
+      !ready.onlineBookingBlocked &&
+      bookingButtonRenders(siteOrigin, resolvedBookingUrl) &&
+      (!paidSearch ||
+        draft.service === "Standard recurring cleaning" ||
+        draft.service === "Deep cleaning" ||
+        draft.service === "Not sure yet" ||
+        draft.service === "Move-in / move-out cleaning"),
+  );
+
+  const triggerPaidBookingFromSticky = () => {
+    if (!resolvedBookingUrl || !ready?.bookableSqft) return;
+    let destination = "";
+    try {
+      const url = new URL(resolvedBookingUrl);
+      if (
+        allowedPrefillPair(window.location.origin, url.origin) &&
+        ["/book", "/book/"].includes(url.pathname) &&
+        !url.username &&
+        !url.password
+      ) {
+        destination = `${url.origin}/book`;
+      }
+    } catch {
+      destination = "";
+    }
+    if (!destination) return;
+    stickyBookCancelRef.current?.();
+    let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
+    try {
+      internal ||= window.localStorage.getItem("ns_internal") === "1";
+    } catch {
+      // URL flag still works without storage.
+    }
+    const attribution = bookingAttributionSnapshot({
+      ...captureFirstPaidTouch(),
+      funnelSessionId: paidSessionId(),
+      ...(internal ? { nsinternal: "1" } : {}),
+    });
+    const snapshot: BookingPrefillPayload = Object.freeze({
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: ready.bookableSqft,
+      ...(postal ? { zip: postal } : {}),
+      market: "fresno",
+      frequency: leadFrequency || "one-time",
+      condition: "normal",
+      ...(bookableService === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
+      ...attribution,
+    });
+    const targetUrl = buildPaidBookingTargetUrl(destination, {
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: ready.bookableSqft,
+      zip: postal || undefined,
+      frequency: leadFrequency || undefined,
+      internal,
+      attribution,
+    });
+    if (shouldNavigateSameTabOnMobile(window)) {
+      const handoffId = navigatePaidBookingSameTab(window, targetUrl);
+      try {
+        trackFunnelEvent("booking_cta_click", {
+          source,
+          service: bookableService,
+          page: page(),
+          ctaLocation: "sticky_paid_book",
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: ready.bookableSqft,
+          }),
+        });
+        trackFunnelEvent("booking_handoff_started", {
+          source,
+          service: bookableService,
+          page: page(),
+          handoffId: handoffId || undefined,
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: ready.bookableSqft,
+          }),
+        });
+      } catch {
+        // Analytics must not interrupt synchronous handoff.
+      }
+      return;
+    }
+    stickyBookCancelRef.current = startBookingPrefill(window, targetUrl, snapshot, () => {});
+    try {
+      trackFunnelEvent("booking_cta_click", {
+        source,
+        service: bookableService,
+        page: page(),
+        ctaLocation: "sticky_paid_book",
+        home: completedHome({
+          service: bookableService,
+          bedrooms: draft.bedrooms,
+          bathrooms: draft.bathrooms,
+          sqft: ready.bookableSqft,
+        }),
+      });
+    } catch {
+      // Analytics must not interrupt synchronous handoff.
+    }
+  };
+
   const handleStickySubmit = () => {
     if (isSubmitting) return;
     onStickyPaidClick?.();
     if (!walkthrough && step === "price") {
+      if (showBooking && resolvedBookingUrl && ready?.bookableSqft) {
+        triggerPaidBookingFromSticky();
+        return;
+      }
       if (ready || askState || directQuote) openContact();
       else {
         const card = containerRef.current;
@@ -690,18 +835,16 @@ function PriceLeadFormContent({
         : ready ? "Text me this quote" : "Text me a quote"
       : "Get a quote";
 
+  const stickyStepOneLabel = showBooking
+    ? "Pick your day & book →"
+    : ready
+      ? "Text me this quote"
+      : directQuote || askState
+        ? "Get a quote →"
+        : "See your price →";
+
   const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
-  const showBooking = Boolean(
-    ready?.bookableSqft &&
-      !ready.onlineBookingBlocked &&
-      bookingButtonRenders(siteOrigin, resolvedBookingUrl) &&
-      (!paidSearch ||
-        draft.service === "Standard recurring cleaning" ||
-        draft.service === "Deep cleaning" ||
-        draft.service === "Not sure yet" ||
-        draft.service === "Move-in / move-out cleaning"),
-  );
 
   const renderPriceOutput = () => {
     if (outOfArea) {
@@ -861,8 +1004,9 @@ function PriceLeadFormContent({
             className="qf-reset"
             onClick={() => {
               setSent(null);
+              setSmsNudgeShown(false);
               setStep(walkthrough ? "contact" : "price");
-              setHomeExpanded(false);
+              setHomeExpanded(paidSearch);
             }}
           >
             Send another request
@@ -954,14 +1098,32 @@ function PriceLeadFormContent({
               </div>
             </div>
             <div>
+              <label className="qf-label" htmlFor={field("email")}>Email<span className="qf-optional">Optional, for written copy</span></label>
+              <input className="qf-input" id={field("email")} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={(event) => { setContactField("email", event.target.value); clearInvalid(event.target); }} />
+            </div>
+            <div>
               <p className="nq-consent-lead">{ready ? "Tick the box so we can text it to you." : "Want it by text? Tick this box."}</p>
               <label className="qf-consent">
-                <input type="checkbox" name="smsOptIn" checked={smsOptIn && contact.contactPreference !== "call" && contact.contactPreference !== "email"} disabled={contact.contactPreference === "call" || contact.contactPreference === "email"} onChange={(event) => setSmsOptIn(event.target.checked)} />
+                <input
+                  ref={smsConsentRef}
+                  type="checkbox"
+                  name="smsOptIn"
+                  checked={smsOptIn && contact.contactPreference !== "call" && contact.contactPreference !== "email"}
+                  disabled={contact.contactPreference === "call" || contact.contactPreference === "email"}
+                  onChange={(event) => {
+                    setSmsOptIn(event.target.checked);
+                    if (event.target.checked) setSmsNudgeShown(false);
+                  }}
+                />
                 <span>{QUOTE_SMS_DISCLOSURE}</span>
               </label>
-              {contact.contactPreference === "text" && !smsOptIn ? (
+              {!smsOptIn && contact.contactPreference !== "call" && contact.contactPreference !== "email" && (contact.contactPreference === "text" || smsNudgeShown || (ready && Boolean(contact.phone.trim()) && !contact.email.trim())) ? (
                 <p className="nq-sms-callout" role="status">
-                  Check the box above so we can text your price — or switch to Call.
+                  {smsNudgeShown
+                    ? "Check the SMS box above so we can text this quote to your phone, add an email above for a written copy, or tap Submit again if you prefer a phone call."
+                    : contact.contactPreference === "text"
+                      ? "Check the box above so we can text your price, or switch to Call."
+                      : "Check the box above if you want your quote texted to your phone (or add your email above for a written copy)."}
                 </p>
               ) : null}
             </div>
@@ -980,8 +1142,35 @@ function PriceLeadFormContent({
         </>
       )}
       <div className="qf-actions">
-        <button type="submit" className="qf-submit" disabled={isSubmitting}>
-          {walkthrough ? (isSubmitting ? "Sending…" : <>Request a walkthrough <ArrowIcon /></>) : <>{submitText} <ArrowIcon /></>}
+        <button
+          type="submit"
+          className="qf-submit"
+          disabled={isSubmitting}
+          onClick={(event) => {
+            if (
+              !walkthrough &&
+              ready &&
+              !smsOptIn &&
+              !contact.email.trim() &&
+              contact.contactPreference !== "call" &&
+              contact.contactPreference !== "email" &&
+              !smsNudgeShown &&
+              formRef.current &&
+              !firstInvalidControl(formRef.current)
+            ) {
+              event.preventDefault();
+              setSmsNudgeShown(true);
+              smsConsentRef.current?.focus();
+            }
+          }}
+        >
+          {walkthrough
+            ? isSubmitting
+              ? "Sending…"
+              : <>Request a walkthrough <ArrowIcon /></>
+            : smsNudgeShown && !smsOptIn && !contact.email.trim()
+              ? <>Call me with this quote <ArrowIcon /></>
+              : <>{submitText} <ArrowIcon /></>}
         </button>
       </div>
       {submitAlternative}
@@ -1125,10 +1314,6 @@ function PriceLeadFormContent({
                   </fieldset>
                 )}
                 <div>
-                  <label className="qf-label" htmlFor={field("email")}>Email<span className="qf-optional">Optional</span></label>
-                  <input className="qf-input" id={field("email")} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={(event) => setContactField("email", event.target.value)} />
-                </div>
-                <div>
                   <label className="qf-label" htmlFor={field("contact-preference")}>Best way to reach you<span className="qf-optional">Optional</span></label>
                   <select
                     className="qf-input"
@@ -1138,7 +1323,10 @@ function PriceLeadFormContent({
                     onChange={(event) => {
                       const value = event.target.value;
                       setContactField("contactPreference", value);
-                      if (value === "call" || value === "email") setSmsOptIn(false);
+                      if (value === "call" || value === "email") {
+                        setSmsOptIn(false);
+                        setSmsNudgeShown(false);
+                      }
                     }}
                   >
                     <option value="">Best way?</option>
@@ -1182,46 +1370,89 @@ function PriceLeadFormContent({
           </div>
         </fieldset>
         <div className="ns-price-fields">
-          <div>
-            <label htmlFor={field("zip")}>ZIP</label>
-            <input
-              ref={zipRef}
-              id={field("zip")}
-              name="zip"
-              inputMode="numeric"
-              autoComplete="postal-code"
-              maxLength={10}
-              value={draft.zip}
-              onChange={(event) => { trackFormStart(); updateQuoteDraft({ zip: event.target.value }); }}
-              placeholder="5-digit ZIP"
-              aria-describedby={field("output")}
-            />
-          </div>
-          <div className="ns-price-home-summary">
-            <span id={field("summary")}>{draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</span>
-            <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
-          </div>
-          <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>
-            <div>
-              <label htmlFor={field("bedrooms")}>Bedrooms</label>
-              <select id={field("bedrooms")} name="bedrooms" value={draft.bedrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bedrooms: event.target.value }); }}>
-                {bedroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
-              </select>
-            </div>
-            <div>
-              <label htmlFor={field("bathrooms")}>Bathrooms</label>
-              <select id={field("bathrooms")} name="bathrooms" value={draft.bathrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bathrooms: event.target.value }); }}>
-                {bathroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
-              </select>
-            </div>
-            <div>
-              <label htmlFor={field("size")}>Home size</label>
-              <select id={field("size")} name="sqft" aria-label="Home size in square feet" value={draft.size} onChange={(event) => { trackFormStart(); updateQuoteDraft({ size: event.target.value }); }}>
-                {PAID_HOME_SIZES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                <option value="not-sure">Not sure — confirm with me</option>
-              </select>
-            </div>
-          </div>
+          {paidSearch ? (
+            <>
+              <div id={field("home")} className="ns-price-home">
+                <div>
+                  <label htmlFor={field("bedrooms")}>Bedrooms</label>
+                  <select id={field("bedrooms")} name="bedrooms" value={draft.bedrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bedrooms: event.target.value }); }}>
+                    {bedroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={field("bathrooms")}>Bathrooms</label>
+                  <select id={field("bathrooms")} name="bathrooms" value={draft.bathrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bathrooms: event.target.value }); }}>
+                    {bathroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={field("size")}>Home size</label>
+                  <select id={field("size")} name="sqft" aria-label="Home size in square feet" value={draft.size} onChange={(event) => { trackFormStart(); updateQuoteDraft({ size: event.target.value }); }}>
+                    {PAID_HOME_SIZES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                    <option value="not-sure">Not sure (confirm with me)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label htmlFor={field("zip")}>ZIP</label>
+                <input
+                  ref={zipRef}
+                  id={field("zip")}
+                  name="zip"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={10}
+                  value={draft.zip}
+                  onChange={(event) => { trackFormStart(); updateQuoteDraft({ zip: event.target.value }); }}
+                  placeholder="5-digit ZIP"
+                  aria-describedby={field("output")}
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label htmlFor={field("zip")}>ZIP</label>
+                <input
+                  ref={zipRef}
+                  id={field("zip")}
+                  name="zip"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={10}
+                  value={draft.zip}
+                  onChange={(event) => { trackFormStart(); updateQuoteDraft({ zip: event.target.value }); }}
+                  placeholder="5-digit ZIP"
+                  aria-describedby={field("output")}
+                />
+              </div>
+              <div className="ns-price-home-summary">
+                <span id={field("summary")}>{draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</span>
+                <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
+              </div>
+              <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>
+                <div>
+                  <label htmlFor={field("bedrooms")}>Bedrooms</label>
+                  <select id={field("bedrooms")} name="bedrooms" value={draft.bedrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bedrooms: event.target.value }); }}>
+                    {bedroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={field("bathrooms")}>Bathrooms</label>
+                  <select id={field("bathrooms")} name="bathrooms" value={draft.bathrooms} onChange={(event) => { trackFormStart(); updateQuoteDraft({ bathrooms: event.target.value }); }}>
+                    {bathroomsOptions.map((value) => <option key={value} value={value}>{value}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={field("size")}>Home size</label>
+                  <select id={field("size")} name="sqft" aria-label="Home size in square feet" value={draft.size} onChange={(event) => { trackFormStart(); updateQuoteDraft({ size: event.target.value }); }}>
+                    {PAID_HOME_SIZES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                    <option value="not-sure">Not sure (confirm with me)</option>
+                  </select>
+                </div>
+              </div>
+            </>
+          )}
         </div>
         <div id={field("output")} className="ns-price-output nq-out" role="status" aria-live="polite" aria-atomic="true">
           {renderPriceOutput()}
@@ -1245,12 +1476,12 @@ function PriceLeadFormContent({
       {paidSearch ? decisionProof : null}
       {stickyPaidCta ? (
         <PaidQuoteStickyCTA
-          key={`${step}-${ready ? "ready" : directQuote ? "direct" : askState ? "ask" : loading ? "loading" : "first"}`}
+          key={`${step}-${showBooking ? "book" : ready ? "ready" : directQuote ? "direct" : askState ? "ask" : loading ? "loading" : "first"}`}
           formRef={containerRef}
           activeStep={step === "price" ? 1 : 2}
           bookingAvailable={showBooking}
           isSubmitting={isSubmitting}
-          label={step === "price" ? "Text me this quote" : submitText}
+          label={step === "price" ? stickyStepOneLabel : submitText}
           onClick={handleStickySubmit}
         />
       ) : null}

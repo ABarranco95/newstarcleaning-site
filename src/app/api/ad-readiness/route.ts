@@ -48,7 +48,8 @@ export async function GET(req: NextRequest) {
     : (googleAdsPhoneConversionReady ? "direct-phone-snippet" : "not-configured");
   const googleAdsWebsiteConversionReady =
     googleAdsFormConversionReady && googleAdsPhoneConversionReady;
-  const conversionTrackingReady = googleAdsWebsiteConversionReady;
+  const conversionTrackingReady =
+    googleAdsWebsiteConversionReady && analytics.bookingConversionConfigured;
   const leadRouting = {
     apexLeadUrlConfigured: hasEnv("APEX_LEAD_URL"),
     apexLeadSecretConfigured: hasEnv("APEX_LEAD_INTAKE_SECRET"),
@@ -94,6 +95,7 @@ export async function GET(req: NextRequest) {
       checkedAt: new Date().toISOString(),
       readyForPaidTraffic:
         conversionTrackingReady &&
+        analytics.bookingConversionConfigured &&
         leadRouting.apexLeadUrlConfigured &&
         leadRouting.apexLeadSecretConfigured &&
         leadRouting.directBookingConfigured &&

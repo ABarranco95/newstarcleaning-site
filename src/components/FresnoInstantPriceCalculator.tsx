@@ -57,12 +57,12 @@ const STANDARD_FREQUENCIES: ReadonlyArray<{
   key: FresnoFrequency;
   label: string;
   shortTag?: string;
-  portalValue?: string;
+  portalValue: string;
 }> = [
   { key: "BIWEEKLY", label: "Bi-weekly", shortTag: "-15%", portalValue: "bi-weekly" },
   { key: "WEEKLY", label: "Weekly", shortTag: "-20%", portalValue: "weekly" },
   { key: "MONTHLY", label: "Monthly", shortTag: "-10%", portalValue: "monthly" },
-  { key: "ONE_TIME", label: "One-time" },
+  { key: "ONE_TIME", label: "One-time", portalValue: "one-time" },
 ];
 
 export default function FresnoInstantPriceCalculator({
@@ -82,6 +82,7 @@ export default function FresnoInstantPriceCalculator({
   const [baths, setBaths] = useState<number>(2);
   const [sqftId, setSqftId] = useState<string>("1200-1799");
   const [urlCity, setUrlCity] = useState<string>("");
+  const [urlZip, setUrlZip] = useState<string>("");
   const hasTrackedRef = useRef<boolean>(false);
 
   useEffect(() => {
@@ -93,6 +94,8 @@ export default function FresnoInstantPriceCalculator({
     const params = new URLSearchParams(window.location.search);
     const incomingCity = params.get("city") || params.get("nsc_city");
     if (incomingCity) setUrlCity(incomingCity.trim());
+    const incomingZip = params.get("zip") || params.get("nsc_zip");
+    if (incomingZip) setUrlZip(incomingZip.trim());
 
     const incomingService = params.get("service") || params.get("nsc_service");
     if (incomingService) {
@@ -159,9 +162,12 @@ export default function FresnoInstantPriceCalculator({
   );
 
   const portalFrequency =
-    service === "STANDARD" && activeFrequencyMeta.portalValue
+    service === "STANDARD" && frequency !== "ONE_TIME"
       ? activeFrequencyMeta.portalValue
       : undefined;
+
+  const bookingHandoffFrequency =
+    service === "STANDARD" ? activeFrequencyMeta.portalValue : "one-time";
 
   const fallbackQuoteHref = useMemo(() => {
     const query = new URLSearchParams();
@@ -347,19 +353,32 @@ export default function FresnoInstantPriceCalculator({
             <p className="mt-0.5 text-lg font-bold tracking-tight text-primary">
               Custom walkthrough or photo quote
             </p>
+          ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
+            <div className="mt-0.5">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="text-3xl font-extrabold tracking-tight text-primary tabular-nums sm:text-[34px]">
+                  ${activeDollars}
+                </span>
+                <span className="text-sm font-medium text-ink-soft">/ visit</span>
+                {standardSavings > 0 ? (
+                  <span className="text-xs font-bold text-[#16613e] tabular-nums">
+                    Save ${standardSavings}/visit ongoing
+                  </span>
+                ) : null}
+              </div>
+              <p
+                data-testid="fresno-calculator-recurring-parity"
+                className="mt-1 text-[13px] font-semibold text-ink tabular-nums"
+              >
+                First visit: ${estimate.standardOneTime} · Then ${activeDollars}/visit
+              </p>
+            </div>
           ) : (
             <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span className="text-3xl font-extrabold tracking-tight text-primary tabular-nums sm:text-[34px]">
                 ${activeDollars}
               </span>
-              <span className="text-sm font-medium text-ink-soft">
-                {service === "STANDARD" && frequency !== "ONE_TIME" ? "/ visit" : "flat rate"}
-              </span>
-              {standardSavings > 0 ? (
-                <span className="text-xs font-bold text-[#16613e] tabular-nums">
-                  Save ${standardSavings}/visit
-                </span>
-              ) : null}
+              <span className="text-sm font-medium text-ink-soft">flat rate</span>
             </div>
           )}
         </div>
@@ -377,7 +396,8 @@ export default function FresnoInstantPriceCalculator({
                 baseUrl={resolvedBookingUrl}
                 service={activeTabMeta.portalName}
                 city={effectiveCity || undefined}
-                frequency={portalFrequency}
+                zip={urlZip || undefined}
+                frequency={bookingHandoffFrequency}
                 bedrooms={String(beds)}
                 bathrooms={String(baths)}
                 sqft={String(activePreset.sqft)}

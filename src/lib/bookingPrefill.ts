@@ -7,7 +7,8 @@ export const PREFILL_PARAM = "nsc_prefill";
 export const SITE_ORIGINS = ["https://newstarcleaning.com", "https://www.newstarcleaning.com"] as const;
 export const BOOKING_ORIGINS = ["https://book.newstarcleaning.com", "https://apex-crm-abarranco95-s-team.vercel.app"] as const;
 export const CUSTOMER_FIELDS = ["name", "email", "phone", "city", "zip", "market", "service", "frequency", "bedrooms", "bathrooms", "squareFeet", "propertyType", "condition", "message", "timeline", "requestedDate", "contactPreference"] as const;
-export const BOOKING_ATTRIBUTION_FIELDS = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "firstLandingPage", "firstReferrer", "nsinternal", "funnelSessionId"] as const;
+export const BOOKING_ATTRIBUTION_FIELDS = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "firstLandingPage", "firstReferrer", "nsinternal", "funnelSessionId"] as const;
+export const URL_BOOKING_ATTRIBUTION_KEYS = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "funnelSessionId"] as const;
 type BookingAttribution = Partial<Record<typeof BOOKING_ATTRIBUTION_FIELDS[number], string>>;
 export type BookingPrefillPayload = Readonly<Partial<Record<typeof CUSTOMER_FIELDS[number], string>> & BookingAttribution & { moveOutAddons?: readonly string[] }>;
 
@@ -110,4 +111,61 @@ export function startBookingPrefill(win: Window, destination: string, snapshot: 
     if (!child || child.closed) { cleanup(); onStatus("blocked"); }
   } catch { cleanup(); onStatus("blocked"); }
   return cancel;
+}
+
+export function buildPaidBookingTargetUrl(
+  destination: string,
+  input: {
+    service: string;
+    bedrooms: string;
+    bathrooms: string;
+    squareFeet: string;
+    zip?: string;
+    frequency?: string;
+    internal?: boolean;
+    attribution: Readonly<BookingAttribution>;
+  },
+): string {
+  const url = new URL(destination);
+  if (input.zip) {
+    url.searchParams.set("zip", input.zip);
+    url.searchParams.set("nsc_zip", input.zip);
+  }
+  url.searchParams.set("market", "fresno");
+  url.searchParams.set("nsc_market", "fresno");
+  url.searchParams.set("nsc_service", input.service);
+  url.searchParams.set("nsc_sqft", input.squareFeet);
+  url.searchParams.set("nsc_beds", input.bedrooms);
+  url.searchParams.set("nsc_baths", input.bathrooms);
+  url.searchParams.set("nsc_frequency", input.frequency || "one-time");
+  for (const key of URL_BOOKING_ATTRIBUTION_KEYS) {
+    const value = input.attribution[key];
+    if (value) url.searchParams.set(key, value);
+  }
+  if (input.internal) url.searchParams.set("nsinternal", "1");
+  return url.toString();
+}
+
+export function shouldNavigateSameTabOnMobile(win: Window): boolean {
+  try {
+    if (typeof win.location?.assign !== "function") return false;
+    const narrowViewport = typeof win.innerWidth === "number" && win.innerWidth > 0 && win.innerWidth < 768;
+    const coarsePointer = typeof win.matchMedia === "function" && Boolean(win.matchMedia("(pointer: coarse)")?.matches);
+    return narrowViewport || coarsePointer;
+  } catch {
+    return false;
+  }
+}
+
+export function navigatePaidBookingSameTab(win: Window, targetUrl: string): string {
+  const url = new URL(targetUrl);
+  let handoffId = "";
+  try {
+    handoffId = typeof win.crypto?.randomUUID === "function" ? win.crypto.randomUUID() : "";
+  } catch {
+    handoffId = "";
+  }
+  if (handoffId) url.searchParams.set("nsc_handoff", handoffId);
+  win.location.assign(url.toString());
+  return handoffId;
 }

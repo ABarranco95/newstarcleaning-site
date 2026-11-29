@@ -53,4 +53,45 @@ assert(paidPage.includes("const isBusinessRequest = isProjectRequest || isCommer
 assert(paidPage.includes("const residentialBookingUrl = isBusinessRequest ? null : directBookingUrl"));
 assert(!paidPage.includes("baseUrl={directBookingUrl}"), "paid body exits must use the intent-gated booking URL");
 assert(paidPage.includes("directBookingUrl={residentialBookingUrl}"), "paid success state must use the same booking gate");
-console.log("Site readiness regression checks passed: receipts, consent, size bands, service defaults, commercial schedule separation, internal attribution and construction booking gates.");
+
+const readinessEnv = {
+  NEXT_PUBLIC_SITE_URL: "https://newstarcleaning.com",
+  NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID: "AW-123456789",
+  NEXT_PUBLIC_GOOGLE_ADS_LEAD_CONVERSION_LABEL: "lead_lbl",
+  NEXT_PUBLIC_GOOGLE_ADS_PHONE_CONVERSION_LABEL: "phone_lbl",
+  APEX_LEAD_URL: "https://book.newstarcleaning.com/api/public/lead",
+  APEX_LEAD_INTAKE_SECRET: "fixture-secret",
+  NEXT_PUBLIC_DIRECT_BOOKING_URL: "https://book.newstarcleaning.com/book",
+};
+function loadReadiness(envOverrides) {
+  const env = { ...readinessEnv, ...envOverrides };
+  const portalExports = {};
+  vm.runInNewContext(
+    ts.transpileModule(readFileSync("src/lib/bookingPortal.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
+    { exports: portalExports, URL, process: { env } },
+  );
+  const routeExports = {};
+  vm.runInNewContext(
+    ts.transpileModule(readFileSync("src/app/api/ad-readiness/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
+    {
+      exports: routeExports,
+      Date,
+      URL,
+      process: { env },
+      require: (name) => {
+        if (name === "next/server") return { NextResponse: { json: (body) => body } };
+        if (name === "@/lib/bookingPortal") return portalExports;
+        throw new Error(`Unexpected readiness dependency: ${name}`);
+      },
+    },
+  );
+  return routeExports.GET({ headers: new Map([["host", "newstarcleaning.com"], ["x-forwarded-proto", "https"]]) });
+}
+const unconfiguredBooking = await loadReadiness({});
+assert.equal(unconfiguredBooking.bookingConversionConfigured, false);
+assert.equal(unconfiguredBooking.readyForPaidTraffic, false, "readyForPaidTraffic must fail closed when bookingConversionConfigured is false");
+const configuredBooking = await loadReadiness({ NEXT_PUBLIC_GOOGLE_ADS_BOOKING_CONVERSION_CONFIGURED: "true" });
+assert.equal(configuredBooking.bookingConversionConfigured, true);
+assert.equal(configuredBooking.readyForPaidTraffic, true, "readyForPaidTraffic turns true once booking conversion and all lead/domain gates are configured");
+
+console.log("Site readiness regression checks passed: receipts, consent, size bands, service defaults, commercial schedule separation, internal attribution, booking conversion readiness gate and construction booking gates.");

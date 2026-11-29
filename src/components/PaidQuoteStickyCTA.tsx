@@ -60,18 +60,31 @@ export default function PaidQuoteStickyCTA({ formRef, isSubmitting, label, onCli
   return (
     <div
       data-sticky-paid
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white px-4 pt-2 pb-[calc(8px+env(safe-area-inset-bottom,0px))] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgb(14_42_77/8%)] md:hidden"
     >
-      <div className="mx-auto flex max-w-md items-center gap-3 text-sm font-semibold text-primary">
-        <a href={business.phoneHref} data-phone-location="paid_sticky_contact" className="flex min-h-11 min-w-11 items-center justify-center">Call</a>
-        <a href={business.phoneHref.replace("tel:", "sms:")} data-phone-location="paid_sticky_contact" className="flex min-h-11 min-w-11 items-center justify-center">Text</a>
+      <div className="mx-auto flex max-w-md items-center gap-2 text-sm font-semibold text-primary">
+        <a
+          href={business.phoneHref}
+          data-phone-location="paid_sticky_contact"
+          className="flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-cream-2 px-3 text-sm font-bold text-primary"
+        >
+          Call
+        </a>
+        <a
+          href={business.phoneHref.replace("tel:", "sms:")}
+          data-phone-location="paid_sticky_contact"
+          className="flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-cream-2 px-3 text-sm font-bold text-primary"
+        >
+          Text
+        </a>
         <button
           type="button"
           onClick={onClick}
           data-cta-location="sticky_paid"
-          className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-4 py-3 text-base font-bold text-white transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          data-sticky-mode={bookingAvailable ? "book" : "quote"}
+          className="flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-lg bg-primary px-3.5 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {label}
+          <span className="truncate">{label}</span>
         </button>
       </div>
     </div>

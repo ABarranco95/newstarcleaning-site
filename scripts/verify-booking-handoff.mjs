@@ -123,8 +123,8 @@ const emptyMove = prefill.acceptedPrefillSnapshot({ service: "Move-in / move-out
 check(Array.isArray(emptyMove.moveOutAddons) && emptyMove.moveOutAddons.length === 0 && Object.isFrozen(emptyMove.moveOutAddons), "explicit empty Move extras survive as a frozen Essentials selection");
 check(!Object.hasOwn(prefill.acceptedPrefillSnapshot({ service: "Move-in / move-out cleaning" }, true, true), "moveOutAddons"), "omitted Move extras remain omitted, not silently changed to Essentials");
 const attributionInput = Object.fromEntries(prefill.BOOKING_ATTRIBUTION_FIELDS.map(field => [field, ` ${field}-fixture `]));
-const attribution = prefill.bookingAttributionSnapshot({ ...attributionInput, fbclid: "excluded", name: "excluded", smsConsent: "excluded", totalPrice: "1", capturedAt: "excluded" });
-check(Object.keys(attribution).sort().join() === prefill.BOOKING_ATTRIBUTION_FIELDS.slice().sort().join() && Object.isFrozen(attribution), "booking attribution includes only Apex's exact allowlist, never identity, consent, price or capture metadata");
+const attribution = prefill.bookingAttributionSnapshot({ ...attributionInput, name: "excluded", smsConsent: "excluded", totalPrice: "1", capturedAt: "excluded" });
+check(Object.keys(attribution).sort().join() === prefill.BOOKING_ATTRIBUTION_FIELDS.slice().sort().join() && attribution.fbclid === "fbclid-fixture" && Object.isFrozen(attribution), "booking attribution includes Apex's exact allowlist (including fbclid), never identity, consent, price or capture metadata");
 check(Object.values(attribution).every(value => !value.startsWith(" ") && !value.endsWith(" ")), "booking attribution trims values");
 check(Object.keys(prefill.bookingAttributionSnapshot({ gclid: "x".repeat(513), utm_source: "  ", firstReferrer: "x".repeat(2049), nsinternal: 1 })).length === 0, "blank, non-string and overlength attribution is dropped, not truncated");
 check(prefill.bookingAttributionSnapshot({ gclid: "x".repeat(512), firstLandingPage: "x".repeat(2048) }).firstLandingPage.length === 2048, "Apex's attribution boundary lengths survive");
@@ -146,7 +146,7 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/components/PaidPriceBook
     if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
     if (name === "react") return { useEffect() {}, useRef: current => ({ current }), useState: initial => [typeof initial === "function" ? initial() : initial, () => {}] };
     if (name === "@/lib/bookingPrefill") return { ...prefill, startBookingPrefill: (_win, destination, snapshot) => { transfers.push({ destination, snapshot }); return () => {}; } };
-    if (name === "@/lib/attribution") return { captureFirstPaidTouch: () => ({ ...attributionInput, name: "excluded", fbclid: "excluded" }) };
+    if (name === "@/lib/attribution") return { captureFirstPaidTouch: () => ({ ...attributionInput, name: "excluded" }) };
     if (name === "@/lib/conversionTracking") return { paidSessionId: () => "11111111-1111-4111-8111-111111111111", completedHome: () => ({}), trackFunnelEvent: (event, payload) => events.push({ event, payload }) };
     throw new Error(`Unexpected paid booking dependency: ${name}`);
   },
@@ -159,18 +159,45 @@ for (const service of ["Deep cleaning", "Standard recurring cleaning", "Move-in 
     const tree = paidModule.exports.default({ baseUrl: "https://book.newstarcleaning.com/book?name=excluded&gclid=excluded", service, bedrooms: "3", bathrooms: "2", squareFeet: "1500", zip: "93720", primary: true });
     const button = tree.props.children[0];
     const count = transfers.length;
-    check(button.props.type === "button" && button.props.className.includes("qf-submit") && transfers.length === count, "priced booking is the primary non-submit action; rendering does not open booking");
+    check(button.props.type === "button" && button.props.className.includes("qf-submit") && JSON.stringify(button.props.children).includes("Pick your day & exact price") && transfers.length === count, "priced booking is the primary non-submit action with exact range-honest label; rendering does not open booking");
     button.props.onClick();
     const { destination, snapshot } = transfers.at(-1);
     const url = new URL(destination);
-    const allowedUrlKeys = ["nsinternal", "zip", "nsc_zip", "market", "nsc_market", "nsc_service", "nsc_sqft", "nsc_beds", "nsc_baths", "nsc_frequency", "gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "funnelSessionId"];
-    check(transfers.length === count + 1 && url.searchParams.get("nsinternal") === (mode === "external" ? null : "1") && url.searchParams.get("zip") === "93720" && url.searchParams.get("nsc_zip") === "93720" && url.searchParams.get("nsc_sqft") === "1500" && url.searchParams.get("nsc_service") === service && url.searchParams.get("market") === "fresno" && url.searchParams.get("gclid") === "gclid-fixture" && url.searchParams.get("funnelSessionId") === "11111111-1111-4111-8111-111111111111" && [...url.searchParams.keys()].every(key => allowedUrlKeys.includes(key)) && !["name", "phone", "email", "smsConsent", "fbclid"].some(key => url.searchParams.has(key)), "explicit click carries home hints, allowlisted attribution and internal exclusion, never PII");
-    check(snapshot.service === service && snapshot.squareFeet === "1500" && snapshot.frequency === "one-time" && snapshot.condition === "normal" && snapshot.gclid === "gclid-fixture" && !snapshot.name && !snapshot.fbclid && !snapshot.smsConsent, "paid prefill keeps home pricing defaults and allowlisted attribution only");
+    const allowedUrlKeys = ["nsinternal", "zip", "nsc_zip", "market", "nsc_market", "nsc_service", "nsc_sqft", "nsc_beds", "nsc_baths", "nsc_frequency", "gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "funnelSessionId"];
+    check(transfers.length === count + 1 && url.searchParams.get("nsinternal") === (mode === "external" ? null : "1") && url.searchParams.get("zip") === "93720" && url.searchParams.get("nsc_zip") === "93720" && url.searchParams.get("nsc_sqft") === "1500" && url.searchParams.get("nsc_beds") === "3" && url.searchParams.get("nsc_baths") === "2" && url.searchParams.get("nsc_frequency") === "one-time" && url.searchParams.get("nsc_service") === service && url.searchParams.get("market") === "fresno" && url.searchParams.get("gclid") === "gclid-fixture" && url.searchParams.get("fbclid") === "fbclid-fixture" && url.searchParams.get("funnelSessionId") === "11111111-1111-4111-8111-111111111111" && [...url.searchParams.keys()].every(key => allowedUrlKeys.includes(key)) && !["name", "phone", "email", "smsConsent"].some(key => url.searchParams.has(key)), "explicit click carries all 6 deterministic nsc_* home hints, allowlisted attribution (incl. fbclid) and internal exclusion, never PII");
+    check(snapshot.service === service && snapshot.squareFeet === "1500" && snapshot.frequency === "one-time" && snapshot.condition === "normal" && snapshot.gclid === "gclid-fixture" && snapshot.fbclid === "fbclid-fixture" && !snapshot.name && !snapshot.smsConsent, "paid prefill keeps home pricing defaults and allowlisted attribution only");
     check(snapshot.funnelSessionId === "11111111-1111-4111-8111-111111111111", "paid prefill carries the originating journey session");
     check(snapshot.zip === "93720" && snapshot.market === "fresno" && prefill.validPayload(snapshot), "paid private prefill carries the priced ZIP/market in an accepted wire shape");
     check(service === "Move-in / move-out cleaning" ? Array.isArray(snapshot.moveOutAddons) && snapshot.moveOutAddons.length === 0 : !Object.hasOwn(snapshot, "moveOutAddons"), "Move alone explicitly requests Essentials with empty extras");
     check(events.at(-1).event === "booking_cta_click" && events.at(-1).payload.ctaLocation === "paid_live_price", "paid click retains the diagnostic funnel event, not a lead conversion");
   }
 }
+const assignedUrls = [];
+const mobilePaidModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("src/components/PaidPriceBookingButton.tsx", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020 },
+}).outputText, {
+  module: mobilePaidModule, exports: mobilePaidModule.exports, URL, URLSearchParams,
+  window: {
+    innerWidth: 390,
+    crypto: { randomUUID: () => "22222222-2222-4222-8222-222222222222" },
+    location: { origin: "https://newstarcleaning.com", pathname: "/google-ads", search: "", assign: (nextUrl) => assignedUrls.push(nextUrl) },
+    localStorage: { getItem: () => null },
+  },
+  require(name) {
+    if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
+    if (name === "react") return { useEffect() {}, useRef: current => ({ current }), useState: initial => [typeof initial === "function" ? initial() : initial, () => {}] };
+    if (name === "@/lib/bookingPrefill") return prefill;
+    if (name === "@/lib/attribution") return { captureFirstPaidTouch: () => ({ ...attributionInput, name: "excluded" }) };
+    if (name === "@/lib/conversionTracking") return { paidSessionId: () => "11111111-1111-4111-8111-111111111111", completedHome: () => ({}), trackFunnelEvent: (event, payload) => events.push({ event, payload }) };
+    throw new Error(`Unexpected paid booking dependency: ${name}`);
+  },
+});
+const mobileTree = mobilePaidModule.exports.default({ baseUrl: "https://book.newstarcleaning.com/book", service: "Deep cleaning", bedrooms: "4", bathrooms: "2.5", squareFeet: "2000", zip: "93720", primary: true });
+mobileTree.props.children[0].props.onClick();
+check(assignedUrls.length === 1, "mobile viewport navigates in the same tab via window.location.assign instead of opening a fragile _blank popup");
+const mobileUrl = new URL(assignedUrls[0]);
+check(mobileUrl.searchParams.get("nsc_beds") === "4" && mobileUrl.searchParams.get("nsc_baths") === "2.5" && mobileUrl.searchParams.get("nsc_sqft") === "2000" && mobileUrl.searchParams.get("nsc_zip") === "93720" && mobileUrl.searchParams.get("nsc_service") === "Deep cleaning" && mobileUrl.searchParams.get("nsc_frequency") === "one-time" && mobileUrl.searchParams.get("nsc_handoff") === "22222222-2222-4222-8222-222222222222" && !mobileUrl.searchParams.has("nsc_prefill"), "mobile same-tab handoff carries all 6 deterministic nsc_* home hints + handoff correlation without a dead opener nonce");
+
 check(form.includes("Text me this quote") && /<PaidPriceBookingButton[^>]*\sprimary\b/.test(form) && !form.includes("primary={false}"), "the price step offers booking as the primary action and text as the outline action");
 console.log(`Booking continuity: ${checks}/${checks} checks passed (inert module tests; no network or live booking).`);

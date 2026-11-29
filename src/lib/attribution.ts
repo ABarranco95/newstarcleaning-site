@@ -59,8 +59,6 @@ const QUERY_FIELD_MAP: ReadonlyArray<readonly [OptionalAttributionField, string]
   ["gclid", "gclid"],
   ["gbraid", "gbraid"],
   ["wbraid", "wbraid"],
-  // Captured for Meta paid attribution; deliberately NOT a paid-touch trigger
-  // in hasPaidQuerySignal because fbclid also rides organic Facebook clicks.
   ["fbclid", "fbclid"],
 ];
 
@@ -127,9 +125,19 @@ function currentPaidQuery(): PaidAttributionSubmission {
 }
 
 function hasPaidQuerySignal(value: PaidAttributionSubmission): boolean {
-  if (value.gclid || value.gbraid || value.wbraid) return true;
+  if (value.gclid || value.gbraid || value.wbraid || value.fbclid) return true;
   const medium = value.utm_medium?.trim().toLowerCase();
-  return ["cpc", "ppc", "paid", "paid_search", "paid-search"].includes(medium || "");
+  return [
+    "cpc",
+    "ppc",
+    "paid",
+    "paid_search",
+    "paid-search",
+    "paid_social",
+    "paid-social",
+    "paid_retarget",
+    "paid-retarget",
+  ].includes(medium || "");
 }
 
 function scrubPaidQueryFromVisibleUrl() {
@@ -205,13 +213,18 @@ export function captureFirstPaidTouch(
     ...currentQuery,
   };
 
+  let persisted = false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+    persisted = true;
   } catch {
-    // Submission still receives the in-memory capture when storage is unavailable.
+    // Submission still receives the in-memory capture when storage is unavailable,
+    // and visible URL params remain intact so downstream components can read them.
   }
 
-  scrubPaidQueryFromVisibleUrl();
+  if (persisted) {
+    scrubPaidQueryFromVisibleUrl();
+  }
   return record;
 }
 

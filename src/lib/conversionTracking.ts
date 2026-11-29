@@ -140,7 +140,21 @@ function funnelVisitContext(): FunnelVisitContext {
     // Keep the current visit tagged even when browser storage is blocked.
   }
   return {
-    paid: Boolean(attribution?.gclid || attribution?.gbraid || attribution?.wbraid || medium === "cpc" || medium === "paid"),
+    paid: Boolean(
+      attribution?.gclid ||
+        attribution?.gbraid ||
+        attribution?.wbraid ||
+        attribution?.fbclid ||
+        medium === "cpc" ||
+        medium === "ppc" ||
+        medium === "paid" ||
+        medium === "paid_search" ||
+        medium === "paid-search" ||
+        medium === "paid_social" ||
+        medium === "paid-social" ||
+        medium === "paid_retarget" ||
+        medium === "paid-retarget",
+    ),
     device: window.innerWidth < 768 ? "phone" : "desktop",
     internal: internalVisit,
   };
@@ -162,7 +176,7 @@ export function paidSessionId(): string {
 function funnelAttribution(): Record<string, string> {
   const touch = readFirstPaidTouch() || captureFirstPaidTouch();
   const result: Record<string, string> = {};
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"] as const) {
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"] as const) {
     const value = touch?.[key];
     if (typeof value === "string" && value.length <= 200) result[key] = value;
   }
@@ -282,7 +296,7 @@ export function trackFunnelEvent(
   sendPaidFunnelEvent(name, payload, context);
 
   // Journey steps are diagnostics: they stay in dataLayer and go to Apex, and
-  // only GA4 gets them in Google. AW-18401625265 receives real conversions
+  // only GA4 gets them in Google. Google Ads receives real conversions
   // (quote accepted, click-to-call, click-to-text) and nothing else.
   if (!googleTagManagerConfigured && googleAnalyticsId && typeof window.gtag === "function") {
     window.gtag("event", name, { ...event, send_to: googleAnalyticsId });
