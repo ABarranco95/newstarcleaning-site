@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import MapEmbed from "@/components/MapEmbed";
+import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import MarketPhone from "@/components/MarketPhone";
 import ProofRow from "@/components/ProofRow";
 import QuickQuoteForm from "@/components/QuickQuoteForm";
@@ -34,7 +34,7 @@ export default function ContactPage() {
         </div>
       </SiteHero>
       <section className="site-muted"><div className="site-section site-quote-layout"><div><p className="ns-kicker">Your price</p><h2 className="mt-3">Tell us about your home.</h2><p className="site-intro">Put in your ZIP and the price shows here. This form doesn&apos;t book an appointment.</p></div><QuickQuoteForm title="Tell us about your home" subtitle="We'll help with the cleaning and the price. This form doesn't book an appointment." source="contact_page" directBookingUrl={directBookingUrl} compact /></div></section>
-      <section className="site-section site-split"><div><p className="ns-kicker">Areas</p><h2 className="mt-3">Where we clean.</h2><p className="site-intro"><MarketCoverage /></p><Link href="/service-areas" className="home-text-link mt-4">Check your area →</Link><MarketBusinessNote /></div><MapEmbed showAreasLink={false} /></section>
+      <section className="site-section site-split"><div><p className="ns-kicker">Areas</p><h2 className="mt-3">Where we clean.</h2><p className="site-intro"><MarketCoverage /></p><Link href="/service-areas" className="home-text-link mt-4">Check your area →</Link><MarketBusinessNote /></div><GoogleMapEmbed areaName="Fresno, Clovis & Madera" /></section>
       <BreadcrumbSchema items={[{ name: "Home", url: business.siteUrl }, { name: "Contact", url: `${business.siteUrl}/contact` }]} />
       <ContactSchema />
     </div>

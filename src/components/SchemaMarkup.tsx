@@ -14,9 +14,9 @@ const businessDetails = {
 };
 
 const services = [
-  { name: "Recurring & Standard House Cleaning", slug: "standard-cleaning", description: "Weekly, bi-weekly, or monthly recurring house cleaning service." },
-  { name: "Deep Cleaning", slug: "deep-cleaning", description: "Detailed one-time deep cleaning for Fresno-area homes." },
-  { name: "Move-In/Move-Out Cleaning", slug: "move-out-cleaning", description: "Detailed cleaning for empty homes during move-ins, move-outs, and property turnovers." },
+  { name: "Recurring & Standard House Cleaning", slug: "standard-cleaning", startingPrice: 165, description: "Weekly, bi-weekly, or monthly recurring house cleaning service." },
+  { name: "Deep Cleaning", slug: "deep-cleaning", startingPrice: 235, description: "Detailed one-time deep cleaning for Fresno-area homes." },
+  { name: "Move-In/Move-Out Cleaning", slug: "move-out-cleaning", startingPrice: 325, description: "Detailed cleaning for empty homes during move-ins, move-outs, and property turnovers." },
   { name: "Post-Construction Cleaning", slug: "post-construction-cleaning", description: "Scoped final cleaning for new construction, renovations, and property handoffs." },
   { name: "Office & Commercial Cleaning", slug: "commercial-cleaning", description: "Walkthrough-based cleaning for offices and small commercial facilities." },
 ];
@@ -35,7 +35,19 @@ export default function SchemaMarkup() {
   const offerCatalog = {
     "@type": "OfferCatalog", "@id": `${business.siteUrl}/#cleaning-services`, name: "Cleaning Services",
     itemListElement: services.map((service) => ({
-      "@type": "Offer", itemOffered: {
+      "@type": "Offer",
+      url: `${business.siteUrl}/services/${service.slug}`,
+      ...(service.startingPrice
+        ? {
+            priceCurrency: "USD",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: service.startingPrice,
+              priceCurrency: "USD",
+            },
+          }
+        : {}),
+      itemOffered: {
         "@type": "Service", name: service.name, description: service.description,
         url: `${business.siteUrl}/services/${service.slug}`,
         provider: { "@id": localBusinessId }, areaServed: businessAreaServed,

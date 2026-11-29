@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
+import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import GoogleRating from "@/components/GoogleRating";
 import HomeServices from "@/components/HomeServices";
 import LocalNotes from "@/components/LocalNotes";
@@ -109,7 +110,21 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
 
       <PriceCtaBand photo={bandPhoto} line={area.bookingNote} phoneLocation="area_price_band" />
 
-      <section className="ns-section" aria-labelledby="area-nearby-title"><div className="ns-section-head"><h2 id="area-nearby-title" className="ns-h2">Nearby service areas</h2></div><div className="site-links">{area.nearbyAreas.map((nearby) => <Link key={nearby} href={`/cleaning-services-${serviceAreaSlug(nearby)}`} className="home-text-link">House cleaning in {nearby}</Link>)}</div></section>
+      <section className="site-section site-split" aria-labelledby="area-nearby-title">
+        <div className="site-copy">
+          <p className="ns-kicker">Local coverage</p>
+          <h2 id="area-nearby-title" className="ns-h2">{`Serving ${areaDisplay} & nearby service areas.`}</h2>
+          <p className="site-intro">{`Active routes across ${area.neighborhoods.slice(0, 4).join(", ")}, and surrounding ${area.county} streets.`}</p>
+          <div className="site-links">
+            {area.nearbyAreas.map((nearby) => (
+              <Link key={nearby} href={`/cleaning-services-${serviceAreaSlug(nearby)}`} className="home-text-link">
+                House cleaning in {nearby}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <GoogleMapEmbed areaName={area.name} />
+      </section>
 
       <section className="site-muted"><div className="site-section site-split"><div className="site-copy"><h2>Questions about cleaning in {area.name}.</h2></div><div><FaqList faqs={areaFaqs} /><LocalNotes title={`More about cleaning in ${area.name}.`} notes={[
         { summary: `How we price a ${area.name} home`, children: <p>{area.localContent}</p> },
@@ -140,12 +155,12 @@ export default function ServiceAreaPage({ area }: { area: ServiceArea }) {
         provider: { "@id": `${siteUrl}/#localbusiness` },
         areaServed: getServiceAreaSchema(area),
         hasOfferCatalog: { "@type": "OfferCatalog", name: "Cleaning Services", itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Recurring & Standard House Cleaning", url: `${siteUrl}/services/standard-cleaning` } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Deep Cleaning", url: `${siteUrl}/services/deep-cleaning` } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Move-In/Move-Out Cleaning", url: `${siteUrl}/services/move-out-cleaning` } },
+          { "@type": "Offer", url: `${siteUrl}/services/standard-cleaning`, priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: 165, priceCurrency: "USD" }, itemOffered: { "@type": "Service", name: "Recurring & Standard House Cleaning", url: `${siteUrl}/services/standard-cleaning` } },
+          { "@type": "Offer", url: `${siteUrl}/services/deep-cleaning`, priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: 235, priceCurrency: "USD" }, itemOffered: { "@type": "Service", name: "Deep Cleaning", url: `${siteUrl}/services/deep-cleaning` } },
+          { "@type": "Offer", url: `${siteUrl}/services/move-out-cleaning`, priceCurrency: "USD", priceSpecification: { "@type": "PriceSpecification", minPrice: 325, priceCurrency: "USD" }, itemOffered: { "@type": "Service", name: "Move-In/Move-Out Cleaning", url: `${siteUrl}/services/move-out-cleaning` } },
           ...(isCity ? [
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Office & Commercial Cleaning", url: `${siteUrl}/services/commercial-cleaning` } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Post-Construction Cleaning", url: `${siteUrl}/services/post-construction-cleaning` } },
+            { "@type": "Offer", url: `${siteUrl}/services/commercial-cleaning`, itemOffered: { "@type": "Service", name: "Office & Commercial Cleaning", url: `${siteUrl}/services/commercial-cleaning` } },
+            { "@type": "Offer", url: `${siteUrl}/services/post-construction-cleaning`, itemOffered: { "@type": "Service", name: "Post-Construction Cleaning", url: `${siteUrl}/services/post-construction-cleaning` } },
           ] : []),
         ] },
       }) }} />

@@ -4,6 +4,7 @@ export interface ServiceDefinition {
   shortName: string;
   tagline: string;
   description: string;
+  startingPrice?: number;
   whatsIncluded: { title: string; items: string[] }[];
   availableAddOns: { title: string; description: string }[];
   notIncluded: string[];
@@ -39,6 +40,7 @@ export const services: ServiceDefinition[] = [
     slug: "standard-cleaning",
     name: "Standard house cleaning",
     shortName: "Standard cleaning",
+    startingPrice: 165,
     tagline:
       "Recurring weekly, bi-weekly, or monthly cleaning to keep your home consistently fresh.",
     description:
@@ -150,7 +152,7 @@ export const services: ServiceDefinition[] = [
       {
         question: "Is recurring house cleaning the same as maid service?",
         answer:
-          "Yes — if you are searching for recurring maid service or regular house cleaning in Fresno, Clovis, or Madera, this is the service you want. We focus strictly on room-by-room cleaning across kitchens, bathrooms, dusting, and floors on a weekly, bi-weekly, or monthly schedule. We do not do laundry, wash dishes, make beds, or organize belongings so every visit goes toward cleaning your home.",
+          "Yes: if you are searching for recurring maid service or regular house cleaning in Fresno, Clovis, or Madera, this is the service you want. We focus strictly on room-by-room cleaning across kitchens, bathrooms, dusting, and floors on a weekly, bi-weekly, or monthly schedule. We do not do laundry, wash dishes, make beds, or organize belongings so every visit goes toward cleaning your home.",
       },
       {
         question: "Do you wash dishes, do laundry, or make beds?",
@@ -185,6 +187,7 @@ export const services: ServiceDefinition[] = [
     slug: "deep-cleaning",
     name: "Deep house cleaning",
     shortName: "Deep cleaning",
+    startingPrice: 235,
     tagline:
       "A detailed reset for accessible surfaces, buildup, baseboards, fixtures, and first-time cleans.",
     description:
@@ -331,6 +334,7 @@ export const services: ServiceDefinition[] = [
     slug: "move-out-cleaning",
     name: "Move-out cleaning",
     shortName: "Move-out cleaning",
+    startingPrice: 325,
     tagline:
       "Empty-home cleaning for move-outs, move-ins, sellers, landlords, and property turnovers.",
     description:

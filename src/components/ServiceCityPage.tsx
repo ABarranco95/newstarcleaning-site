@@ -140,6 +140,20 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         serviceType: service.schemaServiceType, description: `${service.description} Available across ${cityName}, CA.`,
         provider: { "@id": "https://newstarcleaning.com/#localbusiness" },
         areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
+        ...(service.startingPrice
+          ? {
+              offers: {
+                "@type": "Offer",
+                url: `https://newstarcleaning.com/${serviceCity}`,
+                priceCurrency: "USD",
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: service.startingPrice,
+                  priceCurrency: "USD",
+                },
+              },
+            }
+          : {}),
       }) }} />
       {content ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "FAQPage",

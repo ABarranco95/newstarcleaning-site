@@ -120,8 +120,8 @@ assert(
   sitemap.includes("indexableServiceCityPaths") &&
     sitemap.includes("...cityServicePages") &&
     !sitemap.includes("COMBO_CITY_SLUGS") &&
-    expectedSitemapUrlCount === 54,
-  "the sitemap lists all twenty-one content-backed Service×Area pages within the 54 total indexed URLs",
+    expectedSitemapUrlCount === 56,
+  "the sitemap lists all twenty-one content-backed Service×Area pages within the 56 total indexed URLs",
 );
 
 assert(
@@ -247,18 +247,43 @@ for (const href of ["/services", "/service-areas"]) {
   assert(header.includes(`"${href}"`) && header.includes("href={link.href}"), `header links ${href}`);
 }
 
+const googleMapEmbed = read("src/components/GoogleMapEmbed.tsx");
+assert(
+  !googleMapEmbed.includes('"use client"') &&
+    !googleMapEmbed.includes("'use client'") &&
+    googleMapEmbed.includes("https://www.google.com/maps?q=New+Star+Cleaning+Fresno+CA&cid=17160713985942079636&output=embed") &&
+    !googleMapEmbed.includes("\u2014") &&
+    serviceAreaPage.includes("<GoogleMapEmbed") &&
+    contactPage.includes("<GoogleMapEmbed"),
+  "server-rendered GoogleMapEmbed embeds canonical CID 17160713985942079636 across all 7 service-area hubs and /contact",
+);
+
+assert(
+  schemaMarkup.includes('"@type": "PriceSpecification"') &&
+    schemaMarkup.includes('startingPrice: 165') &&
+    schemaMarkup.includes('startingPrice: 235') &&
+    schemaMarkup.includes('startingPrice: 325') &&
+    serviceCityPage.includes('"@type": "PriceSpecification"') &&
+    serviceCityPage.includes("minPrice: service.startingPrice") &&
+    serviceDetailPage.includes('"@type": "PriceSpecification"') &&
+    serviceDetailPage.includes("minPrice: service.startingPrice"),
+  "OfferCatalog, ServiceDetailPage, and ServiceCityPage emit numeric USD PriceSpecification ($165 / $235 / $325)",
+);
+
 const blogPostPage = read("src/app/blog/[slug]/page.tsx");
 const blogMetaTitles = [...blogPostsSource.matchAll(/metaTitle:\s*"([^"]+)"/g)].map((m) => m[1]);
 const blogFaqBlocks = [...blogPostsSource.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
 assert(
   blogMetaTitles.length === blogSlugCount &&
     blogMetaTitles.every((title) => title.length <= 60 && !title.includes("\u2014")) &&
+    blogPostsSource.includes('slug: "best-house-cleaners-fresno-clovis"') &&
+    blogPostsSource.includes('slug: "janitorial-franchise-vs-local-commercial-cleaning-fresno"') &&
     !blogPostsSource.includes("\u2014") &&
     !cityServiceContent.includes("\u2014") &&
     blogPostPage.includes("title: { absolute: post.metaTitle }") &&
-    blogFaqBlocks >= 7 &&
+    blogFaqBlocks >= 9 &&
     blogPostPage.includes('"@type": "FAQPage"'),
-  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service content, and all 7 cost/commercial guides emit FAQPage JSON-LD",
+  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service content, and all 9 cost/commercial/comparison guides emit FAQPage JSON-LD",
 );
 
 assert(

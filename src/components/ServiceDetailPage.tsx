@@ -313,6 +313,20 @@ export default function ServiceDetailPage({ service, h1, intro }: {
         description: service.description,
         provider: { "@id": `${business.siteUrl}/#localbusiness` },
         areaServed: businessAreaServed,
+        ...(service.startingPrice
+          ? {
+              offers: {
+                "@type": "Offer",
+                url: `${siteUrl}/services/${service.slug}`,
+                priceCurrency: "USD",
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: service.startingPrice,
+                  priceCurrency: "USD",
+                },
+              },
+            }
+          : {}),
       }) }} />
       {service.faqs && service.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
