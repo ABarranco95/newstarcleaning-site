@@ -144,8 +144,10 @@ assert(
 assert(
   schemaMarkup.includes('"@type": "AggregateRating"') &&
     schemaMarkup.includes('ratingValue: "5.0"') &&
-    schemaMarkup.includes('reviewCount: "34"'),
-  "LocalBusiness JSON-LD includes verified 5.0 / 34 aggregateRating markup",
+    schemaMarkup.includes('reviewCount: "34"') &&
+    business.includes('yelpUrl: "https://www.yelp.com/biz/new-star-cleaning-fresno"') &&
+    schemaMarkup.includes("business.yelpUrl"),
+  "LocalBusiness JSON-LD includes verified 5.0 / 34 aggregateRating markup and canonical Yelp sameAs identity",
 );
 
 assert(

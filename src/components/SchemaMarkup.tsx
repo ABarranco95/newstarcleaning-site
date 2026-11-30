@@ -10,7 +10,7 @@ const businessDetails = {
   address: { "@type": "PostalAddress", ...business.address },
   telephone: business.phoneE164,
   hasMap: business.googleMapsUrl,
-  sameAs: [business.googleMapsUrl, business.facebookUrl],
+  sameAs: [business.googleMapsUrl, business.facebookUrl, business.yelpUrl],
 };
 
 const services = [

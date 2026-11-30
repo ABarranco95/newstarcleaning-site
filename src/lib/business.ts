@@ -19,6 +19,7 @@ export const business = {
   // listings is New Star's, so neither Madera CID is claimed as New Star's here.
   recordedProfileUrls: ["https://www.google.com/maps?cid=13545152036473270457"],
   facebookUrl: "https://www.facebook.com/people/New-Star-Cleaning/61588657059106/",
+  yelpUrl: "https://www.yelp.com/biz/new-star-cleaning-fresno",
   serviceAreaName: "Fresno, Clovis & Madera",
   serviceAreaDescription: "Serving Fresno, Clovis & Madera",
   cities: ["Fresno", "Clovis", "Madera"],
