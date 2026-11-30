@@ -181,7 +181,7 @@ export default function FresnoBeforeAfterSlider({
 
       {/* Drag Stage + Quiet Editorial Field Notes */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-        <div className="overflow-hidden rounded-[8px] border border-line bg-white lg:col-span-8">
+        <div className="overflow-hidden rounded-[20px] border border-[#dde5f0] bg-white lg:col-span-8">
           <div
             ref={stageRef}
             onPointerDown={handlePointerDown}
@@ -223,16 +223,16 @@ export default function FresnoBeforeAfterSlider({
               )}
             </div>
 
-            {/* Crisp Rectangular Corner Labels */}
+            {/* Frosted Capsule Corner Labels */}
             <span
-              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-[4px] bg-primary-dark/88 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white uppercase transition-opacity ${
+              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-primary-dark/88 px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase backdrop-blur-xs transition-opacity ${
                 pos < 14 ? "opacity-0" : "opacity-100"
               }`}
             >
               Before
             </span>
             <span
-              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-[4px] border border-line bg-white/95 px-2.5 py-1 text-[11px] font-bold tracking-wide text-primary uppercase transition-opacity ${
+              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-line bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-primary uppercase backdrop-blur-xs transition-opacity ${
                 pos > 86 ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -286,16 +286,16 @@ export default function FresnoBeforeAfterSlider({
               <div
                 role="group"
                 aria-label="Quick comparison presets"
-                className="mt-1.5 grid grid-cols-3 gap-1 rounded-[6px] border border-line-strong bg-cream-2 p-[3px]"
+                className="mt-1.5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1"
               >
                 <button
                   type="button"
                   onClick={() => setPos(95)}
                   aria-pressed={activePreset === "before"}
-                  className={`min-h-[36px] cursor-pointer rounded-[4px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
                     activePreset === "before"
-                      ? "bg-primary font-bold text-white"
-                      : "text-ink-soft hover:bg-white hover:text-ink"
+                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
+                      : "text-[#465468] hover:text-ink"
                   }`}
                 >
                   Before
@@ -304,10 +304,10 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(50)}
                   aria-pressed={activePreset === "split"}
-                  className={`min-h-[36px] cursor-pointer rounded-[4px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
                     activePreset === "split"
-                      ? "bg-primary font-bold text-white"
-                      : "text-ink-soft hover:bg-white hover:text-ink"
+                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
+                      : "text-[#465468] hover:text-ink"
                   }`}
                 >
                   50 / 50
@@ -316,10 +316,10 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(5)}
                   aria-pressed={activePreset === "after"}
-                  className={`min-h-[36px] cursor-pointer rounded-[4px] px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
                     activePreset === "after"
-                      ? "bg-primary font-bold text-white"
-                      : "text-ink-soft hover:bg-white hover:text-ink"
+                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
+                      : "text-[#465468] hover:text-ink"
                   }`}
                 >
                   After
@@ -338,7 +338,7 @@ export default function FresnoBeforeAfterSlider({
                     type="button"
                     onClick={() => selectSurface(surface.id)}
                     aria-label={`Inspect ${surface.title}`}
-                    className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[4px] border transition-opacity ${
+                    className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[10px] border transition-opacity ${
                       selected
                         ? "border-primary ring-2 ring-primary/30"
                         : "border-line opacity-85 hover:border-primary hover:opacity-100"

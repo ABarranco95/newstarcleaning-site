@@ -73,7 +73,7 @@ export default function ShareQuoteButton({
       }}
       className={
         className ??
-        "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-line-strong bg-cream-2 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-selected"
+        "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#d5dfec] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-selected"
       }
     >
       <svg

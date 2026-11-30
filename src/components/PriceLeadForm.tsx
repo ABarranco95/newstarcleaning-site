@@ -27,7 +27,11 @@ import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import usePaidPriceRange from "@/lib/usePaidPriceRange";
 import { PAID_HOME_SIZES, paidHomeSize, paidLeadHomeSize } from "@/lib/paidHomeSize";
 import { claimFormStart, claimPriceView, ensureQuoteDraft, updateQuoteDraft, useQuoteDraft } from "@/lib/quoteDraft";
-import { buildRecurringUpkeepPreview } from "@/lib/fresnoPricingEngine";
+import {
+  buildRecurringUpkeepPreview,
+  calculateFresnoPrice,
+  largeHomePhotoRequired,
+} from "@/lib/fresnoPricingEngine";
 import {
   parseDraftBathsParam,
   parseDraftBedsParam,
@@ -219,6 +223,13 @@ function LockIcon() {
   );
 }
 
+const previewCurrency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
 function ShareQuoteAction({
   copied,
   onShare,
@@ -231,7 +242,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-line-strong bg-cream-2 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-selected"
+      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#d5dfec] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-selected"
     >
       <svg
         viewBox="0 0 20 20"
@@ -961,6 +972,78 @@ function PriceLeadFormContent({
     });
   })();
 
+  const instantPreview = (() => {
+    if (
+      walkthrough ||
+      postal ||
+      unsureSize ||
+      openEnded ||
+      !sizeBand ||
+      sizeBand.max === null ||
+      !/^\d+$/.test(draft.bedrooms) ||
+      !/^\d+(\.5)?$/.test(draft.bathrooms)
+    ) {
+      return null;
+    }
+    const serviceType =
+      draft.service === "Deep cleaning"
+        ? ("DEEP" as const)
+        : draft.service === "Move-in / move-out cleaning"
+          ? ("MOVE_OUT" as const)
+          : ("STANDARD" as const);
+    if (largeHomePhotoRequired({ serviceType, sqft: sizeBand.min })) {
+      return null;
+    }
+    const beds = Number(draft.bedrooms);
+    const baths = Math.floor(Number(draft.bathrooms));
+    const halfBaths = Number(draft.bathrooms) % 1 === 0 ? 0 : 1;
+    if (beds > 10 || baths > 10) return null;
+    const lowCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.min,
+      frequency: "ONE_TIME",
+      condition: "normal",
+    }).totalPrice;
+    const highCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.max,
+      frequency: "ONE_TIME",
+      condition: "dusty",
+    }).totalPrice;
+    const lowDollars = Math.floor(lowCents / 100);
+    const highDollars = Math.ceil(Math.max(highCents, lowCents) / 100);
+    const lowFormatted = previewCurrency.format(lowDollars);
+    const highFormatted = previewCurrency.format(highDollars);
+    const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
+    const biweeklyDollars =
+      serviceType === "STANDARD"
+        ? Math.round(
+            calculateFresnoPrice({
+              serviceType: "STANDARD",
+              beds,
+              baths,
+              halfBaths,
+              sqft: sizeBand.min,
+              frequency: "BIWEEKLY",
+              condition: "normal",
+            }).totalPrice / 100,
+          )
+        : null;
+    return {
+      range,
+      biweekly:
+        biweeklyDollars !== null && biweeklyDollars < lowDollars
+          ? previewCurrency.format(biweeklyDollars)
+          : null,
+    };
+  })();
+
   const handleShareQuote = () => {
     const baseHref = typeof window !== "undefined" ? window.location.href : "https://newstarcleaning.com/";
     void shareOrCopyQuoteLink({
@@ -1019,7 +1102,7 @@ function PriceLeadFormContent({
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-2.5 rounded-[6px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+              className="mt-2.5 rounded-[12px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
             >
               {recurringPreview.message}
             </p>
@@ -1053,6 +1136,19 @@ function PriceLeadFormContent({
               ? "Send your details and we'll check route availability and quote your home."
               : "Send us the home and we'll check the address and price it with you."}
           </p>
+        </>
+      );
+    }
+    if (instantPreview) {
+      return (
+        <>
+          <p className="ns-price-label">Estimated price · Fresno, Clovis &amp; Madera</p>
+          <p className="ns-price-value">{instantPreview.range}</p>
+          {instantPreview.biweekly ? (
+            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit · No contracts</p>
+          ) : (
+            <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+          )}
         </>
       );
     }
@@ -1232,7 +1328,7 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2 text-xs font-semibold leading-5 text-ink"
+              className="mb-3 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2 text-xs font-semibold leading-5 text-ink"
             >
               {neighborBadgeText}
             </div>
@@ -1523,7 +1619,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+            className="mb-3 flex items-start gap-2.5 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1643,19 +1739,30 @@ function PriceLeadFormContent({
             </>
           )}
         </div>
-        <div id={field("output")} className="ns-price-output nq-out" role="status" aria-live="polite" aria-atomic="true">
+        <div
+          id={field("output")}
+          className="ns-price-output nq-out"
+          data-instant-preview={instantPreview ? "" : undefined}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
           {renderPriceOutput()}
         </div>
         {!postal && !directQuote ? (
           <>
             <button type="button" className="home-button ns-price-start" data-quote-next onClick={() => zipRef.current?.focus()}>
-              See your price <ArrowIcon />
+              {instantPreview ? <>Enter ZIP to book online <ArrowIcon /></> : <>See your price <ArrowIcon /></>}
             </button>
-            <p className="ns-price-help">You&apos;ll see the price right here. No phone number needed.</p>
+            <p className="ns-price-help">
+              {instantPreview
+                ? "Enter your 5-digit ZIP above to confirm your area & open days. No phone number needed."
+                : "You'll see the price right here. No phone number needed."}
+            </p>
           </>
         ) : null}
         {renderActions()}
-        {placement === "page" ? (
+        {placement === "page" && !paidSearch ? (
           <p className="qf-aside">
             Office, commercial, or construction? <Link href="/commercial-quote">Request a walkthrough</Link>
           </p>

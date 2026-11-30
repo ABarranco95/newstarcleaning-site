@@ -20,6 +20,7 @@ export interface InteractiveScopeExplorerProps {
 interface TierOption {
   key: ScopeTier;
   name: string;
+  shortName: string;
   priceTag: string;
   fullLabel: string;
   summary: string;
@@ -47,6 +48,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
   {
     key: "STANDARD",
     name: "Standard",
+    shortName: "Standard",
     priceTag: `from $${FRESNO_RATE_CARD.STANDARD.floor}`,
     fullLabel: `Standard from $${FRESNO_RATE_CARD.STANDARD.floor}`,
     summary:
@@ -55,6 +57,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
   {
     key: "DEEP",
     name: "Deep Clean",
+    shortName: "Deep",
     priceTag: `from $${FRESNO_RATE_CARD.DEEP.floor}`,
     fullLabel: `Deep Clean from $${FRESNO_RATE_CARD.DEEP.floor}`,
     summary:
@@ -63,6 +66,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
   {
     key: "MOVE_OUT",
     name: "Empty Move-Out",
+    shortName: "Move-Out",
     priceTag: `from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     fullLabel: `Empty Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     summary:
@@ -70,11 +74,11 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
   },
 ];
 
-export const SCOPE_ROOM_TABS: ReadonlyArray<{ key: ScopeRoomKey; label: string }> = [
-  { key: "kitchen", label: "Kitchen" },
-  { key: "bathrooms", label: "Bathrooms" },
-  { key: "living", label: "Bedrooms & Living" },
-  { key: "addons", label: "Optional Add-Ons" },
+export const SCOPE_ROOM_TABS: ReadonlyArray<{ key: ScopeRoomKey; label: string; mobileLabel: string }> = [
+  { key: "kitchen", label: "Kitchen", mobileLabel: "Kitchen" },
+  { key: "bathrooms", label: "Bathrooms", mobileLabel: "Bathrooms" },
+  { key: "living", label: "Bedrooms & Living", mobileLabel: "Living" },
+  { key: "addons", label: "Optional Add-Ons", mobileLabel: "Add-Ons" },
 ];
 
 export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyArray<ScopeTask>> = {
@@ -133,7 +137,7 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
   ],
 };
 
-const FLAT_ADDON_CARDS: ReadonlyArray<AddOnCard> = [
+const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
   {
     name: "Inside oven",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}`,
@@ -253,22 +257,13 @@ export default function InteractiveScopeExplorer({
     <div
       id={id}
       data-testid="interactive-scope-explorer"
-      className={`rounded-[8px] border border-line-strong bg-white ${compact ? "p-4 sm:p-5" : "p-4 sm:p-6"}`}
+      className={`rounded-[20px] border border-[#e2e8f0] bg-[#f8fafc] ${compact ? "p-4 sm:p-6" : "p-4 sm:p-6"}`}
     >
-      {/* 1. Tier Toggle Bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary-light">
-          1. Compare cleaning tier
-        </p>
-        <p className="text-xs font-medium text-mute">
-          Tap any tier or room to see exact included work
-        </p>
-      </div>
-
+      {/* 1. Modern Recessed Segmented Tier Switcher (14px outer -> 10px inner) */}
       <div
         role="group"
         aria-label="Cleaning tier"
-        className="mt-2 grid grid-cols-1 gap-1 rounded-[6px] border border-line-strong bg-cream-2 p-1 sm:grid-cols-3"
+        className="grid grid-cols-3 gap-1 rounded-[14px] border border-[#e4ebf3] bg-[#edf2f8] p-1"
       >
         {SCOPE_TIER_OPTIONS.map((tier) => {
           const selected = activeTier === tier.key;
@@ -278,16 +273,17 @@ export default function InteractiveScopeExplorer({
               type="button"
               aria-pressed={selected}
               onClick={() => selectTier(tier.key)}
-              className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-[4px] px-3 py-2 text-left text-sm transition-colors sm:justify-center sm:text-center ${
+              className={`flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-[10px] px-2 py-1.5 text-center transition-all sm:flex-row sm:gap-2 ${
                 selected
-                  ? "bg-primary font-bold text-white"
-                  : "bg-transparent font-semibold text-ink hover:bg-white"
+                  ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%),0_1px_2px_rgb(15_28_46/6%)]"
+                  : "bg-transparent font-semibold text-[#475569] hover:text-ink"
               }`}
             >
-              <span>{tier.name}</span>
+              <span className="text-[13px] leading-tight sm:hidden">{tier.shortName}</span>
+              <span className="hidden text-sm sm:inline">{tier.name}</span>
               <span
-                className={`text-xs tabular-nums ${
-                  selected ? "font-semibold text-white/90" : "font-bold text-primary"
+                className={`text-[11.5px] leading-tight tabular-nums sm:text-xs ${
+                  selected ? "font-bold text-primary" : "font-semibold text-mute"
                 }`}
               >
                 {tier.priceTag}
@@ -297,20 +293,17 @@ export default function InteractiveScopeExplorer({
         })}
       </div>
 
-      {/* Live Tier Summary Banner */}
-      <div
-        aria-live="polite"
-        className="mt-3 rounded-[6px] border border-line bg-cream-2 px-3.5 py-2.5 text-sm leading-6 text-ink"
-      >
-        <span className="font-bold text-primary">{currentTierMeta.fullLabel}: </span>
+      {/* Live Tier Summary Line */}
+      <p aria-live="polite" className="mt-3.5 px-1 text-sm leading-6 text-ink-soft">
+        <strong className="font-bold text-ink">{currentTierMeta.fullLabel}: </strong>
         <span>{currentTierMeta.summary}</span>
-      </div>
+      </p>
 
-      {/* 2. Room & Add-Ons Tablist */}
+      {/* 2. Tactile Pill Room & Add-Ons Tablist (Zero Scrollbar) */}
       <div
         role="tablist"
         aria-label="Room-by-room scope breakdown"
-        className="mt-4 grid grid-cols-2 gap-1.5 border-b border-line pb-3 sm:flex sm:flex-wrap sm:gap-2"
+        className="mt-4 grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:gap-2"
       >
         {SCOPE_ROOM_TABS.map((tab, index) => {
           const selected = activeTab === tab.key;
@@ -328,46 +321,44 @@ export default function InteractiveScopeExplorer({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] border px-3 py-1.5 text-[13.5px] font-semibold transition-colors ${
+              className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full px-2 py-1.5 text-[12.5px] whitespace-nowrap transition-all sm:px-4 sm:text-[13.5px] ${
                 selected
-                  ? "border-primary bg-selected font-bold text-primary"
-                  : "border-line bg-white text-ink-soft hover:border-primary-light hover:text-ink"
+                  ? "bg-primary font-bold text-white shadow-[0_2px_8px_-2px_rgb(18_50_91/35%)]"
+                  : "border border-[#dce5f0] bg-white font-semibold text-ink-soft hover:border-primary/40 hover:text-ink"
               }`}
             >
-              {tab.label}
+              <span className="sm:hidden">{tab.mobileLabel}</span>
+              <span className="hidden sm:inline">{tab.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* 3. Active Room or Optional Add-Ons Panel */}
+      {/* 3. Active Room or Optional Add-Ons Panel — Concentric 14px White Inset Sheet */}
       <div
         id={`${uid}-panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`${uid}-tab-${activeTab}`}
-        className="mt-4"
+        className="mt-3.5 rounded-[14px] border border-[#e6edf5] bg-white px-4 py-1.5 sm:px-5 sm:py-2"
       >
         {activeTab === "addons" ? (
           <div>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {FLAT_ADDON_CARDS.map((addon) => {
+            <div className="divide-y divide-[#eef2f7] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+              {ADDON_ITEMS.map((addon, idx) => {
                 const includedNow = Boolean(addon.moveOutIncluded && activeTier === "MOVE_OUT");
+                const isLastPair = idx >= ADDON_ITEMS.length - 2;
                 return (
                   <div
                     key={addon.name}
-                    className={`rounded-[6px] border p-3 ${
-                      includedNow
-                        ? "border-primary/35 bg-selected"
-                        : "border-line bg-cream-2/60"
-                    }`}
+                    className={`py-3 ${isLastPair ? "" : "sm:border-b sm:border-[#eef2f7]"}`}
                   >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="flex items-baseline justify-between gap-3">
                       <h3 className="text-sm font-bold text-ink">{addon.name}</h3>
                       <span
-                        className={`rounded-[4px] px-2 py-0.5 text-xs font-bold tabular-nums ${
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
                           includedNow
-                            ? "bg-primary text-white"
-                            : "border border-line-strong bg-white text-primary"
+                            ? "bg-[#ecfdf5] text-success"
+                            : "bg-[#f1f5f9] text-primary"
                         }`}
                       >
                         {includedNow ? "Included in Move-Out ($0)" : addon.priceLabel}
@@ -382,24 +373,26 @@ export default function InteractiveScopeExplorer({
                 );
               })}
             </div>
-            <p className="mt-3 text-xs leading-5 text-mute">
+            <p className="border-t border-[#eef2f7] py-2.5 text-xs leading-5 text-mute">
               Request any add-ons before your appointment so your flat quote and arrival window include the right crew time.
             </p>
           </div>
         ) : (
           <div>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {includedTasks.map((task) => {
+            <ul className="divide-y divide-[#eef2f7] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+              {includedTasks.map((task, idx) => {
                 const isDeepAddition = task.addedIn === "DEEP";
                 const isMoveAddition = task.addedIn === "MOVE_OUT";
                 const highlighted = isDeepAddition || isMoveAddition;
+                const hideDesktopBottomBorder =
+                  includedTasks.length % 2 === 0
+                    ? idx >= includedTasks.length - 2
+                    : idx === includedTasks.length - 1;
                 return (
                   <li
                     key={task.text}
-                    className={`flex items-start gap-2.5 rounded-[6px] border p-3 text-sm leading-5 ${
-                      highlighted
-                        ? "border-primary/30 bg-selected text-ink"
-                        : "border-line bg-white text-ink"
+                    className={`flex items-start gap-2.5 py-3 text-sm leading-5 text-ink ${
+                      hideDesktopBottomBorder ? "" : "sm:border-b sm:border-[#eef2f7]"
                     }`}
                   >
                     <span className={highlighted ? "text-primary" : "text-success"}>
@@ -408,13 +401,13 @@ export default function InteractiveScopeExplorer({
                     <div className="min-w-0 flex-1">
                       <span>{task.text}</span>
                       {isDeepAddition ? (
-                        <span className="ml-2 inline-block rounded-[4px] bg-primary px-1.5 py-0.5 text-[11px] font-bold text-white align-middle">
-                          + Deep Clean
+                        <span className="ml-2 inline-block rounded-full bg-selected px-2 py-0.5 text-[11px] font-bold text-primary align-middle">
+                          Deep Clean
                         </span>
                       ) : null}
                       {isMoveAddition ? (
-                        <span className="ml-2 inline-block rounded-[4px] bg-primary px-1.5 py-0.5 text-[11px] font-bold text-white align-middle">
-                          + Empty Move-Out
+                        <span className="ml-2 inline-block rounded-full bg-selected px-2 py-0.5 text-[11px] font-bold text-primary align-middle">
+                          Move-Out
                         </span>
                       ) : null}
                     </div>
@@ -424,25 +417,25 @@ export default function InteractiveScopeExplorer({
             </ul>
 
             {upgradeTasks.length > 0 ? (
-              <div className="mt-3.5 rounded-[6px] border border-dashed border-line-strong bg-cream-2 p-3">
-                <p className="text-xs font-bold text-ink-soft">
-                  Need deeper detail in this room? Switch tier above to include:
+              <div className="my-2 rounded-[10px] bg-[#f8fafc] px-3.5 py-3">
+                <p className="text-xs font-bold text-ink">
+                  Available in higher tiers for this room:
                 </p>
-                <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                <ul className="mt-1.5 grid gap-1.5">
                   {upgradeTasks.map((task) => {
                     const targetLabel =
                       task.addedIn === "DEEP"
                         ? `Deep Clean ($${FRESNO_RATE_CARD.DEEP.floor}+)`
                         : `Empty Move-Out ($${FRESNO_RATE_CARD.MOVE_OUT.floor}+)`;
                     return (
-                      <li key={task.text} className="flex items-start justify-between gap-2 text-xs leading-5 text-mute">
-                        <span>+ {task.text}</span>
+                      <li key={task.text} className="text-xs leading-5 text-ink-soft">
+                        <span>+ {task.text} </span>
                         <button
                           type="button"
                           onClick={() => selectTier(task.addedIn)}
-                          className="shrink-0 cursor-pointer font-bold text-primary underline underline-offset-2 hover:text-primary-light"
+                          className="inline cursor-pointer font-bold whitespace-nowrap text-primary underline underline-offset-2 hover:text-primary-light"
                         >
-                          {targetLabel}
+                          Switch to {targetLabel}
                         </button>
                       </li>
                     );
@@ -455,7 +448,7 @@ export default function InteractiveScopeExplorer({
       </div>
 
       {/* 4. Clear Scope Boundary Note */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs leading-5 text-mute">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs leading-5 text-mute">
         <span>
           <strong className="font-semibold text-ink-soft">Not included:</strong> laundry, dishes, bed making, organizing, exterior windows, moving furniture over 25 lbs, or restoration work.
         </span>

@@ -5,12 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import QuickQuoteForm from "@/components/QuickQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
-import ProofRow from "@/components/ProofRow";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import TrustStrip from "@/components/TrustStrip";
 import ReviewCards from "@/components/ReviewCards";
 import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
-import Icon from "@/components/Icon";
+import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import { reviewsFor } from "@/lib/googleReviews";
@@ -150,7 +149,6 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   },
 };
 
-
 const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   house: {
     eyebrow: "Professional house cleaning",
@@ -205,7 +203,6 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     serviceDefault: "Deep cleaning",
     formTitle: "See your price & book",
     priceLine: "See your deep-cleaning price for your ZIP and home. Total confirmed before you book.",
-
     scope: {
       included: "Kitchen, bathrooms, dusting and floors, plus baseboards, doors, trim, fixtures and reachable vents, with extra time for buildup.",
       addOns: "Inside oven +$45 · Inside fridge +$35 · Empty cabinet interiors · Interior windows +$9/window",
@@ -352,25 +349,37 @@ function PaidBrand() {
         width={640}
         height={150}
         className="paid-wordmark"
-
       />
     </div>
   );
 }
 
-function TrustLine({ onDark = false }: { onDark?: boolean }) {
-  return <ProofRow tone={onDark ? "dark" : "light"} />;
+function TrustLine({ commercial = false }: { commercial?: boolean }) {
+  return (
+    <div className="paid-trust-inline">
+      <span className="paid-trust-stars">
+        <GoogleGMark className="paid-google-g" />
+        <StarRow className="ns-stars paid-stars" />
+      </span>
+      <GoogleRating srOnly />
+      <span className="paid-trust-facts">
+        {commercial
+          ? "Liability Insured · Locally Owned"
+          : "Liability Insured · 24-Hr Re-Clean"}
+      </span>
+    </div>
+  );
 }
 
 function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> }) {
   return (
-    <dl className="paid-scope mt-6 grid gap-3 text-sm leading-6">
+    <dl className="paid-scope mt-5 grid gap-2.5 text-sm leading-6">
       <div>
-        <dt className="inline font-medium text-primary">Included every visit: </dt>
+        <dt className="inline font-semibold text-primary">Included every visit: </dt>
         <dd className="inline text-ink-soft">{scope.included}</dd>
       </div>
       <div>
-        <dt className="inline font-medium text-primary">Optional add-ons: </dt>
+        <dt className="inline font-semibold text-primary">Optional add-ons: </dt>
         <dd className="inline text-ink-soft">{scope.addOns}</dd>
       </div>
     </dl>
@@ -385,19 +394,22 @@ function ZeroSurpriseScopeSummary({
   defaultTier: ScopeTier;
 }) {
   return (
-    <section className="border-b border-line bg-cream-2" aria-labelledby="paid-scope-summary-title">
-      <div className="home-wrap py-6 md:py-8">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 id="paid-scope-summary-title" className="text-lg font-extrabold text-primary sm:text-xl">
-            What&apos;s included vs. optional add-ons
-          </h2>
-          <p className="text-xs font-semibold text-ink-soft">
+    <section className="border-b border-line bg-white" aria-labelledby="paid-scope-summary-title">
+      <div className="home-wrap py-10 md:py-16">
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="home-kicker">Room-by-room checklist</p>
+            <h2 id="paid-scope-summary-title" className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[1.75rem]">
+              What&apos;s included vs. optional add-ons
+            </h2>
+          </div>
+          <p className="text-xs font-medium text-ink-soft sm:text-sm">
             Included every visit: our crew brings every supply and tool.
           </p>
         </div>
         <InteractiveScopeExplorer defaultTier={defaultTier} compact />
-        <p className="mt-3 text-xs leading-5 text-ink-soft">
-          <strong className="font-semibold text-primary">24-hour make-it-right promise:</strong>{" "}
+        <p className="mt-4 rounded-[14px] border border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 text-xs leading-5 text-ink-soft sm:text-[13px]">
+          <strong className="font-semibold text-ink">24-hour make-it-right promise:</strong>{" "}
           If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Popular add-ons: {scope.addOns}.
         </p>
       </div>
@@ -419,8 +431,8 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
       <div className="site-section">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="text-xs text-ink-soft">Real New Star work</div>
-            <h2 id="paid-proof-title" className="mt-2 text-primary">
+            <div className="home-kicker">Real New Star work</div>
+            <h2 id="paid-proof-title" className="mt-1.5 text-ink">
               Six real before-and-after results.
             </h2>
           </div>
@@ -440,37 +452,37 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
               scrollGallery(event.key === "ArrowRight" ? 1 : -1);
             }
           }}
-          className="paid-proof-gallery mt-7 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10 md:overflow-visible md:pb-0"
+          className="paid-proof-gallery mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-8 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-8 md:overflow-visible md:pb-0"
         >
           {pairs.map((pair) => (
-            <article key={pair.key} className="min-w-[84%] snap-center sm:min-w-[62%] md:min-w-0">
+            <article key={pair.key} className="paid-proof-card min-w-[90%] snap-start sm:min-w-[64%] md:min-w-0">
               <div className="grid grid-cols-2 gap-2">
                 {(["before", "after"] as const).map((stage) => {
                   const image = pair[stage];
                   return (
-                    <figure key={stage} className="relative aspect-[4/5] bg-slate-100">
+                    <figure key={stage} className="paid-proof-frame relative aspect-[4/5] bg-slate-100">
                       <Image
                         src={image.src}
                         alt={image.alt}
                         fill
-                        sizes="(max-width: 767px) 50vw, 190px"
+                        sizes="(max-width: 767px) 44vw, 200px"
                         className="object-cover"
                       />
-                      <figcaption className="absolute bottom-0 inset-x-0 bg-white px-2 py-2 text-xs text-primary">
+                      <figcaption className={`paid-proof-badge paid-proof-badge-${stage}`}>
                         {stage}
                       </figcaption>
                     </figure>
                   );
                 })}
               </div>
-              <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 text-sm font-medium text-primary">
-                {pair.title}
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 px-1 pt-3 pb-0.5">
+                <h3 className="text-sm font-bold text-ink">{pair.title}</h3>
                 {pair.optionalAddOn ? (
-                  <span className="border border-line px-1.5 py-0.5 text-xs font-normal text-ink-soft">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11.5px] font-semibold text-mute ring-1 ring-[#e2e8f0]">
                     {pair.addOnPrice ? `Optional add-on · ${pair.addOnPrice}` : "Optional add-on"}
                   </span>
                 ) : null}
-              </h3>
+              </div>
             </article>
           ))}
         </div>
@@ -481,12 +493,13 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
             <button type="button" aria-label="Next cleaning result" aria-controls="paid-proof-gallery" onClick={() => scrollGallery(1)}>→</button>
           </div>
         </div>
-        <p id="paid-proof-caption" className="mt-4 max-w-3xl text-xs leading-5 text-ink-soft">Cleaning doesn’t remove every stain or sign of wear. Oven and fridge interiors are optional extras.</p>
+        <p id="paid-proof-caption" className="mt-4 max-w-3xl text-xs leading-5 text-mute">
+          Cleaning doesn’t remove every stain or sign of wear. Oven and fridge interiors are optional extras.
+        </p>
       </div>
     </section>
   );
 }
-
 
 const REVIEW_TOPIC: Record<PaidIntent, "home" | "standard" | "deep" | "move"> = {
   house: "home",
@@ -520,14 +533,21 @@ const BUSINESS_POINTS = [
 // the service this ad promised.
 function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeReviewId?: string }) {
   return (
-    <section className="border-b border-line bg-surface" aria-labelledby="paid-reviews-title">
+    <section className="border-b border-line bg-[#f8fafc]" aria-labelledby="paid-reviews-title">
       <div className="site-section">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="paid-reviews-title" className="text-primary">What customers say on Google.</h2>
-          <GoogleRating prominent />
+          <div>
+            <p className="home-kicker">Customer feedback</p>
+            <h2 id="paid-reviews-title" className="mt-1.5 text-ink">What customers say on Google.</h2>
+          </div>
+          <div className="paid-review-kicker">
+            <GoogleGMark className="paid-google-g" />
+            <StarRow className="ns-stars paid-stars" />
+            <span>Verified Google feedback</span>
+          </div>
         </div>
-        <div className="mt-8">
-          <ReviewCards showRating={false} reviews={reviewsFor(REVIEW_TOPIC[intent]).filter((review) => review.id !== excludeReviewId)} />
+        <div className="mt-6 md:mt-8">
+          <ReviewCards showRating reviews={reviewsFor(REVIEW_TOPIC[intent]).filter((review) => review.id !== excludeReviewId)} />
         </div>
       </div>
     </section>
@@ -546,14 +566,16 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
   ];
 
   return (
-    <section className="border-b border-line bg-white" aria-label={commercial ? "How the proposal works" : "How online booking works"}>
-      <div className="mx-auto grid max-w-5xl grid-cols-3 divide-x divide-line px-4 sm:px-6 lg:px-8">
-        {steps.map(([number, label]) => (
-          <div key={number} className="flex flex-col items-center gap-2 px-2 py-5 text-center sm:flex-row sm:justify-center sm:px-5 sm:text-left">
-            <span className="text-xs tabular-nums text-ink-soft">{number}</span>
-            <span className="text-sm font-medium text-primary">{label}</span>
-          </div>
-        ))}
+    <section className="border-b border-line bg-[#f8fafc]" aria-label={commercial ? "How the proposal works" : "How online booking works"}>
+      <div className="home-wrap py-7 sm:py-9">
+        <div className="paid-process-grid">
+          {steps.map(([number, label]) => (
+            <div key={number} className="paid-process-step">
+              <span className="paid-process-num">{number}</span>
+              <span className="text-sm font-bold text-ink sm:text-[15px]">{label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -563,25 +585,25 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="border-t border-line">
+    <div className="paid-faq-stack">
       {faqs.map((faq, index) => (
-        <div key={faq.question} className="border-b border-line bg-white">
+        <div key={faq.question} className="paid-faq-item">
           <button
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-primary transition hover:text-primary-light md:text-base"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-[15px] font-semibold text-ink transition hover:text-primary md:px-5 md:text-base"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
             <span>{faq.question}</span>
-            <span className="text-xl text-primary" aria-hidden="true">{openIndex === index ? "−" : "+"}</span>
+            <span className="paid-faq-toggle" aria-hidden="true">{openIndex === index ? "−" : "+"}</span>
           </button>
           <div
             id={`paid-faq-panel-${index}`}
             role="region"
             aria-labelledby={`paid-faq-trigger-${index}`}
-            className={openIndex === index ? "pb-5 pr-5 text-sm leading-6 text-ink-soft" : "hidden"}
+            className={openIndex === index ? "px-4 pb-4 text-sm leading-6 text-ink-soft md:px-5 md:pb-5" : "hidden"}
           >
             {faq.answer}
           </div>
@@ -626,13 +648,27 @@ function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { on
   if (!visible) return null;
 
   return (
-    <div className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white md:hidden">
-      <div className="mx-auto flex max-w-md gap-3">
-        <a href={phone.phoneHref} onClick={onCallClick} className="home-text-link flex-1 justify-center">
-          Call
+    <div className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-[#e2e8f0]/90 bg-white/92 backdrop-blur-md md:hidden">
+      <div className="mx-auto flex max-w-md items-center gap-2.5">
+        <a
+          href={phone.phoneHref}
+          onClick={onCallClick}
+          aria-label={`Call ${phone.phoneDisplay}`}
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#d6e0ec] bg-[#f4f7fb] text-primary transition-all hover:bg-[#eaf0f8] active:scale-[0.97]"
+        >
+          <Icon name="phone" className="h-[19px] w-[19px]" />
+          <span className="ns-sr">Call {phone.phoneDisplay}</span>
         </a>
-        <a href={phone.phoneHref.replace("tel:", "sms:")} data-phone-location="paid_mobile_text" className="home-text-link flex-1 justify-center">Text</a>
-        <a href="#booking-form" onClick={onQuoteClick} className="home-button flex-1">
+        <a
+          href={phone.phoneHref.replace("tel:", "sms:")}
+          aria-label={`Text ${phone.phoneDisplay}`}
+          data-phone-location="paid_mobile_text"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#d6e0ec] bg-[#f4f7fb] text-primary transition-all hover:bg-[#eaf0f8] active:scale-[0.97]"
+        >
+          <Icon name="message" className="h-[19px] w-[19px]" />
+          <span className="ns-sr">Text {phone.phoneDisplay}</span>
+        </a>
+        <a href="#booking-form" onClick={onQuoteClick} className="paid-dock-primary flex-1">
           {commercial ? "Request a proposal" : "Get a quote"}
         </a>
       </div>
@@ -717,67 +753,73 @@ export default function GoogleAdsLandingPageClient({
   };
 
   return (
-    <div className={compactResidentialHero ? "site-reference paid-reference paid-flow bg-white pb-[calc(80px+env(safe-area-inset-bottom,0px))] text-ink md:pb-0" : "site-reference paid-reference bg-white pb-24 text-ink md:pb-0"}>
-      <header className="bg-primary text-white">
-        <div className="home-wrap flex h-16 items-center justify-between gap-4">
+    <div className={compactResidentialHero ? "site-reference paid-reference paid-flow bg-white text-ink" : "site-reference paid-reference bg-white text-ink"}>
+      <header className="paid-topbar bg-primary text-white">
+        <div className="home-wrap flex h-15 items-center justify-between gap-3 md:h-16">
           <PaidBrand />
-          <a
-            href={business.phoneHref}
-            className="home-header-quote shrink-0 whitespace-nowrap"
-          >
-            <Icon name="phone" />
-            <span>{business.phoneDisplay}</span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={business.phoneHref.replace("tel:", "sms:")}
+              aria-label={`Text ${business.phoneDisplay}`}
+              title={`Text ${business.phoneDisplay}`}
+              data-phone-location="paid_header_text"
+              className="paid-header-icon-btn"
+            >
+              <Icon name="message" />
+              <span className="ns-sr">Text</span>
+            </a>
+            <a
+              href={business.phoneHref}
+              className="home-header-quote shrink-0 whitespace-nowrap"
+            >
+              <Icon name="phone" />
+              <span>{business.phoneDisplay}</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      <section className="paid-hero-dark" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
-        <div className={compactResidentialHero ? "home-wrap py-4 md:py-12 lg:py-16" : "home-wrap py-5 sm:py-8 lg:py-10"}>
-          <div className="paid-hero-reassurance mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 text-xs">
-            <a
-              href={business.phoneHref.replace("tel:", "sms:")}
-              data-phone-location="paid_hero_text"
-              className="paid-text-pill"
-            >
-              {`Text ${business.phoneDisplay}`}
-            </a>
-            <span className="font-medium text-white/85">
-              {isBusinessRequest ? "Mon-Sat 8am-6pm" : "Mon-Sat 8am-6pm · $0 today"}
-            </span>
-          </div>
+      <section className="paid-hero-band" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
+        <div className={compactResidentialHero ? "home-wrap pt-5 pb-7 sm:py-9 lg:py-13" : "home-wrap py-6 sm:py-9 lg:py-13"}>
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
-            <div className="paid-hero-copy min-w-0">
-              <p className={compactResidentialHero ? "hidden text-xs text-ink-soft md:block" : "text-xs text-ink-soft"}>{intent.eyebrow}</p>
-              <h1 id="paid-title" className={compactResidentialHero ? "max-w-2xl break-words text-[2rem] leading-[1.15] text-primary md:mt-3 md:text-5xl lg:text-[3.25rem]" : "mt-2 max-w-2xl break-words text-[2rem] leading-[1.09] text-primary sm:text-5xl lg:text-[3.25rem]"}>
-                {headline}
-              </h1>
-              <p className={compactResidentialHero ? "mt-2 max-w-xl text-base leading-6 text-ink-soft md:mt-4 md:leading-7" : "mt-4 max-w-xl text-base leading-7 text-ink-soft"}>
-                {intent.subhead}
-              </p>
-              {intent.scope && !compactResidentialHero ? <ScopeNote scope={intent.scope} /> : null}
-              <ul className={compactResidentialHero ? "hidden" : "site-form-points paid-hero-points"}>
-                {proofPoints.map((point) => (
-                  <li key={point}><Icon name="check" />{point}</li>
-                ))}
-              </ul>
-              <div className="mt-3">
-                <TrustLine onDark />
+              <div className="paid-hero-copy min-w-0">
+                <p className={compactResidentialHero ? "paid-eyebrow hidden md:block" : "paid-eyebrow"}>{intent.eyebrow}</p>
+                <h1 id="paid-title" className="paid-h1">
+                  {headline}
+                </h1>
+                <p className="paid-subhead">
+                  {intent.subhead}
+                </p>
+                <TrustLine commercial={isBusinessRequest} />
+                {intent.scope && !compactResidentialHero ? <ScopeNote scope={intent.scope} /> : null}
+                <ul className="site-form-points paid-hero-points">
+                  {proofPoints.map((point) => (
+                    <li key={point}><Icon name="check" /><span>{point}</span></li>
+                  ))}
+                </ul>
               </div>
-            </div>
 
-            {!isBusinessRequest ? (
-              <div className="paid-hero-media">
-                {heroPhoto ? (
-                  <figure className="paid-job-photo">
-                    <div className="paid-job-photo-frame">
-                      <Image src={heroPhoto.src} alt={heroPhoto.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 44vw, 100vw" className="object-cover" />
-                    </div>
-                    <figcaption>{heroPhoto.caption} · New Star job</figcaption>
-                  </figure>
-                ) : null}
-              </div>
-            ) : null}
+              {!isBusinessRequest ? (
+                <div className="paid-hero-media">
+                  {heroPhoto ? (
+                    <figure className="paid-job-photo">
+                      <div className="paid-job-photo-frame">
+                        <Image
+                          src={heroPhoto.src}
+                          alt={heroPhoto.alt}
+                          fill
+                          preload
+                          fetchPriority="high"
+                          sizes="(min-width: 1024px) 48vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption>{heroPhoto.caption} · Real New Star work</figcaption>
+                    </figure>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
 
             <div id="booking-form" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
@@ -799,7 +841,6 @@ export default function GoogleAdsLandingPageClient({
                   title={intent.formTitle}
                   subtitle={intent.priceLine || "We’ll follow up with your price and available dates."}
                   landingCity={city.formValue || city.label}
-
                   defaultService={intent.serviceDefault}
                   directBookingUrl={residentialBookingUrl}
                   extended
@@ -809,36 +850,42 @@ export default function GoogleAdsLandingPageClient({
                   stickyPaidCta={compactResidentialHero}
                   onStickyPaidClick={() => trackStickyCta("sticky_paid")}
                   submitLabel={compactResidentialHero ? "Text me this quote" : undefined}
-
                   submitAlternative={intent.priceLine ? (
                     <a
                       href={business.phoneHref}
                       data-phone-location="paid_quote_submit"
-                      className="mt-1 flex min-h-11 items-center justify-center text-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="mt-1 flex min-h-11 items-center justify-center text-center text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Call {business.phoneDisplay}
                     </a>
                   ) : null}
                   decisionProof={decisionReview ? (
-                    <figure className="paid-decision-proof mt-6 border-t border-line pt-6" data-review-id={decisionReview.id}>
-                      <blockquote className="text-sm leading-5 text-ink">
+                    <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
+                      <div className="paid-decision-meta">
+                        <StarRow className="ns-stars paid-stars-sm" />
+                        <span>{decisionReview.author} · Google review</span>
+                      </div>
+                      <blockquote>
                         <p>&ldquo;{decisionReview.excerpt.join(" … ")}&rdquo;</p>
                       </blockquote>
-                      <figcaption className="mt-2 text-xs leading-5 text-ink-soft">
-                        Google review · {decisionReview.author} · {decisionReview.label}
-                      </figcaption>
                     </figure>
                   ) : null}
-
                 />
               )}
-              <p className="mt-4 text-center text-sm">
-                <a href={business.phoneHref.replace("tel:", "sms:")} data-phone-location="paid_under_form" className="home-text-link min-h-11">Text us</a>
-              </p>
-
+              <div className="paid-under-form">
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location="paid_under_form"
+                  className="paid-under-chip"
+                >
+                  <Icon name="message" className="h-3.5 w-3.5" />
+                  <span>{`Text ${business.phoneDisplay}`}</span>
+                </a>
+                <span className="paid-under-meta">
+                  {isBusinessRequest ? "Mon-Sat 8am-6pm" : "Mon-Sat 8am-6pm · $0 today"}
+                </span>
+              </div>
             </div>
-
-
           </div>
         </div>
       </section>
@@ -855,47 +902,75 @@ export default function GoogleAdsLandingPageClient({
       <ProcessStrip commercial={isBusinessRequest} />
 
       <section className="bg-white">
-        <div className="site-section grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-16">
+        <div className="site-section grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-14">
           <div>
-            <h2 className="text-primary">{isBusinessRequest ? "Before we propose the work." : "Before you book."}</h2>
-            <div className="mt-6">
+            <h2 className="text-ink">{isBusinessRequest ? "Before we propose the work." : "Before you book."}</h2>
+            <div className="mt-5">
               <FAQAccordion faqs={intent.faqs} />
             </div>
           </div>
 
-          <div id="paid-footer" className="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <h2 className="text-primary">{isCommercialRequest ? "Let’s scope your facility." : isProjectRequest ? "Let’s scope your project." : "Ready to check your price?"}</h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-ink-soft">
-              {isCommercialRequest ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal." : isProjectRequest ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work." : "Enter your ZIP above to see your price, pick an open day online, or request your quote by text."}
+          <div id="paid-footer">
+            <h2>{isCommercialRequest ? "Let’s scope your facility." : isProjectRequest ? "Let’s scope your project." : "Ready to check your price?"}</h2>
+            <p className="mt-2.5 max-w-md text-sm leading-6 text-ink-soft">
+              {isCommercialRequest
+                ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal."
+                : isProjectRequest
+                  ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work."
+                  : "Enter your ZIP above to see your price, pick an open day online, or request your quote by text."}
             </p>
-            <div className="site-actions">
-              <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="home-button">
+            <div className="paid-closing-actions">
+              <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="paid-closing-primary">
                 {isBusinessRequest ? "Request a proposal" : "See your price & book"}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">↑</span>
               </a>
-              <a href={business.phoneHref} className="home-text-link">
-                Call
-              </a>
+              <div className="paid-closing-links">
+                <a href={business.phoneHref} className="paid-closing-chip" aria-label={`Call ${business.phoneDisplay}`}>
+                  <Icon name="phone" className="h-4 w-4" />
+                  <span>Call</span>
+                </a>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location="paid_closing_text"
+                  className="paid-closing-chip"
+                  aria-label={`Text ${business.phoneDisplay}`}
+                >
+                  <Icon name="message" className="h-4 w-4" />
+                  <span>Text</span>
+                </a>
+                {residentialBookingUrl ? (
+                  <BookingPortalLink
+                    baseUrl={residentialBookingUrl}
+                    sourcePage="/google-ads"
+                    ctaLocation="paid_closing"
+                    service={intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault}
+                    city={city.formValue || undefined}
+                    frequency={bookingFrequency}
+                    label="Book online"
+                    showIcon={false}
+                    className="paid-closing-chip"
+                  />
+                ) : null}
+              </div>
             </div>
-            {residentialBookingUrl ? (
-              <p className="mt-2 text-xs text-ink-soft">
-                <BookingPortalLink
-                  baseUrl={residentialBookingUrl}
-
-                  sourcePage="/google-ads"
-                  ctaLocation="paid_closing"
-                  service={intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault}
-                  city={city.formValue || undefined}
-                  frequency={bookingFrequency}
-                  label="Book online"
-                  showIcon={false}
-                  className="home-text-link"
-                />
-              </p>
-            ) : null}
           </div>
         </div>
       </section>
+
+      <footer className="paid-legal-footer">
+        <div className="home-wrap flex flex-col gap-2 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <strong className="font-semibold text-white">New Star Cleaning LLC</strong> · Fresno, Clovis &amp; Madera, CA ·{" "}
+            <a href={business.phoneHref} className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+              {business.phoneDisplay}
+            </a>
+          </p>
+          <div className="flex items-center gap-4">
+            <a href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy</a>
+            <a href="/terms" className="underline underline-offset-4 hover:text-white">Terms</a>
+          </div>
+        </div>
+      </footer>
 
       {!compactResidentialHero ? <StickyMobileCTA commercial={isBusinessRequest} onQuoteClick={() => trackStickyCta("sticky_mobile")} onCallClick={() => trackStickyCta("sticky_mobile_call", false)} /> : null}
     </div>

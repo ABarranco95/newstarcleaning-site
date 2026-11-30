@@ -263,18 +263,18 @@ export default function FresnoInstantPriceCalculator({
       : "Get Exact Quote →";
 
   const ctaClassName =
-    "fresno-calc-cta inline-flex min-h-[48px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[6px] bg-primary px-6 py-3 text-center text-[15.5px] font-bold text-white transition-colors hover:bg-primary-light whitespace-nowrap";
+    "fresno-calc-cta inline-flex min-h-[48px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[13px] bg-primary px-6 py-3 text-center text-[15.5px] font-bold text-white shadow-[0_4px_14px_-4px_rgb(18_50_91/40%)] transition-colors hover:bg-primary-light whitespace-nowrap";
 
   return (
     <div
       data-testid="fresno-instant-calculator"
-      className="fresno-starter-card w-full rounded-[8px] border border-line-strong border-t-[3px] border-t-primary bg-white p-4 text-ink sm:p-5"
+      className="fresno-starter-card w-full rounded-[20px] border border-[#dde5f0] bg-white p-4 text-ink sm:p-6"
     >
       {neighborBadgeText ? (
         <div
           role="status"
           data-testid="neighbor-invite-badge"
-          className="mb-3.5 flex items-start gap-2.5 rounded-[6px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+          className="mb-3.5 flex items-start gap-2.5 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
         >
           <svg
             viewBox="0 0 20 20"
@@ -299,11 +299,11 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : null}
 
-      {/* 1. Grounded Service Type Segmented Bar */}
+      {/* 1. Recessed Service Type Segmented Bar (12px outer -> 9px inner pill) */}
       <div
         role="group"
         aria-label="Cleaning service type"
-        className="grid grid-cols-3 gap-0.5 rounded-[6px] border border-line-strong bg-cream-2 p-[3px]"
+        className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1"
       >
         {SERVICE_TABS.map((tab) => {
           const selected = service === tab.key;
@@ -316,10 +316,10 @@ export default function FresnoInstantPriceCalculator({
                 recordInteraction(tab.key);
                 setService(tab.key);
               }}
-              className={`flex min-h-[40px] cursor-pointer items-center justify-center rounded-[4px] px-2 py-1.5 text-center text-[13.5px] transition-colors sm:text-sm ${
+              className={`flex min-h-[40px] cursor-pointer items-center justify-center rounded-[9px] px-2 py-1.5 text-center text-[13.5px] transition-all sm:text-sm ${
                 selected
-                  ? "bg-primary font-bold text-white"
-                  : "bg-transparent font-semibold text-ink hover:bg-white"
+                  ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%),0_1px_2px_rgb(15_28_46/6%)]"
+                  : "bg-transparent font-semibold text-[#465468] hover:text-ink"
               }`}
             >
               {tab.label}
@@ -394,12 +394,12 @@ export default function FresnoInstantPriceCalculator({
         </div>
       </div>
 
-      {/* 3. Grounded Rectangular Visit-Frequency Bar (Zero pill shapes) */}
+      {/* 3. Recessed Visit-Frequency Bar */}
       {service === "STANDARD" ? (
         <div
           role="group"
           aria-label="Visit frequency"
-          className="mt-3 grid grid-cols-2 gap-1 rounded-[6px] border border-line bg-cream-2 p-[3px] sm:grid-cols-4"
+          className="mt-3 grid grid-cols-2 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1 sm:grid-cols-4"
         >
           {STANDARD_FREQUENCIES.map((opt) => {
             const selected = frequency === opt.key;
@@ -412,10 +412,10 @@ export default function FresnoInstantPriceCalculator({
                   recordInteraction();
                   setFrequency(opt.key);
                 }}
-                className={`inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-[4px] px-2 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1 rounded-[9px] px-2 py-1 text-xs font-semibold whitespace-nowrap transition-all ${
                   selected
-                    ? "bg-white font-bold text-primary shadow-[0_1px_2px_rgb(15_28_46/8%)] ring-1 ring-primary/25"
-                    : "text-ink-soft hover:bg-white/70 hover:text-ink"
+                    ? "bg-white font-bold text-primary shadow-[0_1px_3px_rgb(15_28_46/12%)]"
+                    : "text-[#465468] hover:bg-white/70 hover:text-ink"
                 }`}
               >
                 <span>{opt.label}</span>
@@ -509,7 +509,7 @@ export default function FresnoInstantPriceCalculator({
       {recurringPreview ? (
         <p
           data-testid="recurring-savings-preview"
-          className="mt-3 rounded-[6px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+          className="mt-3 rounded-[12px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
         >
           {recurringPreview.message}
         </p>

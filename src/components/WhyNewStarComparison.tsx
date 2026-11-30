@@ -233,7 +233,7 @@ export default function WhyNewStarComparison({
         <div
           role="group"
           aria-label="Comparison view"
-          className="grid grid-cols-1 gap-1 rounded-[6px] border border-line-strong bg-cream-2 p-1 sm:grid-cols-3 lg:shrink-0"
+          className="grid grid-cols-1 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1 sm:grid-cols-3 lg:shrink-0"
         >
           {COMPARISON_LENS_OPTIONS.map((option) => {
             const selected = lens === option.key;
@@ -243,10 +243,10 @@ export default function WhyNewStarComparison({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setLens(option.key)}
-                className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-[4px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-[9px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
                   selected
-                    ? "bg-primary font-bold text-white"
-                    : "bg-transparent text-ink hover:bg-white"
+                    ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
+                    : "bg-transparent text-[#465468] hover:text-ink"
                 }`}
               >
                 {option.label}
@@ -257,7 +257,7 @@ export default function WhyNewStarComparison({
       </div>
 
       <div
-        className={`rounded-[8px] border border-line-strong bg-white ${
+        className={`rounded-[20px] border border-[#dde5f0] bg-white ${
           compact ? "p-4 sm:p-5" : "p-4 sm:p-6"
         }`}
       >
@@ -284,10 +284,10 @@ export default function WhyNewStarComparison({
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActivePriority(tab.key)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-[6px] border px-3 py-1.5 text-[13px] font-semibold transition-colors ${
+                  className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
                     selected
                       ? "border-primary bg-selected font-bold text-primary"
-                      : "border-line bg-white text-ink-soft hover:border-primary-light hover:text-ink"
+                      : "border-[#d5dfec] bg-[#f8fafc] text-ink-soft hover:border-primary/40 hover:bg-white hover:text-ink"
                   }`}
                 >
                   {tab.label}
@@ -305,7 +305,7 @@ export default function WhyNewStarComparison({
           <div
             aria-live="polite"
             data-testid="comparison-priority-takeaway"
-            className="mt-3.5 rounded-[6px] border border-primary/25 bg-selected px-3.5 py-2.5 text-sm leading-6 text-ink"
+            className="mt-3.5 rounded-[14px] border border-primary/25 bg-selected px-3.5 py-2.5 text-sm leading-6 text-ink"
           >
             <span className="font-bold text-primary">
               Why {focusedRow.label.toLowerCase()} matters locally:{" "}
@@ -328,7 +328,7 @@ export default function WhyNewStarComparison({
             <div className="self-end text-xs font-bold uppercase tracking-wider text-mute">
               What Matters
             </div>
-            <div className="rounded-[6px] border border-primary/30 border-t-[3px] border-t-primary bg-selected px-3.5 py-2.5">
+            <div className="rounded-[14px] border border-primary/30 bg-selected px-3.5 py-2.5">
               <p className="text-sm font-extrabold text-primary">
                 {COMPARISON_COLUMNS[0].title}
               </p>
@@ -337,7 +337,7 @@ export default function WhyNewStarComparison({
               </p>
             </div>
             {showFranchises ? (
-              <div className="rounded-[6px] border border-line bg-cream-2 px-3.5 py-2.5">
+              <div className="rounded-[14px] border border-line bg-cream-2 px-3.5 py-2.5">
                 <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[1].title}
                 </p>
@@ -347,7 +347,7 @@ export default function WhyNewStarComparison({
               </div>
             ) : null}
             {showSolo ? (
-              <div className="rounded-[6px] border border-line bg-cream-2 px-3.5 py-2.5">
+              <div className="rounded-[14px] border border-line bg-cream-2 px-3.5 py-2.5">
                 <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[2].title}
                 </p>
@@ -383,7 +383,7 @@ export default function WhyNewStarComparison({
                 </div>
 
                 {/* Column 1: New Star Cleaning */}
-                <div className="rounded-[6px] border border-primary/30 bg-selected/65 p-3.5">
+                <div className="rounded-[14px] border border-primary/30 bg-selected/65 p-3.5">
                   <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-primary lg:hidden">
                     New Star Cleaning
                   </p>
@@ -402,7 +402,7 @@ export default function WhyNewStarComparison({
 
                 {/* Column 2: National Franchises */}
                 {showFranchises ? (
-                  <div className="rounded-[6px] border border-line bg-cream-2/60 p-3.5">
+                  <div className="rounded-[14px] border border-line bg-cream-2/60 p-3.5">
                     <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-mute lg:hidden">
                       National Franchises
                     </p>
@@ -422,7 +422,7 @@ export default function WhyNewStarComparison({
 
                 {/* Column 3: Random Solo Apps / Listings */}
                 {showSolo ? (
-                  <div className="rounded-[6px] border border-line bg-cream-2/60 p-3.5">
+                  <div className="rounded-[14px] border border-line bg-cream-2/60 p-3.5">
                     <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-mute lg:hidden">
                       Random Solo Apps / Listings
                     </p>

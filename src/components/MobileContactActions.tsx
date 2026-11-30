@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HomeBookingLink from "@/components/HomeBookingLink";
+import Icon from "@/components/Icon";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 
@@ -67,8 +68,24 @@ export default function MobileContactActions() {
         className="mobile-contact-bar"
       >
         <div className="mobile-contact-inner">
-          <a href={business.phoneHref} data-phone-location="mobile_contact_call" className="mobile-contact-link">Call</a>
-          <a href={business.phoneHref.replace("tel:", "sms:")} data-phone-location="mobile_contact_sms" className="mobile-contact-link">Text</a>
+          <a
+            href={business.phoneHref}
+            data-phone-location="mobile_contact_call"
+            aria-label={`Call ${business.phoneDisplay}`}
+            className="mobile-contact-icon"
+          >
+            <Icon name="phone" />
+            <span className="ns-sr">Call {business.phoneDisplay}</span>
+          </a>
+          <a
+            href={business.phoneHref.replace("tel:", "sms:")}
+            data-phone-location="mobile_contact_sms"
+            aria-label={`Text ${business.phoneDisplay}`}
+            className="mobile-contact-icon"
+          >
+            <Icon name="message" />
+            <span className="ns-sr">Text {business.phoneDisplay}</span>
+          </a>
           {directBookingUrl ? <HomeBookingLink placement="mobile" /> : <HomeQuoteLink className="mobile-contact-link">Get a quote</HomeQuoteLink>}
         </div>
       </nav>
