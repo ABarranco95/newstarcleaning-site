@@ -259,8 +259,8 @@ export const realWorkPhotos: RealWorkPhoto[] = [
 ];
 
 export const legacyShowerPair: RealWorkPair = {
-  before: { src: "/photos/before1.jpg", alt: "Shower before a New Star deep cleaning", caption: "Shower before" },
-  after: { src: "/photos/after1.jpg", alt: "The same shower after a New Star deep cleaning", caption: "Shower stall" },
+  before: { src: "/photos/before1.jpg", alt: "Shower before cleaning", caption: "Shower before" },
+  after: { src: "/photos/after1.jpg", alt: "The same shower after cleaning", caption: "Shower stall" },
   label: "Shower stall from a New Star cleaning appointment.",
 };
 

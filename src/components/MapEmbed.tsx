@@ -23,7 +23,7 @@ export default function MapEmbed({
         />
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
-        <p>{business.serviceAreaDescription} — including North Fresno, Woodward Park, Fig Garden, and Tower District.</p>
+        <p>{business.serviceAreaDescription}, including North Fresno, Woodward Park, Fig Garden, and Tower District.</p>
         {showAreasLink ? (
           <Link href="/service-areas" className="home-text-link">
             Check your service area <span aria-hidden="true">→</span>

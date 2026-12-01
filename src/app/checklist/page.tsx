@@ -23,7 +23,7 @@ const siteUrl = "https://newstarcleaning.com";
 export const metadata: Metadata = {
   title: "House Cleaning Checklist for Fresno & Clovis Homes",
   description:
-    "See New Star Cleaning's room-by-room standard, deep, and move-out cleaning checklist for Fresno, Clovis, and Madera homes — including optional add-ons like carpet shampooing and what is not included.",
+    "See New Star Cleaning's room-by-room standard, deep, and move-out cleaning checklist for Fresno, Clovis, and Madera homes, including optional add-ons like carpet shampooing and what is not included.",
   alternates: {
     canonical: "/checklist",
   },

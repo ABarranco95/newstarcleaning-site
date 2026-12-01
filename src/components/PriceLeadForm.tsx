@@ -1204,7 +1204,7 @@ function PriceLeadFormContent({
         ) : null}
         {paidSearch && showBooking ? (
           <button type="button" className="paid-secondary-link" data-quote-next onClick={openContact}>
-            Or text me this quote
+            Text me this quote
           </button>
         ) : (
           <div>

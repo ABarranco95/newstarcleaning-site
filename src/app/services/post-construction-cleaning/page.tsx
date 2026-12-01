@@ -146,7 +146,7 @@ export default function PostConstructionCleaningPage() {
       <SiteHero
         eyebrow="Fresno & Clovis project cleaning"
         title="Post-construction cleaning in Fresno & Clovis."
-        description="Final interior cleaning for new homes, remodels, and commercial tenant improvements across Fresno, Clovis, and Madera — scoped in writing around your handoff date."
+        description="Final interior cleaning for new homes, remodels, and commercial tenant improvements across Fresno, Clovis, and Madera, scoped in writing around your handoff date."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
         proof={<ProofRow tone="light" />}
         aside={

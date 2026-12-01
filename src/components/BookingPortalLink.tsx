@@ -173,6 +173,10 @@ export default function BookingPortalLink({
       const value = searchParams.get(key) || stored?.[key];
       if (value) url.searchParams.set(key, value);
     });
+    const offerParam = searchParams.get("offer");
+    if (offerParam === "first_deep_20") {
+      url.searchParams.set("offer", offerParam);
+    }
 
     const draftHome = transferHomeDetails ? (snapshot || home) : null;
     const draftSqft = snapshot ? snapshot.squareFeet : home?.size;

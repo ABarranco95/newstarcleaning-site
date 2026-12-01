@@ -66,7 +66,7 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
   },
   "move-out-cleaning": {
     photo: emptyHomeResultPhotos[5],
-    summary: "Full empty-home cleaning across kitchens, bathrooms, floors, baseboards, and fixtures — plus empty cabinet, drawer, and closet interiors.",
+    summary: "Full empty-home cleaning across kitchens, bathrooms, floors, baseboards, and fixtures, plus empty cabinet, drawer, and closet interiors.",
     boundary: "Oven and refrigerator interiors, interior window glass, reachable window tracks, and carpet shampooing are optional add-ons. Deposit returns are not guaranteed.",
     lead: "Moving out or getting the keys? We clean the empty home's kitchen, bathrooms and floors, down to the baseboards. Empty cabinet, drawer and closet interiors are included, not extra.",
     proofLayout: "handoff",

@@ -825,11 +825,11 @@ export default function GoogleAdsLandingPageClient({
             <div id="booking-form" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
               {isFirstDeep20Offer && !isBusinessRequest ? (
                 <div className="paid-offer-banner" role="status" data-offer="first_deep_20">
-                  <span className="paid-offer-tag">Meta Offer</span>
+                  <span className="paid-offer-tag">New Customer Offer</span>
                   <div className="min-w-0">
                     <p className="paid-offer-title">20% off your first deep clean</p>
                     <p className="paid-offer-sub">
-                      Applied at booking · Floor-safe minimums ($165 standard / $235 deep / $325 move-out) respected.
+                      Request your quote below to lock in 20% off your first one-time deep clean ($235 minimum).
                     </p>
                   </div>
                 </div>

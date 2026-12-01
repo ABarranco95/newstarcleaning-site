@@ -82,7 +82,7 @@ const projectServices: { name: string; short: string; href: string; description:
     short: "commercial",
     href: "/services/commercial-cleaning",
     description:
-      "Walkthrough-based cleaning for offices, clinics, behavioral-health and recovery facilities, and commercial spaces — backed by general liability insurance and a written task list.",
+      "Walkthrough-based cleaning for offices, clinics, behavioral-health and recovery facilities, and commercial spaces, backed by general liability insurance and a written task list.",
     fit: "Offices, clinics, recovery residences, retail, and property managers",
     icon: "clipboard",
   },
@@ -148,7 +148,7 @@ export default function ServicesPage() {
                     )}
                   </div>
                   <div className="se-guide-links">
-                    <Suspense fallback={<><Link href={`/services/${guide.slug}`} data-service-guide-link={guide.slug} data-service-guide-action="details">{guide.short} details</Link><Link href={`/services/${guide.slug}#quote`} data-service-guide-link={guide.slug} data-service-guide-action="quote">Get a quote</Link></>}>
+                    <Suspense fallback={<><Link href={`/services/${guide.slug}?service=${guide.slug}`} data-service-guide-link={guide.slug} data-service-guide-action="details">{guide.short} details</Link><Link href={`/services/${guide.slug}?service=${guide.slug}#quote`} data-service-guide-link={guide.slug} data-service-guide-action="quote">Get a quote</Link></>}>
                       <ServiceContextLink service={guide.slug}>{guide.short} details</ServiceContextLink>
                       <ServiceContextLink service={guide.slug} quote>Get a quote</ServiceContextLink>
                     </Suspense>

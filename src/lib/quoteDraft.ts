@@ -45,7 +45,7 @@ function initialDraft(defaultService?: string): QuoteDraft {
 }
 
 export function readQuoteDraft(pathname: string, defaultService?: string): QuoteDraft {
-  return draftPath === pathname || homeEntered ? draft : initialDraft(defaultService);
+  return draftPath === pathname ? draft : initialDraft(defaultService);
 }
 
 export function serverQuoteDraft(defaultService?: string): QuoteDraft {
@@ -56,9 +56,10 @@ export function serverQuoteDraft(defaultService?: string): QuoteDraft {
 export function ensureQuoteDraft(pathname: string, init: Partial<QuoteDraft>) {
   if (draftPath === pathname) return;
   draftPath = pathname;
+  homeEntered = false;
   formStartClaimed = false;
   emittedPrices.clear();
-  const next = { ...(homeEntered ? draft : INITIAL) };
+  const next = { ...INITIAL };
   for (const key of Object.keys(init) as Array<keyof QuoteDraft>) {
     if (init[key]) next[key] = init[key] as string;
   }
