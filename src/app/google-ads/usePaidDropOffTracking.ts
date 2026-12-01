@@ -20,7 +20,8 @@ function firstInSession(key: string): boolean {
 }
 
 type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type Visit = { startedAt: number; lastField: string; maxScrollPct: number; exited: boolean };
+type ExitSnapshot = { secondsOnPage: number; maxScrollPct: number; lastField: string };
+type Visit = { startedAt: number; lastField: string; maxScrollPct: number; lastExit: ExitSnapshot | null };
 type PaidPageContext = { service: string; city: string; intent: string };
 
 function trackedControl(target: EventTarget | null): FormControl | undefined {
@@ -40,7 +41,7 @@ export function usePaidDropOffTracking({ service, city, intent }: PaidPageContex
   const visitRef = useRef<Visit | null>(null);
 
   useEffect(() => {
-    const visit = visitRef.current ||= { startedAt: performance.now(), lastField: "none", maxScrollPct: 0, exited: false };
+    const visit = visitRef.current ||= { startedAt: performance.now(), lastField: "none", maxScrollPct: 0, lastExit: null };
     const context = { source: "google-ads", page: "/google-ads", service, city, intent };
     const emit = (name: FunnelEventName, details: { field?: string; section?: string; lastField?: string; maxScrollPct?: number; secondsOnPage?: number }) => {
       try {
@@ -67,14 +68,25 @@ export function usePaidDropOffTracking({ service, city, intent }: PaidPageContex
       visit.maxScrollPct = Math.max(visit.maxScrollPct, percent);
     };
     const onExit = () => {
-      const elapsed = performance.now() - visit.startedAt;
-      if (visit.exited || elapsed < 3000) return;
-      visit.exited = true;
       updateScroll();
+      const elapsed = Math.max(0, performance.now() - visit.startedAt);
+      const secondsOnPage = Math.min(600, Math.max(0, Math.round(elapsed / 1000)));
+      const maxScrollPct = Math.round(visit.maxScrollPct / 10) * 10;
+      const lastField = visit.lastField;
+      const prev = visit.lastExit;
+      if (
+        prev &&
+        secondsOnPage - prev.secondsOnPage < 4 &&
+        maxScrollPct <= prev.maxScrollPct &&
+        lastField === prev.lastField
+      ) {
+        return;
+      }
+      visit.lastExit = { secondsOnPage, maxScrollPct, lastField };
       emit("page_exit", {
-        lastField: visit.lastField,
-        maxScrollPct: Math.round(visit.maxScrollPct / 10) * 10,
-        secondsOnPage: Math.min(600, Math.floor(elapsed / 1000)),
+        lastField,
+        maxScrollPct,
+        secondsOnPage,
       });
     };
     const onVisibility = () => {
@@ -86,7 +98,7 @@ export function usePaidDropOffTracking({ service, city, intent }: PaidPageContex
     const sections: Array<readonly [string, Element | null]> = [
       ["hero", document.getElementById("paid-title")],
       ["form", document.getElementById("booking-form")],
-
+      ["scope", document.getElementById("paid-scope-summary-title")],
       ["proof", document.getElementById("paid-proof-title")],
       ["reviews", document.getElementById("paid-reviews-title")],
       ["faq", document.getElementById("paid-faq-trigger-0")?.closest("section")?.querySelector("h2") || null],

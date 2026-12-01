@@ -76,6 +76,7 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   }
 }
 
@@ -92,13 +93,36 @@ const googleAdsCallClickLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_CLICK_CO
 const googleAdsTextClickLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_TEXT_CLICK_CONVERSION_LABEL;
 const gtmGoogleAdsFormConfigured = process.env.NEXT_PUBLIC_GTM_GOOGLE_ADS_FORM_CONVERSION_CONFIGURED === "true";
 const gtmGoogleAdsPhoneConfigured = process.env.NEXT_PUBLIC_GTM_GOOGLE_ADS_PHONE_CONVERSION_CONFIGURED === "true";
+const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+const validClarityProjectId =
+  clarityProjectId && /^[a-z0-9]{4,32}$/i.test(clarityProjectId)
+    ? clarityProjectId
+    : undefined;
 // Public URL only. No intake secret or customer form field belongs in a beacon.
 const apexFunnelUrl = process.env.NEXT_PUBLIC_APEX_CRM_BASE_URL?.replace(/\/$/, "");
 const paidServices = new Set([
   "Standard recurring cleaning", "Deep cleaning", "Move-in / move-out cleaning",
   "Post-construction cleaning", "Office / commercial cleaning", "Not sure yet",
 ]);
-const paidCities = new Set(["Fresno", "Clovis", "Madera", "North Fresno", "Woodward Park", "Fig Garden", "Tower District", "Fresno-area"]);
+const paidCities = new Set([
+  "Fresno",
+  "North Fresno",
+  "Clovis",
+  "Madera",
+  "Madera Ranchos",
+  "Tesoro Viejo",
+  "Riverstone",
+  "Copper River",
+  "Harlan Ranch",
+  "Old Fig Garden",
+  "Fig Garden",
+  "Woodward Park",
+  "Sunnyside",
+  "Loma Vista",
+  "Tarpey Village",
+  "Tower District",
+  "Fresno-area",
+]);
 const paidIntents = new Set(["house", "move", "deep", "recurring", "postConstruction", "commercial"]);
 const paidFields = new Set([
   "city", "bedrooms", "bathrooms", "name", "phone", "contactPreference", "smsOptIn",
@@ -121,16 +145,68 @@ const paidFormFields = new Set([
   "frequency", "message", "moveOutScopeConfirmed", "moveOutAddons", "organization",
   "propertyType", "commercialFrequency", "deadline", "scope", "walkthroughPreference",
 ]);
-const paidSections = new Set(["hero", "form", "offer", "proof", "reviews", "faq", "footer"]);
+const paidSections = new Set([
+  "hero",
+  "calculator",
+  "form",
+  "scope",
+  "offer",
+  "proof",
+  "comparison",
+  "reviews",
+  "faq",
+  "footer",
+]);
 let internalVisit = false;
 let fallbackSessionId: string | undefined;
+let clarityBoundSessionId: string | undefined;
+let clarityRetryScheduled = false;
 
 export function isPaidFormField(field: string): boolean {
   return paidFormFields.has(field);
 }
 
+function bindClaritySession(sessionId: string, context: FunnelVisitContext) {
+  if (typeof window === "undefined" || clarityBoundSessionId === sessionId) return;
+
+  const apply = (): boolean => {
+    if (clarityBoundSessionId === sessionId) return true;
+    if (typeof window.clarity !== "function") return false;
+    try {
+      window.clarity("identify", sessionId, sessionId);
+      window.clarity("set", "apex_session_id", sessionId);
+      window.clarity("set", "traffic_type", context.paid ? "paid" : "organic");
+      clarityBoundSessionId = sessionId;
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  if (apply() || clarityRetryScheduled) return;
+  clarityRetryScheduled = true;
+
+  const retry = () => {
+    if (apply() && typeof window.removeEventListener === "function") {
+      window.removeEventListener("load", retry);
+    }
+  };
+
+  if (typeof window.setTimeout === "function") {
+    window.setTimeout(() => {
+      clarityRetryScheduled = false;
+      retry();
+    }, 1500);
+  } else {
+    clarityRetryScheduled = false;
+  }
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("load", retry, { once: true });
+  }
+}
+
 function funnelVisitContext(): FunnelVisitContext {
-  const attribution = readFirstPaidTouch() || captureFirstPaidTouch();
+  const attribution = captureFirstPaidTouch() || readFirstPaidTouch();
   const medium = attribution?.utm_medium?.trim().toLowerCase();
   internalVisit ||= new URLSearchParams(window.location.search).get("nsinternal") === "1";
   try {
@@ -174,12 +250,19 @@ export function paidSessionId(): string {
 }
 
 function funnelAttribution(): Record<string, string> {
-  const touch = readFirstPaidTouch() || captureFirstPaidTouch();
+  const touch = captureFirstPaidTouch() || readFirstPaidTouch();
   const result: Record<string, string> = {};
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"] as const) {
-    const value = touch?.[key];
-    if (typeof value === "string" && value.length <= 200) result[key] = value;
+  let searchParams: URLSearchParams | undefined;
+  try {
+    searchParams = new URLSearchParams(window.location.search);
+  } catch {
+    // Ignore malformed search strings.
   }
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"] as const) {
+    const value = touch?.[key] ?? searchParams?.get(key)?.trim();
+    if (typeof value === "string" && value.length > 0 && value.length <= 200) result[key] = value;
+  }
+  if (validClarityProjectId) result.clarityProjectId = validClarityProjectId;
   try { const host = new URL(touch?.firstReferrer || document.referrer).hostname; if (host) result.referrerHost = host; } catch { /* no raw URL */ }
   return result;
 }
@@ -196,13 +279,15 @@ export function completedHome(form: Record<string, unknown>, low?: number, high?
 }
 
 function sendPaidFunnelEvent(name: FunnelEventName, payload: FunnelEventPayload, context: FunnelVisitContext) {
-  if (!apexFunnelUrl || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(window.location.pathname) || !paidFunnelEvents.has(name)) return;
+  const validPath = /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/;
+  const pagePath = payload.page && validPath.test(payload.page) ? payload.page : window.location.pathname;
+  if (!apexFunnelUrl || !validPath.test(pagePath) || !paidFunnelEvents.has(name)) return;
   try {
     // Exact fields only. The city input can contain ZIP/address/free text, so
     // unrecognized values never leave the browser as telemetry.
     const body = JSON.stringify({
       eventName: name,
-      page: window.location.pathname,
+      page: pagePath,
       serviceIntent: payload.service && paidServices.has(payload.service) ? payload.service : undefined,
       city: payload.city && paidCities.has(payload.city) ? payload.city : undefined,
       intent: payload.intent && paidIntents.has(payload.intent) ? payload.intent : undefined,
@@ -216,7 +301,7 @@ function sendPaidFunnelEvent(name: FunnelEventName, payload: FunnelEventPayload,
       maxScrollPct: name === "page_exit" && Number.isFinite(payload.maxScrollPct)
         ? Math.round(Math.min(100, Math.max(0, payload.maxScrollPct!)) / 10) * 10 : undefined,
       secondsOnPage: name === "page_exit" && Number.isFinite(payload.secondsOnPage)
-        ? Math.min(600, Math.max(0, Math.floor(payload.secondsOnPage!))) : undefined,
+        ? Math.min(600, Math.max(0, Math.round(payload.secondsOnPage!))) : undefined,
       sessionId: paidSessionId(),
       attribution: funnelAttribution(),
       home: ["price_view", "quote_step_complete", "booking_cta_click", "booking_handoff_started"].includes(name) ? payload.home : undefined,
@@ -289,6 +374,7 @@ export function trackFunnelEvent(
   if (typeof window === "undefined") return;
 
   const context = funnelVisitContext();
+  bindClaritySession(paidSessionId(), context);
   const event = funnelEvent(name, payload, context);
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(event);

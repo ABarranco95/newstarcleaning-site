@@ -5,7 +5,8 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const googleAdsConversionId = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID;
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+const rawClarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+const clarityId = rawClarityId && /^[a-z0-9]{4,32}$/i.test(rawClarityId) ? rawClarityId : undefined;
 
 /**
  * Tracking architecture — pick ONE Google path to avoid double-counting:
