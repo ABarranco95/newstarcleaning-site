@@ -11,8 +11,8 @@ export default function GoogleMapEmbed({
   className?: string;
 }) {
   return (
-    <figure className={className}>
-      <div className="aspect-[16/10] h-[300px] w-full overflow-hidden rounded-[var(--radius-card)] border border-line bg-white sm:h-[360px]">
+    <figure className={`min-w-0 w-full ${className}`.trim()}>
+      <div className="h-[280px] w-full max-w-full overflow-hidden rounded-[var(--radius-card)] border border-line bg-white sm:h-[360px]">
         <iframe
           src={CANONICAL_GBP_PIN_EMBED_URL}
           title={`New Star Cleaning service coverage in ${areaName}, CA`}
