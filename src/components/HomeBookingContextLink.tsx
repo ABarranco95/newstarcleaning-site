@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import { bookingServiceName, isBusinessCleaning } from "@/lib/homeQuoteContext";
 import { siteQuoteHref, siteQuoteParams } from "@/lib/siteQuoteContext";
+import { useBookingHome } from "@/lib/quoteDraft";
 
 type HomeBookingContextLinkProps = { baseUrl: string; onDark: boolean; placement: "hero" | "footer" | "header" | "mobile" };
 
@@ -12,6 +13,7 @@ export default function HomeBookingContextLink({ baseUrl, onDark, placement }: H
   const pathname = usePathname();
   const search = useSearchParams().toString();
   const query = siteQuoteParams(pathname, search);
+  const home = useBookingHome();
   if (isBusinessCleaning(query.get("service"))) {
     // Business/construction demand never routes into residential self-booking.
     // On hero placement return null (service pages render their own walkthrough CTA);
@@ -33,7 +35,9 @@ export default function HomeBookingContextLink({ baseUrl, onDark, placement }: H
       ? <a href={walkthroughHref} className={className}>{label}</a>
       : <Link href={walkthroughHref} className={className}>{label}</Link>;
   }
-  const label = "Book online";
+  const label = placement === "header" ? (
+    <>Book<span className="home-header-booking-ext"> online</span></>
+  ) : "Book online";
   const className = placement === "hero" ? "home-button" : placement === "header" ? "home-header-booking" : placement === "mobile" ? "mobile-contact-link" : `home-text-link${onDark ? " home-text-link-light" : ""}`;
-  return <BookingPortalLink baseUrl={baseUrl} zip={query.get("zip") || undefined} service={bookingServiceName(query.get("service"))} city={query.get("city") || undefined} frequency={query.get("frequency") || undefined} sourcePage={pathname} ctaLocation={`home-${placement}`} label={label} showIcon={false} className={className} />;
+  return <BookingPortalLink baseUrl={baseUrl} zip={query.get("zip") || undefined} service={home?.service || bookingServiceName(query.get("service"))} city={query.get("city") || undefined} frequency={query.get("frequency") || undefined} sourcePage={pathname} ctaLocation={`home-${placement}`} label={label} showIcon={false} className={className} />;
 }

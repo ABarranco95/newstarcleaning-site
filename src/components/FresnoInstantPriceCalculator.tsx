@@ -30,6 +30,7 @@ import {
 } from "@/lib/bookingUrlHints";
 
 export interface FresnoInstantPriceCalculatorProps {
+  id?: string;
   defaultService?: "STANDARD" | "DEEP" | "MOVE_OUT";
   defaultCity?: string;
   directBookingUrl?: string | null;
@@ -81,10 +82,12 @@ const STANDARD_FREQUENCIES: ReadonlyArray<{
 ];
 
 export default function FresnoInstantPriceCalculator({
+  id,
   defaultService = "STANDARD",
   defaultCity,
   directBookingUrl,
   source = "instant_calculator",
+  compact = false,
 }: FresnoInstantPriceCalculatorProps) {
   const pathname = usePathname();
   const uid = useId();
@@ -267,8 +270,9 @@ export default function FresnoInstantPriceCalculator({
 
   return (
     <div
+      id={id}
       data-testid="fresno-instant-calculator"
-      className="fresno-starter-card w-full rounded-[20px] border border-[#dde5f0] bg-white p-4 text-ink sm:p-6"
+      className={`fresno-starter-card w-full scroll-mt-24 rounded-[20px] border border-[#dde5f0] bg-white text-ink ${compact ? "p-4 sm:p-5" : "p-4 sm:p-6"}`}
     >
       {neighborBadgeText ? (
         <div

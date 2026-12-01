@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { socialMetadata } from "@/lib/socialMeta";
 import { MarketCoverage } from "@/components/MarketAreas";
 
-import QuickQuoteForm from "@/components/QuickQuoteForm";
-import HomeBookingLink from "@/components/HomeBookingLink";
+import BookingPortalLink from "@/components/BookingPortalLink";
 import FaqList from "@/components/FaqList";
 import HowItWorks from "@/components/HowItWorks";
+import Icon from "@/components/Icon";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import PricePicker from "@/components/PricePicker";
@@ -14,9 +15,9 @@ import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
 import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
 
+import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import MarketPhone from "@/components/MarketPhone";
 
 const directBookingUrl = resolveDirectBookingUrl();
 const featuredReview = googleReviews.find((review) => review.id === "merle-f")!;
@@ -61,7 +62,7 @@ export default function BookNow() {
   return (
     <div className="site-reference">
       <SiteHero eyebrow="Book online" title="See your price and book." description="Pick the cleaning and your home size. You'll see the price before you choose a time, and nothing is charged when you book." photo={bathroomResultPhotos[0]} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }]}>
-        <PricePicker id="price" source="organic_book_now_price" leadSource="organic_quote_page" quoteHref="#quote-form" />
+        <PricePicker id="price" source="organic_book_now_price" leadSource="organic_quote_page" directBookingUrl={directBookingUrl} quoteHref="#price" />
       </SiteHero>
       <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
       <section id="whats-included" className="border-t border-line bg-cream-2" aria-labelledby="book-now-scope-title">
@@ -79,7 +80,63 @@ export default function BookNow() {
           <WhyNewStarComparison headingId="book-now-compare-title" />
         </div>
       </section>
-      <section id="quote-form" className="site-muted"><div className="site-section site-quote-layout"><div className="site-copy"><p className="ns-kicker">Your price</p><h2>See your price. We&apos;ll text you the rest.</h2><p className="site-intro">Put in your ZIP and the price shows here. Send it to yourself and we&apos;ll confirm the exact number and the days we have open. If the house needs more than a standard visit, we&apos;ll say so up front.</p><ul className="site-list"><li>One-time or recurring: weekly, every other week or monthly.</li><li>Missed something in the agreed scope? Tell us within 24 hours and we come back and make it right at no charge.</li></ul><div className="site-links"><MarketPhone location="book_now_hero" /><HomeBookingLink placement="footer" /></div><div className="mt-8 [&_.ns-reviews]:grid-cols-1"><ReviewCards reviews={[featuredReview]} /></div></div><QuickQuoteForm title="Your cleaning quote" subtitle="Start with the basics. We'll help with anything you're unsure about." source="organic_quote_page" directBookingUrl={directBookingUrl} compact /></div></section>
+      <section id="quote-form" className="site-muted" aria-labelledby="book-now-closing-title">
+        <div className="site-section">
+          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="site-copy">
+                <p className="ns-kicker">Ready when you are</p>
+                <h2 id="book-now-closing-title" className="mt-2">Book online at your flat rate, or text our team.</h2>
+                <p className="site-intro">
+                  Reserve your open arrival window online for $0 today, jump back to the instant calculator above, or text us your home details. Mon-Sat 8am-6pm.
+                </p>
+                <ul className="site-list">
+                  <li>One-time or recurring: weekly, every other week or monthly.</li>
+                  <li>Missed something in the agreed scope? Tell us within 24 hours and we come back and make it right at no charge.</li>
+                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {directBookingUrl ? (
+                    <Suspense fallback={<a href="#price" className="home-button">Jump to instant calculator ↑</a>}>
+                      <BookingPortalLink
+                        baseUrl={directBookingUrl}
+                        sourcePage="/book-now"
+                        ctaLocation="book_now_closing"
+                        label="Book online at your price →"
+                        showIcon={false}
+                        className="home-button"
+                      />
+                    </Suspense>
+                  ) : null}
+                  <a href="#price" className="home-button-secondary">
+                    Jump to instant calculator ↑
+                  </a>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a
+                    href={business.phoneHref.replace("tel:", "sms:")}
+                    className="home-text-link"
+                    data-phone-location="book_now_closing_text"
+                  >
+                    <Icon name="message" />
+                    <span>Text {business.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={business.phoneHref}
+                    className="home-text-link"
+                    data-phone-location="book_now_hero"
+                  >
+                    <Icon name="phone" />
+                    <span>Call {business.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+              <div className="[&_.ns-reviews]:grid-cols-1">
+                <ReviewCards reviews={[featuredReview]} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="site-section site-split"><div><p className="ns-kicker">Questions</p><h2 className="mt-3">Before you book.</h2><p className="site-intro"><MarketCoverage booking /></p></div><FaqList faqs={bookNowFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))} /></section>
       <script
         type="application/ld+json"

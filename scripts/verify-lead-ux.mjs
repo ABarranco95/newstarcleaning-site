@@ -71,13 +71,12 @@ assert(
 
 assert(
   !home.includes("ContactForm") &&
-    home.includes("<QuickQuoteForm") &&
-    home.includes('source="organic_home_hero"') &&
-    home.includes("compact") &&
+    home.includes("<FresnoInstantPriceCalculator") &&
+    !home.includes("<QuickQuoteForm") &&
     home.includes("<HomeQuoteLink") &&
     home.includes('href="/book-now"') &&
-    home.includes("Get a quote"),
-  "homepage keeps the stepped quote form and contextual quote access alongside the booking-first hero",
+    home.includes("Book online at your price"),
+  "homepage keeps a single hero calculator and clean closing CTA band without a duplicate QuickQuoteForm",
 );
 
 assert(
@@ -88,18 +87,17 @@ assert(
   "the price-first form validates its visible contact step with native constraints and shows the first invalid message in place",
 );
 
-// Service and area templates embed the compact prefilled form directly:
-// a high-intent CTA must never route through an explanation panel first.
+// Service and area templates keep ONE expanded hero PricePicker + closing CTA band (zero duplicate calculators).
 for (const file of [
   "src/components/ServiceDetailPage.tsx",
   "src/components/ServiceAreaPage.tsx",
 ]) {
   const contents = read(file);
   assert(
-    contents.includes("QuickQuoteForm") &&
-      contents.includes("compact") &&
+    contents.includes("<PricePicker") &&
+      !contents.includes("<QuickQuoteForm") &&
       !contents.includes("QuotePathPanel"),
-    `${file} embeds the direct compact quote form with no panel detour`,
+    `${file} keeps a single expanded PricePicker and closing CTA band with no duplicate QuickQuoteForm`,
   );
 }
 
@@ -202,8 +200,8 @@ assert(
 );
 
 assert(
-  bookNow.split("</section>")[0]?.includes("PricePicker") && bookNow.includes("QuickQuoteForm"),
-  "book-now keeps the price-first form in the hero and the page placement below it",
+  bookNow.split("</section>")[0]?.includes("PricePicker") && !bookNow.includes("<QuickQuoteForm"),
+  "book-now keeps one expanded PricePicker in the hero with no duplicate bottom QuickQuoteForm",
 );
 
 // --- Conversion UX & Interactive Features Verification ---
@@ -457,7 +455,7 @@ assert(
     comparisonMod.COMPARISON_COLUMNS.map((c) => c.title).join(" | ") ===
       "New Star Cleaning | National Franchises | Random Solo Apps / Listings" &&
     comparisonMod.COMPARISON_ROWS.map((r) => r.label).join(" | ") ===
-      "Pricing | Payment Risk | Who Shows Up | Flexibility & Guarantee" &&
+      "Pricing | Payment Risk | Who Shows Up | Flexibility & 24-Hr Re-Clean" &&
     comparisonSource.includes("Instant online flat rate in 60 seconds") &&
     comparisonSource.includes("$0 charged today, card charged only after completion") &&
     comparisonSource.includes("Vetted 1-2 person local crews") &&

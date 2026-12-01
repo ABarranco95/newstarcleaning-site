@@ -22,6 +22,7 @@ const INITIAL: QuoteDraft = {
 
 let draft: QuoteDraft = INITIAL;
 let draftPath: string | null = null;
+let homeEntered = false;
 let formStartClaimed = false;
 const listeners = new Set<() => void>();
 const emittedPrices = new Set<string>();
@@ -44,7 +45,7 @@ function initialDraft(defaultService?: string): QuoteDraft {
 }
 
 export function readQuoteDraft(pathname: string, defaultService?: string): QuoteDraft {
-  return draftPath === pathname ? draft : initialDraft(defaultService);
+  return draftPath === pathname || homeEntered ? draft : initialDraft(defaultService);
 }
 
 export function serverQuoteDraft(defaultService?: string): QuoteDraft {
@@ -57,7 +58,7 @@ export function ensureQuoteDraft(pathname: string, init: Partial<QuoteDraft>) {
   draftPath = pathname;
   formStartClaimed = false;
   emittedPrices.clear();
-  const next = { ...INITIAL };
+  const next = { ...(homeEntered ? draft : INITIAL) };
   for (const key of Object.keys(init) as Array<keyof QuoteDraft>) {
     if (init[key]) next[key] = init[key] as string;
   }
@@ -66,8 +67,21 @@ export function ensureQuoteDraft(pathname: string, init: Partial<QuoteDraft>) {
 }
 
 export function updateQuoteDraft(patch: Partial<QuoteDraft>) {
+  if (patch.zip !== undefined || patch.bedrooms !== undefined || patch.bathrooms !== undefined || patch.size !== undefined) {
+    homeEntered = true;
+  }
   draft = { ...draft, ...patch };
   emit();
+}
+
+// Only actual visitor edits establish a known home. The price tool's initial
+// 3/2 sample must not become a personalized booking when nothing was entered.
+export function readBookingHome(): QuoteDraft | null {
+  return homeEntered ? draft : null;
+}
+
+export function useBookingHome(): QuoteDraft | null {
+  return useSyncExternalStore(subscribeQuoteDraft, readBookingHome, () => null);
 }
 
 /** One price_view per distinct price per page load, across both placements. */

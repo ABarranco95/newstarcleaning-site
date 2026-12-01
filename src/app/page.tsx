@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import { Suspense } from "react";
+import BookingPortalLink from "@/components/BookingPortalLink";
 import MarketAreas from "@/components/MarketAreas";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -10,9 +11,7 @@ import HomeServices from "@/components/HomeServices";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
-import { MarketCallOrText } from "@/components/MarketPhone";
 import ProofRow from "@/components/ProofRow";
-import QuickQuoteForm from "@/components/QuickQuoteForm";
 import ReviewCards from "@/components/ReviewCards";
 import TrustStrip from "@/components/TrustStrip";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
@@ -73,6 +72,7 @@ export default function Home() {
           <div className="fresno-hero-calc min-w-0">
             <Suspense fallback={<div className="fresno-calc-skeleton">Loading instant estimate...</div>}>
               <FresnoInstantPriceCalculator
+                id="price"
                 directBookingUrl={directBookingUrl}
                 source="home_hero_calc"
               />
@@ -116,7 +116,7 @@ export default function Home() {
                   <Icon name="phone" />
                   <span>{business.phoneDisplay}</span>
                 </a>
-                <span className="fresno-hero-hours">Mon-Fri 8-6 · Sat 8-5</span>
+                <span className="fresno-hero-hours">Mon-Sat 8am-6pm</span>
               </div>
 
               <Link href="/checklist" className="home-text-link">
@@ -250,39 +250,73 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="home-quote-title">
-        <div className="site-section site-quote-layout">
-          <div className="site-copy">
-            <h2 id="home-quote-title" className="ns-h2">
-              Prefer we text your quote and open dates?
-            </h2>
-            <p className="ns-lead">
-              Put in your ZIP and home details. Send it over and we&apos;ll confirm the exact
-              number and the days we have open. If the house needs more than a standard visit,
-              we&apos;ll say so up front.
-            </p>
-            <p className="site-note">
-              <MarketCallOrText prefix="Or " location="home_quote" />. Mon-Fri 8-6, Sat 8-5.
-            </p>
-            <Suspense
-              fallback={
-                <Link href="/book-now" className="home-text-link">
-                  Get a quote →
-                </Link>
-              }
-            >
-              <HomeQuoteLink className="home-text-link">
-                Get a quote <span aria-hidden="true">→</span>
-              </HomeQuoteLink>
-            </Suspense>
+      <section id="quote" aria-labelledby="home-quote-title">
+        <div className="site-section">
+          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div className="site-copy">
+                <p className="ns-kicker">Upfront flat rate · $0 charged today</p>
+                <h2 id="home-quote-title" className="ns-h2">
+                  Ready to book your clean at your flat rate?
+                </h2>
+                <p className="ns-lead">
+                  Lock in your arrival window online in 60 seconds, jump back to the instant calculator above, or text our local Fresno team directly. Mon-Sat 8am-6pm.
+                </p>
+                <div className="mt-4">
+                  <Suspense
+                    fallback={
+                      <Link href="/book-now" className="home-text-link">
+                        Get a quote →
+                      </Link>
+                    }
+                  >
+                    <HomeQuoteLink className="home-text-link">
+                      Prefer a custom quote on /book-now <span aria-hidden="true">→</span>
+                    </HomeQuoteLink>
+                  </Suspense>
+                </div>
+              </div>
+              <div className="grid gap-3">
+                {directBookingUrl ? (
+                  <Suspense fallback={<Link href="/book-now" className="home-button w-full">Book online at your price →</Link>}>
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      sourcePage="/"
+                      ctaLocation="home_closing_band"
+                      label="Book online at your price →"
+                      showIcon={false}
+                      className="home-button w-full"
+                    />
+                  </Suspense>
+                ) : (
+                  <Link href="/book-now" className="home-button w-full">
+                    Book online at your price →
+                  </Link>
+                )}
+                <a href="#price" className="home-button-secondary w-full">
+                  Jump to instant calculator ↑
+                </a>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
+                  <a
+                    href={business.phoneHref.replace("tel:", "sms:")}
+                    className="home-text-link"
+                    data-phone-location="home_quote"
+                  >
+                    <Icon name="message" />
+                    <span>Text {business.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={business.phoneHref}
+                    className="home-text-link"
+                    data-phone-location="home_quote_call"
+                  >
+                    <Icon name="phone" />
+                    <span>Call {business.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-          <QuickQuoteForm
-            title="Get a quote"
-            subtitle="Start with the cleaning you need."
-            source="organic_home_hero"
-            directBookingUrl={directBookingUrl}
-            compact
-          />
         </div>
       </section>
 

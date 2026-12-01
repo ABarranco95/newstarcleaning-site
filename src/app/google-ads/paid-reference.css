@@ -157,22 +157,82 @@
     color: var(--color-ink);
   }
   .paid-flow-form .qf-head {
-    margin-bottom: 12px;
-    padding-bottom: 11px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #edf2f7;
   }
   .paid-flow-form .qf-head h2 {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -.02em;
     color: var(--color-ink);
   }
   .paid-flow-form .qf-head p {
+    display: none;
     margin-top: 4px;
     font-size: 13.5px;
     line-height: 1.42;
     color: var(--color-ink-soft);
+  }
+
+  /* Meta / paid offer banner (?offer=first_deep_20) */
+  .paid-offer-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border: 1px solid #bfd4ee;
+    border-radius: 14px;
+    background: #eef5fd;
+    color: var(--color-ink);
+  }
+  .paid-offer-tag {
+    flex-shrink: 0;
+    margin-top: 1px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .paid-offer-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--color-primary);
+  }
+  .paid-offer-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+
+  /* Calm single secondary link under primary paid booking button */
+  .paid-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color .15s;
+  }
+  .paid-secondary-link:hover {
+    color: var(--color-primary-light);
   }
 
   /* iOS / Airbnb Recessed Segmented Control (12px outer -> 9px inner pill) */
@@ -565,8 +625,9 @@
   @media (min-width: 640px) {
     .paid-flow .paid-flow-form,
     .paid-reference .qf { padding: 24px; }
+    .paid-flow-form .qf-head { margin-bottom: 12px; padding-bottom: 11px; }
     .paid-flow-form .qf-head h2 { font-size: 24px; }
-    .paid-flow-form .qf-head p { font-size: 14.5px; }
+    .paid-flow-form .qf-head p { display: block; font-size: 14.5px; }
     .paid-flow-form .ns-price-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;

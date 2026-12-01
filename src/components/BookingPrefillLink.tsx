@@ -87,6 +87,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
             bedrooms={activeHints.bedrooms}
             bathrooms={activeHints.bathrooms}
             addons={activeHints.addons}
+            snapshot={snapshot}
             sourcePage={sourcePage}
             ctaLocation={ctaLocation}
             label="Book online"
@@ -160,6 +161,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
           addons={activeHints.addons}
           sourcePage={sourcePage}
           ctaLocation={ctaLocation}
+          transferHomeDetails={false}
           label="Book without transferring personal details"
           showIcon={false}
           className="mt-3 block min-h-10 text-sm font-semibold text-primary underline"

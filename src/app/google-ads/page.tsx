@@ -74,6 +74,7 @@ export default async function GoogleAdsLandingPage({ searchParams }: PaidPagePro
         service={firstParam(params.service)}
         city={firstParam(params.city)}
         frequency={firstParam(params.frequency)}
+        offer={firstParam(params.offer)}
       />
     </div>
   );

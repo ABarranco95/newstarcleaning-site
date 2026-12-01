@@ -32,7 +32,7 @@ export default function HomeFooter() {
             <p className="home-footer-proof">Cleaning homes since 2020 · Insured</p>
             <address>
               <a href={business.phoneHref} data-phone-location="footer_address">{business.phoneDisplay}</a><br />
-              Mon–Fri 8 AM–6 PM · Sat 8 AM–5 PM
+              Mon-Sat 8am-6pm
             </address>
             <div className="home-footer-contact"><a href={business.phoneHref.replace("tel:", "sms:")}>Text us</a><HomeBookingLink placement="footer" onDark /><Suspense fallback={<Link href={quoteHref}>Get a quote</Link>}><HomeQuoteLink className="home-text-link home-text-link-light">Get a quote</HomeQuoteLink></Suspense></div>
           </div>

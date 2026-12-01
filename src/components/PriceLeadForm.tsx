@@ -14,6 +14,7 @@ import PaidPriceBookingButton from "@/components/PaidPriceBookingButton";
 import {
   acceptedPrefillSnapshot,
   allowedPrefillPair,
+  bookableUrlSqft,
   bookingAttributionSnapshot,
   buildPaidBookingTargetUrl,
   navigatePaidBookingSameTab,
@@ -313,6 +314,7 @@ export type PriceLeadFormProps = {
   stickyPaidCta?: boolean;
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
+  expanded?: boolean;
 };
 
 export default function PriceLeadForm(props: PriceLeadFormProps) {
@@ -335,6 +337,7 @@ function PriceLeadFormContent({
   stickyPaidCta = false,
   onStickyPaidClick,
   directBookingUrl,
+  expanded = false,
   pathname,
 }: PriceLeadFormProps & { pathname: string }) {
   // A page that pins a cleaning type (service pages, paid variants) has to
@@ -354,7 +357,7 @@ function PriceLeadFormContent({
   const walkthroughService = isCommercialService(service || "") ? service || "" : queryWalkthrough;
   const walkthrough = Boolean(walkthroughService);
   const [step, setStep] = useState<"price" | "contact" | "sent">(walkthrough ? "contact" : "price");
-  const [homeExpanded, setHomeExpanded] = useState(paidSearch);
+  const [homeExpanded, setHomeExpanded] = useState(paidSearch || expanded);
   const [contact, setContact] = useState<ContactState>(emptyContact);
   const [smsOptIn, setSmsOptIn] = useState(false);
   const [smsNudgeShown, setSmsNudgeShown] = useState(false);
@@ -1175,7 +1178,8 @@ function PriceLeadFormContent({
     }
     if (!ready) return null;
     // The price is on screen, so booking it is the first action and the text
-    // quote sits under it. Nothing asks for the price a second time.
+    // quote sits under it. On paid search, keep strictly 1 unmistakable primary
+    // button + 1 calm secondary link instead of competing micro-CTAs.
     return (
       <div className="nq-actions">
         {showBooking && resolvedBookingUrl ? (
@@ -1198,22 +1202,30 @@ function PriceLeadFormContent({
             />
           </div>
         ) : null}
-        <div>
-          <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
-            Text me this quote <ArrowIcon />
+        {paidSearch && showBooking ? (
+          <button type="button" className="paid-secondary-link" data-quote-next onClick={openContact}>
+            Or text me this quote
           </button>
-          <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <ShareQuoteAction copied={quoteLinkCopied} onShare={handleShareQuote} />
-          <a
-            href={BUSINESS.phoneHref}
-            className="home-text-link justify-center"
-            data-phone-location={paidSearch ? "paid_live_price" : "organic_live_price"}
-          >
-            Call
-          </a>
-        </div>
+        ) : (
+          <div>
+            <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
+              Text me this quote <ArrowIcon />
+            </button>
+            <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
+          </div>
+        )}
+        {!paidSearch ? (
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <ShareQuoteAction copied={quoteLinkCopied} onShare={handleShareQuote} />
+            <a
+              href={BUSINESS.phoneHref}
+              className="home-text-link justify-center"
+              data-phone-location={paidSearch ? "paid_live_price" : "organic_live_price"}
+            >
+              Call
+            </a>
+          </div>
+        ) : null}
       </div>
     );
   };
@@ -1254,7 +1266,7 @@ function PriceLeadFormContent({
               setSent(null);
               setSmsNudgeShown(false);
               setStep(walkthrough ? "contact" : "price");
-              setHomeExpanded(paidSearch);
+              setHomeExpanded(paidSearch || expanded);
             }}
           >
             Send another request
@@ -1605,6 +1617,124 @@ function PriceLeadFormContent({
     </form>
   );
 
+  const preZipBookableSqft = !postal && !directQuote && instantPreview ? bookableUrlSqft(draft.size) : undefined;
+  const showPreZipBooking = Boolean(
+    preZipBookableSqft &&
+      resolvedBookingUrl &&
+      bookingButtonRenders(siteOrigin, resolvedBookingUrl),
+  );
+
+  const handlePreZipAction = () => {
+    if (!showPreZipBooking || !resolvedBookingUrl || !preZipBookableSqft) {
+      zipRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    let destination = "";
+    try {
+      const url = new URL(resolvedBookingUrl);
+      if (
+        allowedPrefillPair(window.location.origin, url.origin) &&
+        ["/book", "/book/"].includes(url.pathname) &&
+        !url.username &&
+        !url.password
+      ) {
+        destination = `${url.origin}/book`;
+      }
+    } catch {
+      destination = "";
+    }
+    if (!destination) {
+      zipRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    stickyBookCancelRef.current?.();
+    let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
+    try {
+      internal ||= window.localStorage.getItem("ns_internal") === "1";
+    } catch {
+      // URL flag still applies without storage.
+    }
+    const attribution = bookingAttributionSnapshot({
+      ...captureFirstPaidTouch(),
+      funnelSessionId: paidSessionId(),
+      ...(internal ? { nsinternal: "1" } : {}),
+    });
+    const targetUrl = buildPaidBookingTargetUrl(destination, {
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: preZipBookableSqft,
+      zip: referralHints.resolvedZip || undefined,
+      frequency: leadFrequency || undefined,
+      ref: referralHints.ref,
+      hood: referralHints.hood,
+      day: referralHints.day,
+      internal,
+      attribution,
+    });
+    if (shouldNavigateSameTabOnMobile(window)) {
+      const handoffId = navigatePaidBookingSameTab(window, targetUrl);
+      try {
+        trackFunnelEvent("booking_cta_click", {
+          source,
+          service: bookableService,
+          page: page(),
+          ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: preZipBookableSqft,
+          }),
+        });
+        trackFunnelEvent("booking_handoff_started", {
+          source,
+          service: bookableService,
+          page: page(),
+          handoffId: handoffId || undefined,
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: preZipBookableSqft,
+          }),
+        });
+      } catch {
+        // Analytics must not interrupt synchronous handoff.
+      }
+      return;
+    }
+    const snapshot: BookingPrefillPayload = Object.freeze({
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: preZipBookableSqft,
+      ...(referralHints.resolvedZip ? { zip: referralHints.resolvedZip } : {}),
+      market: "fresno",
+      frequency: leadFrequency || "one-time",
+      condition: "normal",
+      ...(bookableService === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
+      ...attribution,
+    });
+    stickyBookCancelRef.current = startBookingPrefill(window, targetUrl, snapshot, () => {});
+    try {
+      trackFunnelEvent("booking_cta_click", {
+        source,
+        service: bookableService,
+        page: page(),
+        ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
+        home: completedHome({
+          service: bookableService,
+          bedrooms: draft.bedrooms,
+          bathrooms: draft.bathrooms,
+          sqft: preZipBookableSqft,
+        }),
+      });
+    } catch {
+      // Analytics must not interrupt synchronous handoff.
+    }
+  };
+
   return (
     <div
       ref={containerRef}
@@ -1751,13 +1881,13 @@ function PriceLeadFormContent({
         </div>
         {!postal && !directQuote ? (
           <>
-            <button type="button" className="home-button ns-price-start" data-quote-next onClick={() => zipRef.current?.focus()}>
-              {instantPreview ? <>Enter ZIP to book online <ArrowIcon /></> : <>See your price <ArrowIcon /></>}
+            <button type="button" className="home-button ns-price-start" data-quote-next onClick={handlePreZipAction}>
+              {showPreZipBooking ? <>Pick your day &amp; exact price <ArrowIcon /></> : <>See your price <ArrowIcon /></>}
             </button>
             <p className="ns-price-help">
-              {instantPreview
-                ? "Enter your 5-digit ZIP above to confirm your area & open days. No phone number needed."
-                : "You'll see the price right here. No phone number needed."}
+              {showPreZipBooking
+                ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today."
+                : "Enter your 5-digit ZIP above to see your price right here. No phone number needed."}
             </p>
           </>
         ) : null}

@@ -1005,7 +1005,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Comparing the best house cleaning in Fresno CA and house cleaners in Clovis CA? Compare local insured flat-rate crews ($165 / $235 / $325+), franchises, and solo cleaners.",
     excerpt:
-      "A plain buyer rubric for comparing Fresno and Clovis house cleaners across upfront flat-rate pricing, insurance, supplies, payment timing, and make-it-right guarantees.",
+      "A plain buyer rubric for comparing Fresno and Clovis house cleaners across upfront flat-rate pricing, insurance, supplies, payment timing, and 24-hour re-clean coverage.",
     category: "Buyer guides",
     publishedAt: "2026-11-28",
     readMinutes: 7,
@@ -1086,7 +1086,7 @@ export const blogPosts: BlogPost[] = [
         heading: "1. Flat-rate scope vs. open-ended hourly billing",
         paragraphs: [
           "An hourly quote sounds lower on the phone until two cleaners hit hard-water buildup on primary shower glass or grease on kitchen cabinets and either stop mid-house when the timer runs out or hand you a larger bill. A flat-rate quote tied to bedrooms, bathrooms, square footage, and current condition locks your total before booking so you know the exact cost in advance.",
-          "Always check whether the company separates maintenance cleaning from buildup resets. Sending a standard maintenance clean into a house that has not been scrubbed in six months guarantees shortcuts. Honest local operators price Visit #1 as a deep clean (from $235) when baseboards, vents, and shower doors need detail work, then drop Visit #2+ to discounted weekly (20% off), bi-weekly (15% off), or monthly (10% off) upkeep.",
+          "Always check whether the company separates maintenance cleaning from buildup resets. Sending a standard maintenance clean into a house that has not been scrubbed in six months leads to shortcuts. Honest local operators price Visit #1 as a deep clean (from $235) when baseboards, vents, and shower doors need detail work, then drop Visit #2+ to discounted weekly (20% off), bi-weekly (15% off), or monthly (10% off) upkeep.",
         ],
         links: [
           { href: "/deep-cleaning-fresno", label: "Deep cleaning in Fresno" },
@@ -1635,7 +1635,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Gated community entry, multi-cleaner efficiency, and custom 3,500+ sq ft quotes",
         paragraphs: [
           "Gated enclaves in Alicante, Copper River Ranch, and Woodward Lake run smoothly when gate codes, guardhouse call-in names, and guest-lane instructions are saved to your client profile ahead of arrival. We confirm your arrival window before booking and never charge your card until the visit is complete.",
-          "Homes up to 3,499 square feet calculate instantly online. For estates 3,500 square feet and above on deep or move-out cleans, a quick photo or scope check lets us assign a 2-to-3-person crew and lock a guaranteed flat rate with zero surprise upcharges.",
+          "Homes up to 3,499 square feet calculate instantly online. For estates 3,500 square feet and above on deep or move-out cleans, a quick photo or scope check lets us assign a 2-to-3-person crew and confirm a locked flat rate with zero surprise upcharges.",
         ],
         links: [
           { href: "/move-out-cleaning-fresno", label: "Move-out cleaning in Fresno" },

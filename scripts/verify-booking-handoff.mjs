@@ -13,14 +13,30 @@ let params = new URLSearchParams();
 let stored = {};
 let sequence = 0;
 const events = [];
+let knownHome = null;
+const genericTransfers = [];
+const genericMobileAssigned = [];
+let genericMobileMode = false;
 const marketsModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/markets.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { module: marketsModule, exports: marketsModule.exports, URL, process: { env: {} } });
+const homeQuoteContextModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/homeQuoteContext.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { module: homeQuoteContextModule, exports: homeQuoteContextModule.exports, URLSearchParams });
 const urlHintsModule = { exports: {} };
 let sessionStore = new Map();
 const referralWindow = {
-  location: { pathname: "/google-ads", search: "" },
+  get innerWidth() { return genericMobileMode ? 390 : 1280; },
+  crypto: { randomUUID: () => "44444444-4444-4444-8444-444444444444" },
+  location: {
+    origin: "https://newstarcleaning.com",
+    pathname: "/google-ads",
+    search: "",
+    assign: (nextUrl) => genericMobileAssigned.push(nextUrl),
+  },
+  localStorage: { getItem: () => null },
   sessionStorage: {
     getItem: (key) => sessionStore.get(key) ?? null,
     setItem: (key, val) => sessionStore.set(key, String(val)),
@@ -39,6 +55,19 @@ vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/bookingUrlHints.ts",
     throw new Error(`Unexpected bookingUrlHints dependency: ${name}`);
   },
 });
+const genericPrefillModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/bookingPrefill.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, {
+  module: genericPrefillModule,
+  exports: genericPrefillModule.exports,
+  URL,
+  URLSearchParams,
+  require(name) {
+    if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
+    throw new Error(`Unexpected bookingPrefill dependency: ${name}`);
+  },
+});
 vm.runInNewContext(emitted, {
   module: runtimeModule,
   exports: runtimeModule.exports,
@@ -46,12 +75,26 @@ vm.runInNewContext(emitted, {
   window: referralWindow,
   require(name) {
     if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
-    if (name === "react") return { useMemo: (fn) => fn() };
+    if (name === "react") return {
+      useMemo: (fn) => fn(),
+      useEffect() {},
+      useRef: (current) => ({ current }),
+      useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
+    };
     if (name === "next/navigation") return { useSearchParams: () => params };
-    if (name === "@/lib/attribution") return { readFirstPaidTouch: () => stored };
+    if (name === "@/lib/attribution") return { readFirstPaidTouch: () => stored, captureFirstPaidTouch: () => stored };
     if (name === "@/lib/conversionTracking") return { trackFunnelEvent: (event, payload) => events.push({ event, payload }), paidSessionId: () => "11111111-1111-4111-8111-111111111111" };
     if (name === "@/lib/submissionId") return { createSubmissionId: () => `handoff-test-${++sequence}` };
     if (name === "@/lib/markets") return marketsModule.exports;
+    if (name === "@/lib/quoteDraft") return { useBookingHome: () => knownHome };
+    if (name === "@/lib/homeQuoteContext") return homeQuoteContextModule.exports;
+    if (name === "@/lib/bookingPrefill") return {
+      ...genericPrefillModule.exports,
+      startBookingPrefill: (_win, destination, snapshot) => {
+        genericTransfers.push({ destination, snapshot });
+        return () => {};
+      },
+    };
     if (name === "@/lib/bookingUrlHints") return urlHintsModule.exports;
     if (name === "@/components/MarketProvider") return { useMarket: (id) => marketsModule.exports.markets[id || "fresno"] };
     throw new Error(`Unexpected booking-link dependency: ${name}`);
@@ -110,15 +153,17 @@ for (const [configured, expected] of [
 const form = readFileSync("src/components/PriceLeadForm.tsx", "utf8");
 const organicPage = ts.createSourceFile("book-now/page.tsx", readFileSync("src/app/book-now/page.tsx", "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const organicForms = [];
+const duplicateQuickQuote = [];
 function collectOrganicForms(node) {
-  if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "QuickQuoteForm") organicForms.push(node);
+  if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "PricePicker") organicForms.push(node);
+  if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "QuickQuoteForm") duplicateQuickQuote.push(node);
   ts.forEachChild(node, collectOrganicForms);
 }
 collectOrganicForms(organicPage);
-check(organicForms.length > 0 && organicForms.every(node => node.attributes.properties.some(attr =>
+check(organicForms.length === 1 && duplicateQuickQuote.length === 0 && organicForms.every(node => node.attributes.properties.some(attr =>
   ts.isJsxAttribute(attr) && attr.name.getText(organicPage) === "directBookingUrl" && attr.initializer &&
   ts.isJsxExpression(attr.initializer) && attr.initializer.expression?.getText(organicPage) === "directBookingUrl"
-)), "organic quote-page callers must supply the resolved booking URL so accepted submissions expose private carryover");
+)), "book-now renders a single hero PricePicker carrying directBookingUrl without a duplicate QuickQuoteForm");
 // Success-card carryover now uses a frozen, accepted in-memory snapshot, not
 // the ordinary link's URL-context props. Execute the actual snapshot contract
 // rather than pinning the retired submittedFrequency hook/source string.
@@ -511,5 +556,66 @@ check(
   "Step-2 BookingPrefillLink carries ref/hood/day + mapped 93636 straight to /book",
 );
 prefillLinkSearch = "";
+
+// --- Stranded t_2eed2223 upgrade: PricePicker edits (useBookingHome) carry into BookingPortalLink while keeping 27017ca attribution + mobile same-tab handoff ---
+const draftModule = { exports: {} };
+vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/quoteDraft.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, {
+  module: draftModule,
+  exports: draftModule.exports,
+  require(name) {
+    if (name === "react") return { useSyncExternalStore: (_sub, read) => read() };
+    throw new Error(`Unexpected quoteDraft dependency: ${name}`);
+  },
+});
+const draft = draftModule.exports;
+check(draft.readBookingHome() === null, "default sample 3/2 home does not count as entered before visitor edits");
+draft.updateQuoteDraft({ service: "Deep cleaning", zip: "93720", bedrooms: "4", bathrooms: "2.5", size: "2000-2499" });
+knownHome = draft.readBookingHome();
+stored = { fbclid: "meta-fbclid-123", utm_medium: "paid_social" };
+params = new URLSearchParams("gclid=test-gclid");
+const editedAnchor = render({ baseUrl: "https://book.newstarcleaning.com/book", city: "Madera" });
+const editedHref = new URL(editedAnchor.props.href);
+check(
+  editedHref.searchParams.get("nsc_beds") === "4" &&
+  editedHref.searchParams.get("nsc_baths") === "2.5" &&
+  editedHref.searchParams.get("nsc_sqft") === "2000" &&
+  editedHref.searchParams.get("nsc_zip") === "93720" &&
+  editedHref.searchParams.get("fbclid") === "meta-fbclid-123" &&
+  !editedHref.searchParams.has("nsc_city"),
+  "edited PricePicker home flows into BookingPortalLink href with fbclid/attribution intact and ZIP beating city hint",
+);
+let preventedDesktop = false;
+editedAnchor.props.onClick({ preventDefault() { preventedDesktop = true; } });
+const carriedDesktop = genericTransfers.at(-1);
+const carriedDesktopUrl = new URL(carriedDesktop.destination);
+check(
+  preventedDesktop &&
+  carriedDesktop.snapshot.bedrooms === "4" &&
+  carriedDesktop.snapshot.bathrooms === "2.5" &&
+  carriedDesktop.snapshot.squareFeet === "2000-2499" &&
+  carriedDesktop.snapshot.zip === "93720" &&
+  carriedDesktopUrl.searchParams.get("fbclid") === "meta-fbclid-123" &&
+  carriedDesktopUrl.searchParams.get("nsc_beds") === "4",
+  "desktop BookingPortalLink carries edited home via startBookingPrefill + buildPaidBookingTargetUrl",
+);
+genericMobileMode = true;
+editedAnchor.props.onClick({ preventDefault() {} });
+const carriedMobileUrl = new URL(genericMobileAssigned.at(-1));
+check(
+  carriedMobileUrl.searchParams.get("nsc_beds") === "4" &&
+  carriedMobileUrl.searchParams.get("nsc_baths") === "2.5" &&
+  carriedMobileUrl.searchParams.get("nsc_sqft") === "2000" &&
+  carriedMobileUrl.searchParams.get("nsc_zip") === "93720" &&
+  carriedMobileUrl.searchParams.get("fbclid") === "meta-fbclid-123" &&
+  carriedMobileUrl.searchParams.get("nsc_handoff") === "44444444-4444-4444-8444-444444444444",
+  "mobile BookingPortalLink navigates same-tab via shouldNavigateSameTabOnMobile with edited home + fbclid intact",
+);
+genericMobileMode = false;
+const noTransferAnchor = render({ baseUrl: "https://book.newstarcleaning.com/book", transferHomeDetails: false });
+const noTransferUrl = new URL(noTransferAnchor.props.href);
+check(!noTransferUrl.searchParams.has("nsc_beds") && !noTransferUrl.searchParams.has("nsc_zip"), "transferHomeDetails=false escape hatch skips quoteDraft carryover");
+knownHome = null;
 
 console.log(`Booking continuity: ${checks}/${checks} checks passed (inert module tests; no network or live booking).`);

@@ -1,3 +1,4 @@
+import { GoogleGMark, StarRow } from "@/components/Icon";
 import { googleRating } from "@/lib/googleRating";
 
 interface GoogleRatingProps {
@@ -12,7 +13,6 @@ export default function GoogleRating({
   prominent = false,
   srOnly = false,
 }: GoogleRatingProps) {
-  const src = onDark ? "/trust/google-5-star-badge-dark.png" : "/trust/google-5-star-badge.png";
   return (
     <span
       data-review-proof
@@ -26,16 +26,12 @@ export default function GoogleRating({
         Rated {googleRating.score} out of {googleRating.scale} on Google.{" "}
       </span>
       {!srOnly ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
-          src={src}
-          alt={`Rated ${googleRating.score} out of ${googleRating.scale} on Google`}
-          aria-hidden="true"
-          width={256}
-          height={48}
-          decoding="async"
-          className="ns-trust-png ns-trust-png-google"
-        />
+        <span className="ns-rating-badge" aria-hidden="true">
+          <GoogleGMark className="ns-rating-g" />
+          <strong className="ns-rating-score">{googleRating.score}</strong>
+          <StarRow className="ns-stars ns-rating-stars" />
+          <span className="ns-rating-label">Rated on Google</span>
+        </span>
       ) : null}
     </span>
   );

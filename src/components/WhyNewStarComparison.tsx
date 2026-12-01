@@ -68,7 +68,7 @@ export const COMPARISON_PRIORITY_TABS: ReadonlyArray<{
   { key: "pricing", label: "Pricing" },
   { key: "payment", label: "Payment Risk" },
   { key: "crew", label: "Who Shows Up" },
-  { key: "flexibility", label: "Flexibility & Guarantee" },
+  { key: "flexibility", label: "Flexibility & 24-Hr Re-Clean" },
 ];
 
 export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
@@ -120,8 +120,8 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
   },
   {
     key: "flexibility",
-    label: "Flexibility & Guarantee",
-    shortLabel: "Flexibility & Guarantee",
+    label: "Flexibility & 24-Hr Re-Clean",
+    shortLabel: "Flexibility & 24-Hr Re-Clean",
     localTakeaway:
       "Pause, skip, or add extras in 1 tap from your passwordless Customer Hub with zero long-term contracts, backed by our 24-hour make-it-right re-clean on agreed scope.",
     newStarLead: "Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean",

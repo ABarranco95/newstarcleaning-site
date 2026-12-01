@@ -144,10 +144,10 @@ assert(
 assert(
   schemaMarkup.includes('"@type": "AggregateRating"') &&
     schemaMarkup.includes('ratingValue: "5.0"') &&
-    schemaMarkup.includes('reviewCount: "34"') &&
+    schemaMarkup.includes("reviewCount: String(googleRating.reviewCount)") &&
     business.includes('yelpUrl: "https://www.yelp.com/biz/new-star-cleaning-fresno"') &&
     schemaMarkup.includes("business.yelpUrl"),
-  "LocalBusiness JSON-LD includes verified 5.0 / 34 aggregateRating markup and canonical Yelp sameAs identity",
+  "LocalBusiness JSON-LD reads aggregateRating from googleRating.ts and includes canonical Yelp sameAs identity",
 );
 
 assert(
@@ -158,10 +158,10 @@ assert(
     marketAreas.includes(serviceAreas.match(new RegExp(`slug: "${slug}",\\s*name: "([^"]+)"`))[1]),
   ) &&
     serviceAreaPage.includes("FAQPage") && serviceAreaPage.includes("BreadcrumbSchema") &&
-    serviceAreaPage.includes("<PricePicker") && serviceAreaPage.includes("<QuickQuoteForm") &&
-    serviceAreaPage.includes("defaultCity={area.name}") && serviceAreaPage.includes("landingCity={area.name}") &&
+    serviceAreaPage.includes("<PricePicker") && !serviceAreaPage.includes("<QuickQuoteForm") &&
+    serviceAreaPage.includes("defaultCity={area.name}") &&
     sitemap.includes("...cityPages") && sitemap.includes("serviceAreas.map"),
-  "four Fresno neighborhood pages have canonicals, local pricing/intake, hub links, schema and sitemap entries",
+  "four Fresno neighborhood pages have canonicals, single hero PricePicker, hub links, schema and sitemap entries",
 );
 
 // Service-area address only, per the owner's address-removal request.

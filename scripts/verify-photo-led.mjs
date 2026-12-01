@@ -44,17 +44,17 @@ const read = (file) => readFileSync(file, "utf8");
 for (const file of ["src/components/ServiceDetailPage.tsx", "src/components/ServiceAreaPage.tsx", "src/app/services/page.tsx", "src/app/service-areas/page.tsx", "src/components/ServiceCityPage.tsx"]) {
   const source = read(file);
   assert(source.includes("SiteHero"), `${file} uses the approved shared photo treatment`);
-  assert(!source.includes('id="quote"'), `${file} leaves the quote anchor to the shared form`);
+  assert(!source.includes("<QuickQuoteForm"), `${file} has no duplicate bottom QuickQuoteForm`);
   assert(!/blur-3xl|line-clamp|shadow-elev|shadow-soft|RealWorkGallery|QuotePathPanel/.test(source), `${file} must not restore text hiding or card/gallery stacks`);
 }
 const detail = read("src/components/ServiceDetailPage.tsx");
 const area = read("src/components/ServiceAreaPage.tsx");
 const combo = read("src/components/ServiceCityPage.tsx");
-assert(detail.includes("getFullIncludedList(service.slug)") && detail.includes("<details"));
-assert(detail.includes("defaultService={quoteFormService(service)}") && detail.includes("sourcePage={`/services/${service.slug}`}"));
+assert(detail.includes("getFullIncludedList(service.slug)") && detail.includes("<InteractiveScopeExplorer"));
+assert(detail.includes("service={quoteFormService(service)}") && detail.includes("sourcePage={`/services/${service.slug}`}"));
 assert(area.includes("<HomeServices defaultCity={area.name}"), "service choices preserve the known city through the shared selector");
 assert(area.includes("defaultCity={area.name}") && area.includes("bookingNote") && area.includes("localProof"));
-assert(combo.includes("getFullIncludedList(service.slug)") && combo.includes("service.availableAddOns.map") && combo.includes("service.notIncluded.map"));
+assert(combo.includes("getFullIncludedList(service.slug)") && combo.includes("availableAddOns.map") && combo.includes("service.notIncluded.map"));
 assert(combo.includes("new URLSearchParams({ service: quoteFormService(service), city: cityName })"));
 assert(!combo.includes('href="/book-now"') && !combo.includes('params.set("utm_source"'), "every combo quote retains known service/city without replacing acquisition attribution");
 const { indexableServiceCityPages, getServiceCityContent } = load("src/lib/serviceCityPages.ts", { "@/lib/realWorkPhotos": photos });

@@ -13,13 +13,15 @@ interface PricePickerProps {
   defaultCity?: string;
   /** kept for callers; the price-first form no longer links out for a quote */
   quoteHref: string;
+  /** optional direct booking URL forwarded explicitly */
+  directBookingUrl?: string | null;
 }
 
 /**
  * Hero placement of the price-first lead form. Keeps the picker's id
  * (`price`), data-price-picker and data-has-zip contract.
  */
-export default function PricePicker({ id, source, leadSource, service, defaultCity }: PricePickerProps) {
+export default function PricePicker({ id, source, leadSource, service, defaultCity, directBookingUrl }: PricePickerProps) {
   return (
     <PriceLeadForm
       placement="hero"
@@ -27,8 +29,9 @@ export default function PricePicker({ id, source, leadSource, service, defaultCi
       source={leadSource || source}
       priceSource={source}
       service={service}
-
       defaultCity={defaultCity}
+      directBookingUrl={directBookingUrl}
+      expanded
     />
   );
 }

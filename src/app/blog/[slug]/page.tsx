@@ -5,11 +5,28 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { blogPosts, getBlogPost } from "@/lib/blogPosts";
+import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import GoogleRating from "@/components/GoogleRating";
 import Icon from "@/components/Icon";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
+import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
+
+const directBookingUrl = resolveDirectBookingUrl();
+
+function blogCalcService(slug: string, defaultService?: string): "STANDARD" | "DEEP" | "MOVE_OUT" {
+  const signal = `${defaultService ?? ""} ${slug}`.toLowerCase();
+  if (signal.includes("move-out") || signal.includes("move-in")) return "MOVE_OUT";
+  if (signal.includes("deep")) return "DEEP";
+  return "STANDARD";
+}
+
+function blogCalcCity(ctaQuoteHref?: string): string | undefined {
+  if (!ctaQuoteHref || !ctaQuoteHref.includes("?")) return undefined;
+  const query = new URLSearchParams(ctaQuoteHref.split("?")[1] ?? "");
+  return query.get("city") || undefined;
+}
 
 interface RouteParams {
   params: Promise<{ slug: string }>;
@@ -62,6 +79,10 @@ export default async function BlogPostPage({ params }: RouteParams) {
     timeZone: "UTC",
   });
   const costGuide = post.costGuide;
+  const isCommercialGuide = quoteHref.startsWith("/commercial-quote");
+  const defaultCalcService = blogCalcService(post.slug, costGuide?.defaultService);
+  const defaultCalcCity = blogCalcCity(post.ctaQuoteHref);
+  const useInlineInstantCalculator = Boolean(costGuide && post.category !== "Pricing guides");
 
   return (
     <div className="site-reference">
@@ -92,13 +113,25 @@ export default async function BlogPostPage({ params }: RouteParams) {
               </div>
               <div className="cost-guide-picker">
                 <Suspense fallback={null}>
-                  <PricePicker
-                    id="price"
-                    source={costGuide.priceSource}
-                    leadSource={costGuide.priceSource}
-                    service={costGuide.defaultService}
-                    quoteHref="#price"
-                  />
+                  {useInlineInstantCalculator ? (
+                    <FresnoInstantPriceCalculator
+                      id="price"
+                      compact
+                      defaultService={defaultCalcService}
+                      defaultCity={defaultCalcCity}
+                      directBookingUrl={directBookingUrl}
+                      source={costGuide.priceSource}
+                    />
+                  ) : (
+                    <PricePicker
+                      id="price"
+                      source={costGuide.priceSource}
+                      leadSource={costGuide.priceSource}
+                      service={costGuide.defaultService}
+                      directBookingUrl={directBookingUrl}
+                      quoteHref="#price"
+                    />
+                  )}
                 </Suspense>
               </div>
             </div>
@@ -296,6 +329,22 @@ export default async function BlogPostPage({ params }: RouteParams) {
                   </details>
                 ))}
               </div>
+            </section>
+          ) : null}
+          {!isCommercialGuide ? (
+            <section id="instant-estimate" className="my-8" aria-labelledby="blog-calc-title">
+              <p className="ns-kicker">Instant estimate · Fresno, Clovis &amp; Madera</p>
+              <h2 id="blog-calc-title" className="mt-1.5 mb-4">Check your flat-rate price in 60 seconds.</h2>
+              <Suspense fallback={null}>
+                <FresnoInstantPriceCalculator
+                  id="price"
+                  compact
+                  defaultService={defaultCalcService}
+                  defaultCity={defaultCalcCity}
+                  directBookingUrl={directBookingUrl}
+                  source={`blog_${post.slug}`}
+                />
+              </Suspense>
             </section>
           ) : null}
           <aside className="site-cta-card">

@@ -2,21 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
+import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import GoogleRating from "@/components/GoogleRating";
 import HomeServices from "@/components/HomeServices";
+import Icon from "@/components/Icon";
 import LocalNotes from "@/components/LocalNotes";
-import { MarketCallOrText } from "@/components/MarketPhone";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
-import QuickQuoteForm from "@/components/QuickQuoteForm";
 import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
 import TrustStrip from "@/components/TrustStrip";
 import WorkPhoto from "@/components/WorkPhoto";
+import { business } from "@/lib/business";
 import type { ServiceArea } from "@/lib/serviceAreas";
 import { getServiceAreaSchema } from "@/lib/serviceAreas";
 import { isIndexableCity } from "@/lib/serviceCityPages";
@@ -78,7 +79,7 @@ export default function ServiceAreaPage({ area, comparison }: { area: ServiceAre
   return (
     <div className="site-reference">
       <SiteHero title={`House cleaning services in ${area.name}, ${heroLocation}.`} description={area.description} photo={heroPhoto} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service areas", href: "/service-areas" }]}>
-        <PricePicker id="price" source={`organic_${area.slug}_price`} leadSource={`organic_${area.slug}_service_area`} defaultCity={area.name} quoteHref="#quote" />
+        <PricePicker id="price" source={`organic_${area.slug}_price`} leadSource={`organic_${area.slug}_service_area`} defaultCity={area.name} directBookingUrl={directBookingUrl} quoteHref="#price" />
       </SiteHero>
 
       <section aria-labelledby="area-reviews-title"><div className="ns-section"><div className="ns-section-head"><h2 id="area-reviews-title" className="ns-h2">What customers say.</h2><GoogleRating prominent /></div><ReviewCards topic="home" reviews={reviews} lead /></div></section>
@@ -154,10 +155,62 @@ export default function ServiceAreaPage({ area, comparison }: { area: ServiceAre
         { summary: "Homes we clean and the jobs we see most", children: <><h4>Homes we clean in {area.name}</h4><ul>{area.homeProfiles.map((item) => <li key={item}>{item}</li>)}</ul>{isCity && <Link href="/services/standard-cleaning#apartments" className="home-text-link">Apartment cleaning: what&apos;s included</Link>}<h4 className="mt-4">Common local requests</h4><ul>{area.commonJobs.map((item) => <li key={item}>{item}</li>)}</ul><h4 className="mt-4">Office or building-project cleaning</h4><p>Offices, small commercial spaces, and construction or renovation final cleans in {area.name} are scoped from a walkthrough or photo review before any proposal.</p><div className="site-links"><Link href="/services/commercial-cleaning" className="home-text-link">Office &amp; commercial cleaning ↗</Link><Link href="/services/post-construction-cleaning" className="home-text-link">Post-construction cleaning ↗</Link></div></> },
       ]} /></div></div></section>
 
-      <section><div className="site-section site-quote-layout">
-        <div className="site-copy"><h2>{`See your ${area.name} price.`}</h2><p className="site-intro">Put in your ZIP and the price shows here. Send it to yourself and we&apos;ll confirm the exact number and the days we have open. If the house needs more than a standard visit, we&apos;ll say so up front.</p>{area.slug !== "north-fresno" && <p className="site-note">{area.bookingNote}</p>}<p className="site-note"><MarketCallOrText prefix="Or " location="area_quote" />. Mon–Fri 8–6, Sat 8–5.</p></div>
-        <QuickQuoteForm title={`Get your ${area.name} price`} subtitle="Start with the cleaning you need." source={`organic_${area.slug}_service_area`} defaultCity={area.name} landingCity={area.name} directBookingUrl={directBookingUrl} compact />
-      </div></section>
+      <section id="quote" aria-labelledby="area-closing-title">
+        <div className="site-section">
+          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div className="site-copy">
+                <p className="ns-kicker">Upfront flat rate · $0 charged today</p>
+                <h2 id="area-closing-title" className="mt-2">{`Book your ${area.name} cleaning online.`}</h2>
+                <p className="site-intro">
+                  Reserve your open arrival window online at your flat rate, jump back to the instant calculator above, or text our local team directly. Mon-Sat 8am-6pm.
+                </p>
+                {area.slug !== "north-fresno" ? <p className="site-note">{area.bookingNote}</p> : null}
+              </div>
+              <div className="grid gap-3">
+                {directBookingUrl ? (
+                  <Suspense fallback={<a href="#price" className="home-button w-full">Jump to instant calculator ↑</a>}>
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      city={area.name}
+                      sourcePage={`/cleaning-services-${area.slug}`}
+                      ctaLocation="area_closing_band"
+                      label="Book online at your price →"
+                      showIcon={false}
+                      className="home-button w-full"
+                    />
+                  </Suspense>
+                ) : (
+                  <Link href={`/book-now?city=${encodeURIComponent(area.name)}`} className="home-button w-full">
+                    Book online at your price →
+                  </Link>
+                )}
+                <a href="#price" className="home-button-secondary w-full">
+                  Jump to instant calculator ↑
+                </a>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
+                  <a
+                    href={business.phoneHref.replace("tel:", "sms:")}
+                    className="home-text-link"
+                    data-phone-location="area_quote_text"
+                  >
+                    <Icon name="message" />
+                    <span>Text {business.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={business.phoneHref}
+                    className="home-text-link"
+                    data-phone-location="area_quote"
+                  >
+                    <Icon name="phone" />
+                    <span>Call {business.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <BreadcrumbSchema items={[
         { name: "Home", url: siteUrl },

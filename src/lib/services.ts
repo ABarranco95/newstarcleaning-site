@@ -16,6 +16,9 @@ export interface ServiceDefinition {
   localNotes?: string;
 }
 
+export const moveOutConditionNote =
+  "Pricing assumes normal move-out condition. Heavy grease, heavy dust or long-neglected areas may need a heavy-duty quote. Tell us about those areas before booking so we can review the work and price with you.";
+
 export const serviceLimitations = [
   "Laundry, folding, ironing, or changing linens",
   "Washing dishes, loading dishwashers, or clearing sinks full of dishes",

@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import vm from "node:vm";
 import ts from "typescript";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import sharp from "sharp";
 
 // Review-proof contract: every quote traces to the recorded profile read.
 // The current score is public after the review-carrying CID correction.
@@ -79,28 +78,14 @@ assert.equal(business.googleMapsUrl, "https://www.google.com/maps?cid=1716071398
 assert.equal(business.googleReviewUrl, "https://g.page/r/CZTIJ-hyGifuEBM/review", "review asks point at the current profile's review link");
 assert(!JSON.stringify(business).includes("12575787905603463321"), "the retired Nees Ave profile is not used anywhere in the identity record");
 assert(!JSON.stringify(business).includes("CZnoJYR4LIauEBM"), "the retired review link is not used anywhere in the identity record");
-assert.equal(googleRating.reviewCount, 34, "canonical verified Google review count is recorded in googleRating.ts");
-// Angel's 2026-11-27 owner update: single unified horizontal trust banner + sleek Google 5-star lockup (no multi-box badges, no public review-count text).
-for (const badgeFile of [
-  "google-5-star-badge.png",
-  "google-5-star-badge-dark.png",
-  "trust-banner.png",
-  "trust-banner-dark.png",
-  "trust-banner-mobile.png",
-  "trust-banner-mobile-dark.png",
-]) {
-  const fullBadgePath = path.join("public", "trust", badgeFile);
-  assert(existsSync(fullBadgePath), `missing trust banner PNG: ${fullBadgePath}`);
-  const badgeMeta = await sharp(fullBadgePath).metadata();
-  assert.equal(badgeMeta.format, "png", `${badgeFile}: valid PNG format`);
-  assert(badgeMeta.width >= 900 && badgeMeta.height >= 180, `${badgeFile}: high-DPI dimensions (${badgeMeta.width}x${badgeMeta.height})`);
-  assert(!badgeMeta.exif && !badgeMeta.xmp && !badgeMeta.iptc, `${badgeFile}: metadata-clean`);
-}
+assert.equal(googleRating.reviewCount, 28, "live public Google review count is recorded in googleRating.ts for structured data only");
+// 100% crisp vector SVG + HTML Google rating and responsive trust strip (no clipped raster PNGs, no review-count flaunting).
 for (const props of [{}, { onDark: true }, { prominent: true }, { onDark: true, prominent: true }, { rated: true }, { rated: true, onDark: true }, { srOnly: true }]) {
   const html = renderToStaticMarkup(createElement(GoogleRating, props));
   assertReviewPresentation(html, "GoogleRating");
+  assert(!/<img\b/i.test(html) && !html.includes(".png"), "GoogleRating uses crisp vector SVG + HTML with zero raster PNGs");
   if (!props.srOnly) {
-    assert(html.includes(props.onDark ? "/trust/google-5-star-badge-dark.png" : "/trust/google-5-star-badge.png"), "GoogleRating renders graphic 5-star lockup PNG");
+    assert(html.includes("<svg") && html.includes("Rated on Google"), "GoogleRating renders vector Google mark, stars, and Rated on Google label");
   }
   const visible = html.replace(/<[^>]*>/g, "");
   assert(visible.includes(`Rated ${googleRating.score} out of ${googleRating.scale} on Google`), "shared proof renders the verified Google score from its single source");
@@ -112,19 +97,23 @@ const { default: TrustStrip } = load("src/components/TrustStrip.tsx", {
   "@/lib/googleRating": ratingModule,
   "@/components/Icon": StarRowModule,
 });
-const { default: ProofRow } = load("src/components/ProofRow.tsx", { "@/components/GoogleRating": { default: GoogleRating } });
+const { default: ProofRow } = load("src/components/ProofRow.tsx", {
+  "@/components/GoogleRating": { default: GoogleRating },
+  "@/components/Icon": StarRowModule,
+});
 for (const tone of ["dark", "light"]) {
   const html = renderToStaticMarkup(createElement(ProofRow, { tone }));
   assertReviewPresentation(html, `${tone} hero proof`);
-  assert(html.includes("trust-banner") && html.includes("trust-banner-mobile"), `${tone} hero proof renders the single unified responsive trust banner`);
-  assert.equal((html.match(/<img\b/g) || []).length, 1, `${tone} hero proof uses a single unified banner img, not multiple boxed badges`);
+  assert(!/<img\b/i.test(html) && !html.includes(".png"), `${tone} hero proof uses crisp vector SVG + HTML with zero clipped raster PNGs`);
+  assert(html.includes("data-vector-trust-strip") && html.includes("<svg"), `${tone} hero proof renders vector trust strip`);
   const visible = html.replace(/<[^>]*>/g, "");
   assert(
     visible.includes(`Rated ${googleRating.score} out of ${googleRating.scale} on Google`) &&
-      visible.includes("Hundreds of happy homeowners") &&
-      /insured/i.test(visible),
-    "hero proof leads with the verified Google rating, Hundreds of happy homeowners, and insurance proof",
+      visible.includes("Liability Insured") &&
+      visible.includes("24-Hr Re-Clean"),
+    "hero proof renders 5.0 Rated on Google, Liability Insured, and 24-Hr Re-Clean",
   );
+  assert(!/fully insured|guarantee/i.test(visible), "hero proof avoids forbidden Fully insured and Guarantee copy");
   assert(!/Central Valley|local homes/i.test(visible), "hero proof makes no regional job-history claim");
 }
 const stripHtml = renderToStaticMarkup(createElement(TrustStrip, {}));

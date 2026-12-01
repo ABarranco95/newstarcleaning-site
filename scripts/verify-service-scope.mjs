@@ -68,11 +68,11 @@ assert(
 );
 
 assert(
-  serviceDetailPage.includes("Available add-ons") &&
-    serviceDetailPage.includes("Not included") &&
+  serviceDetailPage.includes("<InteractiveScopeExplorer") &&
     serviceDetailPage.includes("scopeNotes") &&
+    serviceDetailPage.includes("clientPrepChecklist") &&
     serviceDetailPage.includes("/checklist"),
-  "service detail pages render add-ons, exclusions, scope notes, and checklist link",
+  "service detail pages render InteractiveScopeExplorer, scope notes, prep checklist, and checklist link",
 );
 
 assert(

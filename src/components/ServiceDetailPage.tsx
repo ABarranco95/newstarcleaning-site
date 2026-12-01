@@ -1,14 +1,14 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
-import QuickQuoteForm from "@/components/QuickQuoteForm";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import SiteHero from "@/components/SiteHero";
 import GoogleRating from "@/components/GoogleRating";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import Icon from "@/components/Icon";
+import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import ServiceProof from "@/components/ServiceProof";
 import HowItWorks from "@/components/HowItWorks";
-import MarketPhone from "@/components/MarketPhone";
 import PricePicker from "@/components/PricePicker";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
@@ -17,7 +17,7 @@ import WorkPhoto from "@/components/WorkPhoto";
 import { bathroomResultPhotos, homeResultPhotos, pickUnusedPhoto } from "@/lib/realWorkPhotos";
 
 import type { ServiceDefinition } from "@/lib/services";
-import { clientPrepChecklist, getFullIncludedList } from "@/lib/services";
+import { clientPrepChecklist, getFullIncludedList, moveOutConditionNote } from "@/lib/services";
 import { business, businessAreaServed } from "@/lib/business";
 import { servicePresentation } from "@/lib/servicePresentation";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
@@ -104,7 +104,7 @@ export default function ServiceDetailPage({ service, h1, intro }: {
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
       >
-        <PricePicker id="price" source={`organic_${service.slug}_service_price`} leadSource={`organic_${service.slug}_service`} service={quoteFormService(service)} quoteHref="#quote" />
+        <PricePicker id="price" source={`organic_${service.slug}_service_price`} leadSource={`organic_${service.slug}_service`} service={quoteFormService(service)} directBookingUrl={directBookingUrl} quoteHref="#price" />
       </SiteHero>
 
       <section className="site-muted"><div className="site-section"><div className="ns-section-head"><div><h2>{isStandard ? "Rooms we've cleaned." : isMoveOut ? "Move-out add-ons, before and after." : "Deep cleaning, before and after."}</h2></div></div><ServiceProof service={service} /></div></section>
@@ -172,51 +172,35 @@ export default function ServiceDetailPage({ service, h1, intro }: {
 
       <section id="whats-included" className="site-muted scroll-mt-24">
         <div className="site-section">
-          <div className="site-copy">
+          <div className="site-copy mb-6">
             <h2>{service.name}: room by room.</h2>
             <p className="site-intro">{service.description}</p>
-            <p className="site-note">Please clear the surfaces you want cleaned. Laundry, dishes, organizing, bed making, packing, and personal item handling aren&apos;t included.</p>
+            <p className="site-note">{presentation.boundary}</p>
             <Link href="/checklist" className="home-text-link">Compare full checklists <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="service-editorial">
+          <InteractiveScopeExplorer defaultTier={isDeep ? "DEEP" : isMoveOut ? "MOVE_OUT" : "STANDARD"} />
+          <div className="service-editorial mt-8">
             <div className="site-room-grid">
               {fullIncluded.map((group) => (
                 <div key={group.title} className="se-room rounded-[var(--radius-card)] border border-line bg-white p-6">
                   <h3>{group.title}</h3>
-                  <ul>{group.items.slice(0, 5).map((item) => <li key={item}>{item}</li>)}</ul>
-                  {group.items.length > 5 ? <div className="site-disclosures mt-4"><details><summary>Show {group.items.length - 5} more</summary><ul>{group.items.slice(5).map((item) => <li key={item}>{item}</li>)}</ul></details></div> : null}
+                  <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
               ))}
             </div>
           </div>
-          <div className="site-split mt-10">
-            <div className="site-copy">
-              <h2>Need something extra?</h2>
-
-              <p className="site-note">{presentation.boundary}</p>
-              <p className="site-note">Tell us what you want added. We&apos;ll include it in your quote so you know the full price before you book.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+              <h3 className="text-base font-bold text-ink">Before your appointment</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">
+                {service.scopeNotes.map((note) => <li key={note}>{note}</li>)}
+              </ul>
             </div>
-            <div className="site-disclosures">
-              <details>
-                <summary>Available add-ons<span aria-hidden="true">+</span></summary>
-                <dl className="mt-4 space-y-4 text-sm leading-6">
-                  {service.availableAddOns.map((addOn) => (
-                    <div key={addOn.title}><dt className="font-semibold">{addOn.title}</dt><dd className="text-ink-soft">{addOn.description}</dd></div>
-                  ))}
-                </dl>
-              </details>
-              <details>
-                <summary>Not included<span aria-hidden="true">+</span></summary>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">{service.notIncluded.map((item) => <li key={item}>{item}</li>)}</ul>
-              </details>
-
-              <details>
-                <summary>Before your appointment<span aria-hidden="true">+</span></summary>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">{service.scopeNotes.map((note) => <li key={note}>{note}</li>)}</ul>
-                <h3 className="mt-5 text-base font-semibold">Prepare your home</h3>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">{clientPrepChecklist.map((item) => <li key={item}>{item}</li>)}</ul>
-
-              </details>
+            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6">
+              <h3 className="text-base font-bold text-ink">Prepare your home</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">
+                {clientPrepChecklist.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </div>
           </div>
         </div>
@@ -234,7 +218,7 @@ export default function ServiceDetailPage({ service, h1, intro }: {
               <div className="site-copy">
                 <h2>Apartment move-out cleaning</h2>
                 <p className="site-intro">An apartment gets the same room-by-room move-out scope as a house, including empty cabinet, drawer and closet interiors. Oven and fridge interiors, interior window glass and reachable tracks are optional add-ons.</p>
-                <p className="site-note">Pricing assumes normal move-out condition. Heavy grease, heavy dust or long-neglected areas may need a heavy-duty quote. Tell us about those areas before booking so we can review the work and price with you.</p>
+                <p className="site-note">{moveOutConditionNote}</p>
               </div>
               <div>
                 <h3>Before you hand over the keys</h3>
@@ -250,7 +234,7 @@ export default function ServiceDetailPage({ service, h1, intro }: {
         </section>
       )}
 
-      {!isMoveOut && <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>}
+      <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
       <section className="site-muted" aria-labelledby="service-reviews-title"><div className="ns-section"><div className="ns-section-head"><div><h2 id="service-reviews-title" className="ns-h2">What customers say.</h2></div><GoogleRating prominent /></div><ReviewCards topic={reviewTopics[service.slug]} lead /></div></section>
       {!isMoveOut && <PriceCtaBand photo={bandPhoto} line="Pick the cleaning and put in your ZIP. You'll see your price before anything is booked." phoneLocation="service_price_band" />}
       <section className="site-muted"><div className="site-section site-split">
@@ -290,10 +274,59 @@ export default function ServiceDetailPage({ service, h1, intro }: {
         </div>
       </div></section>
 
-      <section>
-        <div className="site-section site-quote-layout">
-          <div className="site-copy"><h2>Price your {service.shortName.toLowerCase()}.</h2><p className="site-intro">Put in your ZIP and the price shows here. Send it to yourself and we&apos;ll confirm the exact number and the days we have open. If the house needs more than a standard visit, we&apos;ll say so up front.</p><p className="site-note">Or call or text <MarketPhone location="service_quote" />. Mon–Fri 8–6, Sat 8–5.</p></div>
-          <QuickQuoteForm title={`Price your ${service.shortName.toLowerCase()}`} subtitle="Your service is selected. Start with your city and timing." source={`organic_${service.slug}_service`} defaultService={quoteFormService(service)} directBookingUrl={directBookingUrl} compact />
+      <section id="quote" aria-labelledby="service-closing-title">
+        <div className="site-section">
+          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div className="site-copy">
+                <p className="ns-kicker">Upfront flat rate · $0 charged today</p>
+                <h2 id="service-closing-title" className="mt-2">Book your {service.shortName.toLowerCase()} online.</h2>
+                <p className="site-intro">
+                  Reserve your open arrival window online at your flat rate, jump back to the instant calculator above, or text our Fresno team directly. Mon-Sat 8am-6pm.
+                </p>
+              </div>
+              <div className="grid gap-3">
+                {directBookingUrl ? (
+                  <Suspense fallback={<a href="#price" className="home-button w-full">Jump to instant calculator ↑</a>}>
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      service={quoteFormService(service)}
+                      sourcePage={`/services/${service.slug}`}
+                      ctaLocation="service_closing_band"
+                      label="Book online at your price →"
+                      showIcon={false}
+                      className="home-button w-full"
+                    />
+                  </Suspense>
+                ) : (
+                  <Link href={`/book-now?service=${service.slug}`} className="home-button w-full">
+                    Book online at your price →
+                  </Link>
+                )}
+                <a href="#price" className="home-button-secondary w-full">
+                  Jump to instant calculator ↑
+                </a>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
+                  <a
+                    href={business.phoneHref.replace("tel:", "sms:")}
+                    className="home-text-link"
+                    data-phone-location="service_quote_text"
+                  >
+                    <Icon name="message" />
+                    <span>Text {business.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={business.phoneHref}
+                    className="home-text-link"
+                    data-phone-location="service_quote"
+                  >
+                    <Icon name="phone" />
+                    <span>Call {business.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

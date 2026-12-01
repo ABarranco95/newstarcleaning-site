@@ -1,11 +1,23 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { readFirstPaidTouch, type FirstPaidTouchRecord } from "@/lib/attribution";
+import { captureFirstPaidTouch, readFirstPaidTouch, type FirstPaidTouchRecord } from "@/lib/attribution";
 import { paidSessionId, trackFunnelEvent } from "@/lib/conversionTracking";
 import { createSubmissionId } from "@/lib/submissionId";
 import { normalizedZip } from "@/lib/markets";
+import { useBookingHome } from "@/lib/quoteDraft";
+import { bookingServiceName } from "@/lib/homeQuoteContext";
+import {
+  allowedPrefillPair,
+  bookingAttributionSnapshot,
+  buildPaidBookingTargetUrl,
+  navigatePaidBookingSameTab,
+  shouldNavigateSameTabOnMobile,
+  startBookingPrefill,
+  type BookingPrefillPayload,
+  type PrefillSendStatus,
+} from "@/lib/bookingPrefill";
 import {
   applyReferralHintsToSearchParams,
   normalizeNeighborhoodHood,
@@ -13,6 +25,7 @@ import {
   normalizeReferralDay,
   parseReferralUrlHints,
   readStoredReferralUrlHints,
+  resolveReferralUrlHints,
   resolveZipWithNeighborhoodHint,
   zipForNeighborhoodHood,
 } from "@/lib/bookingUrlHints";
@@ -45,9 +58,11 @@ type BookingPortalLinkProps = {
   day?: string;
   sourcePage?: string;
   ctaLocation?: string;
-  label?: string;
+  label?: ReactNode;
   className?: string;
   showIcon?: boolean;
+  snapshot?: BookingPrefillPayload | null;
+  transferHomeDetails?: boolean;
 };
 
 const PORTAL_SERVICE_ALIASES: Record<string, string> = {
@@ -124,8 +139,31 @@ export default function BookingPortalLink({
   className =
     "home-button",
   showIcon = true,
+  snapshot,
+  transferHomeDetails = true,
 }: BookingPortalLinkProps) {
   const searchParams = useSearchParams();
+  const home = useBookingHome();
+  const [status, setStatus] = useState<PrefillSendStatus | null>(null);
+  const cancelRef = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelRef.current?.(), []);
+
+  // Only actual visitor edits (or an explicit accepted snapshot) establish a
+  // known home to carry straight into /book while keeping 27017ca attribution
+  // and mobile same-tab navigation intact.
+  const knownHome: BookingPrefillPayload | null = !transferHomeDetails
+    ? null
+    : snapshot || (home ? {
+        service: normalizePortalService(service || home.service) || home.service,
+        bedrooms: bedrooms || home.bedrooms,
+        bathrooms: bathrooms || home.bathrooms,
+        squareFeet: sqft || home.size,
+        ...(normalizedZip(zip || home.zip) ? { zip: normalizedZip(zip || home.zip)! } : {}),
+        // A selected home ZIP wins over a city-page/campaign hint.
+        ...(!home.zip && !zip && city ? { city } : {}),
+        ...(frequency ? { frequency } : {}),
+        market: "fresno",
+      } : null);
 
   const href = useMemo(() => {
     const url = new URL(baseUrl);
@@ -136,13 +174,15 @@ export default function BookingPortalLink({
       if (value) url.searchParams.set(key, value);
     });
 
-    const resolvedService = normalizePortalService(service || searchParams.get("nsc_service") || undefined);
-    const resolvedCity = city || searchParams.get("nsc_city") || undefined;
-    const resolvedFrequency = frequency || searchParams.get("nsc_frequency") || undefined;
-    const resolvedSqft = normalizePortalSqft(sqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined);
-    const resolvedBeds = bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
-    const resolvedBaths = bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
-    const resolvedAddons = normalizePortalAddons(addons || searchParams.get("nsc_addons") || searchParams.get("addons") || undefined);
+    const draftHome = transferHomeDetails ? (snapshot || home) : null;
+    const draftSqft = snapshot ? snapshot.squareFeet : home?.size;
+    const resolvedService = normalizePortalService(service || draftHome?.service || searchParams.get("nsc_service") || undefined);
+    const resolvedCity = (!draftHome?.zip && !zip ? city : undefined) || searchParams.get("nsc_city") || undefined;
+    const resolvedFrequency = frequency || (snapshot?.frequency) || searchParams.get("nsc_frequency") || undefined;
+    const resolvedSqft = normalizePortalSqft(sqft || draftSqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined);
+    const resolvedBeds = bedrooms || draftHome?.bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
+    const resolvedBaths = bathrooms || draftHome?.bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
+    const resolvedAddons = normalizePortalAddons(addons || snapshot?.moveOutAddons || searchParams.get("nsc_addons") || searchParams.get("addons") || undefined);
     const urlReferral = parseReferralUrlHints(searchParams);
     const explicitPropRef = normalizeReferralCode(refCode);
     const resolvedRef = explicitPropRef ?? urlReferral.ref;
@@ -158,7 +198,7 @@ export default function BookingPortalLink({
     if (resolvedBeds && /^\d+$/.test(resolvedBeds.trim())) url.searchParams.set("nsc_beds", resolvedBeds.trim());
     if (resolvedBaths && /^\d+(?:\.5)?$/.test(resolvedBaths.trim())) url.searchParams.set("nsc_baths", resolvedBaths.trim());
     if (resolvedAddons) url.searchParams.set("nsc_addons", resolvedAddons);
-    const explicitPostal = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
+    const explicitPostal = normalizedZip(zip || draftHome?.zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
     const postal = resolveZipWithNeighborhoodHint(explicitPostal, resolvedHood);
     for (const key of ["zip", "nsc_zip", "market", "nsc_market"]) url.searchParams.delete(key);
     if (postal) { url.searchParams.set("zip", postal); url.searchParams.set("nsc_zip", postal); }
@@ -174,12 +214,99 @@ export default function BookingPortalLink({
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
     );
     return url.toString();
-  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day]);
+  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day, home, snapshot, transferHomeDetails]);
 
   // The correlation ID is minted at click time and stamped onto the anchor
   // before navigation, so the analytics event and the booking URL carry
   // the same value without server/client markup drift.
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (knownHome && typeof window !== "undefined") {
+      let targetDestination: URL | null = null;
+      try {
+        targetDestination = new URL(baseUrl);
+      } catch {
+        targetDestination = null;
+      }
+      if (
+        targetDestination &&
+        allowedPrefillPair(window.location.origin, targetDestination.origin) &&
+        ["/book", "/book/"].includes(targetDestination.pathname) &&
+        !targetDestination.username &&
+        !targetDestination.password
+      ) {
+        event.preventDefault();
+        cancelRef.current?.();
+        let internal = searchParams.get("nsinternal") === "1";
+        try { internal ||= window.localStorage.getItem("ns_internal") === "1"; } catch { /* URL flag still applies. */ }
+        const firstTouch = captureFirstPaidTouch();
+        const currentTracking: Record<string, string> = {};
+        TRACKING_PARAMS.forEach((key) => {
+          const val = searchParams.get(key);
+          if (val) currentTracking[key] = val;
+        });
+        const attribution = bookingAttributionSnapshot({
+          ...firstTouch,
+          ...currentTracking,
+          funnelSessionId: typeof paidSessionId === "function" ? paidSessionId() : "",
+          ...(internal ? { nsinternal: "1" } : {}),
+        });
+        const referral = resolveReferralUrlHints(window.location.search, {
+          ref: refCode,
+          hood,
+          day,
+          explicitZip: knownHome.zip,
+        });
+        const resolvedZip = resolveZipWithNeighborhoodHint(knownHome.zip, referral.hood);
+        const resolvedService = bookingServiceName(knownHome.service);
+        const targetUrl = buildPaidBookingTargetUrl(`${targetDestination.origin}${targetDestination.pathname}`, {
+          service: resolvedService,
+          bedrooms: knownHome.bedrooms,
+          bathrooms: knownHome.bathrooms,
+          squareFeet: knownHome.squareFeet,
+          zip: resolvedZip,
+          frequency: knownHome.frequency,
+          moveOutAddons: knownHome.moveOutAddons,
+          ref: referral.ref,
+          hood: referral.hood,
+          day: referral.day,
+          internal,
+          attribution,
+        });
+        if (shouldNavigateSameTabOnMobile(window)) {
+          const handoffId = navigatePaidBookingSameTab(window, targetUrl);
+          trackFunnelEvent("booking_cta_click", {
+            source: "booking_portal_link",
+            service: resolvedService,
+            city,
+            page: window.location.pathname,
+            ctaLocation,
+          });
+          trackFunnelEvent("booking_handoff_started", {
+            source: "booking_portal_link",
+            service: resolvedService,
+            city,
+            page: window.location.pathname,
+            handoffId: handoffId || undefined,
+          });
+          return;
+        }
+        const payload: BookingPrefillPayload = Object.freeze({
+          ...attribution,
+          ...knownHome,
+          ...(resolvedZip ? { zip: resolvedZip } : {}),
+          service: resolvedService,
+        });
+        cancelRef.current = startBookingPrefill(window, targetUrl, payload, setStatus);
+        trackFunnelEvent("booking_cta_click", {
+          source: "booking_portal_link",
+          service: resolvedService,
+          city,
+          page: window.location.pathname,
+          ctaLocation,
+        });
+        return;
+      }
+    }
     const handoffId = createSubmissionId();
     const sessionId = typeof paidSessionId === "function" ? paidSessionId() : "";
     try {
@@ -225,7 +352,16 @@ export default function BookingPortalLink({
     });
   };
 
-  return (
+  const failed = Boolean(status && ["blocked", "unsupported", "unavailable", "rejected", "cancelled"].includes(status));
+  const notice = status === "applied"
+    ? "Your home details arrived in the booking tab. Review them there."
+    : status === "review"
+      ? "Your existing booking draft was kept. Review your home details in the booking tab."
+      : failed
+        ? "Your home details could not be transferred. Try again, or enter them in booking."
+        : "Booking opened in a new tab with your home details. Review them there before booking.";
+
+  const anchor = (
     <a
       href={href}
       onClick={handleClick}
@@ -249,5 +385,16 @@ export default function BookingPortalLink({
         </svg>
       ) : null}
     </a>
+  );
+
+  if (!status) return anchor;
+  return (
+    <>
+      {anchor}
+      <span role="status" className={failed ? "block text-xs leading-relaxed" : "ns-sr"}>
+        {notice}
+        {failed ? <> <a href={href} className="underline">Continue to online booking</a></> : null}
+      </span>
+    </>
   );
 }

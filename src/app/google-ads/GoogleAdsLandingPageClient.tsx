@@ -357,11 +357,8 @@ function PaidBrand() {
 function TrustLine({ commercial = false }: { commercial?: boolean }) {
   return (
     <div className="paid-trust-inline">
-      <span className="paid-trust-stars">
-        <GoogleGMark className="paid-google-g" />
-        <StarRow className="ns-stars paid-stars" />
-      </span>
-      <GoogleRating srOnly />
+      <GoogleRating />
+      <span className="ns-trust-sep" aria-hidden="true">·</span>
       <span className="paid-trust-facts">
         {commercial
           ? "Liability Insured · Locally Owned"
@@ -669,7 +666,7 @@ function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { on
           <span className="ns-sr">Text {phone.phoneDisplay}</span>
         </a>
         <a href="#booking-form" onClick={onQuoteClick} className="paid-dock-primary flex-1">
-          {commercial ? "Request a proposal" : "Get a quote"}
+          {commercial ? "Request a proposal" : "See price & book"}
         </a>
       </div>
     </div>
@@ -682,19 +679,22 @@ export default function GoogleAdsLandingPageClient({
   service = null,
   city: cityParam = null,
   frequency = null,
+  offer = null,
 }: {
   directBookingUrl?: string | null;
   lane?: string | null;
   service?: string | null;
   city?: string | null;
   frequency?: string | null;
+  offer?: string | null;
 }) {
   const hasTrackedLandingView = useRef(false);
   const city = useMemo(() => normalizeCity(cityParam), [cityParam]);
-  const intentKey = useMemo(
-    () => detectIntent(service, frequency, lane),
-    [service, frequency, lane]
-  );
+  const isFirstDeep20Offer = (offer || "").trim().toLowerCase() === "first_deep_20";
+  const intentKey = useMemo(() => {
+    if (!service && !lane && !frequency && isFirstDeep20Offer) return "deep" as const;
+    return detectIntent(service, frequency, lane);
+  }, [service, frequency, lane, isFirstDeep20Offer]);
   const intent = INTENT_CONFIG[intentKey];
   const headline = intent.h1(city.formValue ? city.label : business.serviceAreaName);
   const decisionReview = reviewsFor(REVIEW_TOPIC[intentKey]).find((review) => review.id === DECISION_REVIEW_ID[intentKey]);
@@ -823,6 +823,17 @@ export default function GoogleAdsLandingPageClient({
             </div>
 
             <div id="booking-form" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
+              {isFirstDeep20Offer && !isBusinessRequest ? (
+                <div className="paid-offer-banner" role="status" data-offer="first_deep_20">
+                  <span className="paid-offer-tag">Meta Offer</span>
+                  <div className="min-w-0">
+                    <p className="paid-offer-title">20% off your first deep clean</p>
+                    <p className="paid-offer-sub">
+                      Applied at booking · Floor-safe minimums ($165 standard / $235 deep / $325 move-out) respected.
+                    </p>
+                  </div>
+                </div>
+              ) : null}
               {isBusinessRequest ? (
                 <CommercialQuoteForm
                   source="google-ads"

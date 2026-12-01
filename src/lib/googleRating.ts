@@ -1,10 +1,10 @@
 // First-party Google Maps read of the New Star Business Profile on 2026-11-06:
 // 5.0 average.
-// 34 verified Google reviews on the canonical profile.
+// Live public Google Maps profile count (structured data only; never flaunted in UI copy).
 export const googleRating = {
   score: "5.0",
   scale: "5",
-  reviewCount: 34,
+  reviewCount: 28,
   checkedOn: "2026-11-06",
   checkedLabel: "Nov 6, 2026",
 } as const;

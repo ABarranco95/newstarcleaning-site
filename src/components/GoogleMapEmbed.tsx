@@ -1,5 +1,4 @@
 import { business } from "@/lib/business";
-import { googleRating } from "@/lib/googleRating";
 
 const CANONICAL_GBP_PIN_EMBED_URL =
   "https://www.google.com/maps?q=New+Star+Cleaning+Fresno+CA&cid=17160713985942079636&output=embed";
@@ -34,7 +33,7 @@ export default function GoogleMapEmbed({
           rel="noopener noreferrer"
           className="home-text-link"
         >
-          View our 5.0-star Google Maps profile ({googleRating.reviewCount} reviews){" "}
+          View our Google Maps profile{" "}
           <span aria-hidden="true">↗</span>
         </a>
       </figcaption>

@@ -58,7 +58,7 @@ for (const path of routes) {
 assert(read("src/app/layout.tsx").includes('import "./site-reference.css"'));
 const quote = read("src/app/book-now/page.tsx");
 assert(!quote.includes("By submitting this form, you consent to receive"));
-assert(quote.includes("<QuickQuoteForm") && quote.includes("organic_quote_page"));
+assert(quote.includes("<PricePicker") && quote.includes("organic_quote_page") && !quote.includes("<QuickQuoteForm"));
 for (const name of ["double-vanity-detail-new-star"]) {
   const path = `public/photos/real-work/${name}.webp`;
   assert(existsSync(path));

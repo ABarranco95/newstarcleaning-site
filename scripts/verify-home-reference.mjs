@@ -23,10 +23,19 @@ const markets = {};
 vm.runInNewContext(ts.transpileModule(read("src/lib/markets.ts"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { exports: markets, URL, process: { env: {} } });
 const context = load("src/lib/homeQuoteContext.ts");
 const urlHints = load("src/lib/bookingUrlHints.ts", { "@/lib/markets": markets });
+const prefill = load("src/lib/bookingPrefill.ts", { "@/lib/bookingUrlHints": urlHints });
 const siteContext = load("src/lib/siteQuoteContext.ts", { "@/lib/homeQuoteContext": context, "@/lib/markets": markets });
 const navImports = (pathname, search) => {
   const navigation = { usePathname: () => pathname, useSearchParams: () => new URLSearchParams(search) };
-  return { "next/navigation": navigation, "@/lib/homeQuoteContext": context, "@/lib/siteQuoteContext": siteContext, "@/lib/markets": markets, "@/lib/bookingUrlHints": urlHints };
+  return {
+    "next/navigation": navigation,
+    "@/lib/homeQuoteContext": context,
+    "@/lib/siteQuoteContext": siteContext,
+    "@/lib/markets": markets,
+    "@/lib/bookingUrlHints": urlHints,
+    "@/lib/bookingPrefill": prefill,
+    "@/lib/quoteDraft": { useBookingHome: () => null },
+  };
 };
 const bookingServiceNames = {
   "standard-cleaning": "Standard recurring cleaning",
@@ -42,7 +51,7 @@ const cases = [
 for (const item of cases) {
   const imports = navImports("/", item.search);
   const expected = context.homeQuoteParams(item.search);
-  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
+  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null, captureFirstPaidTouch: () => ({}) }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
   for (const configured of [null, "https://booking.example.test/book"]) {
     const Services = load("src/components/HomeServices.tsx", { ...imports, "@/components/BookingPortalLink": { default: Portal }, "@/lib/bookingPortal": { resolveDirectBookingUrl: () => configured } }).default;
     const html = renderToStaticMarkup(createElement(Services));
@@ -69,7 +78,7 @@ for (const item of cases) {
 // Fresno area pages keep linking each row to its shared service page.
 {
   const imports = navImports("/cleaning-services-clovis", "frequency=monthly&utm_source=original");
-  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
+  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null, captureFirstPaidTouch: () => ({}) }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
   const Services = load("src/components/HomeServices.tsx", { ...imports, "@/components/BookingPortalLink": { default: Portal }, "@/lib/bookingPortal": { resolveDirectBookingUrl: () => null } }).default;
   const html = renderToStaticMarkup(createElement(Services, { defaultCity: "Clovis" }));
   const scopes = [...html.matchAll(/<a[^>]*href="([^"]+)"/g)].map((m) => new URL(m[1].replaceAll("&amp;", "&"), "https://newstarcleaning.com")).filter((url) => url.hash === "#whats-included");
@@ -84,7 +93,7 @@ for (const item of [
   { pathname: "/", search: "service=Standard+recurring+cleaning", service: "Standard recurring cleaning", city: null },
 ]) {
   const imports = navImports(item.pathname, item.search);
-  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
+  const Portal = load("src/components/BookingPortalLink.tsx", { ...imports, "@/lib/attribution": { readFirstPaidTouch: () => null, captureFirstPaidTouch: () => ({}) }, "@/lib/conversionTracking": { trackFunnelEvent() {}, paidSessionId: () => "11111111-1111-4111-8111-111111111111" }, "@/lib/submissionId": { createSubmissionId: () => "test-handoff" } }).default;
   const BookingLink = load("src/components/HomeBookingContextLink.tsx", { ...imports, "@/components/BookingPortalLink": { default: Portal } }).default;
   const html = renderToStaticMarkup(createElement(BookingLink, { baseUrl: "https://booking.example.test/book", onDark: false, placement: "mobile" }));
   const href = new URL(html.match(/href="([^"]+)"/)[1].replaceAll("&amp;", "&"));
@@ -122,6 +131,6 @@ for (const path of ["src/app/page.tsx", "src/components/HomeHeader.tsx", "src/co
 const services = read("src/components/HomeServices.tsx");
 assert(services.includes('query.set("service", choice.slug)') && services.includes('query.delete("nsc_service")'), "each row carries its own service without stale alias intent");
 const booking = read("src/components/HomeBookingContextLink.tsx");
-assert(booking.includes('service={bookingServiceName(query.get("service"))}'));
+assert(booking.includes('service={home?.service || bookingServiceName(query.get("service"))}'));
 for (const key of ["city", "frequency"]) assert(booking.includes(`${key}={query.get("${key}")`));
 console.log(`Homepage-reference checks passed: ${cases.length} rendered row/quote contexts in configured and fallback modes, no typed prices, San Jose scope links plus Fresno context carry, three safe custom SVGs, contextual header/hero/footer and gated booking integration. Visual quality remains a separate review.`);

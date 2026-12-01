@@ -1,4 +1,5 @@
 import { business, businessAreaServed } from "@/lib/business";
+import { googleRating } from "@/lib/googleRating";
 
 // Server-rendered on purpose. Keep this file free of "use client" and of client
 // hooks: Google has to see the LocalBusiness node in the HTML the server sends,
@@ -67,13 +68,12 @@ export default function SchemaMarkup() {
       logo: `${business.siteUrl}/logo.png`, image: [`${business.siteUrl}/og-image.png`, `${business.siteUrl}/photos/real-work/paid/tub-surround-after.webp`],
       email: business.email, priceRange: "$$", parentOrganization: { "@id": organizationId }, ...businessDetails,
       openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
-        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "17:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "18:00" },
       ],
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5.0",
-        reviewCount: "34",
+        reviewCount: String(googleRating.reviewCount),
       },
       hasOfferCatalog: offerCatalog,
     },
