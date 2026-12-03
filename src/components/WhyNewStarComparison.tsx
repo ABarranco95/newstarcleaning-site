@@ -98,9 +98,9 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
     franchisesLead: "Upfront prepayment or rigid franchise billing",
     franchisesDetail:
       "Pre-visit charges, corporate billing holds, and inflexible office fee schedules before anyone steps inside.",
-    soloLead: "Upfront deposits or unprotected cash apps",
+    soloLead: "Payment due before the job is finished",
     soloDetail:
-      "Venmo or cash requests with zero card dispute protection if a cleaner rushes out early or cancels.",
+      "Asked to pay before the visit is done, with no card dispute path if a cleaner leaves early or cancels.",
   },
   {
     key: "crew",

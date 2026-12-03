@@ -1376,7 +1376,7 @@ export const blogPosts: BlogPost[] = [
     "body": [
       {
         "paragraphs": [
-          "Homeowners searching for the best house cleaning in Fresno CA or comparing house cleaners in Clovis CA generally choose among three setups: a locally owned, insured flat-rate company, a national maid franchise, or an independent solo cash cleaner. At New Star Cleaning, residential visits start at published flat-rate floors of $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with cleaning supplies included, general liability insurance in place, no card charge until the job is finished, and a 24-hour make-it-right promise on the agreed checklist.",
+          "Homeowners searching for the best house cleaning in Fresno CA or comparing house cleaners in Clovis CA generally choose among three setups: a locally owned, insured flat-rate company, a national maid franchise, or an independent solo cleaner. At New Star Cleaning, residential visits start at published flat-rate floors of $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with cleaning supplies included, general liability insurance in place, no card charge until the job is finished, and a 24-hour make-it-right promise on the agreed checklist.",
           "Instead of relying on directory badges or vague hourly estimates, use the five-point rubric below to compare quotes apples to apples across North Fresno, Woodward Park, Fig Garden, Tower District, Clovis, and Madera."
         ],
         "links": [
