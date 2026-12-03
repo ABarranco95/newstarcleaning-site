@@ -2,7 +2,6 @@ import {
   bathroomResultPhotos,
   emptyHomeResultPhotos,
   homeResultPhotos,
-  vanityDetailPhoto,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
 import type { ServiceDefinition } from "@/lib/services";
@@ -839,7 +838,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     routePlanningNote:
       "Daily Clovis turnover teams cover 93611, 93612, and 93619 Monday through Saturday starting two days out.",
     assignedReviewId: "miranda-g",
-    photo: homeResultPhotos[2],
+    photo: bathroomResultPhotos[0],
     scopeHeading: "What's included in a Clovis move-out clean",
     scopeRows: [
       [
@@ -918,7 +917,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     heroTrustLine:
       "Rated on Google by hundreds of happy clients, insured with COI available on request",
     heroDescription:
-      "From brand-new homes in Riverstone and Tesoro Viejo to rental turnovers in Madera and Madera Ranchos, we clean empty houses inside and out with cleared cabinets included. Enter your ZIP and home details below to check your flat rate.",
+      "From brand-new homes in Riverstone and Tesoro Viejo to rental turnovers in Madera and Madera Ranchos, we clean empty houses across every interior room, cleared cabinet, and baseboard. Enter your ZIP and home details below to check your flat rate.",
     localHeading:
       "Empty-home cleaning in Madera and off Highway 41",
     local: [
@@ -1037,7 +1036,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     routePlanningNote:
       "Our Fresno crews clean across 93711, 93720, and 93730 Monday through Saturday with open windows starting two days out.",
     assignedReviewId: "nicholas-m",
-    photo: bathroomResultPhotos[0],
+    photo: homeResultPhotos[2],
     contextualLinks: [
       { href: "/cleaning-services-north-fresno", label: "House cleaning in North Fresno" },
       { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
@@ -1100,7 +1099,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     routePlanningNote:
       "Check 93720, 93730, or 93711 pricing above and choose a Monday through Saturday arrival window with $0 due today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "nicholas-m",
-    photo: vanityDetailPhoto,
+    photo: bathroomResultPhotos[0],
     contextualLinks: [
       { href: "/cleaning-services-north-fresno", label: "House cleaning in North Fresno" },
       { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
@@ -1198,7 +1197,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     noindex: true,
     title: "Standard Cleaning in Woodward Park, Fresno",
-    renderedTitle: "Standard Cleaning in Woodward Park, Fresno | New Star",
+    renderedTitle: "Standard Cleaning Woodward Park, Fresno | New Star Cleaning",
     description:
       "Standard house cleaning in Woodward Park, Fresno (93720) from $165. Recurring upkeep for Woodward Lake, Friant Road, and Fort Washington homes.",
     heroTitle: "Standard cleaning in Woodward Park, Fresno",
@@ -1321,7 +1320,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     noindex: true,
     title: "Move-Out Cleaning in Woodward Park, Fresno",
-    renderedTitle: "Move-Out Cleaning in Woodward Park, Fresno | New Star",
+    renderedTitle: "Move-Out Cleaning Woodward Park, Fresno | New Star Cleaning",
     description:
       "Move-out and move-in cleaning in Woodward Park, Fresno (93720) from $325. Empty-home turnover with cleared cabinets, drawers, and closets included.",
     heroTitle: "Move-out cleaning in Woodward Park, Fresno",
@@ -1535,7 +1534,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     routePlanningNote:
       "Schedule your Fig Garden vacant clean online starting two days out or call (559) 785-2822 to coordinate around photographer or escrow dates.",
     assignedReviewId: "miranda-g",
-    photo: vanityDetailPhoto,
+    photo: homeResultPhotos[0],
     contextualLinks: [
       { href: "/cleaning-services-fig-garden", label: "House cleaning in Fig Garden" },
       { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
@@ -1573,7 +1572,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     noindex: true,
     title: "Standard Cleaning in Tower District, Fresno",
-    renderedTitle: "Standard Cleaning in Tower District, Fresno | New Star",
+    renderedTitle: "Standard Cleaning Tower District, Fresno | New Star Cleaning",
     description:
       "Standard house cleaning in Fresno Tower District (93728) from $165. Weekly, bi-weekly, or monthly care for Craftsman bungalows, duplexes, and rentals.",
     heroTitle: "Standard cleaning in Tower District, Fresno",
@@ -1598,7 +1597,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     routePlanningNote:
       "Our Fresno crews clean across 93728 Monday through Saturday with open arrival windows starting two days out.",
     assignedReviewId: "miranda-g",
-    photo: vanityDetailPhoto,
+    photo: bathroomResultPhotos[1],
     contextualLinks: [
       { href: "/cleaning-services-tower-district", label: "House cleaning in Tower District" },
       { href: "/cleaning-services-fresno", label: "House cleaning in Fresno" },
@@ -1696,7 +1695,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     noindex: true,
     title: "Move-Out Cleaning in Tower District, Fresno",
-    renderedTitle: "Move-Out Cleaning in Tower District, Fresno | New Star",
+    renderedTitle: "Move-Out Cleaning Tower District, Fresno | New Star Cleaning",
     description:
       "Empty-unit move-out and move-in cleaning in Fresno Tower District (93728) from $325. Bungalow, duplex, and apartment turns with cabinets included.",
     heroTitle: "Move-out cleaning in Tower District, Fresno",

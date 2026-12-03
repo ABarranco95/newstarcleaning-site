@@ -19,7 +19,6 @@ import {
   emptyHomeResultPhotos,
   homeResultPhotos,
   isHeroSafePhoto,
-  vanityDetailPhoto,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
 import { getServiceAreaSchema, serviceAreas } from "@/lib/serviceAreas";
@@ -116,26 +115,22 @@ function workPhotosForRoute(
           bathroomResultPhotos[0],
           bathroomResultPhotos[1],
           homeResultPhotos[2],
-          vanityDetailPhoto,
-          emptyHomeResultPhotos[5],
+          bathroomResultPhotos[2],
         ]
       : slug === "deep-cleaning"
         ? [
             bathroomResultPhotos[0],
             bathroomResultPhotos[1],
-            vanityDetailPhoto,
             homeResultPhotos[0],
             homeResultPhotos[2],
-            emptyHomeResultPhotos[2],
+            bathroomResultPhotos[2],
           ]
         : [
             emptyHomeResultPhotos[5],
-            emptyHomeResultPhotos[2],
             homeResultPhotos[0],
             bathroomResultPhotos[0],
             bathroomResultPhotos[1],
-            homeResultPhotos[2],
-            vanityDetailPhoto,
+            bathroomResultPhotos[2],
           ];
 
   const safePool = basePool.filter(isHeroSafePhoto);

@@ -69,8 +69,12 @@ export function ServiceCityLocalIntro({
               </p>
             ))}
           </div>
-          <aside className="min-w-0" aria-labelledby="city-route-notes-title">
-            <h3 id="city-route-notes-title" className="text-lg font-bold text-[var(--color-ink)]">
+          <div
+            role="group"
+            className="min-w-0"
+            aria-labelledby="city-route-notes-title"
+          >
+            <h3 id="city-route-notes-title" className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
               Good to know in {cityName}
             </h3>
             <ul className="mt-4 border-t border-[var(--color-hairline)]">
@@ -86,7 +90,7 @@ export function ServiceCityLocalIntro({
             <p className="mt-4 text-[14px] leading-[1.45] text-[var(--color-slate)]">
               {content.routePlanningNote}
             </p>
-          </aside>
+          </div>
         </div>
         {content.localGuideSections && content.localGuideSections.length > 0 ? (
           <div className="mt-16 grid gap-8 border-t border-[var(--color-hairline)] pt-8 lg:grid-cols-2 lg:gap-16">
