@@ -33,8 +33,6 @@ export default function MoveOutLandingPage() {
       h1="Empty-home move-out cleaning in Fresno, Clovis & Madera"
       subhead="From $325 for vacant houses, apartments, and escrow closings, including wiped interiors of cleared kitchen cabinets, bathroom vanities, drawers, and closets alongside baseboards and floors."
       proofRow={[
-        "5.0 Rated on Google (hundreds of happy clients)",
-        "Liability insured, COI available on request",
         "See exact price online before booking",
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",

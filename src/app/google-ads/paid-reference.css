@@ -101,7 +101,7 @@
   .paid-hero-grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     min-width: 0;
   }
 
@@ -126,7 +126,7 @@
   }
 
   .paid-eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0;
@@ -148,7 +148,7 @@
   }
 
   .paid-subhead {
-    margin-top: 12px;
+    margin-top: 8px;
     max-width: 58ch;
     font-size: 16px;
     font-weight: 400;
@@ -161,8 +161,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-top: 16px;
+    gap: 6px 14px;
+    margin-top: 12px;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -271,7 +271,12 @@
     border: 0;
     padding: 0;
     border-radius: 0;
+    background: transparent;
     box-shadow: none;
+  }
+
+  .paid-calc-sheet[data-has-booking-url="true"] a[href^="/book-now"]:not(.fresno-calc-cta) {
+    display: none;
   }
 
   .paid-flow-form .qf-head {
@@ -383,8 +388,9 @@
     transition: border-color var(--motion-press), background-color var(--motion-press);
   }
 
-  .paid-flow-form .ns-price-fields select {
-    padding-right: 36px;
+  .paid-flow-form .ns-price-fields select,
+  .paid-reference select.qf-input {
+    padding-right: 2.5rem;
   }
 
   .paid-flow-form .ns-price-fields input:hover,
@@ -553,12 +559,12 @@
     border-radius: var(--radius-sm);
   }
 
-  /* Before & After Proof Cards */
+  /* Before & After Proof Frames (flat, zero nested card chrome) */
   .paid-proof-card {
-    padding: 12px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    background: var(--color-paper);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 
   .paid-proof-frame {
@@ -589,65 +595,61 @@
     color: var(--color-paper);
   }
 
-  /* 3-Step Process Band */
+  /* 3-Step Process Hairline Rows */
   .paid-process-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
   }
 
   .paid-process-step {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-md);
-    background: var(--color-paper);
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .paid-process-num {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
     flex-shrink: 0;
-    border-radius: var(--radius-sm);
-    background: var(--color-band);
-    border: 1px solid var(--color-hairline);
     font-size: 14px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: var(--color-navy);
   }
 
-  /* FAQ Stack */
+  /* FAQ Hairline Rows */
   .paid-faq-stack {
     display: grid;
-    gap: 8px;
+    gap: 0;
+    border-top: 1px solid var(--color-hairline);
   }
 
   .paid-faq-item {
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-md);
-    background: var(--color-paper);
-    overflow: hidden;
-    transition: border-color var(--motion-press);
-  }
-
-  .paid-faq-item:hover {
-    border-color: var(--color-slate);
+    border: 0;
+    border-bottom: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    box-shadow: none;
   }
 
   .paid-faq-toggle {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
-    border-radius: var(--radius-sm);
-    background: var(--color-band);
-    border: 1px solid var(--color-hairline);
     font-size: 16px;
     font-weight: 700;
     line-height: 1;
@@ -770,11 +772,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .paid-process-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
     .paid-review-kicker {
       align-self: auto;
     }
@@ -801,9 +798,18 @@
       font-variation-settings: "opsz" 60;
     }
 
+    .paid-eyebrow {
+      margin-bottom: 8px;
+    }
+
     .paid-subhead {
+      margin-top: 12px;
       font-size: 18px;
       line-height: 1.6;
+    }
+
+    .paid-trust-inline {
+      margin-top: 16px;
     }
 
     .paid-flow-form .qf-head h2 {

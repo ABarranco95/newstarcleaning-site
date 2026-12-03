@@ -33,8 +33,6 @@ export default function DeepCleanLandingPage() {
       h1="Top-to-bottom deep house cleaning in Fresno, Clovis & Madera"
       subhead="From $235 ($380 for a standard 3 bed, 2 bath, 1,500 sq ft home before extras), scrubbing shower glass and tile, hand-wiping baseboards, vents, doors, and fans, and resetting kitchens and floors."
       proofRow={[
-        "5.0 Rated on Google (hundreds of happy clients)",
-        "Liability insured, COI available on request",
         "See exact price online before booking",
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",

@@ -85,23 +85,17 @@ const CITY_LABELS: Record<CityKey, string> = {
 };
 
 const RESIDENTIAL_PROOF_ROW = [
-  "5.0 Rated on Google (hundreds of happy clients)",
-  "Liability insured, COI available on request",
   "See exact price online before booking",
   "Open Mon-Sat starting 2 days out",
   "$0 charged today; card billed after cleaning",
 ] as const;
 
 const COMMERCIAL_PROOF_ROW = [
-  "5.0 Rated on Google (hundreds of happy clients)",
-  "Liability insured, certificate of insurance (COI) available on request",
   "On-site walkthrough & written room-by-room proposal",
   "Month-to-month, no long contracts",
 ] as const;
 
 const POST_CONSTRUCTION_PROOF_ROW = [
-  "5.0 Rated on Google (hundreds of happy clients)",
-  "Liability insured, certificate of insurance (COI) available on request",
   "Walkthrough or photo review with written proposal",
   "Supplies & commercial HEPA vacuums included",
 ] as const;
@@ -496,9 +490,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     formTitle: "See your price & book",
     priceLine: "See your exact price online before booking. Total confirmed before you book.",
     proofRow: [
-      "5.0 Rated on Google (hundreds of happy clients)",
       "Locally owned in Fresno since 2020",
-      "Liability insured, COI available on request",
       "Open Mon-Sat starting 2 days out",
       "$0 charged today; card billed after cleaning",
     ],
@@ -639,7 +631,6 @@ function TrustLine({ commercial = false }: { commercial?: boolean }) {
   return (
     <div className="paid-trust-inline">
       <GoogleRating />
-      <span aria-hidden="true">·</span>
       <span className="paid-trust-facts">
         {commercial
           ? "Liability insured, COI available on request, month-to-month, no long contracts"
@@ -671,7 +662,7 @@ function ZeroSurpriseScopeSummary({
           </p>
         </div>
         <InteractiveScopeExplorer defaultTier={defaultTier} compact />
-        <p className="mt-4 rounded-[10px] border border-hairline bg-band px-4 py-3 text-[14px] leading-6 text-slate">
+        <p className="mt-5 border-t border-hairline pt-4 text-[14px] leading-6 text-slate">
           <strong className="font-bold text-ink">24-hour make-it-right promise:</strong>{" "}
           If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Optional upfront extras: {scope.addOns}.
         </p>
@@ -721,9 +712,6 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
                   );
                 })}
               </div>
-              <div className="px-1 pt-3 pb-0.5">
-                <h3 className="text-base font-bold text-ink lg:text-lg">{pair.title}</h3>
-              </div>
             </article>
           ))}
         </div>
@@ -750,7 +738,7 @@ function ReviewStrip({ reviewIds }: { reviewIds: readonly string[] }) {
           <div className="paid-review-kicker">
             <GoogleGMark className="paid-google-g" />
             <StarRow className="ns-stars paid-stars" />
-            <span>5.0 Rated on Google · hundreds of happy clients</span>
+            <span>5.0 Rated on Google, hundreds of happy clients</span>
           </div>
         </div>
         <div className="mt-6 md:mt-8">
@@ -788,15 +776,6 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
             </div>
           ))}
         </div>
-        {!commercial ? (
-          <p className="mt-4 text-[14px] leading-6 text-slate">
-            {RESIDENTIAL_LATE_CANCEL_DISCLOSURE}
-          </p>
-        ) : (
-          <p className="mt-4 text-[14px] leading-6 text-slate">
-            {COMMERCIAL_DISCLOSURE}
-          </p>
-        )}
       </div>
     </section>
   );
@@ -813,7 +792,7 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy md:px-5 lg:text-lg"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy lg:text-lg"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
@@ -826,7 +805,7 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
             id={`paid-faq-panel-${index}`}
             role="region"
             aria-labelledby={`paid-faq-trigger-${index}`}
-            className={openIndex === index ? "px-4 pb-4 text-base leading-6 text-slate md:px-5 md:pb-5 lg:text-lg" : "hidden"}
+            className={openIndex === index ? "pb-4 text-base leading-6 text-slate md:pb-5 lg:text-lg" : "hidden"}
           >
             {faq.answer}
           </div>
@@ -977,7 +956,7 @@ export default function GoogleAdsLandingPageClient({
       </header>
 
       <section className="paid-hero-band" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
-        <div className="home-wrap py-6 sm:py-10 lg:py-14">
+        <div className="home-wrap py-4 sm:py-8 lg:py-14">
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
@@ -987,7 +966,7 @@ export default function GoogleAdsLandingPageClient({
                 </h1>
                 <p className="paid-subhead">{subhead}</p>
                 <TrustLine commercial={isBusinessRequest} />
-                <ul className="paid-hero-proof-list">
+                <ul className="paid-hero-proof-list hidden lg:grid">
                   {intent.proofRow.map((point) => (
                     <li key={point}>
                       <Icon name="check" />
@@ -995,7 +974,7 @@ export default function GoogleAdsLandingPageClient({
                     </li>
                   ))}
                 </ul>
-                <p className="paid-policy-note">{intent.lateCancelDisclosure}</p>
+                <p className="paid-policy-note hidden lg:block">{intent.lateCancelDisclosure}</p>
               </div>
 
               {!isBusinessRequest && heroPhoto ? (
@@ -1006,6 +985,8 @@ export default function GoogleAdsLandingPageClient({
                         src={heroPhoto.src}
                         alt={heroPhoto.alt}
                         fill
+                        priority
+                        fetchPriority="high"
                         sizes="(min-width: 1024px) 480px, 348px"
                         className="object-cover"
                       />
@@ -1042,6 +1023,7 @@ export default function GoogleAdsLandingPageClient({
                   landingCity={city.formValue || city.label}
                   defaultService={intent.serviceDefault}
                   directBookingUrl={residentialBookingUrl}
+                  {...(showFirstDeep20 ? { offer: "first_deep_20" } : {})}
                   extended
                   paidSearch
                   compact={Boolean(intent.priceLine)}
@@ -1074,8 +1056,8 @@ export default function GoogleAdsLandingPageClient({
                   </a>
                   <span className="paid-under-meta">
                     {isBusinessRequest
-                      ? `${business.hoursDisplay} · Month-to-month, no long contracts`
-                      : "Open Mon-Sat starting 2 days out · $0 charged today"}
+                      ? `${business.hoursDisplay}, month-to-month, no long contracts`
+                      : "Open Mon-Sat starting 2 days out, $0 charged today"}
                   </span>
                 </div>
                 <p className="text-[14px] leading-5 text-slate">{intent.lateCancelDisclosure}</p>
@@ -1174,9 +1156,14 @@ export default function GoogleAdsLandingPageClient({
 
       <footer className="paid-legal-footer">
         <div className="home-wrap flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA ·{" "}
-            <a href={business.phoneHref} className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA
+            </span>
+            <a
+              href={business.phoneHref}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
+            >
               {business.phoneDisplay}
             </a>
           </p>

@@ -109,7 +109,7 @@ function LpFaqAccordion({ faqs }: { faqs: readonly PaidOfferFaq[] }) {
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy md:px-5 lg:text-lg"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy lg:text-lg"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
@@ -122,7 +122,7 @@ function LpFaqAccordion({ faqs }: { faqs: readonly PaidOfferFaq[] }) {
             id={`paid-faq-panel-${index}`}
             role="region"
             aria-labelledby={`paid-faq-trigger-${index}`}
-            className={openIndex === index ? "px-4 pb-4 text-base leading-6 text-slate md:px-5 md:pb-5 lg:text-lg" : "hidden"}
+            className={openIndex === index ? "pb-4 text-base leading-6 text-slate md:pb-5 lg:text-lg" : "hidden"}
           >
             {faq.answer}
           </div>
@@ -273,7 +273,7 @@ export default function PaidOfferLandingTemplate({
       </header>
 
       <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-6 sm:py-10 lg:py-14">
+        <div className="home-wrap py-4 sm:py-8 lg:py-14">
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
@@ -284,14 +284,13 @@ export default function PaidOfferLandingTemplate({
                 <p className="paid-subhead">{subhead}</p>
                 <div className="paid-trust-inline">
                   <GoogleRating />
-                  <span aria-hidden="true">·</span>
                   <span className="paid-trust-facts">
                     {isCommercial
                       ? "Liability insured, COI available on request, month-to-month, no long contracts"
                       : "Hundreds of happy clients, liability insured, COI available on request"}
                   </span>
                 </div>
-                <ul className="paid-hero-proof-list">
+                <ul className="paid-hero-proof-list hidden lg:grid">
                   {proofRow.map((point) => (
                     <li key={point}>
                       <Icon name="check" />
@@ -299,7 +298,7 @@ export default function PaidOfferLandingTemplate({
                     </li>
                   ))}
                 </ul>
-                <p className="paid-policy-note">{lateCancelDisclosure}</p>
+                <p className="paid-policy-note hidden lg:block">{lateCancelDisclosure}</p>
               </div>
 
               {!isCommercial && heroPhoto ? (
@@ -310,6 +309,8 @@ export default function PaidOfferLandingTemplate({
                         src={heroPhoto.src}
                         alt={heroPhoto.alt}
                         fill
+                        priority
+                        fetchPriority="high"
                         sizes="(min-width: 1024px) 480px, 348px"
                         className="object-cover"
                       />
@@ -341,7 +342,10 @@ export default function PaidOfferLandingTemplate({
                   subtitle="Share square footage, dust stage, and target handoff date for a written project quote. Ongoing work runs month-to-month, no long contracts."
                 />
               ) : (
-                <div className="paid-calc-sheet">
+                <div
+                  className="paid-calc-sheet [&_.fresno-starter-card]:border-0 [&_.fresno-starter-card]:bg-transparent [&_.fresno-starter-card]:p-0 [&_.fresno-starter-card]:rounded-none [&_.fresno-starter-card]:shadow-none"
+                  data-has-booking-url={resolvedBookingUrl ? "true" : undefined}
+                >
                   {offerKey && offerBannerTitle && offerBannerBody ? (
                     <div className="mb-4 border-b border-hairline pb-4" role="status" data-offer={offerKey}>
                       <p className="paid-offer-title">{offerBannerTitle}</p>
@@ -370,8 +374,8 @@ export default function PaidOfferLandingTemplate({
                   </a>
                   <span className="paid-under-meta">
                     {isCommercial
-                      ? `${business.hoursDisplay} · Month-to-month, no long contracts`
-                      : "Open Mon-Sat starting 2 days out · $0 charged today"}
+                      ? `${business.hoursDisplay}, month-to-month, no long contracts`
+                      : "Open Mon-Sat starting 2 days out, $0 charged today"}
                   </span>
                 </div>
                 <p className="text-[14px] leading-5 text-slate">{lateCancelDisclosure}</p>
@@ -419,7 +423,7 @@ export default function PaidOfferLandingTemplate({
             <div className="paid-review-kicker">
               <GoogleGMark className="paid-google-g" />
               <StarRow className="ns-stars paid-stars" />
-              <span>5.0 Rated on Google · hundreds of happy clients</span>
+              <span>5.0 Rated on Google, hundreds of happy clients</span>
             </div>
           </div>
           <div className="mt-6 md:mt-8">
@@ -441,7 +445,6 @@ export default function PaidOfferLandingTemplate({
               </div>
             ))}
           </div>
-          <p className="mt-4 text-[14px] leading-6 text-slate">{lateCancelDisclosure}</p>
         </div>
       </section>
 
@@ -514,9 +517,14 @@ export default function PaidOfferLandingTemplate({
 
       <footer className="paid-legal-footer">
         <div className="home-wrap flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA ·{" "}
-            <a href={business.phoneHref} className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA
+            </span>
+            <a
+              href={business.phoneHref}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
+            >
               {business.phoneDisplay}
             </a>
           </p>

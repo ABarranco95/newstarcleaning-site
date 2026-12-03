@@ -83,25 +83,39 @@ export default function BookNow() {
   return (
     <div className="site-reference">
       <section className="site-hero-band" aria-labelledby="book-now-heading">
-        <div className="cost-guide-hero">
-          <div className="cost-guide-copy">
-            <nav className="site-breadcrumbs" aria-label="Breadcrumb">
+        <div className="cost-guide-hero pt-4 pb-10 gap-4 lg:pt-16 lg:pb-24 lg:gap-10">
+          <div className="cost-guide-copy order-1 lg:col-start-1 lg:row-start-1">
+            <nav className="site-breadcrumbs mb-1" aria-label="Breadcrumb">
               <Link href="/">New Star</Link>
               <span aria-current="page">Book online</span>
             </nav>
-            <p className="site-eyebrow">
-              Fresno, Clovis &amp; Madera | Upfront flat-rate booking
+            <p className="site-eyebrow mb-1">
+              Fresno, Clovis &amp; Madera flat-rate booking
             </p>
             <h1 id="book-now-heading">See your flat-rate price and book online</h1>
-            <p className="cost-guide-lead">
-              Enter your Fresno, Clovis, or Madera ZIP code and home size to view your exact
-              price for standard ($165+), deep ($235+), or empty-home move-out ($325+)
-              cleaning, then lock an open Monday-Saturday window with $0 charged today.
+            <p className="cost-guide-lead mt-2 lg:mt-4">
+              Check your exact price for standard ($165+), deep ($235+), or move-out ($325+)
+              cleaning and book Mon-Sat with $0 charged today. Free cancel or reschedule up to
+              24 hours before (50% after).
             </p>
-            <ProofRow tone="light" />
+            <div className="mt-3 lg:mt-4">
+              <ProofRow tone="light" />
+            </div>
+          </div>
 
+          <div className="cost-guide-picker order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <PricePicker
+              id="price"
+              source="organic_book_now_price"
+              leadSource="organic_quote_page"
+              directBookingUrl={directBookingUrl}
+              quoteHref="#price"
+            />
+          </div>
+
+          <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
             <dl
-              className="mt-6 divide-y divide-hairline border-y border-hairline"
+              className="mt-2 divide-y divide-hairline border-y border-hairline lg:mt-0"
               aria-label="Published starting price floors"
             >
               {tierFloors.map((tier) => (
@@ -118,7 +132,7 @@ export default function BookNow() {
               ))}
             </dl>
 
-            <div className="mt-6 rounded-[14px] border border-hairline bg-band p-4">
+            <div className="mt-6 border-t border-hairline pt-5">
               <p className="text-base font-bold text-ink lg:text-lg">
                 Prefer a text or phone quote first?
               </p>
@@ -147,16 +161,6 @@ export default function BookNow() {
                 <span className="site-hero-hours tabular-nums">{business.hoursDisplay}</span>
               </div>
             </div>
-          </div>
-
-          <div className="cost-guide-picker">
-            <PricePicker
-              id="price"
-              source="organic_book_now_price"
-              leadSource="organic_quote_page"
-              directBookingUrl={directBookingUrl}
-              quoteHref="#price"
-            />
           </div>
         </div>
       </section>
@@ -227,9 +231,9 @@ export default function BookNow() {
                   Book online at your flat rate, or text our Fresno desk
                 </h2>
                 <p className="site-intro">
-                  Reserve your open arrival window online for $0 today, jump back to the
-                  instant calculator above, or text us your home details.{" "}
-                  {business.hoursDisplay}.
+                  Reserve your open arrival window online with $0 charged today. Free cancel or
+                  reschedule up to 24 hours before (50% after). Jump back to the instant
+                  calculator above or text us your home details. {business.hoursDisplay}.
                 </p>
                 <ul className="site-list">
                   <li>One-time or recurring: weekly, every other week, or monthly.</li>
@@ -264,7 +268,7 @@ export default function BookNow() {
                 <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                   <a
                     href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link"
+                    className="home-text-link lg:text-lg"
                     data-phone-location="book_now_closing_text"
                   >
                     <Icon name="message" />
@@ -272,7 +276,7 @@ export default function BookNow() {
                   </a>
                   <a
                     href={business.phoneHref}
-                    className="home-text-link"
+                    className="home-text-link lg:text-lg"
                     data-phone-location="book_now_closing_call"
                   >
                     <Icon name="phone" />

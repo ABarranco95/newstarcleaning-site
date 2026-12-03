@@ -26,9 +26,8 @@ export default function PostConstructionLandingPage() {
       h1="Post-construction and remodel final cleaning in Fresno, Clovis & Madera"
       subhead="Walkthrough-scoped final interior cleaning for general contractors, custom home builders, tenant improvements, and residential remodels once trades wrap up."
       proofRow={[
-        "5.0 Rated on Google (hundreds of happy clients)",
-        "Liability insured, certificate of insurance (COI) available on request",
         "Written room-by-room proposal before dispatch",
+        "Supplies & commercial HEPA vacuums included",
         "Month-to-month, no long contracts on repeat builder/facility accounts",
       ]}
       lateCancelDisclosure="No card required to request a site walkthrough or photo-scoped written quote. Call or text (559) 785-2822 for tight handoff dates."

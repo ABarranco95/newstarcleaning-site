@@ -13,13 +13,12 @@ import ReviewCards from "@/components/ReviewCards";
 import { FaqSchema } from "@/components/SchemaMarkup";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
-import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, showerDetailPair } from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
 import { googleRating } from "@/lib/googleRating";
 import { googleReviews } from "@/lib/googleReviews";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { socialMetadata } from "@/lib/socialMeta";
-import "./fresno-flagship.css";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
@@ -69,7 +68,7 @@ const faqs = [
   {
     question: "Can I cancel or pause recurring cleaning?",
     answer:
-      "Yes. Cancellation is free until 24 hours before your arrival window. Inside 24 hours, 50% of that visit is charged. Recurring service is month-to-month, no long contracts, and you can pause or stop with 24 hours' notice.",
+      "Yes. Cancellation is free until 24 hours before your arrival window. Inside 24 hours, 50% of that visit is charged. Recurring service is cleaning to cleaning with no contracts, and you can pause or stop with 24 hours' notice.",
   },
 ] as const;
 
@@ -142,7 +141,8 @@ export default function Home() {
                   alt={hero.alt}
                   width={1536}
                   height={2048}
-                  sizes="(min-width: 1024px) 520px, 350px"
+                  priority
+                  sizes="(min-width: 1024px) 520px, (min-width: 640px) 90vw, 100vw"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -206,16 +206,16 @@ export default function Home() {
           <FresnoBeforeAfterSlider
             leadBeforeImage={
               <Image
-                src="/photos/before1.jpg"
-                alt="Shower before a New Star deep cleaning"
+                src={showerDetailPair.before.src}
+                alt={showerDetailPair.before.alt}
                 fill
                 sizes="(min-width: 1024px) 720px, 94vw"
               />
             }
             leadAfterImage={
               <Image
-                src="/photos/after1.jpg"
-                alt="The same shower after a New Star deep cleaning"
+                src={showerDetailPair.after.src}
+                alt={showerDetailPair.after.alt}
                 fill
                 sizes="(min-width: 1024px) 720px, 94vw"
               />
@@ -358,7 +358,10 @@ export default function Home() {
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div className="site-copy">
-                <p className="ns-kicker">Upfront flat rate, nothing charged today</p>
+                <p className="ns-kicker">
+                  Upfront flat rate, $0 charged today. Free cancel or reschedule up to 24 hours
+                  before (50% after).
+                </p>
                 <h2 id="home-quote-title" className="ns-h2">
                   Book your home cleaning at a confirmed flat rate
                 </h2>

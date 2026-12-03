@@ -33,8 +33,6 @@ export default function FirstDeep20LandingPage() {
       h1="20% off your first clean in Fresno, Clovis & Madera"
       subhead="See your exact price online before booking with 20% off your first clean. A 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular), with all supplies brought to your door."
       proofRow={[
-        "5.0 Rated on Google (hundreds of happy clients)",
-        "Liability insured, COI available on request",
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",
       ]}
@@ -52,7 +50,7 @@ export default function FirstDeep20LandingPage() {
         {
           question: "How do I see my price with 20% off your first clean?",
           answer:
-            "Enter your Fresno, Clovis, or Madera ZIP code, bedroom and bathroom count, and square footage in the calculator above to view your exact price before booking. For example, a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
+            "Select your bedrooms, bathrooms, and square footage in the calculator above to view your exact price before booking. For example, a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
         },
         {
           question: "When is my card charged when reserving online?",
