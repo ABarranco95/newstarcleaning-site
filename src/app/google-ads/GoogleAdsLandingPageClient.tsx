@@ -831,6 +831,7 @@ export default function GoogleAdsLandingPageClient({
   offer?: string | null;
 }) {
   const hasTrackedLandingView = useRef(false);
+  const bookingFormRef = useRef<HTMLDivElement | null>(null);
   const hydrated = useSyncExternalStore(subscribeHydrated, getClientHydrated, getServerHydrated);
   const city = useMemo(() => normalizeCity(cityParam), [cityParam]);
   const isFirstDeep20Offer = (offer || "").trim().toLowerCase() === "first_deep_20";
@@ -974,7 +975,6 @@ export default function GoogleAdsLandingPageClient({
                     </li>
                   ))}
                 </ul>
-                <p className="paid-policy-note hidden lg:block">{intent.lateCancelDisclosure}</p>
               </div>
 
               {!isBusinessRequest && heroPhoto ? (
@@ -996,7 +996,7 @@ export default function GoogleAdsLandingPageClient({
               ) : null}
             </div>
 
-            <div id="booking-form" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
+            <div id="booking-form" ref={bookingFormRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
               {showFirstDeep20 ? (
                 <div className="paid-offer-banner" role="status" data-offer="first_deep_20">
                   <p className="paid-offer-title">{FIRST_DEEP_20_OFFER.title}</p>
@@ -1139,6 +1139,7 @@ export default function GoogleAdsLandingPageClient({
                         service={closingBookingService}
                         city={city.formValue || undefined}
                         frequency={bookingFrequency}
+                        {...(showFirstDeep20 ? { offer: "first_deep_20" } : {})}
                         label="Book online"
                         showIcon={false}
                         className="paid-closing-chip"
@@ -1186,6 +1187,7 @@ export default function GoogleAdsLandingPageClient({
 
       {isBusinessRequest ? (
         <PaidQuoteStickyCTA
+          formRef={bookingFormRef}
           href="#booking-form"
           label="Request walkthrough"
           onClick={() => trackStickyCta("sticky_mobile")}

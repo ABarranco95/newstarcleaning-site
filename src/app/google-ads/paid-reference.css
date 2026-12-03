@@ -275,8 +275,20 @@
     box-shadow: none;
   }
 
+  .paid-calc-sheet .fresno-starter-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paid-calc-sheet .fresno-starter-sqft {
+    grid-column: 1 / -1;
+  }
+
+  .paid-reference .qf-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .paid-calc-sheet[data-has-booking-url="true"] a[href^="/book-now"]:not(.fresno-calc-cta) {
-    display: none;
+    display: none !important;
   }
 
   .paid-flow-form .qf-head {
@@ -410,10 +422,12 @@
   .paid-flow-form .nq-form[data-has-zip] .ns-price-output,
   .paid-flow-form .ns-price-output[data-instant-preview] {
     margin-top: 12px;
-    padding: 12px 16px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-band);
+    padding: 12px 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .paid-flow-form .ns-price-start,
@@ -751,6 +765,43 @@
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
+  @media (max-width: 639px) {
+    .paid-reference .qf {
+      padding: 16px;
+    }
+
+    .paid-reference .qf-head {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+    }
+
+    .paid-reference .qf-step-title {
+      margin: 8px 0;
+    }
+
+    .paid-reference .qf-stack,
+    .paid-reference .qf-row {
+      gap: 10px;
+    }
+
+    .paid-reference .qf-label {
+      margin-bottom: 4px;
+    }
+
+    .paid-reference .qf-input {
+      min-height: 44px;
+      padding: 8px 12px;
+    }
+
+    .paid-reference select.qf-input {
+      padding-right: 2.5rem;
+    }
+
+    .paid-reference .qf-actions {
+      margin-top: 12px;
+    }
+  }
+
   @media (min-width: 640px) {
     .paid-topbar-area {
       display: inline;
@@ -830,7 +881,7 @@
 
     .paid-hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 480px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
       align-items: start;
       gap: 48px;
     }

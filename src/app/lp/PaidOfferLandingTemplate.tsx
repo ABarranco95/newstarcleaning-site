@@ -149,13 +149,12 @@ export default function PaidOfferLandingTemplate({
   defaultCalculatorTier = "DEEP",
   defaultCommercialService = "Post-construction cleaning",
   offerKey,
-  offerBannerTitle,
-  offerBannerBody,
   regularFloorsReference,
   heroPhoto = null,
   scopeRows,
 }: PaidOfferLandingProps) {
   const hasTrackedLandingView = useRef(false);
+  const conversionCardRef = useRef<HTMLDivElement | null>(null);
   const hydrated = useSyncExternalStore(subscribeHydrated, getClientHydrated, getServerHydrated);
 
   const isCommercial = mode === "commercial";
@@ -298,7 +297,6 @@ export default function PaidOfferLandingTemplate({
                     </li>
                   ))}
                 </ul>
-                <p className="paid-policy-note hidden lg:block">{lateCancelDisclosure}</p>
               </div>
 
               {!isCommercial && heroPhoto ? (
@@ -333,25 +331,20 @@ export default function PaidOfferLandingTemplate({
               ) : null}
             </div>
 
-            <div id="lp-conversion-card" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
+            <div id="lp-conversion-card" ref={conversionCardRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
               {isCommercial ? (
                 <CommercialQuoteForm
                   source={sourceTag}
                   defaultService={defaultCommercialService}
                   title={primaryCtaLabel}
-                  subtitle="Share square footage, dust stage, and target handoff date for a written project quote. Ongoing work runs month-to-month, no long contracts."
+                  subtitle="Share project size, dust stage, and handoff date for a written quote. Month-to-month, no long contracts."
                 />
               ) : (
                 <div
                   className="paid-calc-sheet [&_.fresno-starter-card]:border-0 [&_.fresno-starter-card]:bg-transparent [&_.fresno-starter-card]:p-0 [&_.fresno-starter-card]:rounded-none [&_.fresno-starter-card]:shadow-none"
                   data-has-booking-url={resolvedBookingUrl ? "true" : undefined}
+                  data-offer={offerKey}
                 >
-                  {offerKey && offerBannerTitle && offerBannerBody ? (
-                    <div className="mb-4 border-b border-hairline pb-4" role="status" data-offer={offerKey}>
-                      <p className="paid-offer-title">{offerBannerTitle}</p>
-                      <p className="paid-offer-sub mt-1">{offerBannerBody}</p>
-                    </div>
-                  ) : null}
                   <FresnoInstantPriceCalculator
                     defaultService={defaultCalculatorTier}
                     directBookingUrl={resolvedBookingUrl}
@@ -500,6 +493,7 @@ export default function PaidOfferLandingTemplate({
                         sourcePage={route}
                         ctaLocation="paid_closing"
                         service={serviceLabel}
+                        offer={offerKey}
                         label="Book online"
                         showIcon={false}
                         className="paid-closing-chip"
@@ -546,6 +540,7 @@ export default function PaidOfferLandingTemplate({
       </footer>
 
       <PaidQuoteStickyCTA
+        formRef={conversionCardRef}
         href="#lp-conversion-card"
         label={isCommercial ? "Request walkthrough" : "See price & book"}
         bookingAvailable={!isCommercial}
