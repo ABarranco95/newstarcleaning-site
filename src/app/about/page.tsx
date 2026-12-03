@@ -1,73 +1,256 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
+import { Suspense } from "react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import MarketAreas, { MarketAboutIntro } from "@/components/MarketAreas";
 import HomeBookingLink from "@/components/HomeBookingLink";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import MarketAreas from "@/components/MarketAreas";
 import MarketPhone from "@/components/MarketPhone";
+import OwnerPhoto from "@/components/OwnerPhoto";
 import PhotoStrip from "@/components/PhotoStrip";
 import ProofRow from "@/components/ProofRow";
+import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
-import OwnerPhoto from "@/components/OwnerPhoto";
+import { business, shawEntity, shawEntityLive } from "@/lib/business";
+import { googleReviews } from "@/lib/googleReviews";
+import {
+  bathroomResultPhotos,
+  homeResultPhotos,
+  kitchenSurfacesPhoto,
+} from "@/lib/realWorkPhotos";
+import { socialMetadata } from "@/lib/socialMeta";
 
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import TrustStrip from "@/components/TrustStrip";
-
-import { Suspense } from "react";
-import { homeResultPhotos, bathroomResultPhotos, kitchenSurfacesPhoto } from "@/lib/realWorkPhotos";
+const renderedTitle = "About New Star Cleaning in Fresno, CA | Owner & Standards";
+const metaDescription =
+  "Founded in 2020 by Angel Barranco, New Star Cleaning serves Fresno, Clovis, and Madera with upfront flat-rate house and commercial cleaning. Insured.";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "New Star Cleaning is owned and run by Angel Barranco and has cleaned homes since 2020. Serving Fresno, Clovis and Madera.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/about" },
   ...socialMetadata({
-    title: "About New Star Cleaning",
-    description:
-      "New Star Cleaning is owned and run by Angel Barranco and has cleaned homes since 2020. Serving Fresno, Clovis and Madera.",
-    url: "https://newstarcleaning.com/about",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/about`,
   }),
 };
 
-const steps = [
-  {
-    title: "A checklist for every visit.",
-    note: "Room by room, so you know what's included before we arrive.",
-  },
-  {
-    title: "Our own supplies.",
-    note: "We bring the cleaning supplies. You don't need to buy anything.",
-  },
-  {
-    title: "24 hours to tell us.",
-    note: "If something in the agreed scope was missed, we come back at no charge.",
-  },
-  {
-    title: "No contract.",
-    note: "You pay cleaning to cleaning, and nothing is charged when you book.",
-  },
+const ownerStandardsLetter = [
+  "When you invite a cleaning team into your home, two things usually cause frustration with traditional services: vague hourly estimates that climb once cleaners see your bathrooms, and rushed appointments where baseboards, shower corners, or stovetop grates get skipped without explanation. I founded New Star Cleaning in Fresno in 2020 to fix both problems with clear upfront math and honest scope rules.",
+  "Before we put a visit on the calendar, you see your confirmed flat rate based on bedrooms, bathrooms, square footage, and current surface condition. A maintained house on a bi-weekly rhythm takes different hours than a first-time reset with Central Valley hard-water mineral scale on glass showers and summer AC dust along return vents. Pricing the real job upfront gives our two-to-three-person crews the scheduled hours needed to finish properly instead of racing a stopwatch.",
+  "Every residential crew arrives with commercial HEPA vacuums, clean color-coded microfiber cloths, and surface-safe cleaners suited to the finishes we actually see here: travertine and marble primary baths in North Fresno and Clovis, site-finished oak planks and vintage glazed tile in Old Fig Garden and the Tower District, and textured LVP in Riverstone and Tesoro Viejo. For offices, clinics, recovery residences, and post-construction builds, we walk the site first and put your room-by-room proposal in writing, month-to-month, no long contracts.",
+  "You pay $0 when booking online, and your card on file is captured only after your cleaning is completed. If any item included on your confirmed checklist is ever overlooked, call or text our Fresno desk at (559) 785-2822 within 24 hours and we send a crew back to make it right at no charge.",
+] as const;
+
+const companyFactRows: readonly [string, string][] = [
+  ["Legal entity", "NEW STAR CLEANING LLC (California limited liability company)"],
+  ["Owner & dispatch base", "Angel Barranco; locally owned and operated out of Fresno, CA"],
+  ["Founded", "2020 (hundreds of happy clients across Fresno and Madera counties)"],
+  ["Insurance", "Liability insured, certificate of insurance (COI) available on request"],
+  [
+    "Active route footprint",
+    "Daily Mon-Sat routes in Fresno and Clovis; scheduled corridor routes in Madera (93636 & 93637)",
+  ],
+  [
+    "Direct phone & text",
+    "(559) 785-2822 (Monday-Friday 8:00 AM-6:00 PM, Saturday 8:00 AM-5:00 PM)",
+  ],
+  [
+    "Published starting floors",
+    "Standard from $165, Deep from $235, Empty-home Move-Out from $325 ($0 charged at booking)",
+  ],
+  [
+    "Written scope & return policy",
+    "45-point checklist, all supplies included, no residential contracts, 24-hr make-it-right return",
+  ],
 ];
+
+const standardsSteps = [
+  {
+    title: "Written 45-point room checklist",
+    body: "Kitchens, bathrooms, bedrooms, and floors follow a published tier list so you know what is included and what is an optional add-on before we arrive.",
+    link: { href: "/checklist", label: "Read the 45-point checklist" },
+  },
+  {
+    title: "Supplies and HEPA vacuums included",
+    body: "Our crews bring commercial vacuums, microfiber mops, and cleaning solutions. Flag natural stone, oiled wood, or scent preferences on your booking.",
+  },
+  {
+    title: "Card billed only after completion",
+    body: "Nothing is charged today when you reserve. A temporary hold runs within 24 hours of arrival and captures once your cleaning finishes.",
+  },
+  {
+    title: "24-hour make-it-right return",
+    body: "Spot an item from your confirmed scope that got missed? Let us know within 24 hours and we return to fix it at no additional cost.",
+  },
+] as const;
+
+const aboutReviewIds = ["merle-f", "daumdatta", "nicholas-m"] as const;
+const aboutReviews = aboutReviewIds
+  .map((id) => googleReviews.find((review) => review.id === id))
+  .filter((review): review is (typeof googleReviews)[number] => Boolean(review));
 
 export default function AboutPage() {
   return (
     <div className="site-reference">
-      <SiteHero eyebrow="About New Star Cleaning" title="Locally owned Fresno house cleaning." description={<MarketAboutIntro />} visual={<OwnerPhoto />} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }]}>
-        <div className="site-actions"><HomeBookingLink /><Suspense fallback={null}><HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink></Suspense></div>
+      <SiteHero
+        eyebrow="About New Star Cleaning | Founded in Fresno in 2020"
+        title="Locally owned in Fresno by Angel Barranco"
+        description="New Star Cleaning started in Fresno in 2020 with a plain premise: show homeowners the real flat price upfront, send an insured crew with every tool and supply needed, and stand behind a written room-by-room checklist across Fresno, Clovis, and Madera."
+        visual={<OwnerPhoto />}
+        proof={<ProofRow tone="light" />}
+        breadcrumbs={[{ label: "Home", href: "/" }]}
+      >
+        <div className="site-actions">
+          <HomeBookingLink />
+          <Suspense fallback={null}>
+            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+          </Suspense>
+        </div>
         <MarketPhone className="site-hero-phone mt-4" location="about_hero" />
       </SiteHero>
-      <section className="site-section site-split">
-        <div><h2>How New Star Cleaning runs every visit.</h2></div>
-        <div className="site-area-prose"><p>When you book, tell us about the part of the house that bothers you most. A shower with buildup takes more time than a kitchen that just needs keeping up, and the price accounts for that.</p><p>Every visit follows our checklist, and we bring our own supplies. If something in the agreed scope gets missed, tell us within 24 hours and we come back and fix it at no charge.</p><p className="font-semibold">Angel Barranco, owner</p></div>
+
+      <section className="site-section site-split" aria-labelledby="owner-letter-title">
+        <div>
+          <h2 id="owner-letter-title">How we run every house and workplace visit</h2>
+          <p className="site-intro">
+            5.0 Rated on Google with hundreds of happy clients across Fresno, Clovis, and
+            Madera. Liability insured, with a certificate of insurance (COI) available on
+            request.
+          </p>
+        </div>
+        <div className="site-area-prose">
+          {ownerStandardsLetter.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p className="font-bold text-ink">Angel Barranco, Owner, New Star Cleaning</p>
+        </div>
       </section>
-      <TrustStrip />
-      <section className="site-section">
-        <div className="ns-section-head"><div><h2>How the work gets done.</h2></div></div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map((step, index) => <article key={step.title} className="border-t border-line pt-6"><h3>{step.title}</h3><p className="mt-4 leading-relaxed">{step.note}</p>{index === 0 ? <Link href="/checklist" className="home-text-link mt-4">See the checklist →</Link> : null}</article>)}</div>
+
+      <section className="site-muted" aria-labelledby="company-facts-title">
+        <div className="site-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="company-facts-title" className="ns-h2">
+                Company facts and operating standards
+              </h2>
+            </div>
+          </div>
+
+          <div
+            className="cost-guide-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="New Star Cleaning company facts"
+          >
+            <table className="site-comparison">
+              <tbody>
+                {companyFactRows.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    <td className="tabular-nums">{value}</td>
+                  </tr>
+                ))}
+                {shawEntityLive ? (
+                  <tr>
+                    <th scope="row">Fresno office address</th>
+                    <td>{shawEntity.formattedAddress}</td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
-      <section className="site-muted"><div className="ns-section"><div className="ns-section-head"><div><h2 className="ns-h2">Rooms we&apos;ve cleaned.</h2></div><Link href="/our-work" className="home-text-link">See all of our work →</Link></div><PhotoStrip photos={[homeResultPhotos[0], homeResultPhotos[2], bathroomResultPhotos[1], kitchenSurfacesPhoto]} /></div></section>
+
+      <section className="site-section" aria-labelledby="four-standards-title">
+        <div className="ns-section-head">
+          <div>
+            <h2 id="four-standards-title" className="ns-h2">
+              Four standards on every appointment
+            </h2>
+          </div>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {standardsSteps.map((step) => (
+            <article key={step.title} className="border-t border-hairline pt-6">
+              <h3>{step.title}</h3>
+              <p className="mt-4 leading-relaxed text-slate">{step.body}</p>
+              {"link" in step && step.link ? (
+                <Link href={step.link.href} className="home-text-link mt-4">
+                  {step.link.label}
+                </Link>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="site-muted" aria-labelledby="about-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="about-reviews-title" className="ns-h2">
+                What Fresno, Clovis, and Madera clients say
+              </h2>
+            </div>
+          </div>
+          <ReviewCards reviews={aboutReviews} />
+        </div>
+      </section>
+
+      <section className="site-section" aria-labelledby="about-photos-title">
+        <div className="ns-section-head">
+          <div>
+            <h2 id="about-photos-title" className="ns-h2">
+              Rooms cleaned by our crews
+            </h2>
+          </div>
+          <Link href="/our-work" className="home-text-link">
+            See all before-and-after photos
+          </Link>
+        </div>
+        <PhotoStrip
+          photos={[
+            homeResultPhotos[0],
+            homeResultPhotos[2],
+            bathroomResultPhotos[1],
+            kitchenSurfacesPhoto,
+          ]}
+        />
+      </section>
+
       <MarketAreas />
-      <section className="site-muted"><div className="site-section site-split"><h2>See your price.</h2><div><p className="site-intro">Pick the cleaning and your home size, then book a time online.</p><div className="site-actions"><HomeBookingLink placement="footer" /><Suspense fallback={null}><HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink></Suspense></div></div></div></section>
-      <BreadcrumbSchema items={[{ name: "Home", url: "https://newstarcleaning.com" }, { name: "About", url: "https://newstarcleaning.com/about" }]} />
+
+      <section className="ns-moon-haze-stage" aria-labelledby="about-closing-title">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet site-split">
+            <div>
+              <h2 id="about-closing-title">See your upfront flat-rate price</h2>
+              <p className="site-intro">
+                Select Standard ($165+), Deep ($235+), or empty-home Move-Out ($325+) and
+                pick an open Monday through Saturday window online with $0 charged today.
+              </p>
+            </div>
+            <div>
+              <div className="site-actions mt-0">
+                <HomeBookingLink placement="footer" />
+                <Suspense fallback={null}>
+                  <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+                </Suspense>
+              </div>
+              <MarketPhone className="site-hero-phone mt-4" location="about_closing" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "About", url: `${business.siteUrl}/about` },
+        ]}
+      />
     </div>
   );
 }

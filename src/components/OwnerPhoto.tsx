@@ -34,7 +34,6 @@ export default function OwnerPhoto() {
           />
         )}
       </div>
-      <figcaption>{hasPhoto ? "Angel Barranco · Owner" : `${workPhoto.caption} · New Star job`}</figcaption>
     </figure>
   );
 }

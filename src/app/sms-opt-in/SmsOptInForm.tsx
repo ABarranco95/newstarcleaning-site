@@ -23,11 +23,11 @@ const initialFormState: FormState = {
 };
 
 const fieldClass =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-mute/70 outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10";
+  "block w-full min-h-[48px] rounded-[10px] border border-slate bg-paper px-4 py-3 text-base text-ink placeholder:text-slate outline-none transition-colors focus:border-navy";
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">
+    <label htmlFor={htmlFor} className="mb-2 block text-sm font-bold text-ink">
       {children}
     </label>
   );
@@ -40,6 +40,7 @@ export default function SmsOptInForm() {
   const [error, setError] = useState("");
   // Reused on retry so Apex can replay-dedupe; regenerated after acceptance.
   const submissionIdRef = useRef("");
+  const submitInFlightRef = useRef(false);
 
   const updateField = (field: keyof FormState, value: string | boolean) => {
     setFormData((current) => ({ ...current, [field]: value }));
@@ -47,6 +48,8 @@ export default function SmsOptInForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitInFlightRef.current) return;
+    submitInFlightRef.current = true;
     setIsSubmitting(true);
     setError("");
 
@@ -75,23 +78,35 @@ export default function SmsOptInForm() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Something went wrong. Please try again or call us directly."
+          : "Something went wrong. Please try again or call us directly.",
       );
     } finally {
+      submitInFlightRef.current = false;
       setIsSubmitting(false);
     }
   };
 
   if (isSuccess) {
     return (
-      <div className="rounded-2xl border border-accent/15 bg-accent/5 p-6 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+      <div className="rounded-[14px] border border-hairline bg-band p-6 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[10px] border border-hairline bg-paper text-success">
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2.5}
+              d="M5 13l4 4L19 7"
+            />
           </svg>
         </div>
-        <h2 className="text-xl font-extrabold text-ink">You&apos;re opted in</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <h3 className="font-bold text-ink">You are opted in</h3>
+        <p className="mt-2 text-base leading-relaxed text-slate">
           We received your SMS consent and will use this number for cleaning service updates.
         </p>
       </div>
@@ -114,7 +129,7 @@ export default function SmsOptInForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <FieldLabel htmlFor="firstName">
-            First Name <span className="text-accent">*</span>
+            First name <span className="text-navy">*</span>
           </FieldLabel>
           <input
             type="text"
@@ -130,7 +145,7 @@ export default function SmsOptInForm() {
         </div>
         <div>
           <FieldLabel htmlFor="lastName">
-            Last Name <span className="text-accent">*</span>
+            Last name <span className="text-navy">*</span>
           </FieldLabel>
           <input
             type="text"
@@ -147,7 +162,7 @@ export default function SmsOptInForm() {
 
       <div>
         <FieldLabel htmlFor="phone">
-          Phone Number <span className="text-accent">*</span>
+          Phone number <span className="text-navy">*</span>
         </FieldLabel>
         <input
           type="tel"
@@ -155,6 +170,7 @@ export default function SmsOptInForm() {
           name="phone"
           required
           minLength={10}
+          pattern="[0-9\(\)\+\-\s.]{10,}"
           value={formData.phone}
           onChange={(event) => updateField("phone", event.target.value)}
           placeholder="Your mobile number"
@@ -163,7 +179,7 @@ export default function SmsOptInForm() {
       </div>
 
       <div>
-        <FieldLabel htmlFor="email">Email Address</FieldLabel>
+        <FieldLabel htmlFor="email">Email address</FieldLabel>
         <input
           type="email"
           id="email"
@@ -175,42 +191,47 @@ export default function SmsOptInForm() {
         />
       </div>
 
-      <div className="rounded-xl border border-line bg-cream-2 p-4">
-        <label className="flex cursor-pointer items-start gap-3">
+      <div className="rounded-[10px] border border-hairline bg-band p-4">
+        <label className="flex min-h-[44px] cursor-pointer items-start gap-3">
           <input
             type="checkbox"
             name="smsConsent"
             required
             checked={formData.smsConsent}
             onChange={(event) => updateField("smsConsent", event.target.checked)}
-            className="mt-0.5 h-5 w-5 rounded border-line accent-accent"
+            className="mt-1 h-5 w-5 shrink-0 rounded-[6px] border-slate accent-navy"
           />
-          <span className="text-sm leading-relaxed text-ink-soft">
+          <span className="text-sm leading-relaxed text-slate">
             I agree to receive automated SMS/text messages from{" "}
-            <strong className="text-ink">New Star Cleaning LLC</strong> at the phone number
-            provided. Messages may include appointment confirmations, reminders, and service updates.
-            Message frequency varies. Message and data rates may apply.
-            Consent is not a condition of purchase. Reply <strong>STOP</strong> to opt out at any
-            time. Reply <strong>HELP</strong> for assistance. View our{" "}
-            <Link href="/privacy" className="font-semibold text-primary underline">Privacy Policy</Link>{" "}
+            <strong className="font-bold text-ink">New Star Cleaning LLC</strong> at the phone
+            number provided. Messages may include appointment confirmations, reminders, and
+            service updates. Message frequency varies. Message and data rates may apply.
+            Consent is not a condition of purchase. Reply <strong>STOP</strong> to opt out at
+            any time. Reply <strong>HELP</strong> for assistance. View our{" "}
+            <Link href="/privacy" className="font-bold text-navy underline underline-offset-4">
+              Privacy Policy
+            </Link>{" "}
             and{" "}
-            <Link href="/terms" className="font-semibold text-primary underline">Terms of Service</Link>.
+            <Link href="/terms" className="font-bold text-navy underline underline-offset-4">
+              Terms of Service
+            </Link>
+            .
           </span>
         </label>
       </div>
 
-      {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+      {error ? (
+        <div className="rounded-[10px] border border-danger bg-paper p-3 text-sm font-bold text-danger">
           {error}
         </div>
-      )}
+      ) : null}
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn btn-accent w-full !text-base disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isSubmitting ? "Submitting…" : "Opt in to text updates"}
+        {isSubmitting ? "Submitting" : "Opt in to text updates"}
       </button>
     </form>
   );

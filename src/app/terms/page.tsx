@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { business, shawEntity, shawEntityLive } from "@/lib/business";
+import { socialMetadata } from "@/lib/socialMeta";
+
+const renderedTitle = "Residential & Commercial Service Terms | New Star Cleaning";
+const metaDescription =
+  "Review New Star Cleaning LLC service terms for Fresno, Clovis, and Madera: scope limits, 24-hour cancellation rules, post-clean billing, and SMS terms.";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description:
-    "Terms of Service for New Star Cleaning LLC. Review our service terms, SMS/text messaging terms, and conditions of use.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/terms" },
   ...socialMetadata({
-    title: "Terms of Service | New Star Cleaning",
-    description: "Terms of Service for New Star Cleaning LLC.",
-    url: "https://newstarcleaning.com/terms",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/terms`,
   }),
 };
 
@@ -18,7 +23,7 @@ export default function TermsOfService() {
   return (
     <div className="site-reference">
       <div className="site-document">
-        <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-2">
+        <h1 className="font-bold text-ink mb-2">
           Terms of service
         </h1>
         <p className="text-mute mb-12">
@@ -27,7 +32,7 @@ export default function TermsOfService() {
 
         <div className="prose prose-gray max-w-none space-y-8">
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               1. Agreement to terms
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -43,7 +48,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               2. Services
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -63,7 +68,7 @@ export default function TermsOfService() {
                 reset cleaning of your home
               </li>
               <li>
-                <strong>Move-In/Move-Out Cleaning:</strong> Comprehensive
+                <strong>Move-In/Move-Out Cleaning:</strong> Detailed
                 empty-home cleaning for properties being vacated or newly
                 occupied
               </li>
@@ -81,8 +86,8 @@ export default function TermsOfService() {
             <p className="mt-4 text-ink-soft leading-relaxed">
               The service scope is limited to the work confirmed in your quote,
               booking, or written proposal before the appointment. Optional
-              add-ons — including inside oven, inside refrigerator, cabinet
-              interiors, interior window glass, and carpet shampooing — are
+              add-ons, including inside oven, inside refrigerator, cabinet
+              interiors, interior window glass, and carpet shampooing, are
               included only when specifically requested and confirmed before
               service.
             </p>
@@ -111,7 +116,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               3. Booking and scheduling
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -135,7 +140,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               4. Payment terms
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -155,7 +160,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               Recurring service
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -179,7 +184,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               5. Service concerns
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -190,8 +195,8 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          <section className="bg-accent/5 border border-accent/15 rounded-xl p-6">
-            <h2 className="text-xl font-bold text-ink mb-3">
+          <section className="rounded-[14px] border border-hairline bg-band p-6">
+            <h2 className="font-bold text-ink mb-3">
               6. SMS/text messaging terms
             </h2>
             <p className="text-ink-soft leading-relaxed mb-4">
@@ -203,7 +208,7 @@ export default function TermsOfService() {
 
             <div className="space-y-4">
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Consent to receive messages
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -216,7 +221,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Types of messages
                 </h3>
                 <p className="text-ink-soft text-sm mb-2">
@@ -234,11 +239,11 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Message frequency
                 </h3>
                 <p className="text-ink-soft text-sm">
-                  Message frequency varies. You may receive approximately 1–4
+                  Message frequency varies. You may receive approximately 1-4
                   messages per service interaction. Promotional messages are
                   limited to no more than 4 per month. Actual frequency depends
                   on your service schedule and interactions with our business.
@@ -246,7 +251,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Message and data rates
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -258,7 +263,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Opt-out instructions
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -273,7 +278,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Help
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -284,7 +289,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Carrier liability disclaimer
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -299,7 +304,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Compatible carriers
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -311,7 +316,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Age restriction
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -322,7 +327,7 @@ export default function TermsOfService() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Privacy
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -339,25 +344,26 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               7. Property access and security
             </h2>
             <p className="text-ink-soft leading-relaxed">
               You are responsible for providing safe and reasonable access to
               your property for our cleaning team. Please secure valuables,
-              inform us of any security systems or access codes, and ensure pets
-              are safely secured during the cleaning. We are not responsible for
+              inform us of any security systems or access codes, and make sure
+              pets are safely secured during the cleaning. We are not responsible for
               damage to items not properly secured or for issues arising from
               inaccurate access instructions.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               8. Liability and insurance
             </h2>
             <p className="text-ink-soft leading-relaxed">
-              New Star Cleaning carries liability insurance. In the
+              New Star Cleaning is liability insured, with a certificate of
+              insurance (COI) available on request. In the
               unlikely event of accidental damage to your property during a
               cleaning, please notify us within 24 hours. We will assess the
               situation and work with you to resolve the issue. Our liability is
@@ -367,7 +373,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               9. Limitation of liability
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -383,7 +389,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               10. Indemnification
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -396,7 +402,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               11. Intellectual property
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -409,7 +415,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               12. Governing law
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -422,7 +428,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               13. Changes to these terms
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -436,7 +442,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               14. Severability
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -447,8 +453,8 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          <section className="bg-cream-2 rounded-xl p-6 border border-line">
-            <h2 className="text-xl font-bold text-ink mb-3">
+          <section className="rounded-[14px] border border-hairline bg-band p-6">
+            <h2 className="font-bold text-ink mb-3">
               15. Contact us
             </h2>
             <p className="text-ink-soft leading-relaxed mb-4">
@@ -459,26 +465,26 @@ export default function TermsOfService() {
               <p>
                 <strong>NEW STAR CLEANING LLC</strong>
               </p>
-              <p>Fresno, CA</p>
+              <p>{shawEntityLive ? shawEntity.formattedAddress : "Fresno, CA"}</p>
               <p>
                 Phone:{" "}
-                <a href="tel:+15597852822" className="text-primary underline">
-                  (559) 785-2822
+                <a href={business.phoneHref} className="text-primary underline tabular-nums">
+                  {business.phoneDisplay}
                 </a>
               </p>
               <p>
                 Email:{" "}
                 <a
-                  href="mailto:support@newstarcleaning.com"
+                  href={`mailto:${business.email}`}
                   className="text-primary underline"
                 >
-                  support@newstarcleaning.com
+                  {business.email}
                 </a>
               </p>
               <p>
                 Website:{" "}
                 <a
-                  href="https://newstarcleaning.com"
+                  href={business.siteUrl}
                   className="text-primary underline"
                 >
                   newstarcleaning.com
@@ -488,6 +494,12 @@ export default function TermsOfService() {
           </section>
         </div>
       </div>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "Terms of Service", url: `${business.siteUrl}/terms` },
+        ]}
+      />
     </div>
   );
 }

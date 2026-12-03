@@ -73,7 +73,7 @@ export default function ShareQuoteButton({
       }}
       className={
         className ??
-        "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#d5dfec] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-selected"
+        "inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[10px] border border-hairline bg-band px-3.5 py-2 text-sm font-bold text-primary transition-colors hover:border-primary hover:bg-paper"
       }
     >
       <svg
@@ -97,7 +97,7 @@ export default function ShareQuoteButton({
         )}
       </svg>
       <span role="status" aria-live="polite">
-        {copied ? "Link copied!" : "Share / copy quote link"}
+        {copied ? "Link copied" : "Share / copy quote link"}
       </span>
     </button>
   );

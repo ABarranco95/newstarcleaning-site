@@ -2,36 +2,31 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
 
 export type ChecklistTierFilter = "all" | "standard" | "deep" | "move-out";
 
-type InclusionTier = "all-visits" | "deep-and-move" | "move-out-only";
-
-type ChecklistTask = {
-  id: number;
+export type ChecklistRow = {
   task: string;
-  note?: string;
-  inclusion: InclusionTier;
+  standard: string;
+  deep: string;
+  moveOut: string;
 };
 
-type RoomCard = {
+export type ChecklistRoomTable = {
   id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  tasks: ChecklistTask[];
+  shortLabel: string;
+  h2: string;
+  rows: readonly ChecklistRow[];
 };
 
-const FILTER_TABS: {
+const FILTER_TABS: readonly {
   key: ChecklistTierFilter;
   label: string;
-  popular?: boolean;
   quoteHref: string;
 }[] = [
   {
     key: "all",
-    label: "Compare All 3",
+    label: "All tiers side by side",
     quoteHref: "/book-now",
   },
   {
@@ -41,360 +36,367 @@ const FILTER_TABS: {
   },
   {
     key: "deep",
-    label: "Deep Clean ($235+)",
-    popular: true,
+    label: "Deep ($235+)",
     quoteHref: "/book-now?service=deep-cleaning",
   },
   {
     key: "move-out",
-    label: "Move-In / Out ($325+)",
+    label: "Move-Out ($325+)",
     quoteHref: "/book-now?service=move-out-cleaning",
   },
 ];
 
-const ROOM_CARDS: RoomCard[] = [
+export const CHECKLIST_ROOM_TABLES: readonly ChecklistRoomTable[] = [
   {
     id: "room-kitchen",
-    number: "01",
-    title: "Kitchen & Dining",
-    subtitle:
-      "Accessible counters, sinks, stovetops, appliance exteriors, floors, and empty-cabinet turnover work.",
-    tasks: [
+    shortLabel: "Kitchen (13)",
+    h2: "Kitchen tasks (13 points)",
+    rows: [
       {
-        id: 1,
-        task: "Counters and backsplashes wiped where cleared",
-        inclusion: "all-visits",
+        task: "Cleared countertops and backsplash wiped and sanitized",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 2,
-        task: "Kitchen sink scrubbed and faucet fixtures shined",
-        inclusion: "all-visits",
+        task: "Kitchen sink basin scrubbed and chrome faucet polished",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 3,
-        task: "Stovetop, burner grates, and control knobs cleaned",
-        inclusion: "all-visits",
+        task: "Stovetop surface, burner grates, and control knobs cleaned",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 4,
-        task: "Empty microwave interior wiped clean when accessible",
-        inclusion: "all-visits",
+        task: "Range hood exterior wiped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 5,
-        task: "Range hood exterior wiped and shined",
-        inclusion: "all-visits",
+        task: "Microwave exterior and empty accessible interior wiped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 6,
-        task: "Dishwasher and major appliance exteriors wiped",
-        note: "Inside oven ($45) and inside refrigerator ($35) are optional add-ons",
-        inclusion: "all-visits",
+        task: "Refrigerator and dishwasher exteriors wiped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 7,
-        task: "Cabinet and drawer fronts spot-cleaned",
-        inclusion: "all-visits",
+        task: "Cabinet and drawer fronts spot-cleaned at pulls",
+        standard: "Included",
+        deep: "Full wipe",
+        moveOut: "Full wipe",
       },
       {
-        id: 8,
-        task: "Kitchen and dining floors vacuumed or swept and mopped",
-        inclusion: "all-visits",
+        task: "Full cabinet faces, handles, and small-appliance exteriors detailed",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 9,
-        task: "Accessible kitchen trash bins emptied",
-        inclusion: "all-visits",
+        task: "Kitchen baseboards, door casings, and floor edges hand-wiped",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 10,
-        task: "Cabinet fronts, handles, and reachable small-appliance exteriors detailed",
-        inclusion: "deep-and-move",
+        task: "Cleared kitchen cabinet, pantry, and drawer interiors wiped",
+        standard: "Add-on",
+        deep: "Add-on",
+        moveOut: "Included",
       },
       {
-        id: 11,
-        task: "Range hood filter degreased and dishwasher interior checked",
-        inclusion: "move-out-only",
+        task: "Range hood filter removed and degreased where accessible",
+        standard: "Not in base",
+        deep: "Not in base",
+        moveOut: "Included",
       },
       {
-        id: 12,
-        task: "Empty kitchen cabinet, pantry shelf, and drawer interiors wiped",
-        note: "Included when empty on Move-In / Move-Out; optional add-on on occupied homes",
-        inclusion: "move-out-only",
+        task: "Accessible empty dishwasher interior and filter wiped",
+        standard: "Not in base",
+        deep: "Not in base",
+        moveOut: "Included",
+      },
+      {
+        task: "Accessible trash bin emptied and kitchen floor vacuumed and mopped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
     ],
   },
   {
     id: "room-bathrooms",
-    number: "02",
-    title: "Bathrooms & Tile",
-    subtitle:
-      "Toilets, tubs, showers, mirrors, vanities, and reachable tile buildup across every bathroom.",
-    tasks: [
+    shortLabel: "Bathrooms (11)",
+    h2: "Bathroom tasks (11 points)",
+    rows: [
       {
-        id: 13,
-        task: "Toilets scrubbed and disinfected inside, behind, and around the base",
-        inclusion: "all-visits",
+        task: "Toilets scrubbed and disinfected inside bowl, seat, lid, and exterior",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 14,
-        task: "Tub and shower surfaces cleaned and rinsed",
-        inclusion: "all-visits",
+        task: "Tubs and shower walls cleaned and rinsed",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 15,
-        task: "Vanity counters, sinks, and chrome fixtures cleaned and polished",
-        inclusion: "all-visits",
+        task: "Shower glass doors wiped and mirrors polished streak-free",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 16,
-        task: "Bathroom mirrors and reachable glass cleaned",
-        inclusion: "all-visits",
+        task: "Vanity countertops, sinks, and faucets scrubbed and dried",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 17,
-        task: "Bathroom cabinet fronts spot-cleaned",
-        inclusion: "all-visits",
+        task: "Vanity cabinet fronts spot-cleaned",
+        standard: "Included",
+        deep: "Full wipe",
+        moveOut: "Full wipe",
       },
       {
-        id: 18,
-        task: "Bathroom floors vacuumed or swept and mopped",
-        inclusion: "all-visits",
+        task: "Extended scrubbing on hard-water glass spots, soap scum, and reachable grout",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 19,
-        task: "Accessible bathroom trash bins emptied",
-        inclusion: "all-visits",
+        task: "Behind toilet base, hinges, and tight bathroom floor corners detailed",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 20,
-        task: "Shower glass, tile, and light bathroom buildup detailed",
-        note: "Permanent hard-water etching or damaged grout may remain",
-        inclusion: "deep-and-move",
+        task: "Bathroom baseboards, switch plates, door frames, and exhaust vent cover wiped",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 21,
-        task: "Reachable grout lines and fixture bases detailed",
-        inclusion: "deep-and-move",
+        task: "Cleared vanity cabinets, medicine cabinets, and drawers wiped inside",
+        standard: "Add-on",
+        deep: "Add-on",
+        moveOut: "Included",
       },
       {
-        id: 22,
-        task: "Bathroom floor edges and corners detailed",
-        inclusion: "deep-and-move",
+        task: "Towel bars, paper holders, and reachable light fixtures dusted/wiped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 23,
-        task: "Empty bathroom vanity cabinet and drawer interiors wiped",
-        inclusion: "move-out-only",
-      },
-    ],
-  },
-  {
-    id: "room-living",
-    number: "03",
-    title: "Bedrooms & Living Areas",
-    subtitle:
-      "Accessible dusting, fans, mirrors, carpets, hardwood, tile, and LVP floor care.",
-    tasks: [
-      {
-        id: 24,
-        task: "Accessible dressers, nightstands, tables, and surfaces dusted",
-        note: "We clean around personal items left out; organizing is not included",
-        inclusion: "all-visits",
-      },
-      {
-        id: 25,
-        task: "Light fixtures and ceiling fans dusted within normal reach",
-        inclusion: "all-visits",
-      },
-      {
-        id: 26,
-        task: "Mirrors and reachable interior glass surfaces cleaned",
-        inclusion: "all-visits",
-      },
-      {
-        id: 27,
-        task: "Visible cobwebs removed within normal reach",
-        inclusion: "all-visits",
-      },
-      {
-        id: 28,
-        task: "Carpeted rooms, stairs, and area rugs vacuumed",
-        inclusion: "all-visits",
-      },
-      {
-        id: 29,
-        task: "Hardwood, tile, and LVP floors swept and mopped",
-        inclusion: "all-visits",
-      },
-      {
-        id: 30,
-        task: "Accessible bedroom and living-area trash bins emptied",
-        inclusion: "all-visits",
-      },
-      {
-        id: 31,
-        task: "Reachable high ledges and shelf tops dusted",
-        inclusion: "deep-and-move",
-      },
-      {
-        id: 32,
-        task: "Ceiling fan blades detailed within normal reach",
-        inclusion: "deep-and-move",
-      },
-      {
-        id: 33,
-        task: "Under accessible furniture vacuumed without heavy moving",
-        inclusion: "deep-and-move",
-      },
-      {
-        id: 34,
-        task: "Empty-room floors vacuumed edge to edge and mopped",
-        inclusion: "move-out-only",
+        task: "Accessible bathroom trash emptied and floor vacuumed and mopped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
     ],
   },
   {
-    id: "room-details",
-    number: "04",
-    title: "Doors, Trim, Closets & Details",
-    subtitle:
-      "Baseboards, vents, switch plates, door frames, window sills, blinds, and empty closets.",
-    tasks: [
+    id: "room-living-bedrooms",
+    shortLabel: "Bedrooms & living (12)",
+    h2: "Bedrooms and living areas (12 points)",
+    rows: [
       {
-        id: 35,
-        task: "Entry handles and main high-touch door hardware wiped",
-        inclusion: "all-visits",
+        task: "Accessible horizontal furniture surfaces, dressers, and tables dusted",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 36,
-        task: "Open hallway floors and room transitions vacuumed and mopped",
-        inclusion: "all-visits",
+        task: "Ceiling fan blades and light fixtures dusted within normal reach",
+        standard: "Included",
+        deep: "Hand-wiped",
+        moveOut: "Hand-wiped",
       },
       {
-        id: 37,
-        task: "Accessible baseboards wiped across rooms and hallways",
-        inclusion: "deep-and-move",
+        task: "Interior mirrors and reachable glass tabletops cleaned",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 38,
-        task: "Reachable vent covers and return air grilles wiped",
-        inclusion: "deep-and-move",
+        task: "Visible cobwebs cleared from corners and doorways within reach",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 39,
-        task: "Light switch plates and outlet covers wiped",
-        inclusion: "deep-and-move",
+        task: "Window sills and lock ledges wiped across rooms",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 40,
-        task: "Door frames, trim, and door fronts spot-cleaned and detailed",
-        inclusion: "deep-and-move",
+        task: "Baseboards hand-wiped room by room",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 41,
-        task: "Accessible interior window sills wiped",
-        inclusion: "deep-and-move",
+        task: "Door frames, door panels, and light switch plates wiped",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 42,
-        task: "Floor edges and room corners detailed",
-        inclusion: "deep-and-move",
+        task: "HVAC return vents and accessible register covers wiped",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 43,
-        task: "Accessible blinds dusted where intact and safe to handle",
-        note: "Included on Move-In / Move-Out; optional add-on ($5/set) on Standard or Deep",
-        inclusion: "move-out-only",
+        task: "Stair handrails, balusters, and reachable high shelf tops wiped",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
       },
       {
-        id: 44,
-        task: "Empty closet shelves and hanging rods wiped",
-        inclusion: "move-out-only",
+        task: "Under accessible furniture vacuumed without moving heavy pieces",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Vacant floor",
       },
       {
-        id: 45,
-        task: "Empty hallway cabinets and built-in drawers wiped inside",
-        inclusion: "move-out-only",
+        task: "Accessible window blinds lightly dusted",
+        standard: "Add-on",
+        deep: "Add-on",
+        moveOut: "Included",
+      },
+      {
+        task: "Carpets vacuumed and hard floors vacuumed and damp-mopped",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
+      },
+    ],
+  },
+  {
+    id: "room-entry-closets-floors",
+    shortLabel: "Entry & add-ons (9)",
+    h2: "Entryways, closets, laundry & optional add-ons (9 points)",
+    rows: [
+      {
+        task: "Front entry foyer, laundry room exterior surfaces, and hallways cleaned",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
+      },
+      {
+        task: "Floor edges and tight room corners detailed with crevice vacuum",
+        standard: "Not in base",
+        deep: "Included",
+        moveOut: "Included",
+      },
+      {
+        task: "Cleared bedroom, hallway, and linen closet shelves and hanging rods wiped",
+        standard: "Not in base",
+        deep: "Not in base",
+        moveOut: "Included",
+      },
+      {
+        task: "Inside oven racks and door glass degreased (cool and empty)",
+        standard: "+$45 add-on",
+        deep: "+$45 add-on",
+        moveOut: "+$45 add-on",
+      },
+      {
+        task: "Inside empty refrigerator shelves, bins, and drawers washed",
+        standard: "+$35 add-on",
+        deep: "+$35 add-on",
+        moveOut: "+$35 add-on",
+      },
+      {
+        task: "Reachable interior window glass panes (+$6) or glass + tracks (+$9)",
+        standard: "+$6-$9/win",
+        deep: "+$6-$9/win",
+        moveOut: "+$6-$9/win",
+      },
+      {
+        task: "Hot-water carpet shampooing (+$60/room, +$45/stairway, +$30/hallway)",
+        standard: "Priced add-on",
+        deep: "Priced add-on",
+        moveOut: "Priced add-on",
+      },
+      {
+        task: "Heavy slat-by-slat blind washing or empty garage/patio sweeping",
+        standard: "Custom add-on",
+        deep: "Custom add-on",
+        moveOut: "Custom add-on",
+      },
+      {
+        task: "Final room-by-room walkthrough check against your confirmed scope",
+        standard: "Included",
+        deep: "Included",
+        moveOut: "Included",
       },
     ],
   },
 ];
 
-const OPTIONAL_ADDONS = [
-  {
-    title: "Inside Oven",
-    price: "$45",
-    description:
-      "Interior oven racks, walls, and door glass cleaned when the oven is empty, cool, and safe to service.",
-  },
-  {
-    title: "Inside Refrigerator",
-    price: "$35",
-    description:
-      "Interior shelves, drawers, and walls wiped clean when food is removed or consolidated before arrival.",
-  },
-  {
-    title: "Interior Window Glass",
-    price: "$6/pane",
-    description:
-      "Reachable interior window glass polished clean. Screens, exterior windows, and ladder work are excluded.",
-  },
-  {
-    title: "Window Tracks & Sills",
-    price: "$3/window",
-    description:
-      "Reachable interior window tracks and sills vacuumed and wiped for built-up valley dust.",
-  },
-  {
-    title: "Blind Dusting",
-    price: "$5/set",
-    description:
-      "Light dusting on accessible, intact blinds. Already included in Move-In / Move-Out when safe to handle.",
-  },
-  {
-    title: "Carpet Shampoo",
-    price: "$60/room",
-    description:
-      "Optional per-room carpet shampoo refresh when requested ahead of time and listed on your confirmed quote.",
-  },
-] as const;
+const TOTAL_POINTS = CHECKLIST_ROOM_TABLES.reduce(
+  (sum, room) => sum + room.rows.length,
+  0,
+);
 
-function isTaskIncluded(task: ChecklistTask, tier: Exclude<ChecklistTierFilter, "all">): boolean {
-  if (tier === "standard") return task.inclusion === "all-visits";
-  if (tier === "deep") return task.inclusion === "all-visits" || task.inclusion === "deep-and-move";
-  return true;
+function isBaseIncluded(value: string): boolean {
+  return (
+    value === "Included" ||
+    value === "Full wipe" ||
+    value === "Hand-wiped" ||
+    value === "Vacant floor"
+  );
 }
 
-function pillForInclusion(inclusion: InclusionTier): { label: string; className: string } {
-  if (inclusion === "all-visits") {
-    return { label: "All Visits", className: "fcl-pill fcl-pill-all" };
-  }
-  if (inclusion === "deep-and-move") {
-    return { label: "+ Deep & Move-Out", className: "fcl-pill fcl-pill-deep" };
-  }
-  return { label: "Move-Out Empty Home", className: "fcl-pill fcl-pill-move" };
+function statusClassName(value: string): string {
+  if (isBaseIncluded(value)) return "fcl-status fcl-status-included";
+  if (value === "Not in base") return "fcl-status fcl-status-excluded";
+  return "fcl-status fcl-status-addon";
 }
 
-const TOTAL_TASKS = ROOM_CARDS.reduce((sum, room) => sum + room.tasks.length, 0);
+function countIncludedForTier(
+  rows: readonly ChecklistRow[],
+  tier: Exclude<ChecklistTierFilter, "all">,
+): number {
+  return rows.filter((row) => {
+    const val = tier === "standard" ? row.standard : tier === "deep" ? row.deep : row.moveOut;
+    return isBaseIncluded(val);
+  }).length;
+}
 
 export default function FresnoInteractiveChecklist() {
   const [activeTier, setActiveTier] = useState<ChecklistTierFilter>("all");
 
   const activeTab = FILTER_TABS.find((tab) => tab.key === activeTier) ?? FILTER_TABS[0];
-  const includedCount =
+  const includedTotal =
     activeTier === "all"
-      ? TOTAL_TASKS
-      : ROOM_CARDS.reduce(
-          (sum, room) => sum + room.tasks.filter((t) => isTaskIncluded(t, activeTier)).length,
+      ? TOTAL_POINTS
+      : CHECKLIST_ROOM_TABLES.reduce(
+          (sum, room) => sum + countIncludedForTier(room.rows, activeTier),
           0,
         );
 
   return (
     <div className="fcl-wrap">
-      {/* Sticky Filter Tabs + Live Task Counter */}
       <div className="fcl-sticky-bar">
-        <div className="fcl-tabs" role="tablist" aria-label="Filter room checklist by service tier">
+        <div
+          className="fcl-tabs"
+          role="tablist"
+          aria-label="Filter room checklist by cleaning tier"
+        >
           {FILTER_TABS.map((tab) => {
             const selected = activeTier === tab.key;
             return (
@@ -406,7 +408,7 @@ export default function FresnoInteractiveChecklist() {
                 onClick={() => setActiveTier(tab.key)}
                 className={`fcl-tab${selected ? " is-active" : ""}`}
               >
-                <span>{tab.label}</span>
+                {tab.label}
               </button>
             );
           })}
@@ -416,173 +418,131 @@ export default function FresnoInteractiveChecklist() {
           <div className="fcl-counter">
             <strong>
               {activeTier === "all"
-                ? `${TOTAL_TASKS} Tasks`
-                : `${includedCount} of ${TOTAL_TASKS} Included`}
+                ? `${TOTAL_POINTS} total points`
+                : `${includedTotal} base points included`}
             </strong>
             <span>
               {activeTier === "all"
-                ? "Showing all room touchpoints side by side"
-                : `Active scope: ${activeTab.label}`}
+                ? "Standard ($165+), Deep ($235+), and Move-Out ($325+)"
+                : `Highlighting ${activeTab.label}`}
             </span>
           </div>
 
-          <div className="fcl-legend" aria-label="Inclusion key">
-            <span className="fcl-pill fcl-pill-all">All Visits</span>
-            <span className="fcl-pill fcl-pill-deep">+ Deep &amp; Move-Out</span>
-            <span className="fcl-pill fcl-pill-move">Move-Out Empty Home</span>
-          </div>
+          <nav className="fcl-room-nav" aria-label="Jump to room checklist">
+            {CHECKLIST_ROOM_TABLES.map((room) => (
+              <a key={room.id} href={`#${room.id}`}>
+                {room.shortLabel}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
 
-      {/* 2x2 Visual Room Cards */}
-      <div className="fcl-rooms-grid">
-        {ROOM_CARDS.map((room) => {
-          const roomIncludedCount =
+      <div className="fcl-tables-stack">
+        {CHECKLIST_ROOM_TABLES.map((room) => {
+          const roomIncluded =
             activeTier === "all"
-              ? room.tasks.length
-              : room.tasks.filter((t) => isTaskIncluded(t, activeTier)).length;
+              ? room.rows.length
+              : countIncludedForTier(room.rows, activeTier);
 
           return (
-            <article key={room.id} id={room.id} className="fcl-room-card">
-              <header className="fcl-room-head">
-                <div>
-                  <span className="fcl-room-kicker">Room {room.number}</span>
-                  <h3>{room.title}</h3>
-                  <p>{room.subtitle}</p>
-                </div>
+            <section
+              key={room.id}
+              id={room.id}
+              className="fcl-room-section"
+              aria-labelledby={`${room.id}-heading`}
+            >
+              <div className="fcl-room-head">
+                <h2 id={`${room.id}-heading`}>{room.h2}</h2>
                 <span className="fcl-room-count">
                   {activeTier === "all"
-                    ? `${room.tasks.length} items`
-                    : `${roomIncludedCount}/${room.tasks.length} included`}
+                    ? `${room.rows.length} tasks`
+                    : `${roomIncluded} of ${room.rows.length} in base scope`}
                 </span>
-              </header>
+              </div>
 
-              <ul className="fcl-task-list">
-                {room.tasks.map((item) => {
-                  const pill = pillForInclusion(item.inclusion);
-                  const included =
-                    activeTier === "all" ? true : isTaskIncluded(item, activeTier);
-                  const unlockTier: Exclude<ChecklistTierFilter, "all"> =
-                    item.inclusion === "deep-and-move" ? "deep" : "move-out";
-                  const unlockText =
-                    item.inclusion === "deep-and-move"
-                      ? "Unlocks in Deep ($235+)"
-                      : "Unlocks in Move-Out ($325+)";
-
-                  return (
-                    <li
-                      key={item.id}
-                      className={`fcl-task-row${included ? "" : " is-locked"}`}
-                    >
-                      <div className="fcl-task-main">
-                        <span className="fcl-task-check" aria-hidden="true">
-                          {included ? "✓" : "+"}
-                        </span>
-                        <div className="fcl-task-copy">
-                          <strong>{item.task}</strong>
-                          {item.note ? <small>{item.note}</small> : null}
-                        </div>
-                      </div>
-
-                      <div className="fcl-task-status">
-                        {included ? (
-                          <span className={pill.className}>{pill.label}</span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setActiveTier(unlockTier)}
-                            className="fcl-unlock-btn"
+              <div
+                className="fcl-table-wrap"
+                tabIndex={0}
+                role="region"
+                aria-label={room.h2}
+              >
+                <table className="fcl-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Room task</th>
+                      {activeTier === "all" || activeTier === "standard" ? (
+                        <th
+                          scope="col"
+                          className={activeTier === "standard" ? "is-selected-col" : undefined}
+                        >
+                          Standard ($165+)
+                        </th>
+                      ) : null}
+                      {activeTier === "all" || activeTier === "deep" ? (
+                        <th
+                          scope="col"
+                          className={activeTier === "deep" ? "is-selected-col" : undefined}
+                        >
+                          Deep ($235+)
+                        </th>
+                      ) : null}
+                      {activeTier === "all" || activeTier === "move-out" ? (
+                        <th
+                          scope="col"
+                          className={activeTier === "move-out" ? "is-selected-col" : undefined}
+                        >
+                          Move-Out ($325+)
+                        </th>
+                      ) : null}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {room.rows.map((row) => (
+                      <tr key={row.task}>
+                        <th scope="row">{row.task}</th>
+                        {activeTier === "all" || activeTier === "standard" ? (
+                          <td
+                            className={activeTier === "standard" ? "is-selected-col" : undefined}
                           >
-                            {unlockText} →
-                          </button>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </article>
+                            <span className={statusClassName(row.standard)}>
+                              {row.standard}
+                            </span>
+                          </td>
+                        ) : null}
+                        {activeTier === "all" || activeTier === "deep" ? (
+                          <td className={activeTier === "deep" ? "is-selected-col" : undefined}>
+                            <span className={statusClassName(row.deep)}>{row.deep}</span>
+                          </td>
+                        ) : null}
+                        {activeTier === "all" || activeTier === "move-out" ? (
+                          <td
+                            className={activeTier === "move-out" ? "is-selected-col" : undefined}
+                          >
+                            <span className={statusClassName(row.moveOut)}>
+                              {row.moveOut}
+                            </span>
+                          </td>
+                        ) : null}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
           );
         })}
       </div>
 
-      {/* Visual Optional Add-Ons Card Strip */}
-      <section id="optional-addons" className="fcl-addons-box" aria-labelledby="fcl-addons-heading">
-        <div className="fcl-addons-head">
-          <div>
-            <h3 id="fcl-addons-heading">Optional Add-Ons Quoted Upfront</h3>
-          </div>
-          <p>
-            Request any add-on before your appointment so your confirmed quote and cleaner schedule
-            include the right time. Empty cabinet, drawer, and closet interiors are already included
-            in Move-In / Move-Out cleaning.
-          </p>
-        </div>
-
-        <div className="fcl-addons-grid">
-          {OPTIONAL_ADDONS.map((addon) => (
-            <article key={addon.title} className="fcl-addon-card">
-              <div className="fcl-addon-top">
-                <strong>{addon.title}</strong>
-                <span className="fcl-addon-price">{addon.price}</span>
-              </div>
-              <p>{addon.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="fcl-addons-note">
-          <span>
-            Need oven, fridge, interior windows, or blinds added? Select them when requesting your
-            quote so there are zero day-of surprises.
-          </span>
-          <Link href={activeTab.quoteHref} className="home-button">
-            Request Quote With Extras <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* Side-by-Side 5-Minute Prep vs Honest Boundaries */}
-      <div className="fcl-boundaries-grid">
-        <article className="fcl-boundary-card fcl-boundary-prep">
-          <div>
-            <h3>5-Minute Prep Before We Arrive</h3>
-            <p className="fcl-boundary-lead mt-1">
-              Quick prep keeps counters and floors open so your cleaner spends the visit cleaning
-              surfaces rather than working around items:
-            </p>
-          </div>
-          <ul className="fcl-boundary-list">
-            {clientPrepChecklist.map((step) => (
-              <li key={step}>
-                <span className="fcl-boundary-icon" aria-hidden="true">
-                  ✓
-                </span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="fcl-boundary-card fcl-boundary-limits">
-          <div>
-            <h3>Honest Boundaries (Not Included)</h3>
-            <p className="fcl-boundary-lead mt-1">
-              Laundry, dishes, bed making, organizing, packing, moving furniture, exterior windows,
-              and biohazards are outside our residential cleaning service:
-            </p>
-          </div>
-          <ul className="fcl-boundary-list">
-            {serviceLimitations.map((limit) => (
-              <li key={limit}>
-                <span className="fcl-boundary-icon" aria-hidden="true">
-                  ✕
-                </span>
-                <span>{limit}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
+      <div className="fcl-cta-row">
+        <p>
+          Optional add-ons (inside oven +$45, empty fridge +$35, interior windows +$6-$9,
+          or carpet shampooing +$60/room) are included when requested ahead of arrival so
+          your confirmed flat rate and crew hours match.
+        </p>
+        <Link href={activeTab.quoteHref} className="home-button">
+          See your flat-rate price
+        </Link>
       </div>
     </div>
   );

@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { business, shawEntity, shawEntityLive } from "@/lib/business";
 import { socialMetadata } from "@/lib/socialMeta";
 
+const renderedTitle = "Website & SMS Privacy Policy | New Star Cleaning LLC";
+const metaDescription =
+  "Read the New Star Cleaning LLC privacy policy covering residential and commercial quote requests, payment card handling, website analytics, and SMS data.";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Privacy Policy for New Star Cleaning LLC. Learn how we collect, use, and protect personal information.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/privacy" },
   ...socialMetadata({
-    title: "Privacy Policy | New Star Cleaning",
-    description: "Privacy Policy for New Star Cleaning LLC.",
-    url: "https://newstarcleaning.com/privacy",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/privacy`,
   }),
 };
 
@@ -17,7 +22,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="site-reference">
       <div className="site-document">
-        <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-2">
+        <h1 className="font-bold text-ink mb-2">
           Privacy policy
         </h1>
         <p className="text-mute mb-12">
@@ -26,7 +31,7 @@ export default function PrivacyPolicy() {
 
         <div className="prose prose-gray max-w-none space-y-8">
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               1. Introduction
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -45,7 +50,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               2. Information we collect
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -80,7 +85,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               3. How we use your information
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -104,8 +109,8 @@ export default function PrivacyPolicy() {
             </ul>
           </section>
 
-          <section className="bg-accent/5 border border-accent/15 rounded-xl p-6">
-            <h2 className="text-xl font-bold text-ink mb-3">
+          <section className="rounded-[14px] border border-hairline bg-band p-6">
+            <h2 className="font-bold text-ink mb-3">
               4. SMS/text messaging policy
             </h2>
             <p className="text-ink-soft leading-relaxed mb-4">
@@ -126,19 +131,19 @@ export default function PrivacyPolicy() {
 
             <div className="space-y-4 mt-6">
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Message frequency
                 </h3>
                 <p className="text-ink-soft text-sm">
                   Message frequency varies based on your service interactions.
-                  Typically, you may receive 1–4 messages per service
+                  Typically, you may receive 1-4 messages per service
                   interaction (booking, reminder, follow-up, review request).
                   Promotional messages are sent no more than 4 times per month.
                 </p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Message and data rates
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -148,7 +153,7 @@ export default function PrivacyPolicy() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Opt-out instructions
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -161,7 +166,7 @@ export default function PrivacyPolicy() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   Help
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -172,7 +177,7 @@ export default function PrivacyPolicy() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-ink">
+                <h3 className="font-bold text-ink">
                   No mobile information sharing
                 </h3>
                 <p className="text-ink-soft text-sm">
@@ -185,7 +190,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               5. Information sharing and disclosure
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -194,7 +199,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-ink-soft">
               <li>
-                <strong>Service Providers:</strong> With trusted third-party
+                <strong>Service Providers:</strong> With vetted third-party
                 service providers who assist us in operating our business (e.g.,
                 payment processors, scheduling software, SMS messaging
                 platforms). These providers are contractually obligated to
@@ -215,7 +220,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               6. Data security
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -223,12 +228,12 @@ export default function PrivacyPolicy() {
               security measures to protect your personal information from
               unauthorized access, alteration, disclosure, or destruction. However,
               no method of transmission over the internet or electronic storage
-              is 100% secure, and we cannot guarantee absolute security.
+              is 100% secure, and we cannot promise absolute security.
             </p>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               7. Data retention
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -241,7 +246,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               8. Cookies and tracking technologies
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -272,7 +277,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               9. Your rights
             </h2>
             <p className="text-ink-soft leading-relaxed mb-3">
@@ -297,7 +302,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               10. Children&apos;s privacy
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -310,7 +315,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-ink mb-3">
+            <h2 className="font-bold text-ink mb-3">
               11. Changes to this privacy policy
             </h2>
             <p className="text-ink-soft leading-relaxed">
@@ -322,8 +327,8 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          <section className="bg-cream-2 rounded-xl p-6 border border-line">
-            <h2 className="text-xl font-bold text-ink mb-3">
+          <section className="rounded-[14px] border border-hairline bg-band p-6">
+            <h2 className="font-bold text-ink mb-3">
               12. Contact us
             </h2>
             <p className="text-ink-soft leading-relaxed mb-4">
@@ -334,26 +339,26 @@ export default function PrivacyPolicy() {
               <p>
                 <strong>NEW STAR CLEANING LLC</strong>
               </p>
-              <p>Fresno, CA</p>
+              <p>{shawEntityLive ? shawEntity.formattedAddress : "Fresno, CA"}</p>
               <p>
                 Phone:{" "}
-                <a href="tel:+15597852822" className="text-primary underline">
-                  (559) 785-2822
+                <a href={business.phoneHref} className="text-primary underline tabular-nums">
+                  {business.phoneDisplay}
                 </a>
               </p>
               <p>
                 Email:{" "}
                 <a
-                  href="mailto:support@newstarcleaning.com"
+                  href={`mailto:${business.email}`}
                   className="text-primary underline"
                 >
-                  support@newstarcleaning.com
+                  {business.email}
                 </a>
               </p>
               <p>
                 Website:{" "}
                 <a
-                  href="https://newstarcleaning.com"
+                  href={business.siteUrl}
                   className="text-primary underline"
                 >
                   newstarcleaning.com
@@ -363,6 +368,12 @@ export default function PrivacyPolicy() {
           </section>
         </div>
       </div>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "Privacy Policy", url: `${business.siteUrl}/privacy` },
+        ]}
+      />
     </div>
   );
 }

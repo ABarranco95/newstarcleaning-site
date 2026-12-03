@@ -1,40 +1,88 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { business } from "@/lib/business";
+import { socialMetadata } from "@/lib/socialMeta";
 import SmsOptInForm from "./SmsOptInForm";
 
+const renderedTitle = "SMS Text Message Opt-In & Preferences | New Star Cleaning";
+const metaDescription =
+  "Opt in to receive appointment confirmations, arrival reminders, and quote text messages from New Star Cleaning at (559) 785-2822. Reply STOP anytime.";
+
 export const metadata: Metadata = {
-  title: "SMS Opt-In — New Star Cleaning",
-  description:
-    "Opt in to receive text messages from New Star Cleaning about your cleaning service, appointments, and follow-ups.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/sms-opt-in" },
-  // Compliance utility page reached from SMS disclosures, not a search target.
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   ...socialMetadata({
-    title: "SMS Opt-In | New Star Cleaning",
-    description: "Opt in to receive text messages from New Star Cleaning.",
-    url: "https://newstarcleaning.com/sms-opt-in",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/sms-opt-in`,
   }),
 };
 
 export default function SmsOptIn() {
-  return <div className="site-reference"><section className="site-form-layout"><div className="site-form-heading"><nav className="site-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link></nav><h1>Text updates, if you want them.</h1><p>Opt in for appointment confirmations, reminders, and service updates. You can stop messages at any time.</p></div><div className="site-form-panel"><h2>Opt in to SMS notifications</h2><SmsOptInForm /><div className="site-rule mt-6 pt-6">
-              <p className="text-xs leading-relaxed text-mute">
-                By submitting this form, you expressly consent to receive recurring automated
-                text messages from New Star Cleaning at the phone number you provide. Message
-                frequency varies (typically 1–4 messages per service interaction).
-                Message and data rates may apply. Consent is not
-                required to purchase goods or services. You can opt out at any time by replying
-                STOP. For help, reply HELP or contact us at{" "}
-                <a href="mailto:support@newstarcleaning.com" className="text-primary underline">
-                  support@newstarcleaning.com
-                </a>{" "}
-                or call{" "}
-                <a href="tel:+15597852822" className="text-primary underline">(559) 785-2822</a>.
-                See our{" "}
-                <Link href="/privacy" className="text-primary underline">Privacy Policy</Link> and{" "}
-                <Link href="/terms" className="text-primary underline">Terms of Service</Link> for
-                more details.
-              </p>
-</div></div></section></div>;
+  return (
+    <div className="site-reference">
+      <section className="site-form-layout">
+        <div className="site-form-heading">
+          <nav className="site-breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-current="page">SMS Opt-In</span>
+          </nav>
+          <h1>Text updates, if you want them</h1>
+          <p>
+            Opt in for appointment confirmations, arrival reminders, and quote updates from
+            New Star Cleaning across Fresno, Clovis, and Madera. You can stop messages at
+            any time by replying STOP.
+          </p>
+        </div>
+
+        <div className="site-form-panel">
+          <h2>Opt in to SMS notifications</h2>
+          <div className="mt-6">
+            <SmsOptInForm />
+          </div>
+          <div className="site-rule mt-6 pt-6">
+            <p className="text-sm leading-relaxed text-slate">
+              By submitting this form, you expressly consent to receive recurring automated
+              text messages from New Star Cleaning at the phone number you provide. Message
+              frequency varies (typically 1-4 messages per service interaction). Message and
+              data rates may apply. Consent is not required to purchase goods or services.
+              You can opt out at any time by replying STOP. For help, reply HELP or contact
+              us at{" "}
+              <a
+                href={`mailto:${business.email}`}
+                className="font-bold text-navy underline underline-offset-4"
+              >
+                {business.email}
+              </a>{" "}
+              or call{" "}
+              <a
+                href={business.phoneHref}
+                className="font-bold text-navy underline underline-offset-4 tabular-nums"
+              >
+                {business.phoneDisplay}
+              </a>
+              . See our{" "}
+              <Link href="/privacy" className="font-bold text-navy underline underline-offset-4">
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" className="font-bold text-navy underline underline-offset-4">
+                Terms of Service
+              </Link>{" "}
+              for details.
+            </p>
+          </div>
+        </div>
+      </section>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "SMS Opt-In", url: `${business.siteUrl}/sms-opt-in` },
+        ]}
+      />
+    </div>
+  );
 }

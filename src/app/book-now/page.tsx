@@ -1,117 +1,266 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
-import { socialMetadata } from "@/lib/socialMeta";
-import { MarketCoverage } from "@/components/MarketAreas";
-
 import BookingPortalLink from "@/components/BookingPortalLink";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
-import WhyNewStarComparison from "@/components/WhyNewStarComparison";
+import { MarketCoverage } from "@/components/MarketAreas";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
-import SiteHero from "@/components/SiteHero";
-import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
-
+import WhyNewStarComparison from "@/components/WhyNewStarComparison";
+import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import { socialMetadata } from "@/lib/socialMeta";
 
 const directBookingUrl = resolveDirectBookingUrl();
 const featuredReview = googleReviews.find((review) => review.id === "merle-f")!;
 
-const bookNowFaqs = [
-  {
-    q: "How do I get a price?",
-    a: "Pick the cleaning, bedrooms, bathrooms, home size and ZIP at the top of this page. If your ZIP has an online price, you'll see it and can book a time. If it doesn't, text us the address and we'll check.",
-  },
-  {
-    q: "When am I charged?",
-    a: "Nothing is charged when you book. Within 24 hours before the cleaning we place a hold for the visit total, and it becomes the charge after the cleaning is finished.",
-  },
-  {
-    q: "Can I cancel?",
-    a: "Yes, free until 24 hours before your arrival window. Inside 24 hours, 50% of that visit is charged.",
-  },
-  {
-    q: "What happens after I send the form?",
-    a: "We look over the home details and get back to you with a price and open times. If it's urgent, call us. A quote request doesn't reserve a time.",
-  },
-  {
-    q: "What if I'm not sure which cleaning I need?",
-    a: "Pick \"Not sure yet\" on the form and describe the home. We'll recommend standard, deep or move-out cleaning based on the size, condition and what you want done, before you commit to anything.",
-  },
-];
+const renderedTitle = "Book House Cleaning in Fresno & Clovis | New Star Cleaning";
+const metaDescription =
+  "Check your instant flat-rate price for standard ($165+), deep ($235+), or move-out ($325+) cleaning in Fresno, Clovis, and Madera, then book online.";
 
 export const metadata: Metadata = {
-  title: "Book House Cleaning Online",
-  description:
-    "See your price for standard, deep or move-out cleaning in Fresno, Clovis and Madera, then pick a time online.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/book-now" },
   ...socialMetadata({
-    title: "Book House Cleaning Online | New Star Cleaning",
-    description:
-      "See your price for standard, deep or move-out cleaning in Fresno, Clovis and Madera, then pick a time online.",
-    url: "https://newstarcleaning.com/book-now",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/book-now`,
   }),
 };
+
+const tierFloors = [
+  {
+    name: "Standard recurring & upkeep",
+    price: "From $165",
+    summary:
+      "Kitchens, bathrooms, accessible dusting, and all floors on a weekly, bi-weekly, monthly, or one-time visit.",
+  },
+  {
+    name: "Deep house cleaning",
+    price: "From $235",
+    summary:
+      "Adds hand-wiped baseboards, door frames, switch plates, HVAC vents, ceiling fans, and shower buildup scrubbing.",
+  },
+  {
+    name: "Empty-home Move-In / Move-Out",
+    price: "From $325",
+    summary:
+      "Full vacant turnover including cleared kitchen and bathroom cabinets, drawers, and walk-in closet shelves.",
+  },
+] as const;
+
+const bookNowFaqs = [
+  {
+    q: "How do I see my exact flat-rate price?",
+    a: "Choose Standard ($165+), Deep ($235+), or Move-Out ($325+) in the intake sheet at the top of this page, then enter your bedrooms, bathrooms, square footage, and ZIP code. Eligible Fresno, Clovis, and Madera homes see an exact flat price immediately.",
+  },
+  {
+    q: "When is my card charged?",
+    a: "Nothing is charged when you book online. Within 24 hours before arrival we place a temporary authorization hold for the visit total, and it settles only after your cleaning finishes.",
+  },
+  {
+    q: "What is your cancellation and rescheduling policy?",
+    a: "Rescheduling or canceling is free up to 24 hours before your scheduled arrival window. Cancellations inside 24 hours incur a 50% fee for the reserved crew slot.",
+  },
+  {
+    q: "What if my house is 3,500+ square feet or has heavy buildup?",
+    a: "Send your home details through the assisted quote option inside the intake sheet, or text photos to (559) 785-2822. Our Fresno desk reviews the space and sends a confirmed flat rate and open dates without auto-booking.",
+  },
+  {
+    q: "What happens if an included item on my checklist is missed?",
+    a: "Tell our Fresno desk within 24 hours of your completed visit at (559) 785-2822 and we return to fix any overlooked item from your agreed scope at no charge.",
+  },
+] as const;
 
 export default function BookNow() {
   return (
     <div className="site-reference">
-      <SiteHero eyebrow="Book online" title="See your price and book." description="Pick the cleaning and your home size. You'll see the price before you choose a time, and nothing is charged when you book." photo={bathroomResultPhotos[0]} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }]}>
-        <PricePicker id="price" source="organic_book_now_price" leadSource="organic_quote_page" directBookingUrl={directBookingUrl} quoteHref="#price" />
-      </SiteHero>
-      <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
-      <section id="whats-included" className="border-t border-line bg-cream-2" aria-labelledby="book-now-scope-title">
+      <section className="site-hero-band" aria-labelledby="book-now-heading">
+        <div className="cost-guide-hero">
+          <div className="cost-guide-copy">
+            <nav className="site-breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-current="page">Book online</span>
+            </nav>
+            <p className="site-eyebrow">
+              Fresno, Clovis &amp; Madera | Upfront flat-rate booking
+            </p>
+            <h1 id="book-now-heading">See your flat-rate price and book online</h1>
+            <p className="cost-guide-lead">
+              Enter your Fresno, Clovis, or Madera ZIP code and home size to view your exact
+              price for standard ($165+), deep ($235+), or empty-home move-out ($325+)
+              cleaning, then lock an open Monday-Saturday window with $0 charged today.
+            </p>
+            <ProofRow tone="light" />
+
+            <dl
+              className="mt-6 divide-y divide-hairline border-y border-hairline"
+              aria-label="Published starting price floors"
+            >
+              {tierFloors.map((tier) => (
+                <div key={tier.name} className="py-3.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-base font-bold text-ink">{tier.name}</dt>
+                    <dd className="shrink-0 text-sm font-bold text-navy tabular-nums">
+                      {tier.price}
+                    </dd>
+                  </div>
+                  <dd className="mt-1 text-sm leading-relaxed text-slate">{tier.summary}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 rounded-[14px] border border-hairline bg-band p-4">
+              <p className="text-base font-bold text-ink lg:text-lg">
+                Prefer a text or phone quote first?
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-slate">
+                Send your home details in the calculator if your house is 3,500+ square feet,
+                has heavy buildup you want reviewed by photo, or needs a custom date check.
+                Our Fresno desk replies during Monday-Saturday hours without auto-booking.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a
+                  href={business.phoneHref}
+                  className="site-hero-phone"
+                  data-phone-location="book_now_hero"
+                >
+                  <Icon name="phone" />
+                  <span>Call {business.phoneDisplay}</span>
+                </a>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  className="site-hero-phone"
+                  data-phone-location="book_now_hero_text"
+                >
+                  <Icon name="message" />
+                  <span>Text {business.phoneDisplay}</span>
+                </a>
+                <span className="site-hero-hours tabular-nums">{business.hoursDisplay}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="cost-guide-picker">
+            <PricePicker
+              id="price"
+              source="organic_book_now_price"
+              leadSource="organic_quote_page"
+              directBookingUrl={directBookingUrl}
+              quoteHref="#price"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-paper [&_.site-muted]:bg-paper">
+        <HowItWorks />
+      </div>
+
+      <section
+        id="whats-included"
+        className="border-t border-hairline bg-band"
+        aria-labelledby="book-now-scope-title"
+      >
         <div className="site-section">
           <div className="mb-6 max-w-2xl">
             <p className="ns-kicker">Room-by-room clarity</p>
-            <h2 id="book-now-scope-title" className="mt-2">What&apos;s included vs. optional add-ons.</h2>
-            <p className="site-intro">Compare Standard, Deep Clean, and Empty Move-Out room by room before you choose a time. Every supply and tool comes with our crew.</p>
+            <h2 id="book-now-scope-title" className="mt-2">
+              What is included vs. optional add-ons
+            </h2>
+            <p className="site-intro">
+              Compare Standard ($165+), Deep Clean ($235+), and Empty Move-Out ($325+) room
+              by room before you pick an arrival window. Every crew brings all supplies and
+              HEPA vacuums.
+            </p>
           </div>
           <InteractiveScopeExplorer />
         </div>
       </section>
-      <section id="why-new-star" className="border-t border-line bg-white" aria-labelledby="book-now-compare-title">
+
+      <section
+        id="why-new-star"
+        className="border-t border-hairline bg-paper"
+        aria-labelledby="book-now-compare-title"
+      >
         <div className="site-section">
           <WhyNewStarComparison headingId="book-now-compare-title" />
         </div>
       </section>
-      <section id="quote-form" className="site-muted" aria-labelledby="book-now-closing-title">
-        <div className="site-section">
-          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
+
+      <section className="site-section site-split site-rule" aria-labelledby="book-now-faq-title">
+        <div>
+          <p className="ns-kicker">Before you book</p>
+          <h2 id="book-now-faq-title" className="mt-2">
+            Pricing, billing, and cancellation rules
+          </h2>
+          <p className="site-intro">
+            <MarketCoverage booking />
+          </p>
+          <div className="site-links">
+            <Link href="/checklist">Read the full 45-point checklist</Link>
+            <Link href="/our-work">Inspect real before-and-after photos</Link>
+          </div>
+        </div>
+        <FaqList faqs={bookNowFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))} />
+      </section>
+
+      <section
+        id="quote-form"
+        className="ns-moon-haze-stage"
+        aria-labelledby="book-now-closing-title"
+      >
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker">Ready when you are</p>
-                <h2 id="book-now-closing-title" className="mt-2">Book online at your flat rate, or text our team.</h2>
+                <h2 id="book-now-closing-title" className="mt-2">
+                  Book online at your flat rate, or text our Fresno desk
+                </h2>
                 <p className="site-intro">
-                  Reserve your open arrival window online for $0 today, jump back to the instant calculator above, or text us your home details. Mon-Sat 8am-6pm.
+                  Reserve your open arrival window online for $0 today, jump back to the
+                  instant calculator above, or text us your home details.{" "}
+                  {business.hoursDisplay}.
                 </p>
                 <ul className="site-list">
-                  <li>One-time or recurring: weekly, every other week or monthly.</li>
-                  <li>Missed something in the agreed scope? Tell us within 24 hours and we come back and make it right at no charge.</li>
+                  <li>One-time or recurring: weekly, every other week, or monthly.</li>
+                  <li>
+                    Missed something in the agreed scope? Tell us within 24 hours and we
+                    come back and make it right at no charge.
+                  </li>
                 </ul>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {directBookingUrl ? (
-                    <Suspense fallback={<a href="#price" className="home-button">Jump to instant calculator ↑</a>}>
+                    <Suspense
+                      fallback={
+                        <a href="#price" className="home-button">
+                          Jump to instant calculator
+                        </a>
+                      }
+                    >
                       <BookingPortalLink
                         baseUrl={directBookingUrl}
                         sourcePage="/book-now"
                         ctaLocation="book_now_closing"
-                        label="Book online at your price →"
+                        label="Book online at your price"
                         showIcon={false}
                         className="home-button"
                       />
                     </Suspense>
                   ) : null}
                   <a href="#price" className="home-button-secondary">
-                    Jump to instant calculator ↑
+                    Jump to instant calculator
                   </a>
                 </div>
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                   <a
                     href={business.phoneHref.replace("tel:", "sms:")}
                     className="home-text-link"
@@ -123,7 +272,7 @@ export default function BookNow() {
                   <a
                     href={business.phoneHref}
                     className="home-text-link"
-                    data-phone-location="book_now_hero"
+                    data-phone-location="book_now_closing_call"
                   >
                     <Icon name="phone" />
                     <span>Call {business.phoneDisplay}</span>
@@ -137,7 +286,13 @@ export default function BookNow() {
           </div>
         </div>
       </section>
-      <section className="site-section site-split"><div><p className="ns-kicker">Questions</p><h2 className="mt-3">Before you book.</h2><p className="site-intro"><MarketCoverage booking /></p></div><FaqList faqs={bookNowFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))} /></section>
+
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "Book Now", url: `${business.siteUrl}/book-now` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

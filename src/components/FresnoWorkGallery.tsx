@@ -15,7 +15,6 @@ export interface FresnoGalleryPhoto {
   src: string;
   alt: string;
   label: string;
-  note: string;
   category: Exclude<WorkGalleryCategory, "all">;
   categoryBadge: string;
   serviceSlug: "standard-cleaning" | "deep-cleaning" | "move-out-cleaning";
@@ -23,11 +22,11 @@ export interface FresnoGalleryPhoto {
 
 export interface FresnoBeforeAfterPair {
   id: string;
-  pillLabel: string;
+  tabLabel: string;
   title: string;
-  scopeBadge: string;
+  scopeNote: string;
   isAddOn?: boolean;
-  caption: string;
+  detail: string;
   serviceSlug: "standard-cleaning" | "deep-cleaning" | "move-out-cleaning";
   before: {
     src: string;
@@ -44,14 +43,6 @@ interface FresnoWorkGalleryProps {
   photos: FresnoGalleryPhoto[];
 }
 
-const OVERVIEW_PAIR_IDS = new Set([
-  "shower-detail",
-  "inside-oven",
-  "tub-surround",
-  "refrigerator-interior",
-  "vent-cover",
-]);
-
 export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryProps) {
   const [activePairIndex, setActivePairIndex] = useState(0);
   const [sliderPercent, setSliderPercent] = useState(50);
@@ -63,27 +54,17 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const activePair = pairs[activePairIndex] ?? pairs[0];
-  const overviewPairs = pairs
-    .map((item, sliderIdx) => ({ item, sliderIdx }))
-    .filter(({ item }) => OVERVIEW_PAIR_IDS.has(item.id));
 
   const filteredPhotos =
     activeCategory === "all"
       ? photos
       : photos.filter((photo) => photo.category === activeCategory);
 
-  const counts = {
-    all: photos.length,
-    "kitchens-living": photos.filter((p) => p.category === "kitchens-living").length,
-    bathrooms: photos.filter((p) => p.category === "bathrooms").length,
-    "empty-homes": photos.filter((p) => p.category === "empty-homes").length,
-  };
-
   const filterTabs: { id: WorkGalleryCategory; label: string }[] = [
-    { id: "all", label: `All Rooms (${counts.all})` },
-    { id: "kitchens-living", label: `Kitchens & Living (${counts["kitchens-living"]})` },
-    { id: "bathrooms", label: `Bathrooms & Tile (${counts.bathrooms})` },
-    { id: "empty-homes", label: `Empty Homes & Turnovers (${counts["empty-homes"]})` },
+    { id: "all", label: "All rooms" },
+    { id: "kitchens-living", label: "Kitchens & living" },
+    { id: "bathrooms", label: "Bathrooms" },
+    { id: "empty-homes", label: "Vacant turnovers" },
   ];
 
   const updateSliderFromClientX = useCallback((clientX: number) => {
@@ -130,13 +111,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
     }
   };
 
-  const selectPair = (index: number, scrollToStage = false) => {
+  const selectPair = (index: number) => {
     setActivePairIndex(index);
     setSliderPercent(50);
-    if (scrollToStage) {
-      const stageEl = document.getElementById("before-after");
-      stageEl?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   };
 
   const activeLightboxPhoto =
@@ -196,16 +173,20 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
         <div className="home-wrap">
           <div className="work-ba-head">
             <div>
-              <h2 id="work-ba-title">Drag the slider across real New Star work.</h2>
+              <h2 id="work-ba-title">Before and after surface comparisons</h2>
             </div>
             <p className="work-ba-note">
-              Tap any surface below, then drag left or right. Staining, hard-water etching, and
-              wear on aged surfaces can remain after cleaning. Oven and refrigerator interiors are
-              optional add-ons.
+              Compare six documented cleaning pairs across glass showers, tub surrounds,
+              inside-oven and refrigerator add-ons, and HVAC return vents. Permanent etching
+              or wear on aged surfaces can remain after cleaning.
             </p>
           </div>
 
-          <div className="work-pair-pills" role="tablist" aria-label="Choose a before and after pair">
+          <div
+            className="work-pair-tabs"
+            role="tablist"
+            aria-label="Choose a before and after comparison"
+          >
             {pairs.map((item, idx) => {
               const selected = idx === activePairIndex;
               return (
@@ -215,19 +196,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   role="tab"
                   aria-selected={selected}
                   onClick={() => selectPair(idx)}
-                  className={`work-pair-pill${selected ? " is-active" : ""}`}
+                  className={`work-pair-tab${selected ? " is-active" : ""}`}
                 >
-                  <span
-                    className="work-pill-thumb"
-                    aria-hidden="true"
-                    style={{
-                      backgroundImage: `url(${item.after.src})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  />
-                  <span>{item.pillLabel}</span>
-                  {item.isAddOn ? <small className="work-pill-addon">(Add-On)</small> : null}
+                  {item.tabLabel}
                 </button>
               );
             })}
@@ -239,7 +210,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 ref={stageRef}
                 role="slider"
                 tabIndex={0}
-                aria-label={`Before and after slider for ${activePair.title}. Use left and right arrow keys to compare.`}
+                aria-label={`Before and after comparison for ${activePair.title}. Use left and right arrow keys to adjust.`}
                 aria-valuemin={4}
                 aria-valuemax={96}
                 aria-valuenow={Math.round(sliderPercent)}
@@ -273,10 +244,8 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   />
                 </div>
 
-                <span className="work-slider-badge work-slider-badge-before">Before</span>
-                <span className="work-slider-badge work-slider-badge-after">
-                  After · Real New Star Job
-                </span>
+                <span className="work-slider-label work-slider-label-before">Before</span>
+                <span className="work-slider-label work-slider-label-after">After</span>
 
                 <div
                   className="work-slider-divider"
@@ -315,7 +284,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   step={1}
                   value={Math.round(sliderPercent)}
                   onChange={(e) => setSliderPercent(Number(e.target.value))}
-                  aria-label={`Slide comparison for ${activePair.title}`}
+                  aria-label={`Adjust before and after divider for ${activePair.title}`}
                   className="work-range-input"
                 />
                 <button
@@ -330,95 +299,25 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
             <aside className="work-stage-panel">
               <span
-                className={`work-scope-pill${activePair.isAddOn ? " is-addon" : " is-included"}`}
+                className={`work-scope-tag${activePair.isAddOn ? " is-addon" : " is-included"}`}
               >
-                {activePair.scopeBadge}
+                {activePair.scopeNote}
               </span>
               <h3>{activePair.title}</h3>
-              <p>{activePair.caption}</p>
+              <p>{activePair.detail}</p>
 
               <div className="work-stage-actions">
                 <Link
                   href={`/book-now?service=${activePair.serviceSlug}`}
                   className="home-button work-stage-cta"
                 >
-                  Get a Quote for This Scope <span aria-hidden="true">→</span>
+                  Price this scope online
                 </Link>
                 <Link href="/checklist" className="work-stage-link">
-                  Check full 45-point checklist <span aria-hidden="true">→</span>
+                  Read the 45-point checklist
                 </Link>
               </div>
             </aside>
-          </div>
-
-          <div className="work-compact-pairs-wrap">
-            <p className="work-compact-heading">
-              Scan verified pairs side by side (tap any photo to compare in the slider, or Cmd/Ctrl-click for full-res):
-            </p>
-            <div className="work-pairs">
-              {overviewPairs.map(({ item, sliderIdx }) => (
-                <figure key={item.id} className="work-pair">
-                  <div className="work-pair-images">
-                    <figure>
-                      <figcaption>Before</figcaption>
-                      <a
-                        className="home-comparison-image work-pair-image"
-                        href={item.before.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View full-size photo: ${item.title}, before cleaning (opens new tab)`}
-                        onClick={(e) => {
-                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                            e.preventDefault();
-                            selectPair(sliderIdx, true);
-                          }
-                        }}
-                      >
-                        <Image
-                          src={item.before.src}
-                          alt={item.before.alt}
-                          fill
-                          sizes="(min-width: 1024px) 330px, (min-width: 640px) 42vw, 44vw"
-                        />
-                        <span className="work-enlarge" aria-hidden="true">
-                          View photo ↗
-                        </span>
-                      </a>
-                    </figure>
-                    <figure>
-                      <figcaption>After</figcaption>
-                      <a
-                        className="home-comparison-image work-pair-image"
-                        href={item.after.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View full-size photo: ${item.title}, after cleaning (opens new tab)`}
-                        onClick={(e) => {
-                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                            e.preventDefault();
-                            selectPair(sliderIdx, true);
-                          }
-                        }}
-                      >
-                        <Image
-                          src={item.after.src}
-                          alt={item.after.alt}
-                          fill
-                          sizes="(min-width: 1024px) 330px, (min-width: 640px) 42vw, 44vw"
-                        />
-                        <span className="work-enlarge" aria-hidden="true">
-                          View photo ↗
-                        </span>
-                      </a>
-                    </figure>
-                  </div>
-                  <figcaption className="work-pair-label">
-                    <strong>{item.title}</strong>
-                    <span>{item.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -452,36 +351,30 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
             </div>
 
             <Link href="/services/move-out-cleaning" className="work-filter-side-link">
-              Move-In / Move-Out scope <span aria-hidden="true">→</span>
+              Move-In / Move-Out scope ($325+)
             </Link>
           </div>
         </div>
 
         <div className="home-wrap work-gallery-body">
           <div className="work-gallery-head">
-            <h2 id="work-gallery-heading">Finished Rooms &amp; Empty-Home Turnovers</h2>
+            <h2 id="work-gallery-heading">Finished rooms and vacant home turnovers</h2>
             <p>
-              Tap any room photo to inspect full detail in our lightbox viewer. Move-in and move-out
-              cleaning covers empty cabinet, drawer, and closet interiors; oven, refrigerator, and
-              interior window glass are optional add-ons.
+              Filter real completed rooms across kitchens, living areas, bathrooms, and
+              empty-home move-out turnovers. Standard visits start at $165, deep cleans
+              start at $235, and empty-home move-outs start at $325 with cleared cabinet,
+              drawer, and closet interiors included.
             </p>
           </div>
 
           <div className="work-photo-grid">
             {filteredPhotos.map((photo, index) => (
-              <figure key={photo.id} className="work-photo-card">
-                <a
+              <div key={photo.id} className="work-photo-card">
+                <button
+                  type="button"
                   className="work-card-image"
-                  href={photo.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View full-size photo: ${photo.label} (opens new tab)`}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                      e.preventDefault();
-                      setLightboxIndex(index);
-                    }
-                  }}
+                  aria-label={`Open full-size photo: ${photo.label}`}
+                  onClick={() => setLightboxIndex(index)}
                 >
                   <Image
                     src={photo.src}
@@ -490,15 +383,8 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                     sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 92vw"
                     className="work-photo-img"
                   />
-                  <span className="work-enlarge" aria-hidden="true">
-                    View photo ↗
-                  </span>
-                </a>
-                <figcaption className="work-photo-caption">
-                  <strong>{photo.label}</strong>
-                  <span>{photo.note}</span>
-                </figcaption>
-              </figure>
+                </button>
+              </div>
             ))}
           </div>
         </div>
@@ -517,7 +403,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
           <div className="work-lightbox-dialog">
             <div className="work-lightbox-topbar">
               <div className="work-lightbox-counter">
-                <span className="work-lightbox-pill">{activeLightboxPhoto.categoryBadge}</span>
+                <span className="work-lightbox-tag">{activeLightboxPhoto.categoryBadge}</span>
                 <span>
                   {lightboxIndex + 1} of {filteredPhotos.length}
                 </span>
@@ -529,7 +415,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 aria-label="Close photo viewer"
                 className="work-lightbox-close"
               >
-                Close ✕
+                Close
               </button>
             </div>
 
@@ -540,7 +426,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 aria-label="Previous photo"
                 className="work-lightbox-nav work-lightbox-prev"
               >
-                ‹
+                &lsaquo;
               </button>
 
               <div className="work-lightbox-img-wrap">
@@ -559,21 +445,20 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 aria-label="Next photo"
                 className="work-lightbox-nav work-lightbox-next"
               >
-                ›
+                &rsaquo;
               </button>
             </div>
 
             <div className="work-lightbox-footer">
-              <div className="work-lightbox-caption">
-                <h3 id="fresno-lightbox-title">{activeLightboxPhoto.label}</h3>
-                <p>{activeLightboxPhoto.note}</p>
-              </div>
+              <h3 id="fresno-lightbox-title" className="work-lightbox-title">
+                {activeLightboxPhoto.label}
+              </h3>
               <Link
                 href={`/book-now?service=${activeLightboxPhoto.serviceSlug}`}
                 onClick={closeLightbox}
-                className="home-button work-lightbox-cta"
+                className="home-button"
               >
-                Get a Quote Like This <span aria-hidden="true">→</span>
+                See your flat-rate price
               </Link>
             </div>
           </div>

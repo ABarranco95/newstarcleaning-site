@@ -886,7 +886,7 @@ const sticky = mountForm({ paidSearch: true, defaultService: "Deep cleaning", st
 const stickyNode = sticky.nodes().find((node) => node.type === "paid-sticky");
 assert.equal(stickyNode.props.formRef, sticky.nodes().find((node) => node.props.className?.split(/\s+/).includes("nq-form")).props.ref, "observer receives the whole card");
 assert.equal(stickyNode.props.bookingAvailable, true);
-assert.equal(stickyNode.props.label, "Pick your day & book →", "bookable ready sticky CTA promotes online booking");
+assert.equal(stickyNode.props.label, "Pick your day & book", "bookable ready sticky CTA promotes online booking");
 stickyNode.props.onClick();
 assert.equal(sticky.nodes().find((node) => node.type === "form").props.hidden, true, "bookable sticky CTA triggers booking handoff instead of opening quote form");
 assert.equal(sticky.submissions.length, 0);
@@ -902,7 +902,7 @@ assert.equal(assistedSticky.submissions.length, 0, "assisted sticky click opens 
 
 const emptySticky = mountForm({ paidSearch: true, stickyPaidCta: true, testSearch: "" });
 const emptyStickyNode = emptySticky.nodes().find((node) => node.type === "paid-sticky");
-assert.equal(emptyStickyNode.props.label, "See your price →");
+assert.equal(emptyStickyNode.props.label, "See your price");
 emptyStickyNode.props.onClick();
 assert.equal(emptySticky.nodes().find((node) => node.type === "form").props.hidden, true);
 assert.equal(emptySticky.submissions.length, 0);

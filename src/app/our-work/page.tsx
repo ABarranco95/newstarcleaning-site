@@ -1,109 +1,118 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
-import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import HomeBookingLink from "@/components/HomeBookingLink";
-import MarketPhone from "@/components/MarketPhone";
 import Link from "next/link";
 import { Suspense } from "react";
-import GoogleRating from "@/components/GoogleRating";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import SiteHero from "@/components/SiteHero";
-import ReviewCards from "@/components/ReviewCards";
-import Icon from "@/components/Icon";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FresnoWorkGallery, {
   type FresnoBeforeAfterPair,
   type FresnoGalleryPhoto,
 } from "@/components/FresnoWorkGallery";
+import GoogleRating from "@/components/GoogleRating";
+import HomeBookingLink from "@/components/HomeBookingLink";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import MarketPhone from "@/components/MarketPhone";
+import ProofRow from "@/components/ProofRow";
+import ReviewCards from "@/components/ReviewCards";
+import SiteHero from "@/components/SiteHero";
+import { business } from "@/lib/business";
 import {
   bathroomResultPhotos,
-  cooktopGratesPair,
   emptyHomeResultPhotos,
   homeResultPhotos,
   kitchenSurfacesPhoto,
-  ovenBuildupPair,
+  legacyShowerPair,
+  ovenInteriorPair,
   refrigeratorFullPair,
+  showerDetailPair,
   tubSurroundPair,
   vanityDetailPhoto,
   ventDetailPair,
 } from "@/lib/realWorkPhotos";
+import { socialMetadata } from "@/lib/socialMeta";
 import "./our-work.css";
 
+const renderedTitle = "Before & After Cleaning Photos Fresno | New Star Cleaning";
+const metaDescription =
+  "Browse unedited before-and-after shower, oven, fridge, cooktop, and empty-home cleaning photos from New Star Cleaning jobs in Fresno, Clovis, and Madera.";
+
 export const metadata: Metadata = {
-  title: "Our Work: Real Cleaning Photos, Before & After",
-  description:
-    "See New Star Cleaning's work across Fresno, Clovis, and Madera: interactive before-and-after shower, oven, cooktop, and vent slider plus real room photos.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/our-work" },
   ...socialMetadata({
-    title: "Our Work: Real Cleaning Photos, Before & After | New Star Cleaning",
-    description:
-      "Real before-and-after house cleaning photos from New Star Cleaning appointments across Fresno, Clovis, and Madera.",
-    url: "https://newstarcleaning.com/our-work",
+    title: renderedTitle,
+    description: metaDescription,
+    url: `${business.siteUrl}/our-work`,
   }),
 };
 
 const pairs: FresnoBeforeAfterPair[] = [
   {
-    id: "shower-detail",
-    pillLabel: "Shower Detail",
-    title: "Shower Detail",
-    scopeBadge: "Included in Deep & Move-Out",
-    caption:
-      "A shower before and after a New Star cleaning. Soap buildup and surface grime removed; permanent hard-water etching on aged glass or tile can remain.",
+    id: "shower",
+    tabLabel: "Shower glass & wall",
+    title: "Shower glass & wall",
+    scopeNote: "Included in Deep ($235+) and Move-Out ($325+)",
+    detail:
+      "Hard-water spotting, soap scum, and corner buildup lifted from shower walls, fixtures, and caddies during a New Star Cleaning visit across Fresno, Clovis, and Madera.",
     serviceSlug: "deep-cleaning",
-    before: { src: "/photos/before1.jpg", alt: "Shower before cleaning" },
-    after: { src: "/photos/after1.jpg", alt: "The same shower after cleaning" },
+    before: { src: showerDetailPair.before.src, alt: showerDetailPair.before.alt },
+    after: { src: showerDetailPair.after.src, alt: showerDetailPair.after.alt },
   },
   {
-    id: "inside-oven",
-    pillLabel: "Inside the Oven",
-    title: "Inside the Oven (Add-On)",
-    scopeBadge: "Optional Add-On ($45)",
-    isAddOn: true,
-    caption: ovenBuildupPair.label,
-    serviceSlug: "deep-cleaning",
-    before: { src: ovenBuildupPair.before.src, alt: ovenBuildupPair.before.alt },
-    after: { src: ovenBuildupPair.after.src, alt: ovenBuildupPair.after.alt },
-  },
-  {
-    id: "tub-surround",
-    pillLabel: "Tub & Tile Surround",
-    title: "Tub & Tile Surround",
-    scopeBadge: "Included in Deep & Move-Out",
-    caption: "Tub and tile surround detail from our work. Reachable tile and tub buildup scrubbed clean.",
+    id: "tub",
+    tabLabel: "Tub & tile surround",
+    title: "Tub & tile surround",
+    scopeNote: "Included in Deep ($235+) and Move-Out ($325+)",
+    detail:
+      "Porcelain tubs, glazed tile walls, and reachable grout joints scrubbed clean and rinsed free of soap film.",
     serviceSlug: "deep-cleaning",
     before: { src: tubSurroundPair.before.src, alt: tubSurroundPair.before.alt },
     after: { src: tubSurroundPair.after.src, alt: tubSurroundPair.after.alt },
   },
   {
-    id: "gas-cooktop",
-    pillLabel: "Gas Cooktop & Grates",
-    title: "Gas Cooktop & Grates",
-    scopeBadge: "Included in All Visits",
-    caption: "Cooktop enamel, burner grates, and control knobs cleaned during a New Star appointment.",
-    serviceSlug: "standard-cleaning",
-    before: { src: cooktopGratesPair.before.src, alt: cooktopGratesPair.before.alt },
-    after: { src: cooktopGratesPair.after.src, alt: cooktopGratesPair.after.alt },
+    id: "oven",
+    tabLabel: "Inside oven (+$45)",
+    title: "Inside oven (+$45)",
+    scopeNote: "Optional add-on (+$45 when cool and empty)",
+    isAddOn: true,
+    detail:
+      "Baked-on grease and carbonized residue removed from oven racks, cavity floor, and interior door glass when added to any Standard, Deep, or Move-Out appointment.",
+    serviceSlug: "deep-cleaning",
+    before: { src: ovenInteriorPair.before.src, alt: ovenInteriorPair.before.alt },
+    after: { src: ovenInteriorPair.after.src, alt: ovenInteriorPair.after.alt },
   },
   {
-    id: "refrigerator-interior",
-    pillLabel: "Refrigerator Interior",
-    title: "Refrigerator Interior (Add-On)",
-    scopeBadge: "Optional Add-On ($35)",
+    id: "fridge",
+    tabLabel: "Inside fridge (+$35)",
+    title: "Inside fridge (+$35)",
+    scopeNote: "Optional add-on (+$35 when cleared)",
     isAddOn: true,
-    caption: refrigeratorFullPair.label,
+    detail:
+      "Cleared refrigerator glass shelves, crisper drawers, door bins, and gaskets washed and wiped dry for move-out turnovers or kitchen resets.",
     serviceSlug: "move-out-cleaning",
     before: { src: refrigeratorFullPair.before.src, alt: refrigeratorFullPair.before.alt },
     after: { src: refrigeratorFullPair.after.src, alt: refrigeratorFullPair.after.alt },
   },
   {
-    id: "vent-cover",
-    pillLabel: "Vent Cover",
-    title: "Vent Cover Detail",
-    scopeBadge: "Included in Deep & Move-Out",
-    caption: "Reachable return air grille and vent cover wiped free of heavy dust buildup.",
+    id: "vent",
+    tabLabel: "Return vent cover",
+    title: "Return vent cover",
+    scopeNote: "Hand-wiped in Deep ($235+) and Move-Out ($325+)",
+    detail:
+      "Central Valley HVAC return grilles collect summer dust rapidly. Deep and Move-Out appointments wipe reachable vent covers, switch plates, door frames, and baseboards.",
     serviceSlug: "deep-cleaning",
     before: { src: ventDetailPair.before.src, alt: ventDetailPair.before.alt },
     after: { src: ventDetailPair.after.src, alt: ventDetailPair.after.alt },
+  },
+  {
+    id: "legacyShower",
+    tabLabel: "Enclosure buildup",
+    title: "Enclosure buildup",
+    scopeNote: "Extended mineral & soap-film scrub in Deep ($235+)",
+    detail:
+      "Walk-in shower enclosure restored through hand scrubbing on glass panels, door tracks, and tile ledges. Permanent glass etching on aged surfaces can remain.",
+    serviceSlug: "deep-cleaning",
+    before: { src: legacyShowerPair.before.src, alt: legacyShowerPair.before.alt },
+    after: { src: legacyShowerPair.after.src, alt: legacyShowerPair.after.alt },
   },
 ];
 
@@ -112,140 +121,126 @@ const galleryPhotos: FresnoGalleryPhoto[] = [
     id: "kitchen-surfaces",
     src: kitchenSurfacesPhoto.src,
     alt: kitchenSurfacesPhoto.alt,
-    label: "Kitchen surfaces",
-    note: "Counters, sink, cabinet fronts, stainless exteriors, and tile floor.",
+    label: "Kitchen counters and stainless appliances",
     category: "kitchens-living",
-    categoryBadge: "Kitchens & Living",
+    categoryBadge: "Kitchens & living",
     serviceSlug: "standard-cleaning",
   },
   {
     id: "kitchen-granite-island",
     src: homeResultPhotos[0].src,
     alt: homeResultPhotos[0].alt,
-    label: "Kitchen with granite island",
-    note: "Granite island, cooktop, and pendant fixtures wiped and shined.",
+    label: "Granite kitchen island and cooktop",
     category: "kitchens-living",
-    categoryBadge: "Kitchens & Living",
+    categoryBadge: "Kitchens & living",
     serviceSlug: "standard-cleaning",
   },
   {
     id: "living-room",
     src: homeResultPhotos[1].src,
     alt: homeResultPhotos[1].alt,
-    label: "Living room",
-    note: "Accessible dusting, rug vacuuming, and wood-look floor care.",
+    label: "Living area and wood-look floors",
     category: "kitchens-living",
-    categoryBadge: "Kitchens & Living",
+    categoryBadge: "Kitchens & living",
     serviceSlug: "standard-cleaning",
   },
   {
     id: "bedroom-floors",
     src: homeResultPhotos[2].src,
     alt: homeResultPhotos[2].alt,
-    label: "Bedroom",
-    note: "Bedroom dusting and wood-look floors. Bed making and linens are not included.",
+    label: "Bedroom surfaces and floors",
     category: "kitchens-living",
-    categoryBadge: "Kitchens & Living",
+    categoryBadge: "Kitchens & living",
     serviceSlug: "standard-cleaning",
   },
   {
     id: "shower-bathtub",
     src: bathroomResultPhotos[0].src,
     alt: bathroomResultPhotos[0].alt,
-    label: "Shower and bathtub",
-    note: "Walk-in glass shower, freestanding tub, and wood-look floor detail.",
+    label: "Walk-in glass shower and freestanding tub",
     category: "bathrooms",
-    categoryBadge: "Bathrooms & Tile",
+    categoryBadge: "Bathrooms",
     serviceSlug: "deep-cleaning",
   },
   {
     id: "primary-bathroom",
     src: bathroomResultPhotos[1].src,
     alt: bathroomResultPhotos[1].alt,
-    label: "Primary bathroom",
-    note: "Freestanding tub, double vanity counters, mirrors, and floor.",
+    label: "Primary bathroom double vanity and tub",
     category: "bathrooms",
-    categoryBadge: "Bathrooms & Tile",
+    categoryBadge: "Bathrooms",
     serviceSlug: "deep-cleaning",
   },
   {
     id: "shower-tile",
     src: bathroomResultPhotos[2].src,
     alt: bathroomResultPhotos[2].alt,
-    label: "Shower tile",
-    note: "Reachable shower tile and tub surround cleaned and rinsed.",
+    label: "Shower tile and tub surround",
     category: "bathrooms",
-    categoryBadge: "Bathrooms & Tile",
+    categoryBadge: "Bathrooms",
     serviceSlug: "deep-cleaning",
   },
   {
     id: "double-vanity",
     src: vanityDetailPhoto.src,
     alt: vanityDetailPhoto.alt,
-    label: "Double vanity",
-    note: "Dark wood cabinet fronts, mirrors, sinks, and chrome fixtures.",
+    label: "Double vanity cabinets and mirrors",
     category: "bathrooms",
-    categoryBadge: "Bathrooms & Tile",
+    categoryBadge: "Bathrooms",
     serviceSlug: "standard-cleaning",
   },
   {
     id: "empty-kitchen-cabinets",
     src: emptyHomeResultPhotos[0].src,
     alt: emptyHomeResultPhotos[0].alt,
-    label: "Kitchen cabinets and floor",
-    note: "Empty white kitchen cabinets and wood-look tile floor.",
+    label: "Vacant kitchen cabinets and floor",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
   {
     id: "empty-dining-kitchen",
     src: emptyHomeResultPhotos[1].src,
     alt: emptyHomeResultPhotos[1].alt,
-    label: "Dining and kitchen",
-    note: "Unfurnished dining room and kitchen turnover detail.",
+    label: "Unfurnished dining area and kitchen",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
   {
     id: "empty-refrigerator",
     src: emptyHomeResultPhotos[2].src,
     alt: emptyHomeResultPhotos[2].alt,
-    label: "Refrigerator interior",
-    note: "Optional add-on ($35): empty refrigerator shelves and drawers wiped clean.",
+    label: "Cleared refrigerator interior add-on",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
   {
     id: "empty-bathroom",
     src: emptyHomeResultPhotos[3].src,
     alt: emptyHomeResultPhotos[3].alt,
-    label: "Bathroom interior",
-    note: "Bathroom fixtures, vanity, and surfaces cleaned for turnover.",
+    label: "Vacant bathroom vanity and fixtures",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
   {
     id: "stairs-landing",
     src: emptyHomeResultPhotos[4].src,
     alt: emptyHomeResultPhotos[4].alt,
-    label: "Stairs and landing",
-    note: "Carpeted stairs and upper landing vacuumed edge to edge.",
+    label: "Stairway carpet and landing",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
   {
     id: "empty-closet",
     src: emptyHomeResultPhotos[5].src,
     alt: emptyHomeResultPhotos[5].alt,
-    label: "Empty closet",
-    note: "Empty closet shelving, hanging rods, and tile floor wiped clean.",
+    label: "Cleared closet shelves and rods",
     category: "empty-homes",
-    categoryBadge: "Empty Homes",
+    categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
 ];
@@ -254,29 +249,64 @@ export default function OurWorkPage() {
   return (
     <div className="site-reference work-page">
       <SiteHero
-        eyebrow="New Star Cleaning · Fresno, Clovis & Madera"
-        title="Real photos from our cleaning jobs."
-        description="Slide across real shower glass, inside-oven buildup, gas cooktops, and return vents, or inspect 14 unedited room and empty-home photos."
+        eyebrow="New Star Cleaning | Fresno, Clovis & Madera"
+        title="Before and after photos from local New Star jobs"
+        description="Inspect real shower enclosures, porcelain tubs, gas cooktops, return vents, appliance add-ons, and vacant turnovers cleaned by New Star Cleaning across Fresno, Clovis, and Madera."
+        proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
       >
-        <div className="site-proof-row">
-          <GoogleRating />
+        <div className="site-actions">
+          <HomeBookingLink />
+          <Suspense fallback={null}>
+            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+          </Suspense>
         </div>
         <nav className="work-category-nav" aria-label="Gallery sections">
-          <a href="#before-after">Interactive comparison ↓</a>
-          <a href="#photo-gallery">Finished rooms (14) ↓</a>
-          <a href="#work-reviews">Customer reviews ↓</a>
+          <a href="#before-after">Before and after pairs</a>
+          <a href="#photo-gallery">Finished rooms</a>
+          <a href="#work-reviews">Customer reviews</a>
         </nav>
       </SiteHero>
 
       <FresnoWorkGallery pairs={pairs} photos={galleryPhotos} />
+
+      <section className="site-section site-split site-rule" aria-labelledby="work-standards-title">
+        <div>
+          <h2 id="work-standards-title">How every finish is priced and protected</h2>
+          <p className="site-intro">
+            Central Valley homes mix natural travertine and frameless shower glass in North
+            Fresno and Clovis, vintage tile and site-finished oak in Old Fig Garden and the
+            Tower District, and textured LVP in Madera and Riverstone.
+          </p>
+        </div>
+        <div className="site-area-prose">
+          <p>
+            Every cleaning crew arrives with commercial HEPA vacuums, clean color-coded
+            microfiber cloths, and surface-appropriate solutions so granite islands, coated
+            cabinet faces, and hardwood floors are cleaned without abrasive scratching.
+            Standard maintenance cleaning starts at $165, deep cleaning resets start at
+            $235, and empty-home move-in or move-out cleaning starts at $325.
+          </p>
+          <p>
+            You pay $0 when reserving online, and your card on file is captured only after
+            your visit finishes. New Star Cleaning is liability insured, with a certificate
+            of insurance (COI) available on request. If an item on your written 45-point
+            checklist is overlooked, call or text (559) 785-2822 within 24 hours and we
+            return to make it right at no charge.
+          </p>
+          <div className="site-links">
+            <Link href="/checklist">Compare all 45 checklist tasks</Link>
+            <Link href="/service-areas">Check Fresno, Clovis &amp; Madera routes</Link>
+          </div>
+        </div>
+      </section>
 
       <section id="work-reviews" className="work-reviews" aria-labelledby="work-reviews-title">
         <div className="home-wrap">
           <div className="ns-section-head">
             <div>
               <h2 id="work-reviews-title" className="ns-h2">
-                What customers say on Google.
+                What Fresno, Clovis, and Madera homeowners say
               </h2>
             </div>
             <GoogleRating prominent />
@@ -285,48 +315,34 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section className="home-wrap work-closing-wrap">
-        <div className="work-closing-card">
-          <div className="work-closing-copy">
-            <h2>Have a spot like this at home?</h2>
-            <p>
-              Tell New Star Cleaning which rooms or buildup areas need attention. We confirm what
-              is included, optional add-on pricing, and your appointment window before you book.
-            </p>
-            <div className="work-closing-links">
-              <Link href="/checklist" className="work-inline-link">
-                See 45-point checklist <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/service-areas" className="work-inline-link">
-                Check your Fresno / Clovis / Madera area <span aria-hidden="true">→</span>
-              </Link>
+      <section className="ns-moon-haze-stage" aria-labelledby="work-closing-title">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet site-split">
+            <div>
+              <h2 id="work-closing-title">Have a shower, oven, or turnover that needs this reset?</h2>
+              <p className="site-intro">
+                See your exact flat rate online for Standard ($165+), Deep ($235+), or
+                Move-Out ($325+) cleaning across Fresno, Clovis, and Madera, or call our
+                local desk at {business.phoneDisplay}.
+              </p>
             </div>
-          </div>
-
-          <div className="work-closing-actions">
-            <Suspense
-              fallback={
-                <Link href="/book-now" className="home-button">
-                  Get a quote <span aria-hidden="true">→</span>
-                </Link>
-              }
-            >
-              <HomeQuoteLink className="home-button">
-                Get a quote <span aria-hidden="true">→</span>
-              </HomeQuoteLink>
-            </Suspense>
-            <HomeBookingLink placement="footer" />
-            <MarketPhone className="work-closing-phone" location="our_work_cta">
-              <Icon name="phone" />{" "}
-            </MarketPhone>
+            <div>
+              <div className="site-actions mt-0">
+                <HomeBookingLink placement="footer" />
+                <Suspense fallback={null}>
+                  <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+                </Suspense>
+              </div>
+              <MarketPhone className="site-hero-phone mt-4" location="our_work_cta" />
+            </div>
           </div>
         </div>
       </section>
 
       <BreadcrumbSchema
         items={[
-          { name: "Home", url: "https://newstarcleaning.com" },
-          { name: "Our Work", url: "https://newstarcleaning.com/our-work" },
+          { name: "Home", url: business.siteUrl },
+          { name: "Our Work", url: `${business.siteUrl}/our-work` },
         ]}
       />
     </div>

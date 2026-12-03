@@ -212,7 +212,7 @@ const emptyContact: ContactState = {
 };
 
 function ArrowIcon() {
-  return <span aria-hidden="true">→</span>;
+  return null;
 }
 
 function LockIcon() {
@@ -243,7 +243,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#d5dfec] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-selected"
+      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-hairline bg-band px-3.5 py-2 text-sm font-bold text-primary transition-colors hover:border-primary hover:bg-paper"
     >
       <svg
         viewBox="0 0 20 20"
@@ -266,7 +266,7 @@ function ShareQuoteAction({
         )}
       </svg>
       <span role="status" aria-live="polite">
-        {copied ? "Link copied!" : "Share / copy quote link"}
+        {copied ? "Link copied" : "Share / copy quote link"}
       </span>
     </button>
   );
@@ -743,7 +743,7 @@ function PriceLeadFormContent({
 
       const summaryLine = walkthrough
         ? ""
-        : `${serviceCaption(draft.service)} · ${draft.bedrooms} bed · ${draft.bathrooms} bath · ${sizeSummary}${postedZip ? ` · ${postedZip}` : ""}`;
+        : `${serviceCaption(draft.service)}, ${draft.bedrooms} bed, ${draft.bathrooms} bath, ${sizeSummary}${postedZip ? `, ${postedZip}` : ""}`;
       setSent({
         firstWord: contact.name.trim().split(/\s+/)[0] || "",
         phone: contact.phone.trim(),
@@ -936,12 +936,12 @@ function PriceLeadFormContent({
       : "Get a quote";
 
   const stickyStepOneLabel = showBooking
-    ? "Pick your day & book →"
+    ? "Pick your day & book"
     : ready
       ? "Text me this quote"
       : directQuote || askState
-        ? "Get a quote →"
-        : "See your price →";
+        ? "Get a quote"
+        : "See your price";
 
   const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
@@ -1101,11 +1101,11 @@ function PriceLeadFormContent({
         <>
           <p className="ns-price-label">Your price</p>
           <p className="ns-price-value">{ready.range ?? ready.low}</p>
-          <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+          <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-2.5 rounded-[12px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+              className="mt-2.5 rounded-[10px] border border-hairline bg-band px-3 py-2 text-sm font-normal leading-5 text-ink"
             >
               {recurringPreview.message}
             </p>
@@ -1148,9 +1148,9 @@ function PriceLeadFormContent({
           <p className="ns-price-label">Estimated price · Fresno, Clovis &amp; Madera</p>
           <p className="ns-price-value">{instantPreview.range}</p>
           {instantPreview.biweekly ? (
-            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit · No contracts</p>
+            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit, no contracts</p>
           ) : (
-            <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+            <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           )}
         </>
       );
@@ -1340,14 +1340,14 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2 text-xs font-semibold leading-5 text-ink"
+              className="mb-3 rounded-[10px] border border-hairline bg-band px-3 py-2 text-sm font-bold leading-5 text-ink"
             >
               {neighborBadgeText}
             </div>
           ) : null}
           <div className="nq-summary">
             <div>
-              <p className="nq-summary-line">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}{postal ? ` · ${postal}` : ""}</p>
+              <p className="nq-summary-line">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}{postal ? `, ${postal}` : ""}</p>
               <p className="nq-summary-price">{summaryPrice}</p>
             </div>
             <button type="button" className="nq-edit" onClick={returnToPrice}>Change</button>
@@ -1749,7 +1749,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+            className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-hairline bg-band px-3 py-2.5 text-sm leading-5 text-ink"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1759,14 +1759,14 @@ function PriceLeadFormContent({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#8d4607]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
             >
               <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
             </svg>
             <div className="min-w-0">
-              <p className="font-semibold text-ink">{neighborBadgeText}</p>
+              <p className="font-bold text-ink">{neighborBadgeText}</p>
               {referralHints.dayLabel ? (
-                <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+                <p className="mt-0.5 text-sm font-normal text-slate">
                   Local route day: crews in your corridor on {referralHints.dayLabel}.
                 </p>
               ) : null}
@@ -1842,7 +1842,7 @@ function PriceLeadFormContent({
                 />
               </div>
               <div className="ns-price-home-summary">
-                <span id={field("summary")}>{draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</span>
+                <span id={field("summary")}>{draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</span>
                 <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
               </div>
               <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>

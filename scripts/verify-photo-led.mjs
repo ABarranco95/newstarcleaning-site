@@ -114,16 +114,28 @@ assert(
     detail.includes("sourcePage={`/services/${service.slug}`}"),
 );
 assert(
-  area.includes("<HomeServices defaultCity={area.name}"),
-  "service choices preserve the known city through the shared selector",
+  area.includes("area.ssrTierRows") && area.includes("defaultCity={area.name}"),
+  "service choices preserve the known city through PricePicker and localized SSR tier rows",
 );
-assert(area.includes("defaultCity={area.name}") && area.includes("bookingNote") && area.includes("localProof"));
 assert(
-  combo.includes("getFullIncludedList(service.slug)") &&
-    combo.includes("availableAddOns.map") &&
-    combo.includes("service.notIncluded.map"),
+  area.includes("routeDispatchParagraphs") && area.includes("localCorridorGuides"),
+  "service area hubs render localized route dispatch and corridor proof",
 );
-assert(combo.includes("new URLSearchParams({ service: quoteFormService(service), city: cityName })"));
+assert(
+  combo.includes("compactScopeTables[service.slug]") &&
+    combo.includes("availableAddOns") &&
+    combo.includes("notIncluded"),
+  "service-city pages render compact scope rows, add-ons, and exclusions",
+);
+assert(
+  combo
+    .replace(/\s+/g, " ")
+    .includes("new URLSearchParams({ service: quoteFormService(service), city: cityName, })") ||
+    combo
+      .replace(/\s+/g, " ")
+      .includes("new URLSearchParams({ service: quoteFormService(service), city: cityName })"),
+  "combo pages build quote URLs carrying known service and city",
+);
 assert(
   !combo.includes('href="/book-now"') && !combo.includes('params.set("utm_source"'),
   "every combo quote retains known service/city without replacing acquisition attribution",
@@ -140,16 +152,17 @@ assert.equal(
 for (const entry of indexableServiceCityPages) {
   assert(entry.photo.src.startsWith("/photos/real-work/") && existsSync(`public${entry.photo.src}`));
   assert(
-    entry.local.length >= 2 && entry.homeNotes.length === 3 && entry.faqs.length === 4,
-    `${entry.serviceSlug}-${entry.citySlug} has distinct local paragraphs, 3 homeNotes, and 4 FAQs`,
+    entry.local.length >= 2 && entry.homeNotes.length >= 3 && entry.faqs.length >= 4,
+    `${entry.serviceSlug}-${entry.citySlug} has distinct local paragraphs, at least 3 homeNotes, and at least 4 FAQs`,
   );
   assert.equal(getServiceCityContent(entry.serviceSlug, entry.citySlug), entry);
 }
 assert(
-  /robots:\s*content\s*\?\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}\s*:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/.test(
-    combo,
-  ),
-  "only service-city pages with dedicated local content index; unenriched combinations stay noindex, follow",
+  combo.includes("const isIndexable = Boolean(content && content.noindex !== true);") &&
+    /robots:\s*isIndexable\s*\?\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}\s*:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/.test(
+      combo,
+    ),
+  "only service-city pages with dedicated local content and noindex !== true index; others stay noindex, follow",
 );
 
 const { default: SiteHero } = load("src/components/SiteHero.tsx");
