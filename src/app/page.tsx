@@ -13,7 +13,7 @@ import ReviewCards from "@/components/ReviewCards";
 import { FaqSchema } from "@/components/SchemaMarkup";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
-import { bathroomResultPhotos, showerDetailPair } from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, pickHeroSafePhoto, showerDetailPair } from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
 import { googleRating } from "@/lib/googleRating";
 import { googleReviews } from "@/lib/googleReviews";
@@ -91,21 +91,21 @@ const costGuides = [
 const reviews = ["merle-f", "daumdatta", "joel-s"].map(
   (id) => googleReviews.find((review) => review.id === id)!,
 );
-const hero = bathroomResultPhotos[0];
+const hero = pickHeroSafePhoto(bathroomResultPhotos);
 
 export default function Home() {
   return (
     <div className="home-reference">
       <section className="fresno-hero" aria-labelledby="home-title">
-        <div className="fresno-container fresno-hero-grid">
+        <div className="fresno-container fresno-hero-grid py-4 gap-4 lg:py-10 lg:gap-y-5">
           <div className="fresno-hero-copy min-w-0">
             <h1 id="home-title">Fresno, Clovis &amp; Madera house cleaning</h1>
 
-            <div className="ns-proof-row" data-vector-trust-strip>
+            <div className="ns-proof-row mt-2 lg:mt-3" data-vector-trust-strip>
               <div className="ns-trust-strip">
                 <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
                   <GoogleRating />
-                  <span className="text-[14px] text-slate">{googleRating.clientProof}</span>
+                  <span className="text-[14px] text-slate">Trusted by {googleRating.clientProof}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[14px] leading-[1.45] text-ink">
                   <Icon name="shield" className="ns-trust-icon" />
@@ -118,10 +118,10 @@ export default function Home() {
               </div>
             </div>
 
-            <p className="fresno-hero-lead">
-              Local crews for recurring upkeep, deep cleans, and empty-home move-outs. Supplies are
-              brought to every visit, with upfront flat rates starting at $165 standard, $235 deep,
-              and $325 move-out.
+            <p className="fresno-hero-lead mt-2.5 lg:mt-4">
+              We bring our own supplies and clean on a clear room-by-room checklist across Fresno,
+              Clovis, and Madera. Standard cleaning starts at $165, deep cleaning at $235, and
+              empty-home move-outs at $325.
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <GoogleRating prominent />
-              <span className="text-[14px] text-slate">{googleRating.clientProof}</span>
+              <span className="text-[14px] text-slate">Trusted by {googleRating.clientProof}</span>
             </div>
           </div>
           <ReviewCards reviews={reviews} lead />
@@ -194,8 +194,8 @@ export default function Home() {
                 Before and after results from local homes
               </h2>
               <p className="fresno-sublead">
-                Every pair below comes from a completed New Star Cleaning visit in Fresno, Clovis,
-                or Madera.
+                Real shower, tub, kitchen, and vent work from homes we have cleaned in Fresno,
+                Clovis, and Madera.
               </p>
             </div>
             <Link href="/our-work" className="home-text-link lg:text-lg">
@@ -233,11 +233,11 @@ export default function Home() {
           <div className="fresno-section-head">
             <div>
               <h2 id="home-services-title" className="fresno-h2">
-                House cleaning tiers priced upfront
+                Cleaning options for your home
               </h2>
               <p className="fresno-sublead">
-                Compare Standard recurring upkeep from $165, Deep cleaning resets from $235, and
-                empty-home Move-In / Move-Out cleaning from $325.
+                Pick regular upkeep starting at $165, a deep clean from $235, or an empty-home
+                move-out clean from $325.
               </p>
             </div>
             <Link href="/checklist" className="home-text-link lg:text-lg">
@@ -260,9 +260,10 @@ export default function Home() {
                 Commercial &amp; post-construction cleaning in Fresno, Clovis &amp; Madera
               </h3>
               <p className="text-base lg:text-lg">
-                Offices, clinics, and remodel handoffs are scoped from a walkthrough with written
-                proposals on month-to-month, no long contracts terms. Liability insured, COI
-                available on request.
+                We quote offices, clinics, and post-construction cleanups from your square footage,
+                scope, and photos, or a quick site walk when needed. Recurring accounts are
+                month-to-month, no long contracts, and we are insured with a COI available on
+                request.
               </p>
             </div>
             <div className="home-commercial-actions">
@@ -273,7 +274,7 @@ export default function Home() {
                 Post-construction cleaning
               </Link>
               <Link href="/commercial-quote" className="home-service-book lg:text-lg">
-                Request a walkthrough
+                Request a commercial quote
               </Link>
             </div>
           </div>
@@ -285,11 +286,12 @@ export default function Home() {
           <div className="fresno-section-head">
             <div>
               <h2 id="home-local-title" className="fresno-h2">
-                Route coverage across Fresno, Clovis &amp; Madera
+                Where we clean in Fresno, Clovis &amp; Madera
               </h2>
               <p className="fresno-sublead">
-                Daily routes run across Fresno and Clovis with planned Highway 41 and Avenue 12
-                corridors in Madera. Same flat-rate pricing across all three cities.
+                Our crews clean across Fresno and Clovis Monday through Saturday, plus Madera,
+                Riverstone, Tesoro Viejo, and Madera Ranchos along Highway 41 and Avenue 12 at the
+                same flat rates.
               </p>
             </div>
             <Link href="/service-areas" className="home-text-link lg:text-lg">
@@ -363,11 +365,11 @@ export default function Home() {
                   before (50% after).
                 </p>
                 <h2 id="home-quote-title" className="ns-h2">
-                  Book your home cleaning at a confirmed flat rate
+                  Book your cleaning online
                 </h2>
                 <p className="ns-lead">
-                  Reserve your open arrival window online, check your home size in the calculator
-                  above, or call or text our local Fresno desk. {business.hoursDisplay}.
+                  Pick a day that works for you online, or call or text us directly if you have
+                  questions about your home. {business.hoursDisplay}.
                 </p>
                 <div className="mt-4">
                   <HomeQuoteLink className="home-text-link lg:text-lg">
@@ -399,7 +401,7 @@ export default function Home() {
                   </Link>
                 )}
                 <a href="#price" className="home-button-secondary w-full">
-                  Back to instant calculator
+                  See price calculator
                 </a>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1">
                   <a

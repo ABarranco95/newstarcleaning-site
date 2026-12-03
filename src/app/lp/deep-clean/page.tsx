@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/deep-clean";
@@ -18,9 +18,7 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto =
-  bathroomResultPhotos.find((photo) => photo.src.endsWith("/glass-shower-freestanding-tub-new-star.webp")) ??
-  bathroomResultPhotos[0];
+const heroPhoto = pickHeroSafePhoto(bathroomResultPhotos);
 
 export default function DeepCleanLandingPage() {
   return (
@@ -29,17 +27,18 @@ export default function DeepCleanLandingPage() {
       slug="deep-clean"
       sourceTag="paid_deep_clean_lp"
       mode="residential"
-      eyebrow="Detailed deep house cleaning"
-      h1="Top-to-bottom deep house cleaning in Fresno, Clovis & Madera"
-      subhead="From $235 ($380 for a standard 3 bed, 2 bath, 1,500 sq ft home before extras), scrubbing shower glass and tile, hand-wiping baseboards, vents, doors, and fans, and resetting kitchens and floors."
+      eyebrow="Fresno, Clovis & Madera"
+      h1="Deep house cleaning in Fresno, Clovis & Madera"
+      subhead="We scrub shower glass and tile, wipe baseboards, door frames, vents, and ceiling fans by hand, and clean your kitchens and floors. Deep cleans start at $235, or $380 for a 3 bed, 2 bath, 1,500 sq ft home."
       proofRow={[
-        "See exact price online before booking",
+        "All cleaning supplies and vacuums included",
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",
       ]}
       lateCancelDisclosure="Card saved on file; $0 charged today and billed after your cleaning is finished. Free cancellation until 24 hours before; 50% fee within 24 hours."
-      primaryCtaLabel="See deep-clean price & book"
+      primaryCtaLabel="Check your price & book"
       defaultCalculatorTier="DEEP"
+      lockService
       directBookingUrl={directBookingUrl}
       heroPhoto={heroPhoto}
       unabridgedReviewIds={["daumdatta", "joel-s", "nicholas-m"]}

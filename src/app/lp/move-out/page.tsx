@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
+import { emptyHomeResultPhotos, heroSafeRealWorkPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/move-out";
@@ -18,9 +18,7 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto =
-  emptyHomeResultPhotos.find((photo) => photo.src.endsWith("/dining-kitchen-turnover-new-star.webp")) ??
-  emptyHomeResultPhotos[0];
+const heroPhoto = pickHeroSafePhoto([emptyHomeResultPhotos[5], ...heroSafeRealWorkPhotos]);
 
 export default function MoveOutLandingPage() {
   return (
@@ -29,17 +27,18 @@ export default function MoveOutLandingPage() {
       slug="move-out"
       sourceTag="paid_move_out_lp"
       mode="residential"
-      eyebrow="Empty-home move-in & move-out cleaning"
+      eyebrow="Fresno, Clovis & Madera"
       h1="Empty-home move-out cleaning in Fresno, Clovis & Madera"
-      subhead="From $325 for vacant houses, apartments, and escrow closings, including wiped interiors of cleared kitchen cabinets, bathroom vanities, drawers, and closets alongside baseboards and floors."
+      subhead="Vacant-home cleaning for houses, apartments, and escrow closings starting at $325. We clean kitchens, bathrooms, baseboards, and floors, and wipe inside all cleared cabinets, drawers, and closets."
       proofRow={[
-        "See exact price online before booking",
+        "Cleared cabinets, drawers, and closets included",
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",
       ]}
       lateCancelDisclosure="Card saved on file; $0 charged today and billed after your cleaning is finished. Free cancellation until 24 hours before; 50% fee within 24 hours."
-      primaryCtaLabel="See move-out price & book"
+      primaryCtaLabel="Check your price & book"
       defaultCalculatorTier="MOVE_OUT"
+      lockService
       directBookingUrl={directBookingUrl}
       heroPhoto={heroPhoto}
       unabridgedReviewIds={["merle-f", "daumdatta", "joel-s"]}

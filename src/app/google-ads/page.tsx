@@ -39,12 +39,12 @@ const META_BY_INTENT = {
   commercial: {
     title: "Commercial & Office Cleaning Services in Fresno, CA",
     description:
-      "Month-to-month, no long contracts commercial and office cleaning across Fresno, Clovis, and Madera. Liability insured with COI available on request.",
+      "Commercial and office cleaning in Fresno, Clovis, and Madera on month-to-month terms with no long contracts. Insured with COI available on request.",
   },
   postConstruction: {
     title: "Post-Construction Final Clean Fresno | New Star Cleaning",
     description:
-      "Walkthrough-scoped post-construction and remodel final cleaning across Fresno, Clovis, and Madera. Fine drywall dust removed. COI available on request.",
+      "Post-construction and remodel final cleaning across Fresno, Clovis, and Madera. Fine drywall dust removed, insured with COI available on request.",
   },
 } as const;
 

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
+import { vanityDetailPhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/post-construction";
 const TITLE = "Post-Construction Final Clean Fresno | New Star Cleaning";
 const DESCRIPTION =
-  "Walkthrough-scoped post-construction and remodel final cleaning across Fresno, Clovis, and Madera. Fine drywall dust removed. COI available on request.";
+  "Post-construction and remodel final cleaning across Fresno, Clovis, and Madera. Fine drywall dust removed, insured with COI available on request.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -22,29 +23,30 @@ export default function PostConstructionLandingPage() {
       slug="post-construction"
       sourceTag="paid_post_construction_lp"
       mode="commercial"
-      eyebrow="Post-construction & remodel final cleaning"
+      eyebrow="Fresno, Clovis & Madera builders & remodels"
       h1="Post-construction and remodel final cleaning in Fresno, Clovis & Madera"
-      subhead="Walkthrough-scoped final interior cleaning for general contractors, custom home builders, tenant improvements, and residential remodels once trades wrap up."
+      subhead="Final interior dust removal for general contractors, custom builders, tenant improvements, and home remodels once trades finish. We quote from your square footage, scope, and photos, or a quick site walk."
       proofRow={[
-        "Written room-by-room proposal before dispatch",
+        "Written flat-rate quote before work starts",
         "Supplies & commercial HEPA vacuums included",
-        "Month-to-month, no long contracts on repeat builder/facility accounts",
+        "Repeat builder and property accounts run month-to-month, no long contracts",
       ]}
-      lateCancelDisclosure="No card required to request a site walkthrough or photo-scoped written quote. Call or text (559) 785-2822 for tight handoff dates."
-      primaryCtaLabel="Request walkthrough & written quote"
+      lateCancelDisclosure="No card needed to request a written commercial quote. Call or text (559) 785-2822 for tight handoff dates."
+      primaryCtaLabel="Get a written commercial quote"
       defaultCommercialService="Post-construction cleaning"
+      heroPhoto={vanityDetailPhoto}
       scopeRows={[
         [
-          "Final dust capture",
-          "Multi-pass HEPA vacuuming and hand-wiping across vents, fan blades, trim, window sills, doors, and baseboards",
+          "Fine drywall dust",
+          "HEPA vacuuming and hand-wiping across vents, fan blades, trim, window sills, doors, and baseboards",
         ],
         [
-          "Cabinetry & wet rooms",
-          "Cleared new cabinets, vanity drawers, closet shelves, plumbing fixtures, mirrors, and tiled showers",
+          "Cabinets, baths & kitchens",
+          "Cleared new cabinets, vanity drawers, closet shelves, sinks, mirrors, fixtures, and tiled showers",
         ],
         [
-          "Presentation glass & floors",
-          "Reachable interior glass, dusty slider tracks, light label removal, and finished LVP, tile, wood, or carpet",
+          "Interior glass & floors",
+          "Reachable interior glass, slider tracks, and finished LVP, tile, wood, or carpet (sticker removal quoted after check)",
         ],
         [
           "Site readiness",

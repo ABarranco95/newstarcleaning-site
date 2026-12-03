@@ -282,6 +282,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .paid-reference .qf-stack {
+    gap: 10px;
+  }
+
+  .paid-reference .qf-head {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .paid-reference .qf-actions {
+    margin-top: 12px;
+  }
+
   .paid-calc-sheet[data-has-booking-url="true"] a[href^="/book-now"]:not(.fresno-calc-cta) {
     display: none !important;
   }
@@ -472,7 +485,7 @@
   .paid-scope-row {
     display: grid;
     gap: 4px 16px;
-    padding-block: 16px;
+    padding-block: 12px;
     border-bottom: 1px solid var(--color-hairline);
   }
 
@@ -761,10 +774,14 @@
       display: inline;
     }
 
+    .paid-reference .qf-row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .paid-flow .paid-flow-form,
     .paid-reference .qf,
     .paid-calc-sheet {
-      padding: 24px;
+      padding: 20px 24px;
     }
 
     .paid-flow-form .ns-price-fields {
@@ -850,7 +867,7 @@
     .paid-flow .paid-flow-form,
     .paid-reference .qf,
     .paid-calc-sheet {
-      padding: 28px;
+      padding: 20px 24px;
     }
 
     .paid-reference #paid-footer {

@@ -8,7 +8,7 @@ import GoogleRating from "@/components/GoogleRating";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import ReviewCards from "@/components/ReviewCards";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
-import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
@@ -39,8 +39,7 @@ export type PaidOfferLandingProps = {
   defaultCalculatorTier?: "STANDARD" | "DEEP" | "MOVE_OUT";
   defaultCommercialService?: string;
   offerKey?: "first_deep_20";
-  offerBannerTitle?: string;
-  offerBannerBody?: string;
+  lockService?: boolean;
   regularFloorsReference?: string;
   heroPhoto?: RealWorkPhoto | null;
   scopeRows?: readonly (readonly [string, string])[];
@@ -51,13 +50,13 @@ const FLAT_TIER_SCOPE_ROWS = [
     tier: "Standard cleaning",
     floor: "From $165",
     summary:
-      "Kitchens, bathrooms, reachable dusting, empty microwave interior, and vacuumed/mopped floors for maintained homes (save 10% to 20% Visit #2+).",
+      "Kitchens, bathrooms, reachable dusting, empty microwave interior, and vacuumed and mopped floors for maintained homes (save 10% to 20% on recurring visits after your first clean).",
   },
   {
     tier: "Deep cleaning",
     floor: "From $235",
     summary:
-      "Adds shower glass and tile scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, window sills, and ceiling fans ($380 for 3 bed, 2 bath, 1,500 sq ft).",
+      "Kitchens, bathrooms, and floors plus shower glass and tile scrubbing, hand-wiped baseboards, door frames, switch plates, vents, window sills, and ceiling fans.",
   },
   {
     tier: "Move-in / move-out",
@@ -149,6 +148,7 @@ export default function PaidOfferLandingTemplate({
   defaultCalculatorTier = "DEEP",
   defaultCommercialService = "Post-construction cleaning",
   offerKey,
+  lockService = false,
   regularFloorsReference,
   heroPhoto = null,
   scopeRows,
@@ -219,9 +219,9 @@ export default function PaidOfferLandingTemplate({
 
   const processSteps = isCommercial
     ? [
-        ["1", "Share project square footage & handoff date"],
-        ["2", "Site walkthrough or photo scope review"],
-        ["3", "Receive your written room-by-room proposal"],
+        ["1", "Send your square footage and handoff date"],
+        ["2", "Quick site walk or photo review"],
+        ["3", "Get your written flat-rate quote"],
       ]
     : [
         ["1", "See your exact price online"],
@@ -272,7 +272,7 @@ export default function PaidOfferLandingTemplate({
       </header>
 
       <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-4 sm:py-8 lg:py-14">
+        <div className="home-wrap py-4 sm:py-6 lg:py-8">
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
@@ -285,7 +285,7 @@ export default function PaidOfferLandingTemplate({
                   <GoogleRating />
                   <span className="paid-trust-facts">
                     {isCommercial
-                      ? "Liability insured, COI available on request, month-to-month, no long contracts"
+                      ? "Hundreds of happy clients, insured, COI available on request, month-to-month, no long contracts"
                       : "Hundreds of happy clients, liability insured, COI available on request"}
                   </span>
                 </div>
@@ -317,16 +317,31 @@ export default function PaidOfferLandingTemplate({
                 </div>
               ) : null}
 
-              {isCommercial && scopeRows && scopeRows.length > 0 ? (
+              {isCommercial && ((scopeRows && scopeRows.length > 0) || heroPhoto) ? (
                 <div className="paid-hero-media">
-                  <div className="paid-scope-rows" aria-label="Post-construction final-clean scope">
-                    {scopeRows.map(([title, detail]) => (
-                      <div key={title} className="paid-scope-row">
-                        <span className="paid-scope-row-title">{title}</span>
-                        <span className="paid-scope-row-desc">{detail}</span>
+                  {scopeRows && scopeRows.length > 0 ? (
+                    <div className="paid-scope-rows" aria-label="Post-construction final-clean scope">
+                      {scopeRows.map(([title, detail]) => (
+                        <div key={title} className="paid-scope-row">
+                          <span className="paid-scope-row-title">{title}</span>
+                          <span className="paid-scope-row-desc">{detail}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  {heroPhoto ? (
+                    <div className="paid-job-photo">
+                      <div className="paid-job-photo-frame">
+                        <Image
+                          src={heroPhoto.src}
+                          alt={heroPhoto.alt}
+                          fill
+                          sizes="(min-width: 1024px) 480px, 348px"
+                          className="object-cover"
+                        />
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -338,7 +353,7 @@ export default function PaidOfferLandingTemplate({
                     source={sourceTag}
                     defaultService={defaultCommercialService}
                     title={primaryCtaLabel}
-                    subtitle="Share project size, dust stage, and handoff date for a written quote. Month-to-month, no long contracts."
+                    subtitle="Share your square footage, photos or scope, and handoff date for a written quote."
                   />
                 </div>
               ) : (
@@ -353,6 +368,7 @@ export default function PaidOfferLandingTemplate({
                     directBookingUrl={resolvedBookingUrl}
                     source={sourceTag}
                     offer={offerKey}
+                    lockService={lockService}
                     compact
                   />
                 </div>
@@ -371,7 +387,7 @@ export default function PaidOfferLandingTemplate({
                   <span className="paid-under-meta">
                     {isCommercial
                       ? `${business.hoursDisplay}, month-to-month, no long contracts`
-                      : "Open Mon-Sat starting 2 days out, $0 charged today"}
+                      : business.hoursDisplay}
                   </span>
                 </div>
                 <p className="text-[14px] leading-5 text-slate">{lateCancelDisclosure}</p>
@@ -387,9 +403,8 @@ export default function PaidOfferLandingTemplate({
       {!isCommercial ? (
         <section className="border-b border-hairline bg-paper" aria-labelledby="paid-scope-summary-title">
           <div className="home-wrap py-12 md:py-16">
-            <p className="paid-eyebrow">Clear flat-rate tiers</p>
-            <h2 id="paid-scope-summary-title" className="type-h2 mt-1 text-ink">
-              What is included in every tier
+            <h2 id="paid-scope-summary-title" className="type-h2 text-ink">
+              What each cleaning service covers
             </h2>
             <div className="paid-scope-rows mt-6">
               {FLAT_TIER_SCOPE_ROWS.map((row) => (
@@ -411,15 +426,13 @@ export default function PaidOfferLandingTemplate({
         <div className="site-section">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="paid-eyebrow">Customer feedback</p>
-              <h2 id="paid-reviews-title" className="type-h2 mt-1 text-ink">
+              <h2 id="paid-reviews-title" className="type-h2 text-ink">
                 What customers say on Google
               </h2>
             </div>
-            <div className="paid-review-kicker">
-              <GoogleGMark className="paid-google-g" />
-              <StarRow className="ns-stars paid-stars" />
-              <span>5.0 Rated on Google, hundreds of happy clients</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <GoogleRating prominent />
+              <span className="text-[14px] text-slate">Trusted by hundreds of happy clients</span>
             </div>
           </div>
           <div className="mt-6 md:mt-8">
@@ -456,11 +469,11 @@ export default function PaidOfferLandingTemplate({
           </div>
 
           <div id="paid-footer">
-            <h2>{isCommercial ? "Scope your project" : "Ready to check your price?"}</h2>
+            <h2>{isCommercial ? "Get a written post-construction quote" : "Check your price and book online"}</h2>
             <p className="mt-3 max-w-md text-base leading-6 text-slate lg:text-lg">
               {isCommercial
-                ? "Share your square footage, dust stage, and target handoff date for a written proposal. Liability insured, COI available on request. Month-to-month, no long contracts."
-                : "See your exact price online before booking, pick an open Mon-Sat slot starting 2 days out, and pay $0 today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
+                ? "Send your square footage, build stage, and handoff date for a written quote. Insured with COI available on request, and month-to-month, no long contracts on repeat work."
+                : "Check your flat price above and pick an open Monday through Saturday spot starting 2 days out, with $0 charged today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
             </p>
             <div className="paid-closing-actions">
               <a
@@ -545,7 +558,7 @@ export default function PaidOfferLandingTemplate({
       <PaidQuoteStickyCTA
         formRef={conversionCardRef}
         href="#lp-conversion-card"
-        label={isCommercial ? "Request walkthrough" : "See price & book"}
+        label={isCommercial ? "Get a written quote" : "See price & book"}
         bookingAvailable={!isCommercial}
         onClick={() => trackStickyCta("sticky_mobile")}
         onCallClick={() => trackStickyCta("sticky_mobile_call", false)}

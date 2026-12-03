@@ -19,6 +19,9 @@ import { socialMetadata } from "@/lib/socialMeta";
 
 const directBookingUrl = resolveDirectBookingUrl();
 const featuredReview = googleReviews.find((review) => review.id === "merle-f")!;
+const bookNowReviews = ["merle-f", "daumdatta", "joel-s"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
 
 const renderedTitle = "Book House Cleaning in Fresno & Clovis | New Star Cleaning";
 const metaDescription =
@@ -46,20 +49,20 @@ const tierFloors = [
     name: "Deep house cleaning",
     price: "From $235",
     summary:
-      "Adds hand-wiped baseboards, door frames, switch plates, HVAC vents, ceiling fans, and shower buildup scrubbing.",
+      "Kitchens, bathrooms, and floors plus hand-wiped baseboards, door frames, switch plates, vents, ceiling fans, and shower scrubbing.",
   },
   {
     name: "Empty-home Move-In / Move-Out",
     price: "From $325",
     summary:
-      "Full vacant turnover including cleared kitchen and bathroom cabinets, drawers, and walk-in closet shelves.",
+      "Vacant-home cleaning across kitchens, bathrooms, baseboards, and floors, plus inside cleared cabinets, drawers, and closets.",
   },
 ] as const;
 
 const bookNowFaqs = [
   {
     q: "How do I see my exact flat-rate price?",
-    a: "Choose Standard ($165+), Deep ($235+), or Move-Out ($325+) in the intake sheet at the top of this page, then enter your bedrooms, bathrooms, square footage, and ZIP code. Eligible Fresno, Clovis, and Madera homes see an exact flat price immediately.",
+    a: "Choose Standard ($165+), Deep ($235+), or Move-Out ($325+) above, then enter your ZIP code, bedrooms, bathrooms, and square footage. Homes in Fresno, Clovis, and Madera see a flat price right away.",
   },
   {
     q: "When is my card charged?",
@@ -71,11 +74,11 @@ const bookNowFaqs = [
   },
   {
     q: "What if my house is 3,500+ square feet or has heavy buildup?",
-    a: "Send your home details through the assisted quote option inside the intake sheet, or text photos to (559) 785-2822. Our Fresno desk reviews the space and sends a confirmed flat rate and open dates without auto-booking.",
+    a: "Enter your details in the quote form above or text photos to (559) 785-2822. We review what the home needs and follow up with a flat price and open days.",
   },
   {
     q: "What happens if an included item on my checklist is missed?",
-    a: "Tell our Fresno desk within 24 hours of your completed visit at (559) 785-2822 and we return to fix any overlooked item from your agreed scope at no charge.",
+    a: "Call or text us at (559) 785-2822 within 24 hours of your completed visit and we come back to fix any missed item from your agreed checklist at no charge.",
   },
 ] as const;
 
@@ -83,20 +86,20 @@ export default function BookNow() {
   return (
     <div className="site-reference">
       <section className="site-hero-band" aria-labelledby="book-now-heading">
-        <div className="cost-guide-hero pt-4 pb-10 gap-4 lg:pt-16 lg:pb-24 lg:gap-10">
+        <div className="cost-guide-hero pt-4 pb-10 gap-4 lg:pt-10 lg:pb-16 lg:gap-8">
           <div className="cost-guide-copy order-1 lg:col-start-1 lg:row-start-1">
             <nav className="site-breadcrumbs mb-1" aria-label="Breadcrumb">
               <Link href="/">New Star</Link>
               <span aria-current="page">Book online</span>
             </nav>
             <p className="site-eyebrow mb-1">
-              Fresno, Clovis &amp; Madera flat-rate booking
+              Online price check &amp; booking
             </p>
-            <h1 id="book-now-heading">See your flat-rate price and book online</h1>
+            <h1 id="book-now-heading">Book house cleaning in Fresno, Clovis &amp; Madera</h1>
             <p className="cost-guide-lead mt-2 lg:mt-4">
-              Check your exact price for standard ($165+), deep ($235+), or move-out ($325+)
-              cleaning and book Mon-Sat with $0 charged today. Free cancel or reschedule up to
-              24 hours before (50% after).
+              Enter your ZIP code and home details to see your flat rate, then pick an open Monday
+              through Saturday spot with $0 charged today. Standard starts at $165, deep cleaning
+              at $235, and empty move-outs at $325.
             </p>
             <div className="mt-3 lg:mt-4">
               <ProofRow tone="light" />
@@ -116,7 +119,7 @@ export default function BookNow() {
           <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
             <dl
               className="mt-2 divide-y divide-hairline border-y border-hairline lg:mt-0"
-              aria-label="Published starting price floors"
+              aria-label="Starting cleaning rates"
             >
               {tierFloors.map((tier) => (
                 <div
@@ -134,12 +137,12 @@ export default function BookNow() {
 
             <div className="mt-6 border-t border-hairline pt-5">
               <p className="text-base font-bold text-ink lg:text-lg">
-                Prefer a text or phone quote first?
+                Homes over 3,500 sq ft or heavy buildup
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate">
-                Send your home details in the calculator if your house is 3,500+ square feet,
-                has heavy buildup you want reviewed by photo, or needs a custom date check.
-                Our Fresno desk replies during Monday-Saturday hours without auto-booking.
+                If your home is 3,500+ sq ft or has heavy buildup you want us to review by photo,
+                request a quote by text or call us directly. We reply Monday through Saturday with
+                a clear flat price.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <a
@@ -165,6 +168,21 @@ export default function BookNow() {
         </div>
       </section>
 
+      <section
+        id="reviews"
+        className="border-t border-hairline bg-band"
+        aria-labelledby="book-now-reviews-title"
+      >
+        <div className="site-section">
+          <div className="mb-6">
+            <h2 id="book-now-reviews-title">
+              What Fresno, Clovis &amp; Madera homeowners say
+            </h2>
+          </div>
+          <ReviewCards reviews={bookNowReviews} showRating />
+        </div>
+      </section>
+
       <div className="bg-paper [&_.site-muted]:bg-paper">
         <HowItWorks />
       </div>
@@ -176,14 +194,12 @@ export default function BookNow() {
       >
         <div className="site-section">
           <div className="mb-6 max-w-2xl">
-            <p className="ns-kicker">Room-by-room clarity</p>
-            <h2 id="book-now-scope-title" className="mt-2">
+            <h2 id="book-now-scope-title">
               What is included vs. optional add-ons
             </h2>
             <p className="site-intro">
-              Compare Standard ($165+), Deep Clean ($235+), and Empty Move-Out ($325+) room
-              by room before you pick an arrival window. Every crew brings all supplies and
-              HEPA vacuums.
+              See what each service covers room by room before you book. Our crews bring all
+              cleaning supplies and vacuums to every visit.
             </p>
           </div>
           <InteractiveScopeExplorer />
@@ -202,8 +218,7 @@ export default function BookNow() {
 
       <section className="site-section site-split site-rule" aria-labelledby="book-now-faq-title">
         <div>
-          <p className="ns-kicker">Before you book</p>
-          <h2 id="book-now-faq-title" className="mt-2">
+          <h2 id="book-now-faq-title">
             Pricing, billing, and cancellation rules
           </h2>
           <p className="site-intro">
@@ -226,20 +241,18 @@ export default function BookNow() {
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div className="site-copy">
-                <p className="ns-kicker">Ready when you are</p>
-                <h2 id="book-now-closing-title" className="mt-2">
-                  Book online at your flat rate, or text our Fresno desk
+                <h2 id="book-now-closing-title">
+                  Book online, or call or text us directly
                 </h2>
                 <p className="site-intro">
-                  Reserve your open arrival window online with $0 charged today. Free cancel or
-                  reschedule up to 24 hours before (50% after). Jump back to the instant
-                  calculator above or text us your home details. {business.hoursDisplay}.
+                  Pick your day online with $0 charged today. Cancel or reschedule free up to 24
+                  hours before your visit (50% within 24 hours). {business.hoursDisplay}.
                 </p>
                 <ul className="site-list">
                   <li>One-time or recurring: weekly, every other week, or monthly.</li>
                   <li>
-                    Missed something in the agreed scope? Tell us within 24 hours and we
-                    come back and make it right at no charge.
+                    If anything in your agreed scope is missed, tell us within 24 hours and we
+                    come back to make it right at no charge.
                   </li>
                 </ul>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -247,7 +260,7 @@ export default function BookNow() {
                     <Suspense
                       fallback={
                         <a href="#price" className="home-button">
-                          Jump to instant calculator
+                          See price form
                         </a>
                       }
                     >
@@ -262,7 +275,7 @@ export default function BookNow() {
                     </Suspense>
                   ) : null}
                   <a href="#price" className="home-button-secondary">
-                    Jump to instant calculator
+                    See price form
                   </a>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">

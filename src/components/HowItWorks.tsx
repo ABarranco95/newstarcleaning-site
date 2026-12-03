@@ -9,7 +9,7 @@ interface HowItWorksProps {
 const steps = [
   {
     title: "See your price",
-    body: "Pick the cleaning and your home size. The price comes from our booking system, not a guess.",
+    body: "Pick your cleaning type and home size to see a clear flat rate.",
   },
   {
     title: "Book online",

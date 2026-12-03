@@ -9,7 +9,7 @@ import BookingPortalLink from "@/components/BookingPortalLink";
 import ReviewCards from "@/components/ReviewCards";
 import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
-import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
@@ -85,13 +85,13 @@ const CITY_LABELS: Record<CityKey, string> = {
 };
 
 const RESIDENTIAL_PROOF_ROW = [
-  "See exact price online before booking",
+  "Supplies and vacuums brought to every visit",
   "Open Mon-Sat starting 2 days out",
   "$0 charged today; card billed after cleaning",
 ] as const;
 
 const COMMERCIAL_PROOF_ROW = [
-  "On-site walkthrough & written room-by-room proposal",
+  "Quoted from your square footage, scope, or a quick walkthrough",
   "Month-to-month, no long contracts",
 ] as const;
 
@@ -104,22 +104,22 @@ const RESIDENTIAL_LATE_CANCEL_DISCLOSURE =
   "Card saved on file; $0 charged today and billed after your cleaning is finished. Free cancellation until 24 hours before; 50% fee within 24 hours.";
 
 const COMMERCIAL_DISCLOSURE =
-  "No payment or card required to request an on-site walkthrough and written scope proposal. Recurring accounts run month-to-month, no long contracts.";
+  "No card needed to request a written commercial quote. Recurring accounts run month-to-month, no long contracts.";
 
 const POST_CONSTRUCTION_DISCLOSURE =
   "Share square footage, dust stage, and target handoff date for a written project quote. Ongoing builder or facility work runs month-to-month, no long contracts.";
 
 const FIRST_DEEP_20_OFFER = {
-  title: "20% off your first clean",
-  body: "See your exact price below with 20% off your first clean. Example: a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
+  title: "First-visit deep clean rate",
+  body: "Enter your ZIP code and home size below to check your flat rate before booking.",
   h1: "20% off your first clean in Fresno, Clovis & Madera",
   subhead:
-    "See your exact price online before booking with 20% off your first clean. A 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
+    "Detailed kitchen, bathroom, baseboard, shower, and floor cleaning with all supplies included. $304 first deep clean, normally $380 for a 3 bed, 2 bath, 1,500 sq ft home.",
   faqs: [
     {
-      question: "How is 20% off your first clean shown before booking?",
+      question: "How do I check my exact deep-clean price?",
       answer:
-        "Enter your ZIP code, bedrooms, bathrooms, and square footage in the calculator to view your exact price before booking. For example, a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
+        "Enter your ZIP code, bedrooms, bathrooms, and square footage above to see your flat rate before booking. You pick a day only if the price works for you.",
     },
     {
       question: "When is payment captured?",
@@ -211,28 +211,28 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "House cleaning in Fresno, priced upfront before booking",
         subhead:
-          "See your exact flat rate online for standard upkeep (from $165), deep cleaning (from $235), or empty-home move-outs (from $325), with open Monday-Saturday windows starting 2 days out.",
+          "Our local crews bring all supplies and clean on a room-by-room checklist. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
       },
       clovis: {
         h1: "House cleaning in Clovis, priced upfront before booking",
         subhead:
-          "See your exact flat rate online across 93611, 93612, and 93619 for standard upkeep (from $165), deep cleaning (from $235), or empty-home move-outs (from $325).",
+          "Local crews serving 93611, 93612, and 93619 with all supplies included. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
       },
       madera: {
         h1: "House cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "See your exact flat rate online across 93636 and 93637 for standard upkeep (from $165), deep cleaning (from $235), or empty-home move-outs (from $325) with zero travel fees.",
+          "Local crews serving Madera, 93636, and 93637 with no travel fees. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
       },
       default: {
         h1: "House cleaning in Fresno, Clovis & Madera, priced upfront",
         subhead:
-          "See your exact flat price online before booking for standard upkeep (from $165), deep cleaning (from $235), or empty-home move-outs (from $325), once or on a recurring schedule.",
+          "Our local crews bring all supplies for one-time or recurring visits. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
       },
     },
     h1Fallback: (cityLabel) => `House cleaning in ${cityLabel}, priced upfront before booking`,
     serviceDefault: "Not sure yet",
     formTitle: "See your price & book",
-    priceLine: "See your exact price online before booking. Total confirmed before you book.",
+    priceLine: "Enter your ZIP and home size for your flat rate.",
     proofRow: RESIDENTIAL_PROOF_ROW,
     lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
     reviewIds: ["nicholas-m", "daumdatta", "merle-f"],
@@ -247,12 +247,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       {
         question: "Can I book one-time cleaning or set up recurring visits?",
         answer:
-          "Either. Book a single appointment with zero ongoing commitment, or choose weekly (20% off Visit #2+), bi-weekly (15% off Visit #2+), or monthly (10% off Visit #2+) recurring upkeep with no long-term contracts.",
+          "Either works. Book one visit with no ongoing commitment, or choose weekly (20% off), bi-weekly (15% off), or monthly (10% off) upkeep starting on your second clean with no contracts.",
       },
       {
         question: "Should I pick standard cleaning or deep cleaning?",
         answer:
-          "Pick standard cleaning ($165+) for maintained kitchens, baths, dusting, and floors. If you want a full top-to-bottom deep clean first for shower scale, baseboards, and vents, select deep cleaning ($235+).",
+          "Pick standard cleaning ($165+) if your kitchens, bathrooms, and floors are already kept up. Choose deep cleaning ($235+) if you want extra time on shower buildup, baseboards, door frames, and vents.",
       },
     ],
   },
@@ -262,28 +262,28 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Empty-home move-out cleaning in Fresno, priced upfront",
         subhead:
-          "From $325 for empty Fresno homes, apartments, and escrow turnovers, including wiped empty cabinets, drawers, closet shelves, baseboards, kitchens, baths, and floors.",
+          "Vacant-home cleaning in Fresno starting at $325. Includes kitchens, bathrooms, baseboards, floors, and wiping inside cleared cabinets, drawers, and closets.",
       },
       clovis: {
         h1: "Empty-home move-out cleaning in Clovis, priced upfront",
         subhead:
-          "From $325 across Old Town Clovis, Harlan Ranch, and Loma Vista (93611, 93612, 93619), with empty cabinets, drawers, baseboards, kitchens, baths, and floors included.",
+          "Vacant-home cleaning across Clovis, Harlan Ranch, and Loma Vista from $325. Includes kitchens, baths, baseboards, floors, and cleared cabinets and drawers.",
       },
       madera: {
         h1: "Move-in and move-out cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "From $325 for empty homes in Madera, 93636, Tesoro Viejo, Riverstone, and Madera Ranchos, including empty cabinets, drawers, baseboards, baths, and hard floors.",
+          "Vacant-home cleaning in Madera, Tesoro Viejo, Riverstone, and Madera Ranchos from $325, including cleared cabinets, drawers, baseboards, baths, and floors.",
       },
       default: {
         h1: "Empty-home move-out cleaning in Fresno, Clovis & Madera",
         subhead:
-          "From $325 for vacant homes, apartments, and escrow turnovers, including wiped empty cabinets, drawers, closet shelves, baseboards, kitchens, baths, and floors.",
+          "Vacant-home cleaning for houses, apartments, and escrow closings starting at $325. We wipe inside cleared cabinets, drawers, and closets as part of the base job.",
       },
     },
     h1Fallback: (cityLabel) => `Empty-home move-out cleaning in ${cityLabel}, priced upfront`,
     serviceDefault: "Move-in / move-out cleaning",
     formTitle: "See your price & book",
-    priceLine: "See your move-out price online before booking. Total confirmed before you book.",
+    priceLine: "Enter your ZIP and home size for your move-out rate.",
     proofRow: RESIDENTIAL_PROOF_ROW,
     lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
     reviewIds: ["merle-f", "daumdatta", "joel-s"],
@@ -318,28 +318,28 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Deep house cleaning in Fresno, priced upfront",
         subhead:
-          "From $235 ($380 for a standard 3 bed, 2 bath, 1,500 sq ft home before extras), covering shower glass and tile, baseboards, door frames, vents, ceiling fans, kitchens, and floors.",
+          "Detailed house cleaning in Fresno from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
       },
       clovis: {
         h1: "Deep house cleaning in Clovis, priced upfront",
         subhead:
-          "From $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft Clovis home before extras), covering hard-water shower glass, tile, baseboards, vents, fans, kitchens, and floors.",
+          "Detailed house cleaning in Clovis from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers hard-water shower glass, tile, baseboards, vents, fans, kitchens, and floors.",
       },
       madera: {
         h1: "Deep house cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "From $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home before extras), removing post-builder dust, hard-water shower scale, baseboard grime, and vent buildup across 93636 and 93637.",
+          "Detailed house cleaning across 93636 and 93637 from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Clears settled dust, shower buildup, baseboards, and vents.",
       },
       default: {
         h1: "Deep house cleaning in Fresno, Clovis & Madera",
         subhead:
-          "From $235 ($380 for a standard 3 bed, 2 bath, 1,500 sq ft home before extras), covering shower glass and tile, baseboards, door frames, vents, ceiling fans, kitchens, and floors.",
+          "Detailed house cleaning from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
       },
     },
     h1Fallback: (cityLabel) => `Deep house cleaning in ${cityLabel}, priced upfront`,
     serviceDefault: "Deep cleaning",
     formTitle: "See your price & book",
-    priceLine: "See your deep-cleaning price online before booking. Total confirmed before you book.",
+    priceLine: "Enter your ZIP and home size for your deep-clean rate.",
     proofRow: RESIDENTIAL_PROOF_ROW,
     lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
     reviewIds: ["daumdatta", "joel-s", "nicholas-m"],
@@ -374,12 +374,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       default: {
         h1: "Commercial and office cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Month-to-month, no long contracts cleaning for offices, medical and dental suites, and multi-site facilities, scoped with an on-site walkthrough and a written room-by-room proposal.",
+          "Reliable cleaning for offices, clinics, and commercial spaces. We quote from your property details or a quick site walk, and recurring service runs month-to-month, no long contracts.",
       },
     },
     h1Fallback: (cityLabel) => `Commercial and office cleaning in ${cityLabel}`,
     serviceDefault: "Office / commercial cleaning",
-    formTitle: "Request a walkthrough",
+    formTitle: "Request a commercial quote",
     proofRow: COMMERCIAL_PROOF_ROW,
     lateCancelDisclosure: COMMERCIAL_DISCLOSURE,
     reviewIds: ["merle-f", "nicholas-m", "miranda-g"],
@@ -403,12 +403,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       default: {
         h1: "Post-construction and remodel final cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Written scope and scheduling for new builds, tenant improvements, and residential remodels once trades finish, covering fine drywall dust, cabinets, trim, fixtures, and floors.",
+          "Final interior dust removal for new builds, tenant improvements, and remodels once trades wrap up. Share your square footage, photos, and handoff date for a written quote.",
       },
     },
     h1Fallback: (cityLabel) => `Post-construction and remodel final cleaning in ${cityLabel}`,
     serviceDefault: "Post-construction cleaning",
-    formTitle: "Request a final-clean proposal",
+    formTitle: "Request a written quote",
     proofRow: POST_CONSTRUCTION_PROOF_ROW,
     lateCancelDisclosure: POST_CONSTRUCTION_DISCLOSURE,
     reviewIds: ["merle-f", "nicholas-m", "joel-s"],
@@ -432,28 +432,28 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Weekly and bi-weekly house cleaning in Fresno",
         subhead:
-          "Consistent kitchen, bathroom, dusting, and floor upkeep from $165, saving 20% weekly, 15% bi-weekly, or 10% monthly starting on Visit #2 with zero contracts.",
+          "Regular kitchen, bathroom, dusting, and floor care in Fresno from $165. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
       },
       clovis: {
         h1: "Weekly and bi-weekly house cleaning in Clovis",
         subhead:
-          "Recurring upkeep across Old Town Clovis, Harlan Ranch, and Loma Vista from $165, saving 10% to 20% starting on Visit #2 with zero contracts.",
+          "Regular upkeep across Old Town Clovis, Harlan Ranch, and Loma Vista from $165. Save 10% to 20% after your first clean, with no contracts.",
       },
       madera: {
         h1: "Recurring house cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "Planned-route weekly, bi-weekly, and monthly upkeep across 93636 and 93637 from $165, saving 10% to 20% starting on Visit #2.",
+          "Weekly, bi-weekly, and monthly upkeep across Madera, Tesoro Viejo, and Riverstone from $165, saving 10% to 20% after your first clean.",
       },
       default: {
         h1: "Recurring house cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Weekly, bi-weekly, and monthly upkeep from $165, saving 20% weekly, 15% bi-weekly, or 10% monthly starting on Visit #2 with zero contract lock-in.",
+          "Weekly, bi-weekly, and monthly house cleaning from $165. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
       },
     },
     h1Fallback: (cityLabel) => `Weekly and bi-weekly house cleaning in ${cityLabel}`,
     serviceDefault: "Standard recurring cleaning",
     formTitle: "See your price & book",
-    priceLine: "See your recurring cleaning price online before booking. Total confirmed before you book.",
+    priceLine: "Enter your ZIP and home size for your recurring rate.",
     proofRow: RESIDENTIAL_PROOF_ROW,
     lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
     reviewIds: ["nicholas-m", "daisy-m", "miranda-g"],
@@ -471,9 +471,9 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
           "No. Residential recurring service is cleaning to cleaning with zero contracts. Pause, reschedule, or cancel any visit free until 24 hours before arrival (50% fee within 24 hours).",
       },
       {
-        question: "How does Visit #1 vs Visit #2 pricing work?",
+        question: "How does first-visit vs ongoing pricing work?",
         answer:
-          "Visit #1 runs at the initial rate so our crew has full time to bring every room to baseline; your 10% to 20% recurring discount applies automatically starting on Visit #2 ($165 minimum).",
+          "Your first clean runs at our standard one-time rate so the crew has full time to get every room caught up. Your 10% to 20% recurring savings apply automatically starting on your second visit ($165 floor).",
       },
     ],
   },
@@ -483,12 +483,12 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       default: {
         h1: "New Star Cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Check your exact price online before booking for standard upkeep (from $165), deep cleaning (from $235), or empty-home move-outs (from $325) and pick an open Monday-Saturday arrival window starting 2 days out.",
+          "Local crews for Fresno, Clovis, and Madera homes. Standard upkeep starts at $165, deep cleaning at $235, and empty-home move-outs at $325, with open Monday through Saturday spots.",
       },
     },
     serviceDefault: "Standard recurring cleaning",
     formTitle: "See your price & book",
-    priceLine: "See your exact price online before booking. Total confirmed before you book.",
+    priceLine: "Enter your ZIP and home size for your flat rate.",
     proofRow: [
       "Locally owned in Fresno since 2020",
       "Open Mon-Sat starting 2 days out",
@@ -633,7 +633,7 @@ function TrustLine({ commercial = false }: { commercial?: boolean }) {
       <GoogleRating />
       <span className="paid-trust-facts">
         {commercial
-          ? "Liability insured, COI available on request, month-to-month, no long contracts"
+          ? "Hundreds of happy clients, insured, COI available on request, month-to-month, no long contracts"
           : "Hundreds of happy clients, liability insured, COI available on request"}
       </span>
     </div>
@@ -652,7 +652,6 @@ function ZeroSurpriseScopeSummary({
       <div className="home-wrap py-12 md:py-16">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="paid-eyebrow">Room-by-room checklist</p>
             <h2 id="paid-scope-summary-title" className="type-h2 text-ink">
               What is included and optional add-ons
             </h2>
@@ -678,8 +677,8 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
     <section className="border-b border-hairline bg-paper" aria-labelledby="paid-proof-title">
       <div className="site-section">
         <div>
-          <p className="paid-eyebrow">Real New Star work</p>
-          <h2 id="paid-proof-title" className="type-h2 mt-1 text-ink">
+          {/* Real New Star work */}
+          <h2 id="paid-proof-title" className="type-h2 text-ink">
             Six real before-and-after results
           </h2>
         </div>
@@ -693,6 +692,10 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
         >
           {pairs.map((pair) => (
             <article key={pair.key} className="paid-proof-card min-w-0">
+              <div className="mb-1.5 grid grid-cols-2 gap-2 text-[14px] font-bold text-slate">
+                <span>Before</span>
+                <span>After</span>
+              </div>
               <div className="grid grid-cols-2 gap-2">
                 {(["before", "after"] as const).map((stage) => {
                   const image = pair[stage];
@@ -705,9 +708,6 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
                         sizes="(max-width: 639px) 46vw, (max-width: 1023px) 23vw, 180px"
                         className="object-cover"
                       />
-                      <span className={`paid-proof-badge paid-proof-badge-${stage}`}>
-                        {stage === "before" ? "Before" : "After"}
-                      </span>
                     </div>
                   );
                 })}
@@ -730,15 +730,13 @@ function ReviewStrip({ reviewIds }: { reviewIds: readonly string[] }) {
       <div className="site-section">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="paid-eyebrow">Customer feedback</p>
-            <h2 id="paid-reviews-title" className="type-h2 mt-1 text-ink">
+            <h2 id="paid-reviews-title" className="type-h2 text-ink">
               What customers say on Google
             </h2>
           </div>
-          <div className="paid-review-kicker">
-            <GoogleGMark className="paid-google-g" />
-            <StarRow className="ns-stars paid-stars" />
-            <span>5.0 Rated on Google, hundreds of happy clients</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <GoogleRating prominent />
+            <span className="text-[14px] text-slate">Trusted by hundreds of happy clients</span>
           </div>
         </div>
         <div className="mt-6 md:mt-8">
@@ -753,8 +751,8 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
   const steps = commercial
     ? [
         ["1", "Share property or project details"],
-        ["2", "On-site walkthrough or photo review"],
-        ["3", "Review your written room-by-room proposal"],
+        ["2", "Quick site walk or photo review"],
+        ["3", "Get your written flat-rate quote"],
       ]
     : [
         ["1", "See your exact price online"],
@@ -957,7 +955,7 @@ export default function GoogleAdsLandingPageClient({
       </header>
 
       <section className="paid-hero-band" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
-        <div className="home-wrap py-4 sm:py-8 lg:py-14">
+        <div className="home-wrap py-4 sm:py-6 lg:py-8">
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
@@ -997,12 +995,6 @@ export default function GoogleAdsLandingPageClient({
             </div>
 
             <div id="booking-form" ref={bookingFormRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
-              {showFirstDeep20 ? (
-                <div className="paid-offer-banner" role="status" data-offer="first_deep_20">
-                  <p className="paid-offer-title">{FIRST_DEEP_20_OFFER.title}</p>
-                  <p className="paid-offer-sub">{FIRST_DEEP_20_OFFER.body}</p>
-                </div>
-              ) : null}
               {isBusinessRequest ? (
                 <div data-quote-next="">
                   <CommercialQuoteForm
@@ -1012,8 +1004,8 @@ export default function GoogleAdsLandingPageClient({
                     title={intent.formTitle}
                     subtitle={
                       isProjectRequest
-                        ? "Share your project square footage, dust stage, and target handoff date for a written proposal."
-                        : "Share your facility details for an on-site walkthrough and written room-by-room proposal. Month-to-month, no long contracts."
+                        ? "Share your square footage, photos or scope, and handoff date for a written quote."
+                        : "Share your square footage and cleaning needs for a written commercial quote. Month-to-month, no long contracts."
                     }
                   />
                 </div>
@@ -1059,7 +1051,7 @@ export default function GoogleAdsLandingPageClient({
                   <span className="paid-under-meta">
                     {isBusinessRequest
                       ? `${business.hoursDisplay}, month-to-month, no long contracts`
-                      : "Open Mon-Sat starting 2 days out, $0 charged today"}
+                      : business.hoursDisplay}
                   </span>
                 </div>
                 <p className="text-[14px] leading-5 text-slate">{intent.lateCancelDisclosure}</p>
@@ -1093,17 +1085,17 @@ export default function GoogleAdsLandingPageClient({
           <div id="paid-footer">
             <h2>
               {isCommercialRequest
-                ? "Scope your facility"
+                ? "Request a commercial quote"
                 : isProjectRequest
-                  ? "Scope your project"
-                  : "Ready to check your price?"}
+                  ? "Request a post-construction quote"
+                  : "Check your price and book online"}
             </h2>
             <p className="mt-3 max-w-md text-base leading-6 text-slate lg:text-lg">
               {isCommercialRequest
-                ? "Share your facility details and preferred service window for a written room-by-room proposal. Month-to-month, no long contracts."
+                ? "Send your square footage, schedule, and priority areas for a written quote. Month-to-month, no long contracts."
                 : isProjectRequest
-                  ? "Send your project details and target handoff date for a written final-clean proposal. Liability insured, COI available on request."
-                  : "Enter your ZIP above to see your exact price online before booking, pick an open Mon-Sat day starting 2 days out, or request your quote by text. $0 charged today; free cancellation until 24 hours before; 50% fee within 24 hours."}
+                  ? "Send your square footage and target handoff date for a written final-clean quote. Insured, COI available on request."
+                  : "Enter your ZIP above to see your flat rate, pick an open Mon-Sat spot starting 2 days out, or have us text your quote. $0 charged today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
             </p>
             <div className="paid-closing-actions">
               <a

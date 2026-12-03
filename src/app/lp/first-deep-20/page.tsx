@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/first-deep-20";
@@ -18,9 +18,7 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto =
-  bathroomResultPhotos.find((photo) => photo.src.endsWith("/glass-shower-freestanding-tub-new-star.webp")) ??
-  bathroomResultPhotos[0];
+const heroPhoto = pickHeroSafePhoto(bathroomResultPhotos);
 
 export default function FirstDeep20LandingPage() {
   return (
@@ -31,7 +29,7 @@ export default function FirstDeep20LandingPage() {
       mode="residential"
       eyebrow="Fresno, Clovis & Madera house cleaning"
       h1="20% off your first clean in Fresno, Clovis & Madera"
-      subhead="See your exact price online before booking with 20% off your first clean. A 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular), with all supplies brought to your door."
+      subhead="Our local crews scrub showers, baseboards, vents, kitchens, and floors, and we bring all supplies. $304 first deep clean, normally $380 for a 3 bed, 2 bath, 1,500 sq ft home."
       proofRow={[
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",
@@ -39,18 +37,17 @@ export default function FirstDeep20LandingPage() {
       lateCancelDisclosure="Card saved on file; $0 charged today and billed after your cleaning is finished. Free cancellation until 24 hours before; 50% fee within 24 hours."
       primaryCtaLabel="See your price & book"
       defaultCalculatorTier="DEEP"
+      lockService
       directBookingUrl={directBookingUrl}
       offerKey="first_deep_20"
-      offerBannerTitle="20% off your first clean"
-      offerBannerBody="Example: a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular)."
-      regularFloorsReference="Regular starting floors: Standard $165, Deep $235, Move-In / Move-Out $325. Inside oven (+$45) and empty fridge (+$35) available."
+      regularFloorsReference="Regular starting rates: Standard $165, Deep $235, Move-Out $325. Optional inside oven (+$45) and empty fridge (+$35)."
       heroPhoto={heroPhoto}
       unabridgedReviewIds={["daumdatta", "nicholas-m", "merle-f"]}
       faqs={[
         {
-          question: "How do I see my price with 20% off your first clean?",
+          question: "How do I check the price for my home?",
           answer:
-            "Select your bedrooms, bathrooms, and square footage in the calculator above to view your exact price before booking. For example, a 3 bed, 2 bath, 1,500 sq ft deep clean is $304 with 20% off your first clean ($380 regular).",
+            "Pick your bedrooms, bathrooms, and home size above to see your flat rate before you book. Your first-clean discount carries straight into booking.",
         },
         {
           question: "When is my card charged when reserving online?",
