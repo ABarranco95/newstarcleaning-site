@@ -26,7 +26,7 @@ const fieldClass = "qf-input";
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-sm font-bold text-ink">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-bold text-ink">
       {children}
     </label>
   );
@@ -113,7 +113,7 @@ export default function SmsOptInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} data-clarity-mask="true" className="space-y-4">
+    <form onSubmit={handleSubmit} data-clarity-mask="true" className="space-y-3 sm:space-y-4">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="sms-company">Company</label>
         <input
@@ -125,7 +125,7 @@ export default function SmsOptInForm() {
           onChange={(event) => updateField("company", event.target.value)}
         />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <div>
           <FieldLabel htmlFor="firstName">
             First name <span className="text-navy">*</span>
@@ -134,11 +134,12 @@ export default function SmsOptInForm() {
             type="text"
             id="firstName"
             name="firstName"
+            autoComplete="given-name"
             required
             minLength={2}
             value={formData.firstName}
             onChange={(event) => updateField("firstName", event.target.value)}
-            placeholder="Your first name"
+            placeholder="Alex"
             className={fieldClass}
           />
         </div>
@@ -150,10 +151,11 @@ export default function SmsOptInForm() {
             type="text"
             id="lastName"
             name="lastName"
+            autoComplete="family-name"
             required
             value={formData.lastName}
             onChange={(event) => updateField("lastName", event.target.value)}
-            placeholder="Your last name"
+            placeholder="Rivera"
             className={fieldClass}
           />
         </div>
@@ -167,12 +169,13 @@ export default function SmsOptInForm() {
           type="tel"
           id="phone"
           name="phone"
+          autoComplete="tel"
           required
           minLength={10}
           pattern="[0-9\(\)\+\-\s.]{10,}"
           value={formData.phone}
           onChange={(event) => updateField("phone", event.target.value)}
-          placeholder="Your mobile number"
+          placeholder="(559) 555-0143"
           className={fieldClass}
         />
       </div>
@@ -183,6 +186,7 @@ export default function SmsOptInForm() {
           type="email"
           id="email"
           name="email"
+          autoComplete="email"
           value={formData.email}
           onChange={(event) => updateField("email", event.target.value)}
           placeholder="you@example.com"
@@ -190,7 +194,7 @@ export default function SmsOptInForm() {
         />
       </div>
 
-      <div className="rounded-[10px] border border-hairline bg-band p-4">
+      <div className="rounded-[10px] border border-hairline bg-band p-3 sm:p-4">
         <label className="flex min-h-[44px] cursor-pointer items-start gap-3">
           <input
             type="checkbox"
@@ -208,7 +212,7 @@ export default function SmsOptInForm() {
             any time. Reply <strong>HELP</strong> for assistance.
           </span>
         </label>
-        <p className="mt-2 pl-8 text-sm leading-relaxed text-slate">
+        <p className="mt-1 pl-7 text-sm leading-relaxed text-slate">
           View our{" "}
           <Link
             href="/privacy"

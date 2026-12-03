@@ -9,7 +9,7 @@ import MarketPhone from "@/components/MarketPhone";
 import ProofRow from "@/components/ProofRow";
 import SiteHero from "@/components/SiteHero";
 import { business } from "@/lib/business";
-import { kitchenSurfacesPhoto } from "@/lib/realWorkPhotos";
+import { homeResultPhotos } from "@/lib/realWorkPhotos";
 import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
 import { socialMetadata } from "@/lib/socialMeta";
 import "./../fresno-checklist.css";
@@ -63,10 +63,10 @@ export default function ChecklistPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="45-point residential specification"
+        eyebrow="Fresno, Clovis & Madera"
         title="45-point room-by-room cleaning checklist"
-        description="Every New Star Cleaning visit in Fresno, Clovis, and Madera follows this exact 45-point residential specification. Compare what is included in Standard ($165+), Deep ($235+), and empty-home Move-In / Move-Out ($325+) cleaning before you book."
-        photo={kitchenSurfacesPhoto}
+        description="Every home we clean in Fresno, Clovis, and Madera follows this written room-by-room checklist so you know what is included before we arrive. Compare Standard ($165+), Deep ($235+), and empty-home Move-In / Move-Out ($325+) tasks room by room."
+        photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
@@ -75,12 +75,6 @@ export default function ChecklistPage() {
           <Suspense fallback={null}>
             <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
           </Suspense>
-        </div>
-        <div className="site-links">
-          <a href="#interactive-checklist">Compare all 45 tasks</a>
-          <Link href="/services/standard-cleaning">Standard ($165+)</Link>
-          <Link href="/services/deep-cleaning">Deep ($235+)</Link>
-          <Link href="/services/move-out-cleaning">Move-Out ($325+)</Link>
         </div>
       </SiteHero>
 
@@ -109,7 +103,7 @@ export default function ChecklistPage() {
               We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration sit outside our scope.
             </p>
             <div className="site-disclosures mt-6">
-              <details>
+              <details open>
                 <summary>Not included</summary>
                 <ul className="site-list">
                   {serviceLimitations.map((item) => (
@@ -126,12 +120,12 @@ export default function ChecklistPage() {
         <div>
           <h2>Scope questions</h2>
           <p className="site-intro">
-            Clear rules on add-ons, cabinet interiors, and 24-hour re-clean coverage across
-            Fresno, Clovis, and Madera.
+            Straight answers on optional add-ons, cabinet interiors, and our 24-hour
+            make-it-right promise across Fresno, Clovis, and Madera.
           </p>
           <div className="site-links">
             <Link href="/services">Compare all cleaning services</Link>
-            <Link href="/our-work">Inspect real before-and-after photos</Link>
+            <Link href="/our-work">See local before-and-after photos</Link>
           </div>
         </div>
         <div className="site-disclosures">
@@ -148,7 +142,7 @@ export default function ChecklistPage() {
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
             <div>
-              <h2 id="checklist-closing-title">Ready to see your flat-rate price?</h2>
+              <h2 id="checklist-closing-title">See your flat-rate price online</h2>
               <p className="site-intro">
                 Choose Standard ($165+), Deep ($235+), or empty-home Move-Out ($325+), enter
                 your Fresno, Clovis, or Madera ZIP code, and reserve online with $0 charged

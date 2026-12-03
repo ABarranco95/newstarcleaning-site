@@ -11,12 +11,11 @@ export const metadata: Metadata = {
 };
 
 const recoveryLinks = [
-  { href: "/", label: "Home" },
-  { href: "/book-now", label: "Book online" },
   { href: "/services", label: "Cleaning services" },
   { href: "/service-areas", label: "Fresno, Clovis & Madera areas" },
   { href: "/checklist", label: "45-point checklist" },
   { href: "/our-work", label: "Before & after photos" },
+  { href: "/about", label: "About New Star Cleaning" },
   { href: "/contact", label: "Contact us" },
 ] as const;
 
@@ -24,9 +23,9 @@ export default function NotFound() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="404 | Page not found"
-        title="That page is not here"
-        description="The link may have moved. Use the links below to check flat-rate house cleaning prices in Fresno, Clovis, and Madera, or call our local desk directly."
+        eyebrow="404 page not found"
+        title="We couldn't find that page"
+        description="The link may be outdated or moved. You can check flat-rate house cleaning prices in Fresno, Clovis, and Madera online, or call or text us at (559) 785-2822."
       >
         <div className="site-actions">
           <Link href="/book-now" className="home-button">
@@ -40,21 +39,19 @@ export default function NotFound() {
       </SiteHero>
 
       <section
-        id="quote"
-        data-quote-form="true"
         className="site-section pb-24"
         aria-labelledby="not-found-links"
       >
         <h2 id="not-found-links">Popular pages</h2>
         <nav
           aria-label="Page recovery"
-          className="site-links mt-6 flex flex-wrap gap-3"
+          className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
         >
           {recoveryLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-hairline bg-paper px-4 text-base font-bold text-navy underline underline-offset-4 lg:text-lg"
+              className="flex min-h-[48px] items-center border-b border-hairline py-2 text-base font-bold text-navy transition-colors hover:underline hover:underline-offset-4 lg:text-lg"
             >
               {item.label}
             </Link>

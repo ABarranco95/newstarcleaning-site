@@ -16,7 +16,7 @@ import { googleReviews } from "@/lib/googleReviews";
 import {
   bathroomResultPhotos,
   homeResultPhotos,
-  kitchenSurfacesPhoto,
+  vanityDetailPhoto,
 } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
 
@@ -36,17 +36,17 @@ export const metadata: Metadata = {
 };
 
 const ownerStandardsLetter = [
-  "When you invite a cleaning team into your home, two things usually cause frustration with traditional services: vague hourly estimates that climb once cleaners see your bathrooms, and rushed appointments where baseboards, shower corners, or stovetop grates get skipped without explanation. I founded New Star Cleaning in Fresno in 2020 to fix both problems with clear upfront math and honest scope rules.",
+  "Most people who call us have been burned by one of two things before: an hourly estimate that kept climbing once cleaners walked in, or a rushed crew that skipped shower corners and baseboards to beat the clock. We built our pricing and room checklists around fixing both.",
   "Before we put a visit on the calendar, you see your confirmed flat rate based on bedrooms, bathrooms, square footage, and current surface condition. A maintained house on a bi-weekly rhythm takes different hours than a first-time reset with Central Valley hard-water mineral scale on glass showers and summer AC dust along return vents. Pricing the real job upfront gives our two-to-three-person crews the scheduled hours needed to finish properly instead of racing a stopwatch.",
-  "Every residential crew arrives with commercial HEPA vacuums, clean color-coded microfiber cloths, and surface-safe cleaners suited to the finishes we actually see here: travertine and marble primary baths in North Fresno and Clovis, site-finished oak planks and vintage glazed tile in Old Fig Garden and the Tower District, and textured LVP in Riverstone and Tesoro Viejo. For offices, clinics, recovery residences, and post-construction builds, we walk the site first and put your room-by-room proposal in writing, month-to-month, no long contracts.",
-  "You pay $0 when booking online, and your card on file is captured only after your cleaning is completed. If any item included on your confirmed checklist is ever overlooked, call or text our Fresno desk at (559) 785-2822 within 24 hours and we send a crew back to make it right at no charge.",
+  "Every residential crew arrives with commercial HEPA vacuums, clean color-coded microfiber cloths, and surface-safe cleaners suited to the finishes we actually see here: travertine and marble primary baths in North Fresno and Clovis, site-finished oak planks and vintage glazed tile in Old Fig Garden and the Tower District, and textured LVP in Riverstone and Tesoro Viejo. For offices, clinics, recovery residences, and post-construction builds, we review your property details or walk the site first and put a room-by-room proposal in writing on month-to-month terms with no long contracts.",
+  "You pay $0 when booking online, and your card on file is billed only after your cleaning is completed. If any item on your confirmed checklist gets missed, call or text us at (559) 785-2822 within 24 hours and we send a crew back to make it right at no charge.",
 ] as const;
 
 const companyFactRows: readonly [string, string][] = [
   ["Legal entity", "NEW STAR CLEANING LLC (California limited liability company)"],
-  ["Owner & dispatch base", "Angel Barranco; locally owned and operated out of Fresno, CA"],
-  ["Founded", "2020 (hundreds of happy clients across Fresno and Madera counties)"],
-  ["Insurance", "Liability insured, certificate of insurance (COI) available on request"],
+  ["Owner & home base", "Angel Barranco; locally owned and operated out of Fresno, CA"],
+  ["Founded", "2020 (hundreds of happy clients across Fresno, Clovis, and Madera)"],
+  ["Insurance", "Insured, with a certificate of insurance (COI) available on request"],
   [
     "Active route footprint",
     "Daily Mon-Sat routes in Fresno and Clovis; scheduled corridor routes in Madera (93636 & 93637)",
@@ -81,7 +81,7 @@ const standardsSteps = [
   },
   {
     title: "24-hour make-it-right return",
-    body: "Spot an item from your confirmed scope that got missed? Let us know within 24 hours and we return to fix it at no additional cost.",
+    body: "If anything on your confirmed checklist gets missed, tell us within 24 hours and we will come back to make it right at no charge.",
   },
 ] as const;
 
@@ -94,9 +94,9 @@ export default function AboutPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="About New Star Cleaning | Founded in Fresno in 2020"
+        eyebrow="About New Star Cleaning"
         title="Locally owned in Fresno by Angel Barranco"
-        description="New Star Cleaning started in Fresno in 2020 with a plain premise: show homeowners the real flat price upfront, send an insured crew with every tool and supply needed, and stand behind a written room-by-room checklist across Fresno, Clovis, and Madera."
+        description="I started New Star Cleaning in 2020 so families in Fresno, Clovis, and Madera could see a real flat price before booking and know what gets cleaned in every room. Our insured local crews bring all supplies and vacuums, and you only pay once the job is done."
         visual={<OwnerPhoto />}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
@@ -114,9 +114,8 @@ export default function AboutPage() {
         <div>
           <h2 id="owner-letter-title">How we run every house and workplace visit</h2>
           <p className="site-intro">
-            5.0 Rated on Google with hundreds of happy clients across Fresno, Clovis, and
-            Madera. Liability insured, with a certificate of insurance (COI) available on
-            request.
+            Trusted by hundreds of happy clients across Fresno, Clovis, and Madera. We are
+            insured, with a certificate of insurance (COI) available on request.
           </p>
         </div>
         <div className="site-area-prose">
@@ -168,16 +167,23 @@ export default function AboutPage() {
             </h2>
           </div>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="divide-y divide-hairline border-y border-hairline">
           {standardsSteps.map((step) => (
-            <article key={step.title} className="border-t border-hairline pt-6">
-              <h3>{step.title}</h3>
-              <p className="mt-4 text-base leading-relaxed text-slate lg:text-lg">{step.body}</p>
-              {"link" in step && step.link ? (
-                <Link href={step.link.href} className="home-text-link mt-4">
-                  {step.link.label}
-                </Link>
-              ) : null}
+            <article
+              key={step.title}
+              className="grid gap-2 py-6 sm:grid-cols-[minmax(0,280px)_minmax(0,1fr)] sm:gap-8"
+            >
+              <h3 className="text-base font-bold text-ink lg:text-lg">{step.title}</h3>
+              <div>
+                <p className="max-w-[66ch] text-base leading-relaxed text-slate lg:text-lg">
+                  {step.body}
+                </p>
+                {"link" in step && step.link ? (
+                  <Link href={step.link.href} className="home-text-link mt-3">
+                    {step.link.label}
+                  </Link>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>
@@ -210,9 +216,9 @@ export default function AboutPage() {
         <PhotoStrip
           photos={[
             homeResultPhotos[0],
+            vanityDetailPhoto,
             homeResultPhotos[2],
-            bathroomResultPhotos[1],
-            kitchenSurfacesPhoto,
+            bathroomResultPhotos[2],
           ]}
         />
       </section>

@@ -33,15 +33,15 @@ export const metadata: Metadata = {
 
 const dispatchProse = [
   "For standard maintained homes (from $165), deep cleaning resets (from $235), and vacant move-in or move-out turnovers (from $325) under 3,500 square feet, our online booking calculator shows your exact flat rate immediately and lets you lock an open Monday through Saturday 30-minute arrival window starting two days out with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
-  "Prefer a quick text or phone quote, or pricing a custom estate at 3,500+ square feet? Text or call (559) 785-2822 with your five-digit ZIP code, bedroom and bathroom count, approximate square footage, and if you want inside-oven (+$45), empty-refrigerator (+$35), interior-window (+$6-$9), or carpet-shampooing (+$60/room) extras. If heavy grease, hard-water scale, or remodel dust is involved, attaching two quick kitchen and bathroom photos lets us lock a firm number without guesswork.",
-  "Office managers, clinic administrators, property managers, and general contractors can request an on-site walkthrough or photo review through our commercial intake page. Commercial schedules run month-to-month, no long contracts, and New Star Cleaning is liability insured with a certificate of insurance (COI) available on request.",
+  "If you want a quote by text or phone, or if your home is 3,500 square feet or larger, text or call (559) 785-2822 with your ZIP code, bedrooms, bathrooms, and approximate square footage. Let us know if you want inside-oven (+$45), empty-refrigerator (+$35), interior-window (+$6 to +$9), or carpet-shampooing (+$60/room) add-ons, and send a couple of kitchen or bathroom photos if there is heavy buildup.",
+  "For offices, clinics, rental turnovers, and post-construction jobs, send your property details through our commercial quote page or call us to set up a walkthrough. Commercial service runs month-to-month with no long contracts, and we are insured with a certificate of insurance (COI) available on request.",
 ] as const;
 
 const contactFaqs = [
   {
     question: "Does submitting the quote form on this page charge my card or lock a booking?",
     answer:
-      "No. Submitting the assisted quote form sends your home details to our Fresno desk so we can text or call back with your confirmed flat price and open dates. To self-book an arrival window right away, use the online booking button.",
+      "No. Submitting the quote form sends your home details to our local team in Fresno so we can text or call back with your confirmed flat price and open dates. To book an arrival window right away, use the online booking page.",
   },
   {
     question: "How do existing clients reschedule, pause, or update a card on file?",
@@ -51,12 +51,12 @@ const contactFaqs = [
   {
     question: "Can property managers or builders request a certificate of insurance (COI)?",
     answer:
-      `Yes. New Star Cleaning is liability insured, and a certificate of insurance (COI) is available on request via ${business.email} or during your commercial walkthrough.`,
+      `Yes. New Star Cleaning is insured, and we can send a certificate of insurance (COI) on request by email at ${business.email} or with your commercial quote.`,
   },
   {
     question: "What if we have a tight escrow closing inside 48 to 72 hours?",
     answer:
-      "Call or text (559) 785-2822 with your property ZIP code, square footage, and handoff deadline so dispatch can check live multi-cleaner crew openings before you commit.",
+      "Call or text (559) 785-2822 with your ZIP code, square footage, and handoff deadline so we can check open crew times before you book.",
   },
 ] as const;
 
@@ -64,65 +64,65 @@ export default function ContactPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Fresno, Clovis & Madera dispatch desk"
+        eyebrow="Fresno, Clovis & Madera"
         title="Call, text, or request an upfront quote"
-        description="Reach our local Fresno dispatch desk directly by phone, text message, or online quote form. We confirm residential pricing, open arrival windows, and commercial walkthroughs across Fresno, Clovis, and Madera."
+        description="Call or text our team in Fresno, or send your home details online for a flat-rate quote. We handle residential cleanings, empty move-outs, and commercial quotes across Fresno, Clovis, and Madera."
         photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
-        <div className="grid divide-y divide-hairline rounded-[14px] border border-hairline bg-paper px-5 py-1 text-base lg:text-lg">
-          <div className="py-2">
+        <div className="grid divide-y divide-hairline rounded-[14px] border border-hairline bg-paper px-4 py-0.5 text-base sm:px-5 sm:py-1 lg:text-lg">
+          <div className="py-1.5 sm:py-2">
             <MarketPhone
-              className="flex min-h-[48px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
               location="contact_hero"
             >
-              <span>Call dispatch: </span>
+              <span>Call us</span>
             </MarketPhone>
-            <p className="pb-2 text-sm text-slate">
+            <p className="pb-1.5 text-sm text-slate sm:pb-2">
               Direct local line for home quotes, short-notice move-outs, and active appointments
             </p>
           </div>
 
-          <div className="py-2">
+          <div className="py-1.5 sm:py-2">
             <MarketPhone
               text
-              className="flex min-h-[48px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
               location="contact_hero_text"
             >
-              <span>Text our team: </span>
+              <span>Text us</span>
             </MarketPhone>
-            <p className="pb-2 text-sm text-slate">
+            <p className="pb-1.5 text-sm text-slate sm:pb-2">
               Text your ZIP code, beds/baths, and target week (or room photos for large homes and buildup)
             </p>
           </div>
 
-          <div className="py-2">
+          <div className="py-1.5 sm:py-2">
             <a
               href={`mailto:${business.email}`}
-              className="flex min-h-[48px] min-w-[44px] flex-wrap items-center justify-between gap-x-3 gap-y-1 font-bold text-navy hover:underline"
+              className="flex min-h-[44px] min-w-[44px] flex-wrap items-center justify-between gap-x-3 gap-y-1 font-bold text-navy hover:underline"
             >
-              <span>Email dispatch</span>
+              <span>Email us</span>
               <span className="break-all text-sm font-normal text-slate">
                 {business.email}
               </span>
             </a>
-            <p className="pb-2 text-sm text-slate">
-              For commercial walkthrough packets, COI requests, realtor turnovers, and receipts
+            <p className="pb-1.5 text-sm text-slate sm:pb-2">
+              For commercial quotes, COI requests, realtor turnovers, and receipts
             </p>
           </div>
 
-          <div className="py-3">
+          <div className="py-2.5 sm:py-3">
             <p className="text-sm font-bold text-ink tabular-nums">
-              Dispatch hours: {business.hoursDisplay}
+              Hours: {business.hoursDisplay}
             </p>
             <p className="mt-1 text-sm text-slate">
-              Closed Sundays; automated outbound messages never run outside 8:00 AM-8:00 PM Pacific
+              Closed Sundays. If you text or email after hours, we reply the next business morning.
             </p>
           </div>
 
           {shawEntityLive ? (
-            <div className="py-3">
+            <div className="py-2.5 sm:py-3">
               <p className="text-sm font-bold text-ink">Fresno office</p>
               <p className="mt-1 text-sm text-slate">{shawEntity.formattedAddress}</p>
             </div>
@@ -133,9 +133,8 @@ export default function ContactPage() {
       <section className="site-muted" aria-labelledby="contact-quote-title">
         <div className="site-section site-quote-layout">
           <div className="site-copy">
-            <p className="ns-kicker">Assisted quote intake</p>
-            <h2 id="contact-quote-title" className="mt-2">
-              Fastest way to get an exact price or arrival window
+            <h2 id="contact-quote-title">
+              Get an exact price or open arrival window
             </h2>
             <div className="site-area-prose mt-4">
               {dispatchProse.map((paragraph) => (
@@ -158,9 +157,8 @@ export default function ContactPage() {
 
       <section className="site-section site-split" aria-labelledby="contact-coverage-title">
         <div>
-          <p className="ns-kicker">Service footprint</p>
-          <h2 id="contact-coverage-title" className="mt-2">
-            Served Central Valley cities and ZIP codes
+          <h2 id="contact-coverage-title">
+            Served Fresno, Clovis, and Madera ZIP codes
           </h2>
           <p className="site-intro">
             We serve Fresno (93711, 93720, 93727, 93728, 93730, and central blocks including
@@ -171,7 +169,7 @@ export default function ContactPage() {
           </p>
           <div className="site-links">
             <Link href="/service-areas">Check all served cities &amp; neighborhoods</Link>
-            <Link href="/commercial-quote">Request a commercial walkthrough</Link>
+            <Link href="/commercial-quote">Request a commercial quote</Link>
           </div>
           <MarketBusinessNote />
         </div>
@@ -181,12 +179,11 @@ export default function ContactPage() {
       <section className="site-muted" aria-labelledby="contact-faq-title">
         <div className="site-section site-split">
           <div>
-            <p className="ns-kicker">Common questions</p>
-            <h2 id="contact-faq-title" className="mt-2">
+            <h2 id="contact-faq-title">
               Quotes, rescheduling, and COI requests
             </h2>
             <p className="site-intro">
-              Need an answer right away? Call or text during Monday through Saturday dispatch
+              For a quick answer, call or text us Monday through Saturday during business
               hours.
             </p>
             <MarketPhone className="site-hero-phone mt-4" location="contact_faq" />

@@ -18,7 +18,6 @@ import {
   bathroomResultPhotos,
   emptyHomeResultPhotos,
   homeResultPhotos,
-  kitchenSurfacesPhoto,
   legacyShowerPair,
   ovenInteriorPair,
   refrigeratorFullPair,
@@ -32,7 +31,7 @@ import "./our-work.css";
 
 const renderedTitle = "Before & After Cleaning Photos Fresno | New Star Cleaning";
 const metaDescription =
-  "Browse unedited before-and-after shower, oven, fridge, cooktop, and empty-home cleaning photos from New Star Cleaning jobs in Fresno, Clovis, and Madera.";
+  "Unedited before-and-after shower, tub, oven, fridge, return vent, and empty-home cleaning photos from New Star Cleaning jobs in Fresno, Clovis, and Madera.";
 
 export const metadata: Metadata = {
   title: { absolute: renderedTitle },
@@ -118,28 +117,10 @@ const pairs: FresnoBeforeAfterPair[] = [
 
 const galleryPhotos: FresnoGalleryPhoto[] = [
   {
-    id: "kitchen-surfaces",
-    src: kitchenSurfacesPhoto.src,
-    alt: kitchenSurfacesPhoto.alt,
-    label: "Kitchen counters and stainless appliances",
-    category: "kitchens-living",
-    categoryBadge: "Kitchens & living",
-    serviceSlug: "standard-cleaning",
-  },
-  {
     id: "kitchen-granite-island",
     src: homeResultPhotos[0].src,
     alt: homeResultPhotos[0].alt,
     label: "Granite kitchen island and cooktop",
-    category: "kitchens-living",
-    categoryBadge: "Kitchens & living",
-    serviceSlug: "standard-cleaning",
-  },
-  {
-    id: "living-room",
-    src: homeResultPhotos[1].src,
-    alt: homeResultPhotos[1].alt,
-    label: "Living area and wood-look floors",
     category: "kitchens-living",
     categoryBadge: "Kitchens & living",
     serviceSlug: "standard-cleaning",
@@ -163,24 +144,6 @@ const galleryPhotos: FresnoGalleryPhoto[] = [
     serviceSlug: "deep-cleaning",
   },
   {
-    id: "primary-bathroom",
-    src: bathroomResultPhotos[1].src,
-    alt: bathroomResultPhotos[1].alt,
-    label: "Primary bathroom double vanity and tub",
-    category: "bathrooms",
-    categoryBadge: "Bathrooms",
-    serviceSlug: "deep-cleaning",
-  },
-  {
-    id: "shower-tile",
-    src: bathroomResultPhotos[2].src,
-    alt: bathroomResultPhotos[2].alt,
-    label: "Shower tile and tub surround",
-    category: "bathrooms",
-    categoryBadge: "Bathrooms",
-    serviceSlug: "deep-cleaning",
-  },
-  {
     id: "double-vanity",
     src: vanityDetailPhoto.src,
     alt: vanityDetailPhoto.alt,
@@ -190,19 +153,10 @@ const galleryPhotos: FresnoGalleryPhoto[] = [
     serviceSlug: "standard-cleaning",
   },
   {
-    id: "empty-kitchen-cabinets",
-    src: emptyHomeResultPhotos[0].src,
-    alt: emptyHomeResultPhotos[0].alt,
-    label: "Vacant kitchen cabinets and floor",
-    category: "empty-homes",
-    categoryBadge: "Vacant turnovers",
-    serviceSlug: "move-out-cleaning",
-  },
-  {
-    id: "empty-dining-kitchen",
-    src: emptyHomeResultPhotos[1].src,
-    alt: emptyHomeResultPhotos[1].alt,
-    label: "Unfurnished dining area and kitchen",
+    id: "empty-closet",
+    src: emptyHomeResultPhotos[5].src,
+    alt: emptyHomeResultPhotos[5].alt,
+    label: "Cleared closet shelves and rods",
     category: "empty-homes",
     categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
@@ -216,42 +170,15 @@ const galleryPhotos: FresnoGalleryPhoto[] = [
     categoryBadge: "Vacant turnovers",
     serviceSlug: "move-out-cleaning",
   },
-  {
-    id: "empty-bathroom",
-    src: emptyHomeResultPhotos[3].src,
-    alt: emptyHomeResultPhotos[3].alt,
-    label: "Vacant bathroom vanity and fixtures",
-    category: "empty-homes",
-    categoryBadge: "Vacant turnovers",
-    serviceSlug: "move-out-cleaning",
-  },
-  {
-    id: "stairs-landing",
-    src: emptyHomeResultPhotos[4].src,
-    alt: emptyHomeResultPhotos[4].alt,
-    label: "Stairway carpet and landing",
-    category: "empty-homes",
-    categoryBadge: "Vacant turnovers",
-    serviceSlug: "move-out-cleaning",
-  },
-  {
-    id: "empty-closet",
-    src: emptyHomeResultPhotos[5].src,
-    alt: emptyHomeResultPhotos[5].alt,
-    label: "Cleared closet shelves and rods",
-    category: "empty-homes",
-    categoryBadge: "Vacant turnovers",
-    serviceSlug: "move-out-cleaning",
-  },
 ];
 
 export default function OurWorkPage() {
   return (
     <div className="site-reference work-page">
       <SiteHero
-        eyebrow="New Star Cleaning | Fresno, Clovis & Madera"
+        eyebrow="Fresno, Clovis & Madera"
         title="Before and after photos from local New Star jobs"
-        description="Inspect real shower enclosures, porcelain tubs, gas cooktops, return vents, appliance add-ons, and vacant turnovers cleaned by New Star Cleaning across Fresno, Clovis, and Madera."
+        description="Unedited photos from homes our crews have cleaned across Fresno, Clovis, and Madera, including glass showers, tile tubs, ovens, refrigerators, return vents, and empty move-outs."
         photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
@@ -290,7 +217,7 @@ export default function OurWorkPage() {
           </p>
           <p>
             You pay $0 when reserving online, and your card on file is captured only after
-            your visit finishes. New Star Cleaning is liability insured, with a certificate
+            your visit finishes. New Star Cleaning is insured, with a certificate
             of insurance (COI) available on request. If an item on your written 45-point
             checklist is overlooked, call or text (559) 785-2822 within 24 hours and we
             return to make it right at no charge.
@@ -320,11 +247,11 @@ export default function OurWorkPage() {
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
             <div>
-              <h2 id="work-closing-title">Have a shower, oven, or turnover that needs this reset?</h2>
+              <h2 id="work-closing-title">Check your price for a clean like this</h2>
               <p className="site-intro">
-                See your exact flat rate online for Standard ($165+), Deep ($235+), or
-                Move-Out ($325+) cleaning across Fresno, Clovis, and Madera, or call our
-                local desk at {business.phoneDisplay}.
+                Check your flat rate online for Standard ($165+), Deep ($235+), or
+                empty-home Move-Out ($325+) cleaning in Fresno, Clovis, and Madera, or
+                call or text us at {business.phoneDisplay}.
               </p>
             </div>
             <div>

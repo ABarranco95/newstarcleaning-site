@@ -198,7 +198,7 @@ export default function TermsOfService() {
           </section>
 
           <section className="rounded-[14px] border border-hairline bg-band p-6">
-            <h2 className="font-bold text-ink mb-3">
+            <h2 className="mt-0 font-bold text-ink mb-3">
               6. SMS/text messaging terms
             </h2>
             <p className="text-ink leading-relaxed mb-4">
@@ -285,8 +285,25 @@ export default function TermsOfService() {
                 </h3>
                 <p className="text-ink leading-relaxed">
                   For help with our text messaging program, reply{" "}
-                  <strong>HELP</strong> to any message from us, or contact us
-                  through our website at newstarcleaning.com.
+                  <strong>HELP</strong> to any message from us, call{" "}
+                  <a
+                    href={business.phoneHref}
+                    className="font-bold text-navy underline underline-offset-4 tabular-nums"
+                  >
+                    {business.phoneDisplay}
+                  </a>
+                  , email{" "}
+                  <a
+                    href={`mailto:${business.email}`}
+                    className="font-bold text-navy underline underline-offset-4"
+                  >
+                    {business.email}
+                  </a>
+                  , or contact us through our website at{" "}
+                  <Link href="/contact" className="font-bold text-navy underline underline-offset-4">
+                    newstarcleaning.com
+                  </Link>
+                  .
                 </p>
               </div>
 
@@ -456,7 +473,7 @@ export default function TermsOfService() {
           </section>
 
           <section className="rounded-[14px] border border-hairline bg-band p-6">
-            <h2 className="font-bold text-ink mb-3">
+            <h2 className="mt-0 font-bold text-ink mb-3">
               15. Contact us
             </h2>
             <p className="text-ink leading-relaxed mb-4">

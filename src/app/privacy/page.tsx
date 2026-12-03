@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="rounded-[14px] border border-hairline bg-band p-6">
-            <h2 className="font-bold text-ink mb-3">
+            <h2 className="mt-0 font-bold text-ink mb-3">
               4. SMS/text messaging policy
             </h2>
             <p className="text-ink leading-relaxed mb-4">
@@ -333,7 +333,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section className="rounded-[14px] border border-hairline bg-band p-6">
-            <h2 className="font-bold text-ink mb-3">
+            <h2 className="mt-0 font-bold text-ink mb-3">
               12. Contact us
             </h2>
             <p className="text-ink leading-relaxed mb-4">

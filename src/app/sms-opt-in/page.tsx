@@ -24,61 +24,47 @@ export const metadata: Metadata = {
 export default function SmsOptIn() {
   return (
     <div className="site-reference">
-      <section className="site-form-layout">
+      <div className="mx-auto max-w-[1200px] px-5 pt-4 md:px-8 lg:px-10 lg:pt-8">
+        <nav className="site-breadcrumbs mb-0" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-current="page">SMS Opt-In</span>
+        </nav>
+      </div>
+      <section className="site-form-layout !pt-2 !gap-5 lg:!pt-6 lg:!gap-x-16 lg:!gap-y-6">
         <div className="site-form-heading">
-          <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-current="page">SMS Opt-In</span>
-          </nav>
-          <h1>Text updates, if you want them</h1>
+          <h1>Appointment and quote text updates</h1>
           <p>
-            Opt in for appointment confirmations, arrival reminders, and quote updates from
-            New Star Cleaning across Fresno, Clovis, and Madera. You can stop messages at
-            any time by replying STOP.
+            Sign up for appointment confirmations, arrival reminders, and quote texts from
+            our team across Fresno, Clovis, and Madera. Reply STOP anytime to opt out.
           </p>
         </div>
 
         <div className="site-form-panel">
-          <h2>Opt in to SMS notifications</h2>
-          <div className="mt-6">
+          <h2>Get text updates on your phone</h2>
+          <div className="mt-4">
             <SmsOptInForm />
           </div>
-          <div className="site-rule mt-6 pt-6">
-            <p className="text-sm leading-relaxed text-slate">
-              By submitting this form, you expressly consent to receive recurring automated
-              text messages from New Star Cleaning at the phone number you provide. Message
-              frequency varies (typically 1-4 messages per service interaction). Message and
-              data rates may apply. Consent is not required to purchase goods or services.
-              You can opt out at any time by replying STOP. For help, reply HELP or contact
-              us using the links below.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <a
-                href={`mailto:${business.email}`}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
-              >
-                {business.email}
-              </a>
-              <a
-                href={business.phoneHref}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
-              >
-                {business.phoneDisplay}
-              </a>
-              <Link
-                href="/privacy"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
-              >
-                Terms of Service
-              </Link>
-            </div>
-          </div>
+        </div>
+
+        <div className="site-form-aside">
+          <p className="border-t border-hairline pt-4 text-sm leading-relaxed text-slate">
+            For help with text messages, reply <strong className="text-ink">HELP</strong> or
+            reach our Fresno team at{" "}
+            <a
+              href={business.phoneHref}
+              className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
+            >
+              {business.phoneDisplay}
+            </a>{" "}
+            or{" "}
+            <a
+              href={`mailto:${business.email}`}
+              className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 break-all"
+            >
+              {business.email}
+            </a>
+            .
+          </p>
         </div>
       </section>
       <BreadcrumbSchema
