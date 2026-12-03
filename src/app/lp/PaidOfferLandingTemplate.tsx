@@ -333,17 +333,20 @@ export default function PaidOfferLandingTemplate({
 
             <div id="lp-conversion-card" ref={conversionCardRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
               {isCommercial ? (
-                <CommercialQuoteForm
-                  source={sourceTag}
-                  defaultService={defaultCommercialService}
-                  title={primaryCtaLabel}
-                  subtitle="Share project size, dust stage, and handoff date for a written quote. Month-to-month, no long contracts."
-                />
+                <div data-quote-next="">
+                  <CommercialQuoteForm
+                    source={sourceTag}
+                    defaultService={defaultCommercialService}
+                    title={primaryCtaLabel}
+                    subtitle="Share project size, dust stage, and handoff date for a written quote. Month-to-month, no long contracts."
+                  />
+                </div>
               ) : (
                 <div
                   className="paid-calc-sheet [&_.fresno-starter-card]:border-0 [&_.fresno-starter-card]:bg-transparent [&_.fresno-starter-card]:p-0 [&_.fresno-starter-card]:rounded-none [&_.fresno-starter-card]:shadow-none"
                   data-has-booking-url={resolvedBookingUrl ? "true" : undefined}
                   data-offer={offerKey}
+                  data-quote-next=""
                 >
                   <FresnoInstantPriceCalculator
                     defaultService={defaultCalculatorTier}

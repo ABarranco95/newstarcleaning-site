@@ -1004,17 +1004,19 @@ export default function GoogleAdsLandingPageClient({
                 </div>
               ) : null}
               {isBusinessRequest ? (
-                <CommercialQuoteForm
-                  source="google-ads"
-                  defaultService={intent.serviceDefault}
-                  defaultCity={city.formValue || undefined}
-                  title={intent.formTitle}
-                  subtitle={
-                    isProjectRequest
-                      ? "Share your project square footage, dust stage, and target handoff date for a written proposal."
-                      : "Share your facility details for an on-site walkthrough and written room-by-room proposal. Month-to-month, no long contracts."
-                  }
-                />
+                <div data-quote-next="">
+                  <CommercialQuoteForm
+                    source="google-ads"
+                    defaultService={intent.serviceDefault}
+                    defaultCity={city.formValue || undefined}
+                    title={intent.formTitle}
+                    subtitle={
+                      isProjectRequest
+                        ? "Share your project square footage, dust stage, and target handoff date for a written proposal."
+                        : "Share your facility details for an on-site walkthrough and written room-by-room proposal. Month-to-month, no long contracts."
+                    }
+                  />
+                </div>
               ) : (
                 <QuickQuoteForm
                   source="google-ads"
