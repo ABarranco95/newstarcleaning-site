@@ -273,13 +273,13 @@ export const EXCLUDED_HERO_PHOTO_SRCS: ReadonlySet<string> = new Set([
   "/photos/real-work/kitchen-surfaces-new-star.webp",
   "/photos/real-work/kitchen-turnover-new-star.webp",
   "/photos/real-work/dining-kitchen-turnover-new-star.webp",
+  "/photos/real-work/double-vanity-detail-new-star.webp",
 ]);
 
 export const heroSafeRealWorkPhotos: RealWorkPhoto[] = [
   homeResultPhotos[0],
   bathroomResultPhotos[0],
   bathroomResultPhotos[1],
-  vanityDetailPhoto,
   homeResultPhotos[2],
   bathroomResultPhotos[2],
   emptyHomeResultPhotos[5],

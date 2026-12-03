@@ -76,7 +76,7 @@
   }
   .ns-review-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
   .ns-review blockquote { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-ink); }
-  .ns-review figcaption { margin-top: auto; padding-top: var(--space-4); color: var(--color-slate); font-size: 14px; line-height: 1.45; }
+  .ns-review figcaption { padding-top: var(--space-2); color: var(--color-slate); font-size: 14px; line-height: 1.45; }
   .ns-review-author-row { display: flex; align-items: center; gap: var(--space-2); }
   .ns-review-avatar {
     display: grid;
@@ -131,8 +131,8 @@
   .ns-photo-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .ns-photo-strip-frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-band); border: 1px solid var(--color-hairline); }
   .ns-photo-strip img { object-fit: cover; transition: transform var(--motion-media); }
-  .ns-city-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
-  .ns-city-links a { display: flex; flex: 1 1 220px; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding-block: 8px; border-bottom: 1px solid var(--color-hairline); color: var(--color-navy); font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .ns-city-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: var(--space-6); }
+  .ns-city-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding-block: 8px; border-bottom: 1px solid var(--color-hairline); color: var(--color-navy); font-size: 16px; font-weight: 700; line-height: 1.35; }
   .ns-city-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .ns-city-links a span { flex-shrink: 0; }
   .ns-process-note { max-width: 66ch; margin-top: var(--space-6); font-size: 14px; line-height: 1.45; color: var(--color-slate); }
@@ -434,7 +434,7 @@
     .ns-review blockquote { line-height: 1.6; }
     .ns-price-value { font-size: 32px; line-height: 1.15; }
     .ns-photo-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
-    .ns-city-links a { flex: 1 1 240px; }
+    .ns-city-links { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .qf-head h2, .qf-organic-title, .qf-success h2, .nq-summary-price, .nq-title, .nq-sent h2 { font-size: 32px; line-height: 1.15; }
     .qf-submit { font-size: 18px; }
     .cost-guide-hero { padding: var(--space-16) 40px var(--space-24); grid-template-columns: minmax(0, 1fr) minmax(480px, 540px); gap: 40px; align-items: start; }

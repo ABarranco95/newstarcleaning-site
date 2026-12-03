@@ -153,7 +153,7 @@ export default function FresnoInstantPriceCalculator({
   const [sqftId, setSqftId] = useState<string>(defaultSqftId);
   const [urlCity, setUrlCity] = useState<string>("");
   const [urlZip, setUrlZip] = useState<string>("");
-  const [activeOffer, setActiveOffer] = useState<string>(offer ?? "");
+  const activeOffer = offer === "first_deep_20" ? offer : "";
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const hasTrackedRef = useRef<boolean>(false);
 
@@ -171,13 +171,6 @@ export default function FresnoInstantPriceCalculator({
     const params = new URLSearchParams(window.location.search);
     const incomingCity = params.get("city") || params.get("nsc_city");
     if (incomingCity) setUrlCity(incomingCity.trim());
-    const incomingOffer = params.get("offer");
-    if (
-      incomingOffer &&
-      (Boolean(offer) || pathname === "/lp/first-deep-20" || pathname.startsWith("/google-ads"))
-    ) {
-      setActiveOffer(incomingOffer.trim());
-    }
     const hints = captureReferralUrlHints(params);
     setReferralHints(hints);
     const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip"));
@@ -211,7 +204,7 @@ export default function FresnoInstantPriceCalculator({
         params.get("nsc_frequency"),
     );
     if (parsedFreq) setFrequency(parsedFreq);
-  }, [defaultService, isServiceLocked, offer, pathname]);
+  }, [defaultService, isServiceLocked]);
 
   const activePreset = useMemo(
     () => FRESNO_SQFT_PRESETS.find((preset) => preset.id === sqftId) ?? FRESNO_SQFT_PRESETS[1],
@@ -363,7 +356,7 @@ export default function FresnoInstantPriceCalculator({
       id={id}
       data-testid="fresno-instant-calculator"
       data-calc-variant={variant}
-      className={`fresno-starter-card w-full scroll-mt-24 rounded-[14px] border border-hairline bg-paper text-ink ${compact ? "p-4 sm:p-6" : "p-4 sm:p-6"}`}
+      className={`fresno-starter-card w-full scroll-mt-24 rounded-[14px] border border-hairline bg-paper text-ink ${compact ? "p-3.5 sm:p-6" : "p-3.5 sm:p-6"}`}
     >
       {neighborBadgeText ? (
         <div
@@ -399,7 +392,7 @@ export default function FresnoInstantPriceCalculator({
         <div
           role="group"
           aria-label="Cleaning service type"
-          className="mb-4 grid grid-cols-3 gap-2 rounded-[10px] border border-hairline bg-band p-1"
+          className="mb-3 grid grid-cols-3 gap-1.5 rounded-[10px] border border-hairline bg-band p-1 sm:mb-4 sm:gap-2"
         >
           {SERVICE_TABS.map((tab) => {
             const selected = service === tab.key;
@@ -496,7 +489,7 @@ export default function FresnoInstantPriceCalculator({
         <div
           role="group"
           aria-label="Visit frequency"
-          className="mt-4 grid grid-cols-2 gap-2 rounded-[10px] border border-hairline bg-band p-1 sm:grid-cols-4"
+          className="mt-3 grid grid-cols-2 gap-1.5 rounded-[10px] border border-hairline bg-band p-1 sm:mt-4 sm:grid-cols-4 sm:gap-2"
         >
           {STANDARD_FREQUENCIES.map((opt) => {
             const selected = frequency === opt.key;
@@ -531,7 +524,7 @@ export default function FresnoInstantPriceCalculator({
       <div
         aria-live="polite"
         data-testid="fresno-calculator-price"
-        className="mt-4 flex flex-col gap-4 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between"
+        className="mt-3 flex flex-col gap-2.5 border-t border-hairline pt-3 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-4"
       >
         {priceRevealed ? (
           <>
@@ -613,7 +606,7 @@ export default function FresnoInstantPriceCalculator({
             <p className="min-w-0 text-[14px] leading-[1.45] text-slate">
               Select your home details to see your flat rate right here. $0 charged today; free cancel or reschedule up to 24 hours before (50% after).
             </p>
-            <div className="shrink-0">
+            <div className="order-first shrink-0 sm:order-last">
               <button
                 type="button"
                 onClick={() => recordInteraction()}

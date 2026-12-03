@@ -381,7 +381,6 @@ function PriceLeadFormContent({
   const [tracking, setTracking] = useState<Record<string, string>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [prefillFrequency, setPrefillFrequency] = useState("");
-  const [activeOffer, setActiveOffer] = useState(offer ?? "");
   const [quoteLinkCopied, setQuoteLinkCopied] = useState(false);
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const containerRef = useRef<HTMLDivElement>(null);
@@ -438,7 +437,7 @@ function PriceLeadFormContent({
   const resolvedBookingUrl = directBookingUrl === undefined ? resolveDirectBookingUrl() : directBookingUrl;
   const bookableService: ResidentialService =
     draft.service === "Deep cleaning" || draft.service === "Move-in / move-out cleaning" ? draft.service : "Standard recurring cleaning";
-  const resolvedOffer = (offer || activeOffer || "").trim();
+  const resolvedOffer = (offer || "").trim();
   const hasFirstCleanOffer = resolvedOffer === "first_deep_20";
   const readyOfferDisplay = (() => {
     if (!ready || !hasFirstCleanOffer || ready.onlineBookingBlocked || ready.priceLowCents === undefined) {
@@ -461,10 +460,6 @@ function PriceLeadFormContent({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const incomingOffer = params.get("offer");
-    if (incomingOffer && (paidSearch || pathname === "/lp/first-deep-20")) {
-      setActiveOffer(incomingOffer.trim());
-    }
     const hints = captureReferralUrlHints(params);
     setReferralHints(hints);
     const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";

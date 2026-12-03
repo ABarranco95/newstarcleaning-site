@@ -8,10 +8,10 @@
   /* Daylight SiteHero (pure white paper canvas) */
   .site-hero-band { background: var(--color-paper); border-bottom: 1px solid var(--color-hairline); }
   .site-hero-band-dark { background: var(--color-navy); border-bottom-color: var(--color-on-dark-line); }
-  .site-hero { max-width: var(--container-max); margin-inline: auto; display: grid; grid-template-areas: "copy" "action"; gap: var(--space-6); padding: var(--space-8) 20px var(--space-16); }
+  .site-hero { max-width: var(--container-max); margin-inline: auto; display: grid; grid-template-areas: "copy" "action"; gap: var(--space-4); padding: var(--space-6) 20px var(--space-8); }
   .site-hero-visual { grid-template-areas: "copy" "action" "photo"; }
   .site-hero-copy { grid-area: copy; min-width: 0; }
-  .site-hero h1 { max-width: 24ch; color: var(--color-ink); }
+  .site-hero h1 { max-width: 18ch; color: var(--color-ink); }
   .ns-on-dark .site-hero h1 { color: var(--color-paper); }
   .site-hero-action { grid-area: action; min-width: 0; }
   .site-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: var(--space-2); font-size: 14px; color: var(--color-slate); }
@@ -204,7 +204,7 @@
   .site-scope-disclosures { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
 
   @media (min-width: 768px) {
-    .site-hero { padding: var(--space-8) 32px var(--space-16); gap: var(--space-8); }
+    .site-hero { padding: var(--space-8) 32px var(--space-16); gap: var(--space-6); }
     .site-hero-photo-frame { aspect-ratio: 16 / 10; }
     .site-booking-actions .home-button { width: auto; }
     .site-section { padding: var(--space-16) 32px; }
@@ -220,7 +220,7 @@
   }
 
   @media (min-width: 1024px) {
-    .site-hero { padding: var(--space-16) 40px var(--space-24); }
+    .site-hero { padding: var(--space-8) 40px var(--space-16); }
     .site-hero-description,
     .site-intro,
     .site-price,

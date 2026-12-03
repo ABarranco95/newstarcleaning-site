@@ -3,9 +3,10 @@ import Icon from "@/components/Icon";
 
 interface ProofRowProps {
   tone: "dark" | "light";
+  commercial?: boolean;
 }
 
-export default function ProofRow({ tone }: ProofRowProps) {
+export default function ProofRow({ tone, commercial = false }: ProofRowProps) {
   const isDark = tone === "dark";
 
   return (
@@ -21,7 +22,7 @@ export default function ProofRow({ tone }: ProofRowProps) {
         </span>
         <span className="ns-trust-pill">
           <Icon name="check" className="ns-trust-icon" />
-          <span>24-hour make-it-right</span>
+          <span>{commercial ? "Month-to-month, no long contracts" : "24-hour make-it-right"}</span>
         </span>
       </div>
     </div>

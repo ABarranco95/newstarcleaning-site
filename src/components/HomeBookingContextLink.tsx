@@ -32,10 +32,6 @@ function buildSsrBookingHref(
       url.searchParams.set("zip", zip);
       url.searchParams.set("nsc_zip", zip);
     }
-    const offer = query.get("offer");
-    if (offer === "first_deep_20") {
-      url.searchParams.set("offer", offer);
-    }
     url.searchParams.set("market", "fresno");
     url.searchParams.set("nsc_market", "fresno");
     url.searchParams.set(

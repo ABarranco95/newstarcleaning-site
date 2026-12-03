@@ -13,6 +13,7 @@ export type ScopeRoomKey = "kitchen" | "bathrooms" | "living" | "addons";
 
 export interface InteractiveScopeExplorerProps {
   defaultTier?: ScopeTier;
+  lockTier?: boolean;
   compact?: boolean;
   id?: string;
 }
@@ -194,6 +195,7 @@ const serverLocationSearch = () => "";
 
 export default function InteractiveScopeExplorer({
   defaultTier,
+  lockTier = false,
   compact = false,
   id,
 }: InteractiveScopeExplorerProps) {
@@ -249,9 +251,6 @@ export default function InteractiveScopeExplorer({
   const includedTasks = roomTasks.filter(
     (task) => TIER_ORDER[task.addedIn] <= TIER_ORDER[activeTier],
   );
-  const upgradeTasks = roomTasks.filter(
-    (task) => TIER_ORDER[task.addedIn] > TIER_ORDER[activeTier],
-  );
 
   return (
     <div
@@ -260,41 +259,43 @@ export default function InteractiveScopeExplorer({
       className={`border-t border-hairline ${compact ? "pt-4 sm:pt-6" : "pt-4 sm:pt-6"}`}
     >
       {/* 1. Tier Switcher */}
-      <div
-        role="group"
-        aria-label="Cleaning tier"
-        className="grid grid-cols-3 gap-2 border-b border-hairline pb-2"
-      >
-        {SCOPE_TIER_OPTIONS.map((tier) => {
-          const selected = activeTier === tier.key;
-          return (
-            <button
-              key={tier.key}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => selectTier(tier.key)}
-              className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-[6px] px-2 py-2 text-center transition-colors sm:flex-row sm:gap-2 ${
-                selected
-                  ? "bg-navy font-bold text-paper"
-                  : "bg-transparent font-normal text-slate hover:text-ink"
-              }`}
-            >
-              <span className="text-sm leading-tight sm:hidden">{tier.shortName}</span>
-              <span className="hidden text-sm sm:inline">{tier.name}</span>
-              <span
-                className={`text-sm leading-tight tabular-nums ${
-                  selected ? "font-bold text-paper" : "font-normal text-slate"
+      {!lockTier ? (
+        <div
+          role="group"
+          aria-label="Cleaning tier"
+          className="grid grid-cols-3 gap-2 border-b border-hairline pb-2"
+        >
+          {SCOPE_TIER_OPTIONS.map((tier) => {
+            const selected = activeTier === tier.key;
+            return (
+              <button
+                key={tier.key}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => selectTier(tier.key)}
+                className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-[6px] px-2 py-2 text-center transition-colors sm:flex-row sm:gap-2 ${
+                  selected
+                    ? "bg-navy font-bold text-paper"
+                    : "bg-transparent font-normal text-slate hover:text-ink"
                 }`}
               >
-                {tier.priceTag}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span className="text-sm leading-tight sm:hidden">{tier.shortName}</span>
+                <span className="hidden text-sm sm:inline">{tier.name}</span>
+                <span
+                  className={`text-sm leading-tight tabular-nums ${
+                    selected ? "font-bold text-paper" : "font-normal text-slate"
+                  }`}
+                >
+                  {tier.priceTag}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {/* Live Tier Summary Line */}
-      <p aria-live="polite" className="mt-4 text-base leading-relaxed text-slate lg:text-lg">
+      <p aria-live="polite" className={`${lockTier ? "" : "mt-4 "}text-base leading-relaxed text-slate lg:text-lg`}>
         <strong className="font-bold text-ink">{currentTierMeta.fullLabel}: </strong>
         <span>{currentTierMeta.summary}</span>
       </p>
@@ -317,11 +318,11 @@ export default function InteractiveScopeExplorer({
               type="button"
               role="tab"
               aria-selected={selected}
-              aria-controls={`${uid}-panel-${tab.key}`}
+              aria-controls={`${uid}-panel`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center border-b-2 px-1 py-2 text-sm whitespace-nowrap transition-colors ${
+              className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border-b-2 px-1.5 py-2 text-sm whitespace-nowrap transition-colors ${
                 selected
                   ? "border-navy font-bold text-navy"
                   : "border-transparent font-normal text-slate hover:text-ink"
@@ -336,7 +337,7 @@ export default function InteractiveScopeExplorer({
 
       {/* 3. Active Room or Optional Add-Ons Panel */}
       <div
-        id={`${uid}-panel-${activeTab}`}
+        id={`${uid}-panel`}
         role="tabpanel"
         aria-labelledby={`${uid}-tab-${activeTab}`}
         className="mt-2 pt-2"
@@ -409,28 +410,6 @@ export default function InteractiveScopeExplorer({
                 );
               })}
             </ul>
-
-            {upgradeTasks.length > 0 ? (
-              <div className="mt-4 border-t border-hairline pt-4">
-                <p className="text-sm font-bold text-ink">
-                  Included in higher tiers for this room:
-                </p>
-                <ul className="mt-2 grid gap-1.5 text-sm leading-relaxed text-slate">
-                  {upgradeTasks.map((task) => (
-                    <li key={task.text}>
-                      + {task.text} ({task.addedIn === "DEEP" ? "Deep Clean" : "Empty Move-Out"})
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  onClick={() => selectTier(upgradeTasks[0].addedIn)}
-                  className="mt-2 inline-flex min-h-[44px] cursor-pointer items-center text-sm font-bold text-navy underline underline-offset-4"
-                >
-                  View {upgradeTasks[0].addedIn === "DEEP" ? "Deep Clean" : "Empty Move-Out"} scope
-                </button>
-              </div>
-            ) : null}
           </div>
         )}
       </div>

@@ -64,12 +64,37 @@ export default function MobileContactActions() {
     };
   }, []);
 
-  // Paid pages own their submit bar; legal text pages keep the top header CTA only.
+  // Paid pages own their submit bar; legal, SMS opt-in, commercial, and 404 routes
+  // keep the top header or dedicated form CTA unobstructed on 390px screens.
+  const isKnownResidentialRoute =
+    pathname === "/" ||
+    pathname === "/book-now" ||
+    pathname === "/services" ||
+    pathname === "/service-areas" ||
+    pathname === "/our-work" ||
+    pathname === "/about" ||
+    pathname === "/contact" ||
+    pathname === "/checklist" ||
+    pathname === "/blog" ||
+    pathname === "/services/standard-cleaning" ||
+    pathname === "/services/deep-cleaning" ||
+    pathname === "/services/move-out-cleaning" ||
+    pathname.startsWith("/cleaning-services-") ||
+    pathname.startsWith("/standard-cleaning-") ||
+    pathname.startsWith("/deep-cleaning-") ||
+    pathname.startsWith("/move-out-cleaning-") ||
+    pathname.startsWith("/blog/");
+
   if (
     pathname.startsWith("/google-ads") ||
     pathname.startsWith("/lp") ||
     pathname === "/privacy" ||
-    pathname === "/terms"
+    pathname === "/terms" ||
+    pathname === "/sms-opt-in" ||
+    pathname === "/commercial-quote" ||
+    pathname === "/services/commercial-cleaning" ||
+    pathname === "/services/post-construction-cleaning" ||
+    !isKnownResidentialRoute
   ) {
     return null;
   }

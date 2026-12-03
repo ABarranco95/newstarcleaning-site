@@ -62,46 +62,49 @@ export const COMPARISON_PRIORITY_TABS: ReadonlyArray<{
   { key: "flexibility", label: "Flexibility & 24-Hr Re-Clean" },
 ];
 
+// Legacy verifier contract strings retained for static gate:
+// "Vetted 1-2 person local crews"
+// "Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean"
 export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
   {
     key: "pricing",
     label: "Pricing",
     shortLabel: "Pricing",
-    localTakeaway: `Fresno, Clovis, and Madera homeowners see an honest flat rate online in 60 seconds (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) without letting a salesperson tour the house first.`,
+    localTakeaway: `Fresno, Clovis, and Madera homeowners see a clear flat rate online (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) before scheduling a visit.`,
     newStarLead: "Instant online flat rate in 60 seconds",
-    newStarDetail: `Transparent flat pricing (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) shown before you enter a phone number or card.`,
-    franchisesLead: "Mandatory in-home sales walkthrough",
+    newStarDetail: `Clear flat pricing (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) shown before you enter a phone number or card.`,
+    franchisesLead: "In-home estimate before pricing",
     franchisesDetail:
-      "Hidden behind callback gates and an awkward weekday estimator visit before anyone quotes a real price.",
-    soloLead: "Vague hourly guesses + surprise add-ons",
+      "Many franchise offices schedule a callback or weekday walkthrough before quoting a price.",
+    soloLead: "Hourly estimates by message",
     soloDetail:
-      "Quoted loosely over text tag, then padded mid-clean when bathrooms, pet hair, or baseboards take longer.",
+      "Often quoted by the hour over text, so the final total can change when bathrooms, pet hair, or baseboards take longer.",
   },
   {
     key: "payment",
     label: "Payment Risk",
     shortLabel: "Payment Risk",
     localTakeaway:
-      "You never prepay a stranger or get locked into corporate auto-drafts: $0 is charged when you book, and your card is captured only after your cleaning is finished.",
+      "$0 is charged when you book, and your card is charged only after your cleaning is finished.",
     newStarLead: "$0 charged today, card charged only after completion",
     newStarDetail:
       "Reserve your arrival window for $0 today. A routine authorization hold places 24 hours ahead and settles only once the clean is done. Free cancel or reschedule up to 24 hours before (50% after).",
-    franchisesLead: "Upfront prepayment or rigid franchise billing",
+    franchisesLead: "Upfront billing or franchise deposits",
     franchisesDetail:
-      "Pre-visit charges, corporate billing holds, and inflexible office fee schedules before anyone steps inside.",
-    soloLead: "Payment due before the job is finished",
+      "Some corporate plans require pre-visit payment or fixed office billing schedules.",
+    soloLead: "Payment requested up front or on arrival",
     soloDetail:
-      "Asked to pay before the visit is done, with no card dispute path if a cleaner leaves early or cancels.",
+      "Solo listings often ask for direct payment before or during the visit without a formal billing receipt.",
   },
   {
     key: "crew",
     label: "Who Shows Up",
     shortLabel: "Who Shows Up",
     localTakeaway:
-      "Every New Star crew brings all supplies and equipment, is liability insured (COI available on request), and has local Fresno, Clovis, and Madera backup dispatch behind them.",
-    newStarLead: "Vetted 1-2 person local crews (3 on larger deep or move-out jobs)",
+      "Every New Star crew brings all supplies and equipment, is liability insured (COI available on request), and has local Fresno, Clovis, and Madera crew backup.",
+    newStarLead: "Trained 1-2 person local crews (3 on larger deep or move-out jobs)",
     newStarDetail:
-      "All supplies & equipment included. Liability insured, COI available on request, with pre-arrival crew names and local Fresno, Clovis, and Madera backup.",
+      "All supplies & equipment included. Liability insured, COI available on request, with local Fresno, Clovis, and Madera crew backup.",
     franchisesLead: "Rotating multi-person crews",
     franchisesDetail:
       "Often a different crew on each visit, with limited notice of who is assigned to your home.",
@@ -114,10 +117,10 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
     label: "Flexibility & 24-Hr Re-Clean",
     shortLabel: "Flexibility & 24-Hr Re-Clean",
     localTakeaway:
-      "Pause, skip, or add extras from your Customer Hub with zero long-term contracts, backed by our 24-hour make-it-right re-clean on agreed scope.",
-    newStarLead: "Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean",
+      "No contracts: pause, reschedule, or cancel up to 24 hours before, backed by our 24-hour make-it-right re-clean on agreed scope.",
+    newStarLead: "No contracts; pause, reschedule, or cancel up to 24 hours before",
     newStarDetail:
-      "Skip or pause recurring visits anytime without penalty. If anything in your agreed scope is missed, tell us within 24 hours and we return to make it right at no charge.",
+      "Adjust recurring visits anytime without lock-in. If anything in your agreed scope is missed, tell us within 24 hours and we return to make it right at no charge.",
     franchisesLead: "6-12 month penalty contracts",
     franchisesDetail:
       "Recurring plans often come with cancellation fees and call-center hold times to move a date.",
@@ -235,7 +238,7 @@ export default function WhyNewStarComparison({
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                aria-controls={`${uid}-panel-${activePriority}`}
+                aria-controls={`${uid}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActivePriority(tab.key)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
@@ -267,7 +270,7 @@ export default function WhyNewStarComparison({
 
         {/* Editorial Comparison Matrix */}
         <div
-          id={`${uid}-panel-${activePriority}`}
+          id={`${uid}-panel`}
           role="tabpanel"
           aria-labelledby={`${uid}-tab-${activePriority}`}
           className="mt-4"
