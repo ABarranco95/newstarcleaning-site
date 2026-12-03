@@ -8,6 +8,7 @@ import {
   ovenBuildupPair,
   refrigeratorFullPair,
   tubSurroundPair,
+  ventDetailPair,
 } from "@/lib/realWorkPhotos";
 
 export interface FresnoBeforeAfterSliderProps {
@@ -20,67 +21,77 @@ type SurfaceTab = {
   tabLabel: string;
   title: string;
   scopeLine: string;
+  detailLine: string;
   isLead?: boolean;
   beforeSrc?: string;
   beforeAlt?: string;
   afterSrc?: string;
   afterAlt?: string;
-  caption: string;
 };
 
 const SURFACE_TABS: readonly SurfaceTab[] = [
   {
     id: "shower-detail",
-    tabLabel: "Shower Glass & Tile",
-    title: "Shower Glass & Tile",
-    scopeLine: "Included in Deep & Move-Out Cleaning",
+    tabLabel: "Shower glass",
+    title: "Shower glass and tile",
+    scopeLine: "Included in Deep and Move-Out cleaning",
+    detailLine: "Hard-water film and soap buildup scrubbed from glass, grout lines, and trim.",
     isLead: true,
-    caption:
-      "One New Star appointment. Mineral haze and soap film scrubbed clear; results depend on the surface's condition.",
   },
   {
     id: "tub-surround",
-    tabLabel: "Tub & Tile Surround",
-    title: "Tub & Tile Surround",
-    scopeLine: "Included in Deep & Move-Out Cleaning",
+    tabLabel: "Tub surround",
+    title: "Tub and tile surround",
+    scopeLine: "Included in Deep and Move-Out cleaning",
+    detailLine: "Soap film, grout edges, and tub walls hand-scrubbed in one appointment.",
     beforeSrc: tubSurroundPair.before.src,
     beforeAlt: tubSurroundPair.before.alt,
     afterSrc: tubSurroundPair.after.src,
     afterAlt: tubSurroundPair.after.alt,
-    caption: tubSurroundPair.label,
-  },
-  {
-    id: "inside-oven",
-    tabLabel: "Inside Oven (+$45)",
-    title: "Inside the Oven",
-    scopeLine: "Optional Add-On · $45",
-    beforeSrc: ovenBuildupPair.before.src,
-    beforeAlt: ovenBuildupPair.before.alt,
-    afterSrc: ovenBuildupPair.after.src,
-    afterAlt: ovenBuildupPair.after.alt,
-    caption: ovenBuildupPair.label,
   },
   {
     id: "cooktop-grates",
-    tabLabel: "Gas Cooktop & Grates",
-    title: "Gas Cooktop & Grates",
-    scopeLine: "Included in All Residential Visits",
+    tabLabel: "Gas cooktop",
+    title: "Gas cooktop and grates",
+    scopeLine: "Included in Standard, Deep, and Move-Out",
+    detailLine: "Burner grates, knobs, and enamel surface degreased and wiped clean.",
     beforeSrc: cooktopGratesPair.before.src,
     beforeAlt: cooktopGratesPair.before.alt,
     afterSrc: cooktopGratesPair.after.src,
     afterAlt: cooktopGratesPair.after.alt,
-    caption: cooktopGratesPair.label,
+  },
+  {
+    id: "vent-detail",
+    tabLabel: "Return vent",
+    title: "Return-air vent cover",
+    scopeLine: "Included in Deep and Move-Out cleaning",
+    detailLine: "Dust-packed slats hand-washed and dried on reachable return registers.",
+    beforeSrc: ventDetailPair.before.src,
+    beforeAlt: ventDetailPair.before.alt,
+    afterSrc: ventDetailPair.after.src,
+    afterAlt: ventDetailPair.after.alt,
+  },
+  {
+    id: "inside-oven",
+    tabLabel: "Inside oven (+$45)",
+    title: "Inside the oven",
+    scopeLine: "Optional add-on, $45",
+    detailLine: "Baked-on grease scrubbed from racks, oven floor, and interior door glass.",
+    beforeSrc: ovenBuildupPair.before.src,
+    beforeAlt: ovenBuildupPair.before.alt,
+    afterSrc: ovenBuildupPair.after.src,
+    afterAlt: ovenBuildupPair.after.alt,
   },
   {
     id: "empty-fridge",
-    tabLabel: "Empty Fridge (+$35)",
-    title: "Refrigerator Interior",
-    scopeLine: "Optional Add-On · $35",
+    tabLabel: "Empty fridge (+$35)",
+    title: "Refrigerator interior",
+    scopeLine: "Optional add-on, $35",
+    detailLine: "Empty shelves, crisper drawers, and door seals washed and dried.",
     beforeSrc: refrigeratorFullPair.before.src,
     beforeAlt: refrigeratorFullPair.before.alt,
     afterSrc: refrigeratorFullPair.after.src,
     afterAlt: refrigeratorFullPair.after.alt,
-    caption: refrigeratorFullPair.label,
   },
 ] as const;
 
@@ -151,12 +162,12 @@ export default function FresnoBeforeAfterSlider({
     pos >= 90 ? "before" : pos <= 10 ? "after" : Math.abs(pos - 50) <= 6 ? "split" : null;
 
   return (
-    <div className="space-y-5" data-testid="fresno-before-after-slider">
-      {/* Clean Architectural Underline Tabs (No pills, no nested badges) */}
+    <div className="space-y-6" data-testid="fresno-before-after-slider">
+      {/* Architectural underline room tabs */}
       <div
         role="tablist"
-        aria-label="Select real New Star cleaned surface to inspect"
-        className="flex items-center gap-5 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-7"
+        aria-label="Select cleaned surface to inspect"
+        className="flex items-center gap-4 overflow-x-auto border-b border-hairline [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
       >
         {SURFACE_TABS.map((surface) => {
           const selected = surface.id === activeSurface.id;
@@ -167,10 +178,10 @@ export default function FresnoBeforeAfterSlider({
               role="tab"
               aria-selected={selected}
               onClick={() => selectSurface(surface.id)}
-              className={`-mb-px shrink-0 cursor-pointer border-b-2 py-3 text-sm whitespace-nowrap transition-colors ${
+              className={`-mb-px min-h-[44px] min-w-[44px] shrink-0 cursor-pointer border-b-2 px-1 py-2.5 text-[14px] whitespace-nowrap transition-colors ${
                 selected
-                  ? "border-primary font-bold text-primary"
-                  : "border-transparent font-medium text-ink-soft hover:border-line-strong hover:text-ink"
+                  ? "border-navy font-bold text-navy"
+                  : "border-transparent font-normal text-slate hover:border-slate hover:text-ink"
               }`}
             >
               {surface.tabLabel}
@@ -179,16 +190,16 @@ export default function FresnoBeforeAfterSlider({
         })}
       </div>
 
-      {/* Drag Stage + Quiet Editorial Field Notes */}
+      {/* Split-reveal stage + editorial scope summary */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-        <div className="overflow-hidden rounded-[20px] border border-[#dde5f0] bg-white lg:col-span-8">
+        <div className="overflow-hidden rounded-[14px] border border-hairline bg-paper lg:col-span-8">
           <div
             ref={stageRef}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={stopDragging}
             onPointerCancel={stopDragging}
-            className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden bg-surface select-none lg:aspect-[16/10]"
+            className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden bg-band select-none lg:aspect-[16/10]"
           >
             {/* Base AFTER layer */}
             <div className="pointer-events-none absolute inset-0 h-full w-full select-none [&_img]:pointer-events-none [&_img]:object-cover [&_img]:select-none">
@@ -223,36 +234,36 @@ export default function FresnoBeforeAfterSlider({
               )}
             </div>
 
-            {/* Frosted Capsule Corner Labels */}
+            {/* Corner before/after indicators (6px radius) */}
             <span
-              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-primary-dark/88 px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase backdrop-blur-xs transition-opacity ${
+              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-[6px] bg-navy px-2.5 py-1 text-[14px] font-bold text-paper transition-opacity ${
                 pos < 14 ? "opacity-0" : "opacity-100"
               }`}
             >
               Before
             </span>
             <span
-              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-line bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wide text-primary uppercase backdrop-blur-xs transition-opacity ${
+              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-[6px] border border-hairline bg-paper px-2.5 py-1 text-[14px] font-bold text-navy transition-opacity ${
                 pos > 86 ? "opacity-0" : "opacity-100"
               }`}
             >
               After
             </span>
 
-            {/* Crisp White Divider + Physical Scrub Knob */}
+            {/* Vertical hairline + 44x44 scrub handle */}
             <div
-              className="absolute inset-y-0 z-20 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_10px_rgb(15_28_46/35%)]"
+              className="absolute inset-y-0 z-20 w-0.5 -translate-x-1/2 bg-paper"
               style={{ left: `${pos}%` }}
             >
               <div
                 role="slider"
                 tabIndex={0}
-                aria-label={`Drag or use left and right arrow keys to compare ${activeSurface.title} before and after New Star cleaning`}
+                aria-label={`Compare ${activeSurface.title} before and after cleaning`}
                 aria-valuemin={5}
                 aria-valuemax={95}
                 aria-valuenow={Math.round(pos)}
                 onKeyDown={handleSliderKeyDown}
-                className="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-full border-2 border-primary bg-white text-primary shadow-md focus-visible:ring-2 focus-visible:ring-primary"
+                className="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-[10px] border-2 border-navy bg-paper text-navy focus-visible:outline-2 focus-visible:outline-gold"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -272,30 +283,30 @@ export default function FresnoBeforeAfterSlider({
           </div>
         </div>
 
-        {/* Clean Unboxed Editorial Details Column */}
-        <div className="flex flex-col justify-between gap-6 border-t-2 border-primary pt-5 lg:col-span-4">
+        {/* Unboxed editorial details column */}
+        <div className="flex flex-col justify-between gap-6 border-t border-hairline pt-6 lg:col-span-4">
           <div>
-            <p className="text-xs font-bold text-primary-light">{activeSurface.scopeLine}</p>
-            <h3 className="mt-1 text-xl font-bold text-ink">{activeSurface.title}</h3>
-            <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-soft">
-              {activeSurface.caption}
+            <p className="text-[14px] font-bold text-navy">{activeSurface.scopeLine}</p>
+            <h3 className="mt-2 text-[18px] font-bold text-ink">{activeSurface.title}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-slate">
+              {activeSurface.detailLine}
             </p>
 
-            <div className="mt-5">
-              <span className="block text-xs font-semibold text-mute">Quick view</span>
+            <div className="mt-6">
+              <span className="block text-[14px] font-bold text-slate">Quick view</span>
               <div
                 role="group"
                 aria-label="Quick comparison presets"
-                className="mt-1.5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1"
+                className="mt-2 grid grid-cols-3 gap-2 rounded-[10px] border border-hairline bg-band p-1"
               >
                 <button
                   type="button"
                   onClick={() => setPos(95)}
                   aria-pressed={activePreset === "before"}
-                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
+                  className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-[6px] px-2.5 py-1 text-[14px] transition-colors ${
                     activePreset === "before"
-                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
-                      : "text-[#465468] hover:text-ink"
+                      ? "bg-navy font-bold text-paper"
+                      : "font-normal text-slate hover:text-ink"
                   }`}
                 >
                   Before
@@ -304,10 +315,10 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(50)}
                   aria-pressed={activePreset === "split"}
-                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
+                  className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-[6px] px-2.5 py-1 text-[14px] transition-colors ${
                     activePreset === "split"
-                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
-                      : "text-[#465468] hover:text-ink"
+                      ? "bg-navy font-bold text-paper"
+                      : "font-normal text-slate hover:text-ink"
                   }`}
                 >
                   50 / 50
@@ -316,10 +327,10 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(5)}
                   aria-pressed={activePreset === "after"}
-                  className={`min-h-[36px] cursor-pointer rounded-[9px] px-2.5 py-1 text-xs font-semibold transition-all ${
+                  className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-[6px] px-2.5 py-1 text-[14px] transition-colors ${
                     activePreset === "after"
-                      ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%)]"
-                      : "text-[#465468] hover:text-ink"
+                      ? "bg-navy font-bold text-paper"
+                      : "font-normal text-slate hover:text-ink"
                   }`}
                 >
                   After
@@ -328,8 +339,8 @@ export default function FresnoBeforeAfterSlider({
             </div>
           </div>
 
-          <div className="border-t border-line pt-4">
-            <div className="mb-3 grid grid-cols-4 gap-2">
+          <div className="border-t border-hairline pt-4">
+            <div className="mb-4 grid grid-cols-5 gap-2">
               {SURFACE_TABS.filter((item) => !item.isLead).map((surface) => {
                 const selected = surface.id === activeSurface.id;
                 return (
@@ -338,10 +349,10 @@ export default function FresnoBeforeAfterSlider({
                     type="button"
                     onClick={() => selectSurface(surface.id)}
                     aria-label={`Inspect ${surface.title}`}
-                    className={`relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[10px] border transition-opacity ${
+                    className={`relative min-h-[44px] min-w-[44px] aspect-[4/3] cursor-pointer overflow-hidden rounded-[6px] border transition-opacity ${
                       selected
-                        ? "border-primary ring-2 ring-primary/30"
-                        : "border-line opacity-85 hover:border-primary hover:opacity-100"
+                        ? "border-navy opacity-100"
+                        : "border-hairline opacity-80 hover:border-navy hover:opacity-100"
                     }`}
                   >
                     <Image
@@ -355,16 +366,11 @@ export default function FresnoBeforeAfterSlider({
                 );
               })}
             </div>
-            <p className="text-xs leading-5 text-mute">
-              Photographed on real New Star residential jobs in Fresno and Clovis. Zero stock
-              photos.
-            </p>
             <Link
               href="/our-work"
-              className="mt-2 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4 hover:text-primary-light"
+              className="inline-flex min-h-[44px] items-center text-[16px] font-bold text-navy underline underline-offset-4 hover:text-ink"
             >
-              <span>Inspect all 14 job photos</span>
-              <span aria-hidden="true">→</span>
+              See all 14 job photos
             </Link>
           </div>
         </div>

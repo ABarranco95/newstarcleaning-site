@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { siteQuoteHref, siteQuoteParams } from "@/lib/siteQuoteContext";
+import { siteQuoteParams } from "@/lib/siteQuoteContext";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import Icon from "@/components/Icon";
@@ -30,7 +30,7 @@ const businessLinks: NavLink[] = [
 const navigation: (NavLink & { panel?: "services" })[] = [
   { label: "Services", href: "/services", panel: "services" },
   { label: "What's Included", href: "/checklist" },
-  { label: "Before & After", href: "/our-work" },
+  { label: "Our Work", href: "/our-work" },
   { label: "About", href: "/about" },
 ];
 
@@ -38,6 +38,7 @@ const centralValleyLinks: NavLink[] = ["Fresno", "Clovis", "Madera"].map((label)
   label,
   href: `/cleaning-services-${label.toLowerCase()}`,
 }));
+
 const fresnoNeighborhoodLinks: NavLink[] = [
   { label: "North Fresno", href: "/cleaning-services-north-fresno" },
   { label: "Woodward Park", href: "/cleaning-services-woodward-park" },
@@ -49,21 +50,45 @@ export default function HomeHeader() {
   const serviceLinks = residentialLinks;
   const areaLinks = centralValleyLinks;
   const mobileGroups: { title: string; links: NavLink[] }[] = [
-    { title: "Areas", links: [...areaLinks, ...fresnoNeighborhoodLinks, { label: "Service areas", href: "/service-areas" }] },
-    { title: "Company & Guides", links: [{ label: "About New Star", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Cleaning cost guides", href: "/blog" }, { label: "All services", href: "/services" }] },
-    { title: "Fresno-area businesses", links: [...businessLinks, { label: "Request a walkthrough", href: "/commercial-quote" }] },
+    {
+      title: "Areas",
+      links: [...areaLinks, ...fresnoNeighborhoodLinks, { label: "Service areas", href: "/service-areas" }],
+    },
+    {
+      title: "Company & guides",
+      links: [
+        { label: "About New Star", href: "/about" },
+        { label: "Contact", href: "/contact" },
+        { label: "Cleaning cost guides", href: "/blog" },
+        { label: "All services", href: "/services" },
+      ],
+    },
+    {
+      title: "Fresno-area businesses",
+      links: [...businessLinks, { label: "Request a walkthrough", href: "/commercial-quote" }],
+    },
   ];
+
   const pathname = usePathname();
-  const quoteHref = siteQuoteHref(pathname, "");
   const routeService = siteQuoteParams(pathname, "").get("service");
-  const localService = residentialLinks.find((link) => pathname !== link.href && link.href === `/services/${routeService}`);
-  const servicesCurrent = pathname === "/services" || pathname.startsWith("/services/") || Boolean(localService);
+  const localService = residentialLinks.find(
+    (link) => pathname !== link.href && link.href === `/services/${routeService}`,
+  );
+  const servicesCurrent =
+    pathname === "/services" || pathname.startsWith("/services/") || Boolean(localService);
+
   const currentLocation = (href: string): "page" | "location" | undefined => {
     if (pathname === href) return "page";
     if (localService && href === localService.href) return "location";
-    if (href === "/service-areas" && (pathname.startsWith("/cleaning-services-") || pathname.startsWith("/service-areas/"))) return "location";
+    if (
+      href === "/service-areas" &&
+      (pathname.startsWith("/cleaning-services-") || pathname.startsWith("/service-areas/"))
+    ) {
+      return "location";
+    }
     return undefined;
   };
+
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [areasOpen, setAreasOpen] = useState(false);
@@ -80,10 +105,15 @@ export default function HomeHeader() {
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const reset = () => { setOpen(false); setServicesOpen(false); setAreasOpen(false); };
+    const reset = () => {
+      setOpen(false);
+      setServicesOpen(false);
+      setAreasOpen(false);
+    };
     desktop.addEventListener("change", reset);
     return () => desktop.removeEventListener("change", reset);
   }, []);
+
   useEffect(() => {
     if (!open && !servicesOpen && !areasOpen) return;
     const close = (event: KeyboardEvent) => {
@@ -109,11 +139,46 @@ export default function HomeHeader() {
   }, [open, servicesOpen, areasOpen]);
 
   return (
-    <header ref={header} className="home-header" data-open={open} onClickCapture={(event) => { if ((event.target as Element).closest("a")) { setOpen(false); setServicesOpen(false); setAreasOpen(false); } }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { setOpen(false); setServicesOpen(false); setAreasOpen(false); } }}>
+    <header
+      ref={header}
+      className="home-header"
+      data-open={open}
+      onClickCapture={(event) => {
+        if ((event.target as Element).closest("a")) {
+          setOpen(false);
+          setServicesOpen(false);
+          setAreasOpen(false);
+        }
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+          setServicesOpen(false);
+          setAreasOpen(false);
+        }
+      }}
+    >
       <div className="home-header-inner">
-        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark"><Image src="/brand/nsc-lockup-horizontal.svg" alt="New Star Cleaning" width={640} height={150} sizes="(min-width: 1024px) 174px, 154px" /></Link>
+        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark">
+          <Image
+            src="/brand/nsc-lockup-horizontal.svg"
+            alt="New Star Cleaning"
+            width={174}
+            height={41}
+            loading="eager"
+            priority
+            sizes="(min-width: 1024px) 174px, 144px"
+          />
+        </Link>
+
         <nav className="home-desktop-nav" aria-label="Main navigation">
-          <div ref={panel} className={`home-nav-item home-nav-panel${servicesOpen ? " is-open" : ""}`} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}>
+          <div
+            ref={panel}
+            className={`home-nav-item home-nav-panel${servicesOpen ? " is-open" : ""}`}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+            }}
+          >
             <button
               type="button"
               className={`home-nav-trigger${servicesCurrent ? " is-active" : ""}`}
@@ -121,7 +186,10 @@ export default function HomeHeader() {
               aria-expanded={servicesOpen}
               aria-controls="home-services-panel"
               aria-current={servicesCurrent ? "location" : undefined}
-              onClick={() => { setServicesOpen(!servicesOpen); setAreasOpen(false); }}
+              onClick={() => {
+                setServicesOpen(!servicesOpen);
+                setAreasOpen(false);
+              }}
             >
               Services <span aria-hidden="true" className="home-nav-caret">▾</span>
             </button>
@@ -129,84 +197,241 @@ export default function HomeHeader() {
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Home cleaning</p>
                 {serviceLinks.map((link) => (
-                  <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className="home-services-panel-link justify-between gap-2">
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={currentLocation(link.href)}
+                    className="home-services-panel-link justify-between gap-2"
+                  >
                     <span>{link.label}</span>
-                    {link.price ? <span className="text-xs font-semibold text-mute">{link.price}</span> : null}
+                    {link.price ? (
+                      <span className="text-[14px] font-bold text-slate tabular-nums">
+                        {link.price}
+                      </span>
+                    ) : null}
                   </Link>
                 ))}
               </div>
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Fresno-area businesses</p>
-                {businessLinks.map((link) => <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className="home-services-panel-link">{link.label}</Link>)}
+                {businessLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={currentLocation(link.href)}
+                    className="home-services-panel-link"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Before you book</p>
-                <Link href="/checklist" className="home-services-panel-more">45-point checklist →</Link>
-                <Link href="/our-work" className="home-services-panel-more">Before &amp; after gallery →</Link>
-                <Link href="/services" className="home-services-panel-more">All services <span aria-hidden="true">→</span></Link>
+                <Link href="/checklist" className="home-services-panel-more">
+                  45-point checklist
+                </Link>
+                <Link href="/our-work" className="home-services-panel-more">
+                  Before and after gallery
+                </Link>
+                <Link href="/services" className="home-services-panel-more">
+                  All services
+                </Link>
               </div>
             </div>
           </div>
-          {navigation.filter((link) => !link.panel).map((link) => (
-            <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className={currentLocation(link.href) ? "is-active" : undefined}>{link.label}</Link>
-          ))}
-          <div ref={areasPanel} className={`home-nav-panel${areasOpen ? " is-open" : ""}`} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setAreasOpen(false); }}>
-            <button type="button" ref={areasTrigger} className="home-nav-trigger" aria-expanded={areasOpen} aria-controls="home-areas-panel" aria-current={currentLocation("/service-areas")} onClick={() => { setAreasOpen(!areasOpen); setServicesOpen(false); }}>Areas <span aria-hidden="true">▾</span></button>
+
+          {navigation
+            .filter((link) => !link.panel)
+            .map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={currentLocation(link.href)}
+                className={currentLocation(link.href) ? "is-active" : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+
+          <div
+            ref={areasPanel}
+            className={`home-nav-panel${areasOpen ? " is-open" : ""}`}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setAreasOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              ref={areasTrigger}
+              className="home-nav-trigger"
+              aria-expanded={areasOpen}
+              aria-controls="home-areas-panel"
+              aria-current={currentLocation("/service-areas")}
+              onClick={() => {
+                setAreasOpen(!areasOpen);
+                setServicesOpen(false);
+              }}
+            >
+              Areas <span aria-hidden="true">▾</span>
+            </button>
             <div id="home-areas-panel" className="home-services-panel home-areas-panel">
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">{business.serviceAreaName}</p>
-                {areaLinks.map((link) => <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className="home-services-panel-link">{link.label}</Link>)}
-                <Link href="/service-areas" className="home-services-panel-more">Service areas →</Link>
+                {areaLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={currentLocation(link.href)}
+                    className="home-services-panel-link"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <Link href="/service-areas" className="home-services-panel-more">
+                  All service areas
+                </Link>
               </div>
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Fresno neighborhoods</p>
-                {fresnoNeighborhoodLinks.map((link) => <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className="home-services-panel-link">{link.label}</Link>)}
+                {fresnoNeighborhoodLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={currentLocation(link.href)}
+                    className="home-services-panel-link"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
         </nav>
+
         <div className="home-header-actions">
-          <a href={business.phoneHref} className="home-header-phone" data-phone-location="header_desktop" aria-label={`Call ${business.phoneDisplay}`}><Icon name="phone" /><span className="home-header-phone-number">{business.phoneDisplay}</span></a>
-          {directBookingUrl ? <HomeBookingLink placement="header" /> : <Suspense fallback={<Link href={quoteHref} className="home-header-booking">Get a quote</Link>}><HomeQuoteLink className="home-header-booking">Get a quote</HomeQuoteLink></Suspense>}
-          <button type="button" ref={menu} className="home-menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="home-mobile-menu" onClick={() => setOpen(!open)}>
+          <a
+            href={business.phoneHref}
+            className="home-header-phone"
+            data-phone-location="header_desktop"
+            aria-label={`Call ${business.phoneDisplay}`}
+          >
+            <Icon name="phone" />
+            <span className="home-header-phone-number">{business.phoneDisplay}</span>
+          </a>
+
+          {directBookingUrl ? (
+            <HomeBookingLink placement="header" />
+          ) : (
+            <HomeQuoteLink className="home-header-booking">Get a quote</HomeQuoteLink>
+          )}
+
+          <button
+            type="button"
+            ref={menu}
+            className="home-menu-button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="home-mobile-menu"
+            onClick={() => setOpen(!open)}
+          >
             <span className="home-menu-label">{open ? "Close" : "Menu"}</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">{open ? <path d="m5 5 14 14M5 19 19 5" /> : <path d="M3 8h18M3 16h18" />}</svg>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              aria-hidden="true"
+            >
+              {open ? <path d="m5 5 14 14M5 19 19 5" /> : <path d="M3 8h18M3 16h18" />}
+            </svg>
           </button>
         </div>
       </div>
-      {open ? <nav id="home-mobile-menu" className="home-mobile-menu" aria-label="Mobile navigation">
-        <div className="home-mobile-menu-inner">
-          <div className="home-mobile-contact">{directBookingUrl ? <HomeBookingLink /> : <Suspense fallback={<Link href={quoteHref} className="home-button">Get a quote</Link>}><HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink></Suspense>}<div className="home-mobile-contact-row"><a href={business.phoneHref} data-phone-location="header_mobile">Call {business.phoneDisplay}</a><a href={business.phoneHref.replace("tel:", "sms:")} data-phone-location="mobile_menu">Text Us</a></div></div>
-          <div className="home-mobile-group">
-            <p className="home-mobile-group-title">Residential Cleaning</p>
-            <div>
-              {serviceLinks.map((link) => (
-                <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} onClick={() => setOpen(false)}>
-                  <span className="font-semibold text-ink">{link.label}</span>
-                  <span className="text-xs font-semibold text-mute">{link.price}</span>
+
+      {open ? (
+        <nav id="home-mobile-menu" className="home-mobile-menu" aria-label="Mobile navigation">
+          <div className="home-mobile-menu-inner">
+            <div className="home-mobile-contact">
+              {directBookingUrl ? (
+                <HomeBookingLink />
+              ) : (
+                <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
+              )}
+              <div className="home-mobile-contact-row">
+                <a href={business.phoneHref} data-phone-location="header_mobile">
+                  Call {business.phoneDisplay}
+                </a>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location="mobile_menu"
+                >
+                  Text us
+                </a>
+              </div>
+            </div>
+
+            <div className="home-mobile-group">
+              <p className="home-mobile-group-title">Residential cleaning</p>
+              <div>
+                {serviceLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={currentLocation(link.href)}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="font-bold text-ink">{link.label}</span>
+                    <span className="text-[14px] font-bold text-slate tabular-nums">
+                      {link.price}
+                    </span>
+                  </Link>
+                ))}
+                <Link
+                  href="/checklist"
+                  aria-current={currentLocation("/checklist")}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="font-bold text-navy">What&apos;s Included (45-Point Checklist)</span>
                 </Link>
-              ))}
-              <Link href="/checklist" aria-current={currentLocation("/checklist")} onClick={() => setOpen(false)}>
-                <span className="font-semibold text-primary">What&apos;s Included (45-Point Checklist)</span>
-                <span aria-hidden="true" className="text-primary">→</span>
-              </Link>
-              <Link href="/our-work" aria-current={currentLocation("/our-work")} onClick={() => setOpen(false)}>
-                <span className="font-semibold text-primary">Before &amp; After Work Photos</span>
-                <span aria-hidden="true" className="text-primary">→</span>
-              </Link>
+                <Link
+                  href="/our-work"
+                  aria-current={currentLocation("/our-work")}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="font-bold text-navy">Before and after work photos</span>
+                </Link>
+              </div>
+            </div>
+
+            {mobileGroups.map((group) => (
+              <div
+                key={group.title}
+                className={`home-mobile-group${group.title === "Areas" ? " home-mobile-areas" : ""}`}
+              >
+                <p className="home-mobile-group-title">{group.title}</p>
+                <div>
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-current={currentLocation(link.href)}
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="mt-4">
+              <HomeQuoteLink className="home-text-link">Get a quote</HomeQuoteLink>
             </div>
           </div>
-          {mobileGroups.map((group) => (
-            <div key={group.title} className={`home-mobile-group${group.title === "Areas" ? " home-mobile-areas" : ""}`}>
-              <p className="home-mobile-group-title">{group.title}</p>
-              <div>{group.links.map((link) => <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} onClick={() => setOpen(false)}>{link.label}</Link>)}</div>
-            </div>
-          ))}
-          <div className="mt-4">
-            <Suspense fallback={<Link href={quoteHref}>Get a quote</Link>}><HomeQuoteLink className="home-text-link">Get a quote <span aria-hidden="true">→</span></HomeQuoteLink></Suspense>
-          </div>
-        </div>
-      </nav> : null}
+        </nav>
+      ) : null}
     </header>
   );
 }

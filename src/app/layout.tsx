@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
@@ -12,13 +12,21 @@ import PageViewTracker from "@/components/PageViewTracker";
 import WebsiteCallTracker from "@/components/WebsiteCallTracker";
 import PaidAttributionTracker from "@/components/PaidAttributionTracker";
 import MobileContactActions from "@/components/MobileContactActions";
-import { Suspense } from "react";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
+const newsreader = localFont({
+  src: "./fonts/newsreader-latin-700-normal.woff2",
+  weight: "700",
+  style: "normal",
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
+const sourceSans = localFont({
+  src: "./fonts/source-sans-3-latin-wght-normal.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-source-sans-3",
   display: "swap",
 });
 
@@ -30,7 +38,17 @@ export const metadata: Metadata = {
   },
   description:
     "Fresno house cleaning services from local house cleaners serving Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning.",
-  keywords: ["house cleaning Fresno", "fresno house cleaning services", "cleaning service Fresno CA", "house cleaners in Clovis CA", "recurring house cleaning Clovis", "house cleaning Madera", "deep cleaning Fresno", "move out cleaning Fresno", "commercial cleaning Fresno"],
+  keywords: [
+    "house cleaning Fresno",
+    "fresno house cleaning services",
+    "cleaning service Fresno CA",
+    "house cleaners in Clovis CA",
+    "recurring house cleaning Clovis",
+    "house cleaning Madera",
+    "deep cleaning Fresno",
+    "move out cleaning Fresno",
+    "commercial cleaning Fresno",
+  ],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -70,8 +88,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
-      <body className="font-sans antialiased text-ink bg-cream">
+    <html lang="en" className={`${newsreader.variable} ${sourceSans.variable}`}>
+      <body className="font-sans antialiased text-ink bg-paper">
         <AnalyticsTags />
         <PageViewTracker />
         <PaidAttributionTracker />
@@ -80,7 +98,7 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
-        <Suspense fallback={null}><MobileContactActions /></Suspense>
+        <MobileContactActions />
       </body>
     </html>
   );

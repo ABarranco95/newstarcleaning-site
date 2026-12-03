@@ -22,22 +22,17 @@ export default function ReviewCards({
       className={`ns-reviews${lead ? " ns-reviews-lead" : ""}`}
       role="region"
       aria-label="Customer reviews"
-      tabIndex={0}
     >
-      {list.map((review, index) => {
+      {list.map((review) => {
         const initial = review.author.trim().charAt(0).toUpperCase() || "C";
         return (
-          <figure
-            key={review.id}
-            className={`ns-review${lead && index === 0 ? " ns-review-lead" : ""}${review.id === "joel-s" ? " ns-review-brief" : ""}`}
-            data-review-id={review.id}
-          >
+          <figure key={review.id} className="ns-review" data-review-id={review.id}>
             <div className="ns-review-top">
               {showRating ? <StarRow /> : <span />}
               <GoogleGMark />
             </div>
             <blockquote>
-              <p>&ldquo;{review.excerpt.join(" … ")}&rdquo;</p>
+              <p>&ldquo;{review.text}&rdquo;</p>
             </blockquote>
             <figcaption>
               <div className="ns-review-author-row">
@@ -46,7 +41,7 @@ export default function ReviewCards({
                 </span>
                 <div className="ns-review-meta">
                   <strong>{review.author}</strong>
-                  <span>Google review · {review.label}</span>
+                  <span className="ns-review-service">Google review, {review.label}</span>
                 </div>
               </div>
               {showRating ? <span className="ns-sr">Rated 5 out of 5</span> : null}

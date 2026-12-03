@@ -36,6 +36,7 @@ export interface FresnoInstantPriceCalculatorProps {
   directBookingUrl?: string | null;
   source?: string;
   compact?: boolean;
+  offer?: string;
 }
 
 const configuredDirectBookingUrl = resolveDirectBookingUrl();
@@ -81,6 +82,43 @@ const STANDARD_FREQUENCIES: ReadonlyArray<{
   { key: "ONE_TIME", label: "One-time", portalValue: "one-time" },
 ];
 
+function buildSsrCalculatorBookingHref(args: {
+  baseUrl: string;
+  service: string;
+  city?: string;
+  zip?: string;
+  frequency: string;
+  beds: number;
+  baths: number;
+  sqft: number;
+  pathname: string;
+  offer?: string;
+}): string {
+  try {
+    const url = new URL(args.baseUrl);
+    url.searchParams.set("nsc_service", args.service);
+    if (args.city) url.searchParams.set("nsc_city", args.city);
+    if (args.zip) {
+      url.searchParams.set("zip", args.zip);
+      url.searchParams.set("nsc_zip", args.zip);
+    }
+    url.searchParams.set("nsc_frequency", args.frequency);
+    url.searchParams.set("nsc_beds", String(args.beds));
+    url.searchParams.set("nsc_baths", String(args.baths));
+    url.searchParams.set("nsc_sqft", String(args.sqft));
+    if (args.offer === "first_deep_20") url.searchParams.set("offer", args.offer);
+    url.searchParams.set("market", "fresno");
+    url.searchParams.set("nsc_market", "fresno");
+    url.searchParams.set(
+      "utm_source_page",
+      args.pathname ? `newstarcleaning.com${args.pathname}` : "newstarcleaning.com",
+    );
+    return url.toString();
+  } catch {
+    return args.baseUrl;
+  }
+}
+
 export default function FresnoInstantPriceCalculator({
   id,
   defaultService = "STANDARD",
@@ -88,12 +126,14 @@ export default function FresnoInstantPriceCalculator({
   directBookingUrl,
   source = "instant_calculator",
   compact = false,
+  offer,
 }: FresnoInstantPriceCalculatorProps) {
   const pathname = usePathname();
   const uid = useId();
   const resolvedBookingUrl =
     directBookingUrl === undefined ? configuredDirectBookingUrl : directBookingUrl;
 
+  const [hydrated, setHydrated] = useState<boolean>(false);
   const [service, setService] = useState<FresnoResidentialService>(defaultService);
   const [frequency, setFrequency] = useState<FresnoFrequency>("BIWEEKLY");
   const [beds, setBeds] = useState<number>(3);
@@ -101,6 +141,7 @@ export default function FresnoInstantPriceCalculator({
   const [sqftId, setSqftId] = useState<string>("1200-1799");
   const [urlCity, setUrlCity] = useState<string>("");
   const [urlZip, setUrlZip] = useState<string>("");
+  const [activeOffer, setActiveOffer] = useState<string>(offer ?? "");
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const hasTrackedRef = useRef<boolean>(false);
 
@@ -109,10 +150,13 @@ export default function FresnoInstantPriceCalculator({
   }, [defaultService]);
 
   useEffect(() => {
+    setHydrated(true);
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const incomingCity = params.get("city") || params.get("nsc_city");
     if (incomingCity) setUrlCity(incomingCity.trim());
+    const incomingOffer = params.get("offer");
+    if (incomingOffer) setActiveOffer(incomingOffer.trim());
     const hints = captureReferralUrlHints(params);
     setReferralHints(hints);
     const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip"));
@@ -260,25 +304,46 @@ export default function FresnoInstantPriceCalculator({
         : "Empty-home move-out estimate";
 
   const ctaLabel = isCustomLarge
-    ? "Request Custom Quote →"
+    ? "Request custom quote"
     : resolvedBookingUrl
-      ? "Continue to Booking →"
-      : "Get Exact Quote →";
+      ? "Continue to booking"
+      : "Get exact quote";
 
   const ctaClassName =
-    "fresno-calc-cta inline-flex min-h-[48px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[13px] bg-primary px-6 py-3 text-center text-[15.5px] font-bold text-white shadow-[0_4px_14px_-4px_rgb(18_50_91/40%)] transition-colors hover:bg-primary-light whitespace-nowrap";
+    "fresno-calc-cta inline-flex min-h-[48px] min-w-[44px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[10px] border border-gold bg-gold px-6 py-3 text-center text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985] whitespace-nowrap";
+
+  const ssrBookingHref = resolvedBookingUrl
+    ? buildSsrCalculatorBookingHref({
+        baseUrl: resolvedBookingUrl,
+        service: activeTabMeta.portalName,
+        city: effectiveCity || undefined,
+        zip: urlZip || undefined,
+        frequency: bookingHandoffFrequency,
+        beds,
+        baths,
+        sqft: activePreset.sqft,
+        pathname: pathname || "/",
+        offer: activeOffer || undefined,
+      })
+    : fallbackQuoteHref;
+
+  const ssrBookingAnchor = (
+    <a href={ssrBookingHref} className={ctaClassName}>
+      {ctaLabel}
+    </a>
+  );
 
   return (
     <div
       id={id}
       data-testid="fresno-instant-calculator"
-      className={`fresno-starter-card w-full scroll-mt-24 rounded-[20px] border border-[#dde5f0] bg-white text-ink ${compact ? "p-4 sm:p-5" : "p-4 sm:p-6"}`}
+      className={`fresno-starter-card w-full scroll-mt-24 rounded-[14px] border border-hairline bg-paper text-ink ${compact ? "p-4 sm:p-6" : "p-6"}`}
     >
       {neighborBadgeText ? (
         <div
           role="status"
           data-testid="neighbor-invite-badge"
-          className="mb-3.5 flex items-start gap-2.5 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+          className="mb-4 flex items-start gap-2.5 rounded-[10px] border border-hairline bg-band px-3.5 py-2.5 text-[14px] leading-5 text-ink"
         >
           <svg
             viewBox="0 0 20 20"
@@ -288,14 +353,14 @@ export default function FresnoInstantPriceCalculator({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#8d4607]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-navy"
           >
             <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
           </svg>
           <div className="min-w-0">
-            <p className="font-semibold text-ink">{neighborBadgeText}</p>
+            <p className="font-bold text-ink">{neighborBadgeText}</p>
             {referralHints.dayLabel ? (
-              <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+              <p className="mt-0.5 text-[14px] font-normal text-slate">
                 Local route day: crews in your corridor on {referralHints.dayLabel}.
               </p>
             ) : null}
@@ -303,11 +368,17 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : null}
 
-      {/* 1. Recessed Service Type Segmented Bar (12px outer -> 9px inner pill) */}
+      {activeOffer === "first_deep_20" ? (
+        <p className="mb-4 rounded-[10px] border border-hairline bg-band px-3.5 py-2 text-[14px] font-bold text-navy">
+          20% off your first clean applies at booking.
+        </p>
+      ) : null}
+
+      {/* 1. Service Type Segmented Bar */}
       <div
         role="group"
         aria-label="Cleaning service type"
-        className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1"
+        className="grid grid-cols-3 gap-2 rounded-[10px] border border-hairline bg-band p-1"
       >
         {SERVICE_TABS.map((tab) => {
           const selected = service === tab.key;
@@ -320,10 +391,10 @@ export default function FresnoInstantPriceCalculator({
                 recordInteraction(tab.key);
                 setService(tab.key);
               }}
-              className={`flex min-h-[40px] cursor-pointer items-center justify-center rounded-[9px] px-2 py-1.5 text-center text-[13.5px] transition-all sm:text-sm ${
+              className={`flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[6px] px-2 py-2 text-center text-[14px] transition-colors ${
                 selected
-                  ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%),0_1px_2px_rgb(15_28_46/6%)]"
-                  : "bg-transparent font-semibold text-[#465468] hover:text-ink"
+                  ? "bg-navy font-bold text-paper"
+                  : "bg-transparent font-normal text-slate hover:text-ink"
               }`}
             >
               {tab.label}
@@ -332,8 +403,8 @@ export default function FresnoInstantPriceCalculator({
         })}
       </div>
 
-      {/* 2. Clean 3-Dropdown Home Selectors */}
-      <div className="fresno-starter-fields mt-3.5">
+      {/* 2. Home Size Selectors */}
+      <div className="fresno-starter-fields mt-4">
         <div>
           <label htmlFor={`${uid}-beds`} className="fresno-starter-label">
             Bedrooms
@@ -398,12 +469,12 @@ export default function FresnoInstantPriceCalculator({
         </div>
       </div>
 
-      {/* 3. Recessed Visit-Frequency Bar */}
+      {/* 3. Visit-Frequency Bar */}
       {service === "STANDARD" ? (
         <div
           role="group"
           aria-label="Visit frequency"
-          className="mt-3 grid grid-cols-2 gap-1 rounded-[12px] border border-[#e4ebf3] bg-[#eff3f8] p-1 sm:grid-cols-4"
+          className="mt-4 grid grid-cols-2 gap-2 rounded-[10px] border border-hairline bg-band p-1 sm:grid-cols-4"
         >
           {STANDARD_FREQUENCIES.map((opt) => {
             const selected = frequency === opt.key;
@@ -416,15 +487,17 @@ export default function FresnoInstantPriceCalculator({
                   recordInteraction();
                   setFrequency(opt.key);
                 }}
-                className={`inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1 rounded-[9px] px-2 py-1 text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1 rounded-[6px] px-2 py-2 text-[14px] whitespace-nowrap transition-colors ${
                   selected
-                    ? "bg-white font-bold text-primary shadow-[0_1px_3px_rgb(15_28_46/12%)]"
-                    : "text-[#465468] hover:bg-white/70 hover:text-ink"
+                    ? "bg-navy font-bold text-paper"
+                    : "text-slate font-normal hover:bg-paper hover:text-ink"
                 }`}
               >
                 <span>{opt.label}</span>
                 {opt.shortTag ? (
-                  <span className="font-bold text-success">{opt.shortTag}</span>
+                  <span className={selected ? "font-bold text-gold" : "font-bold text-success"}>
+                    {opt.shortTag}
+                  </span>
                 ) : null}
               </button>
             );
@@ -432,76 +505,74 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : null}
 
-      {/* 4. Clean Estimate + Wizard Handoff Action Bar */}
+      {/* 4. Server-Rendered Default Estimate + Booking Action */}
       <div
         aria-live="polite"
         data-testid="fresno-calculator-price"
-        className="mt-4 flex flex-col gap-3.5 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between"
+        className="mt-4 flex flex-col gap-4 border-t border-hairline pt-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-mute">{priceCaption}</p>
+          <p className="text-[14px] font-normal text-slate">{priceCaption}</p>
           {isCustomLarge ? (
-            <p className="mt-0.5 text-lg font-bold tracking-tight text-primary">
+            <p className="mt-1 text-[18px] font-bold text-ink">
               Custom walkthrough or photo quote
             </p>
           ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
-            <div className="mt-0.5">
+            <div className="mt-1">
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-3xl font-extrabold tracking-tight text-primary tabular-nums sm:text-[34px]">
+                <span className="text-[36px] leading-[1.1] font-bold tracking-[-0.015em] text-ink tabular-nums lg:text-[52px] lg:leading-[1.08]">
                   ${activeDollars}
                 </span>
-                <span className="text-sm font-medium text-ink-soft">/ visit</span>
+                <span className="text-[14px] font-normal text-slate">/ visit</span>
                 {standardSavings > 0 ? (
-                  <span className="text-xs font-bold text-[#16613e] tabular-nums">
+                  <span className="text-[14px] font-bold text-success tabular-nums">
                     Save ${standardSavings}/visit ongoing
                   </span>
                 ) : null}
               </div>
               <p
                 data-testid="fresno-calculator-recurring-parity"
-                className="mt-1 text-[13px] font-semibold text-ink tabular-nums"
+                className="mt-1 text-[14px] font-bold text-ink tabular-nums"
               >
-                First visit: ${estimate.standardOneTime} · Then ${activeDollars}/visit
+                First visit: ${estimate.standardOneTime}, then ${activeDollars}/visit
               </p>
             </div>
           ) : (
-            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-3xl font-extrabold tracking-tight text-primary tabular-nums sm:text-[34px]">
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="text-[36px] leading-[1.1] font-bold tracking-[-0.015em] text-ink tabular-nums lg:text-[52px] lg:leading-[1.08]">
                 ${activeDollars}
               </span>
-              <span className="text-sm font-medium text-ink-soft">flat rate</span>
+              <span className="text-[14px] font-normal text-slate">flat rate</span>
             </div>
           )}
         </div>
 
         <div className="shrink-0">
           {resolvedBookingUrl && !isCustomLarge ? (
-            <Suspense
-              fallback={
-                <a href={resolvedBookingUrl} className={ctaClassName}>
-                  {ctaLabel}
-                </a>
-              }
-            >
-              <BookingPortalLink
-                baseUrl={resolvedBookingUrl}
-                service={activeTabMeta.portalName}
-                city={effectiveCity || undefined}
-                zip={urlZip || undefined}
-                frequency={bookingHandoffFrequency}
-                bedrooms={String(beds)}
-                bathrooms={String(baths)}
-                sqft={String(activePreset.sqft)}
-                refCode={referralHints.ref}
-                hood={referralHints.hood}
-                day={referralHints.day}
-                sourcePage={pathname}
-                ctaLocation="instant_calculator"
-                label={ctaLabel}
-                showIcon={false}
-                className={ctaClassName}
-              />
-            </Suspense>
+            hydrated ? (
+              <Suspense fallback={ssrBookingAnchor}>
+                <BookingPortalLink
+                  baseUrl={resolvedBookingUrl}
+                  service={activeTabMeta.portalName}
+                  city={effectiveCity || undefined}
+                  zip={urlZip || undefined}
+                  frequency={bookingHandoffFrequency}
+                  bedrooms={String(beds)}
+                  bathrooms={String(baths)}
+                  sqft={String(activePreset.sqft)}
+                  refCode={referralHints.ref}
+                  hood={referralHints.hood}
+                  day={referralHints.day}
+                  sourcePage={pathname}
+                  ctaLocation="instant_calculator"
+                  label={ctaLabel}
+                  showIcon={false}
+                  className={ctaClassName}
+                />
+              </Suspense>
+            ) : (
+              ssrBookingAnchor
+            )
           ) : (
             <Link href={fallbackQuoteHref} className={ctaClassName}>
               {ctaLabel}
@@ -513,14 +584,14 @@ export default function FresnoInstantPriceCalculator({
       {recurringPreview ? (
         <p
           data-testid="recurring-savings-preview"
-          className="mt-3 rounded-[12px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+          className="mt-4 rounded-[10px] border border-hairline bg-band px-3.5 py-2.5 text-[14px] font-normal leading-5 text-ink"
         >
           {recurringPreview.message}
         </p>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-mute">
-        <span>Customize add-ons &amp; pick your open date next · Nothing charged today.</span>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px] text-slate">
+        <span>Customize add-ons and pick your open date next. Nothing charged today.</span>
         <div className="flex flex-wrap items-center gap-3">
           {!isCustomLarge ? (
             <ShareQuoteButton
@@ -533,11 +604,12 @@ export default function FresnoInstantPriceCalculator({
               refCode={referralHints.ref}
               hood={referralHints.hood}
               day={referralHints.day}
+              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-2 rounded-[10px] border border-hairline bg-paper px-3.5 py-2 text-[14px] font-bold text-navy transition-colors hover:border-navy hover:bg-band"
             />
           ) : null}
           <a
             href={pathname === "/" ? "#quote" : fallbackQuoteHref}
-            className="font-semibold text-primary underline underline-offset-4 hover:text-primary-light"
+            className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 hover:text-ink"
           >
             Prefer a text quote?
           </a>

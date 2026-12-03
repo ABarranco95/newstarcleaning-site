@@ -12,7 +12,7 @@
 // Angel in July and August 2026 from Desktop/New Star Cleaning. Keep the
 // originals and any customer/property permission records outside this repository.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -157,7 +157,92 @@ const PHOTOS = [
   },
 ];
 
+function walkWebp(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return walkWebp(full);
+    return entry.name.endsWith(".webp") ? [full] : [];
+  });
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+async function normalizeExisting() {
+  sharp.cache(false);
+  const files = walkWebp(OUT_ROOT).sort();
+  // Group before/after pairs so both frames receive the exact same color-balance transform.
+  const pairGroups = new Map();
+  const singles = [];
+  for (const file of files) {
+    const norm = file.replaceAll("\\", "/");
+    const match = norm.match(/^(.*)-(before|after)\.webp$/);
+    if (match) {
+      const key = match[1];
+      if (!pairGroups.has(key)) pairGroups.set(key, []);
+      pairGroups.get(key).push(file);
+    } else {
+      singles.push([file]);
+    }
+  }
+
+  const batches = [...singles, ...pairGroups.values()];
+  let updated = 0;
+
+  for (const group of batches) {
+    let sumR = 0;
+    let sumG = 0;
+    let sumB = 0;
+    for (const file of group) {
+      const stats = await sharp(readFileSync(file)).stats();
+      sumR += stats.channels[0].mean;
+      sumG += stats.channels[1].mean;
+      sumB += stats.channels[2].mean;
+    }
+    const avgR = sumR / group.length;
+    const avgG = sumG / group.length;
+    const avgB = sumB / group.length;
+    const warmDelta = avgR - avgB;
+
+    // Only correct noticeable warm indoor yellow casts while keeping wood/cabinet warmth natural.
+    if (warmDelta <= 18) continue;
+
+    const target = (avgR + avgG + avgB) / 3;
+    const strength = 0.5;
+    const gainR = clamp(1 + ((target / Math.max(avgR, 1)) - 1) * strength, 0.9, 1.06);
+    const gainG = clamp(1 + ((target / Math.max(avgG, 1)) - 1) * (strength * 0.6), 0.96, 1.04);
+    const gainB = clamp(1 + ((target / Math.max(avgB, 1)) - 1) * strength, 0.96, 1.15);
+
+    for (const file of group) {
+      const input = readFileSync(file);
+      const meta = await sharp(input).metadata();
+      const pipeline = sharp(input)
+        .rotate()
+        .recomb([
+          [gainR, 0, 0],
+          [0, gainG, 0],
+          [0, 0, gainB],
+        ]);
+      if (meta.width && meta.width > MAX_WIDTH) {
+        pipeline.resize({ width: MAX_WIDTH, withoutEnlargement: true });
+      }
+      const outBuffer = await pipeline.webp({ quality: 82 }).toBuffer();
+      writeFileSync(file, outBuffer);
+      updated += 1;
+      console.log(
+        `normalized ${file.replaceAll("\\", "/")} (gains ${gainR.toFixed(2)}/${gainG.toFixed(2)}/${gainB.toFixed(2)})`,
+      );
+    }
+  }
+  console.log(`Photo white-balance normalization complete: ${updated} WebP files updated, 0 EXIF/XMP/IPTC metadata.`);
+}
+
 async function run() {
+  if (process.argv.includes("--normalize")) {
+    await normalizeExisting();
+    return;
+  }
   let failures = 0;
   const outputName = process.argv[2];
   const selected = outputName ? PHOTOS.filter((photo) => photo.out === outputName) : PHOTOS;
