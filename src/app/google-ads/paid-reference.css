@@ -1,570 +1,678 @@
 @layer components {
-  .paid-reference .paid-wordmark { width: 156px; height: auto; }
+  .paid-reference .paid-wordmark {
+    width: 156px;
+    height: auto;
+  }
 
-  /* Header capsule + icon pair */
+  /* Focused Conversion Split top bar */
+  .paid-topbar {
+    background: var(--color-navy);
+    color: var(--color-paper);
+    border-bottom: 1px solid var(--color-on-dark-line);
+  }
+
+  .paid-topbar-area {
+    display: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-on-dark-soft);
+    white-space: nowrap;
+  }
+
   .paid-header-icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 22%);
-    background: rgb(255 255 255 / 10%);
-    color: #fff;
-    transition: background-color .15s, border-color .15s, transform .15s;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgb(255 255 255 / 40%);
+    background: transparent;
+    color: var(--color-paper);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--motion-press), border-color var(--motion-press), transform var(--motion-press);
   }
+
   .paid-header-icon-btn:hover {
-    background: rgb(255 255 255 / 18%);
-    border-color: rgb(255 255 255 / 44%);
+    background: rgb(255 255 255 / 12%);
+    border-color: rgb(255 255 255 / 70%);
   }
-  .paid-header-icon-btn .ns-icon { width: 16px; height: 16px; }
+
+  .paid-header-icon-btn:active {
+    transform: scale(0.985);
+  }
+
+  .paid-header-icon-btn .ns-icon {
+    width: 16px;
+    height: 16px;
+  }
 
   .paid-reference .home-header-quote {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 38px;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 24%);
-    background: rgb(255 255 255 / 12%);
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold);
     white-space: nowrap;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
     text-decoration: none;
-    transition: background-color .15s, border-color .15s;
+    transition: background-color var(--motion-press), border-color var(--motion-press), transform var(--motion-press);
   }
-  .paid-reference .home-header-quote:hover {
-    background: rgb(255 255 255 / 20%);
-    border-color: rgb(255 255 255 / 48%);
-  }
-  .paid-reference .home-header-quote .ns-icon { width: 15px; height: 15px; flex-shrink: 0; }
 
-  /* Sunlit Daylight Paid Hero */
+  .paid-reference .home-header-quote:hover {
+    background: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
+  }
+
+  .paid-reference .home-header-quote:active {
+    transform: scale(0.985);
+  }
+
+  .paid-reference .home-header-quote .ns-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Daylight Paid Hero */
   .paid-hero-band {
-    background: linear-gradient(180deg, #f3f7fc 0%, #ffffff 100%);
-    border-bottom: 1px solid #e2e8f0;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-hairline);
     color: var(--color-ink);
   }
-  .paid-hero-grid { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-  .paid-hero-story { display: contents; }
-  .paid-hero-copy { order: 1; }
-  .paid-hero-form { order: 2; }
-  .paid-hero-media { order: 3; display: grid; gap: 16px; min-width: 0; margin-top: 4px; }
+
+  .paid-hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .paid-hero-story {
+    display: contents;
+  }
+
+  .paid-hero-copy {
+    order: 1;
+  }
+
+  .paid-hero-form {
+    order: 2;
+  }
+
+  .paid-hero-media {
+    order: 3;
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    margin-top: 4px;
+  }
 
   .paid-eyebrow {
     margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--color-primary-light);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.45;
+    color: var(--color-slate);
   }
+
   .paid-h1 {
     max-width: 20ch;
-    font-size: clamp(1.875rem, 1.45rem + 2.2vw, 3.15rem);
-    font-weight: 800;
-    letter-spacing: -.03em;
-    line-height: 1.07;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    font-variation-settings: "opsz" 36;
     color: var(--color-ink);
   }
+
   .paid-subhead {
-    margin-top: 8px;
-    max-width: 52ch;
-    font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.075rem);
-    line-height: 1.48;
-    color: var(--color-ink-soft);
+    margin-top: 12px;
+    max-width: 58ch;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-slate);
   }
 
-  /* Crisp 100% Vector Trust Capsule */
+  /* Unboxed vector trust bar */
   .paid-trust-inline {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 8px;
-    margin-top: 12px;
-    padding: 5px 11px;
-    border-radius: 9999px;
-    border: 1px solid #dfe7f1;
-    background: #ffffff;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--color-ink-soft);
-    box-shadow: 0 1px 2px rgb(15 28 46 / 4%);
+    gap: 8px 12px;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-slate);
+    box-shadow: none;
   }
-  .paid-trust-stars {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .paid-google-g { width: 15px; height: 15px; flex-shrink: 0; }
-  .paid-stars svg { width: 14px; height: 14px; }
-  .paid-stars-sm svg { width: 13px; height: 13px; }
-  .paid-trust-facts { color: var(--color-ink); }
 
-  /* Real-work hero photograph — concentric modern squircle */
-  .paid-job-photo { margin: 0; }
+  .paid-google-g {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .paid-stars svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .paid-stars-sm svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .paid-trust-facts {
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+
+  /* Proof checklist visible on mobile and desktop */
+  .paid-hero-proof-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .paid-hero-proof-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+
+  .paid-hero-proof-list .ns-icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--color-navy);
+  }
+
+  .paid-policy-note {
+    margin-top: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--color-hairline);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-slate);
+  }
+
+  /* Uncaptioned real-work hero photograph */
+  .paid-job-photo {
+    margin: 0;
+  }
+
   .paid-job-photo-frame {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 20px;
-    border: 1px solid rgb(15 28 46 / 10%);
-    background: var(--color-surface);
-    box-shadow: 0 12px 30px -18px rgb(15 28 46 / 18%);
-  }
-  .paid-job-photo-frame img { object-position: 50% 62%; }
-  .paid-job-photo-frame img[src*="kitchen-island"] { object-position: 50% 78%; }
-  .paid-job-photo figcaption {
-    margin-top: 8px;
-    padding-inline: 2px;
-    color: var(--color-mute);
-    font-size: 12.5px;
-    line-height: 1.4;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-band);
+    box-shadow: none;
   }
 
-  .site-form-points.paid-hero-points { display: none; }
-  @media (min-width: 1024px) {
-    .site-form-points.paid-hero-points {
-      display: grid;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .site-form-points.paid-hero-points li {
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: var(--color-ink-soft);
-    }
-    .site-form-points.paid-hero-points .ns-icon {
-      width: 17px;
-      height: 17px;
-      margin-top: 2px;
-      color: var(--color-primary);
-    }
+  .paid-job-photo-frame img {
+    object-position: 50% 62%;
   }
 
-  /* Quote & Instant Price Sheet — Modern 20px Concentric Geometry (Zero Top Stripe) */
+  .paid-job-photo-frame img[src*="kitchen-island"] {
+    object-position: 50% 78%;
+  }
+
+  /* Conversion Sheet (only elevated surface on paid routes) */
   .paid-flow .paid-flow-form,
-  .paid-reference .qf {
-    padding: 18px;
-    border: 1px solid #dde5f0;
-    border-radius: 20px;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgb(15 28 46 / 4%), 0 18px 40px -20px rgb(15 28 46 / 14%);
+  .paid-reference .qf,
+  .paid-calc-sheet {
+    padding: 20px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-sheet);
     color: var(--color-ink);
-  }
-  .paid-flow-form .qf-head {
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #edf2f7;
-  }
-  .paid-flow-form .qf-head h2 {
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -.02em;
-    color: var(--color-ink);
-  }
-  .paid-flow-form .qf-head p {
-    display: none;
-    margin-top: 4px;
-    font-size: 13.5px;
-    line-height: 1.42;
-    color: var(--color-ink-soft);
   }
 
-  /* Meta / paid offer banner (?offer=first_deep_20) */
-  .paid-offer-banner {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
-    padding: 10px 14px;
-    border: 1px solid #bfd4ee;
-    border-radius: 14px;
-    background: #eef5fd;
-    color: var(--color-ink);
-  }
-  .paid-offer-tag {
-    flex-shrink: 0;
-    margin-top: 1px;
-    padding: 2px 8px;
-    border-radius: 9999px;
-    background: var(--color-primary);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-  }
-  .paid-offer-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    line-height: 1.3;
-    color: var(--color-primary);
-  }
-  .paid-offer-sub {
-    margin-top: 2px;
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--color-ink-soft);
-  }
-
-  /* Calm single secondary link under primary paid booking button */
-  .paid-secondary-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 36px;
-    padding: 4px 8px;
+  .paid-calc-sheet > .fresno-starter-card {
     border: 0;
-    background: transparent;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    cursor: pointer;
-    transition: color .15s;
-  }
-  .paid-secondary-link:hover {
-    color: var(--color-primary-light);
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  /* iOS / Airbnb Recessed Segmented Control (12px outer -> 9px inner pill) */
-  .paid-flow-form .ns-price-segments {
-    gap: 3px;
-    padding: 4px;
-    border-radius: 12px;
-    border: 1px solid #e4ebf3;
-    background: #eff3f8;
+  .paid-flow-form .qf-head {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-hairline);
   }
-  .paid-flow-form .ns-price-segments span {
-    min-height: 38px;
-    border-radius: 9px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #465468;
-    transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
-  }
-  .paid-flow-form .ns-price-segments input:checked + span {
-    background: #ffffff;
-    color: var(--color-ink);
+
+  .paid-flow-form .qf-head h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
     font-weight: 700;
-    box-shadow: 0 1px 3px rgb(15 28 46 / 12%), 0 1px 2px rgb(15 28 46 / 6%);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
   }
 
-  /* Modern 12px Inputs & Selects */
+  .paid-flow-form .qf-head p {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-slate);
+  }
+
+  /* Offer banner (?offer=first_deep_20 and /lp/first-deep-20 ONLY) */
+  .paid-offer-banner {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-md);
+    background: var(--color-band);
+    color: var(--color-ink);
+  }
+
+  .paid-offer-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-navy);
+  }
+
+  .paid-offer-sub {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+
+  /* Segmented control & inputs inside paid form */
+  .paid-flow-form .ns-price-segments {
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-band);
+  }
+
+  .paid-flow-form .ns-price-segments span {
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-slate);
+    transition: background-color var(--motion-press), color var(--motion-press);
+  }
+
+  .paid-flow-form .ns-price-segments input:checked + span {
+    background: var(--color-navy);
+    color: var(--color-paper);
+    font-weight: 700;
+    box-shadow: none;
+  }
+
   .paid-flow-form .ns-price-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
     margin-top: 12px;
   }
-  .paid-flow-form .ns-price-home { display: contents; }
-  .paid-flow-form .ns-price-home > div:last-child { grid-column: auto; }
+
+  .paid-flow-form .ns-price-home {
+    display: contents;
+  }
+
+  .paid-flow-form .ns-price-home > div:last-child {
+    grid-column: auto;
+  }
+
   .paid-flow-form .ns-price-fields label {
     margin-bottom: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .01em;
-    color: var(--color-mute);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--color-ink);
   }
+
   .paid-flow-form .ns-price-fields input,
   .paid-flow-form .ns-price-fields select,
   .paid-reference .qf-input {
-    min-height: 44px;
-    padding: 7px 12px;
-    border: 1px solid #d5dfec;
-    border-radius: 12px;
-    font-size: 15px;
-    background-color: #f8fafc;
-    transition: border-color .15s, background-color .15s, box-shadow .15s;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-slate);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    transition: border-color var(--motion-press), background-color var(--motion-press);
   }
-  .paid-flow-form .ns-price-fields select { padding-right: 32px; }
+
+  .paid-flow-form .ns-price-fields select {
+    padding-right: 36px;
+  }
+
   .paid-flow-form .ns-price-fields input:hover,
   .paid-flow-form .ns-price-fields select:hover,
   .paid-reference .qf-input:hover {
-    border-color: #b2c2d8;
-    background-color: #ffffff;
+    border-color: var(--color-navy);
   }
+
   .paid-flow-form .ns-price-fields input:focus,
   .paid-flow-form .ns-price-fields select:focus,
   .paid-reference .qf-input:focus {
-    border-color: var(--color-primary);
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgb(29 92 175 / 12%);
-    outline: none;
+    border-color: var(--color-navy);
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
   }
 
-  /* Price Output & Modern 13px Primary Button */
   .paid-flow-form .nq-form[data-has-zip] .ns-price-output,
   .paid-flow-form .ns-price-output[data-instant-preview] {
     margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-band);
   }
-  .paid-flow-form .nq-form:not([data-has-zip]) .nq-out:not([data-instant-preview]) { padding-block: 6px 0; }
-  .paid-flow-form .nq-form:not([data-has-zip]) .ns-price-prompt { font-size: 12.5px; }
+
   .paid-flow-form .ns-price-start,
   .paid-flow-form .home-button,
   .paid-flow-form .home-button-secondary,
   .paid-reference .qf-submit {
-    border-radius: 13px;
+    border-radius: var(--radius-md);
   }
+
   .paid-flow-form .ns-price-start {
     min-height: 48px;
-    margin-top: 6px;
-    padding-block: 10px;
-    box-shadow: 0 4px 14px -4px rgb(18 50 91 / 40%);
-  }
-  .paid-flow-form .ns-price-help { margin-top: 6px; font-size: 12px; }
-  .paid-reference .nq-summary { border-radius: 14px; }
-
-  /* Inset Soft Quote Box inside Form Card */
-  .paid-decision-proof {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    border: 1px solid #e8eef5;
-    background: #f8fafc;
-  }
-  .paid-decision-meta {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-mute);
-  }
-  .paid-decision-proof blockquote {
-    margin: 5px 0 0;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--color-ink-soft);
+    margin-top: 8px;
+    padding-block: 12px;
+    box-shadow: none;
   }
 
-  /* Tactile SMS chip + hours row below the form card */
+  .paid-flow-form .ns-price-help {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .paid-reference .nq-summary {
+    border-radius: var(--radius-md);
+  }
+
+  /* Under-form SMS & late-cancel disclosure row */
   .paid-under-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-slate);
+  }
+
+  .paid-under-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 6px 10px;
-    margin-top: 12px;
-    font-size: 12.5px;
-    line-height: 1.4;
-    color: var(--color-mute);
+    gap: 8px 12px;
   }
+
   .paid-under-chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    border: 1px solid #d8e2ee;
-    background: #ffffff;
-    font-size: 12.5px;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-navy);
+    background: var(--color-paper);
+    font-size: 14px;
     font-weight: 700;
-    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-navy);
     text-decoration: none;
-    transition: border-color .15s, background-color .15s;
+    transition: background-color var(--motion-press), border-color var(--motion-press);
   }
+
   .paid-under-chip:hover {
-    border-color: var(--color-primary);
-    background: #f4f7fb;
+    background: var(--color-band);
   }
-  .paid-under-meta { font-weight: 500; }
 
-  /* Trust Strip single-line stat alignment */
-  .paid-reference .ns-trust { background: #f8fafc; border-block-color: #e2e8f0; }
-  .paid-reference .ns-trust-list { padding-block: 36px; gap: 22px 16px; }
-  .paid-reference .ns-trust-item strong {
-    font-size: clamp(1.35rem, 1.15rem + 0.85vw, 1.85rem);
+  .paid-under-meta {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-slate);
+  }
+
+  /* Flat scope rows for /lp/* and /google-ads */
+  .paid-scope-rows {
+    display: grid;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .paid-scope-row {
+    display: grid;
+    gap: 4px 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .paid-scope-row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .paid-scope-row-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .paid-scope-row-floor {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-navy);
     white-space: nowrap;
-    color: var(--color-primary);
-  }
-  .paid-reference .ns-trust-item p {
-    margin-top: 6px;
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: var(--color-ink-soft);
   }
 
-  /* Modern Review Cards (20px corners + circular avatars + capsule kicker) */
+  .paid-scope-row-desc {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-slate);
+  }
+
+  /* Review strip */
   .paid-review-kicker {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     align-self: flex-start;
-    padding: 6px 14px;
-    border: 1px solid #dfe7f1;
-    border-radius: 9999px;
-    background: #ffffff;
-    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    font-size: 14px;
     font-weight: 700;
     color: var(--color-ink);
-    box-shadow: 0 1px 2px rgb(15 28 46 / 4%);
-  }
-  .paid-reference .ns-review {
-    padding: 22px;
-    border-radius: 20px;
-    border-color: #e2e8f0;
-    box-shadow: 0 2px 10px -4px rgb(15 28 46 / 5%);
-  }
-  .paid-reference .ns-review-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
+    box-shadow: none;
   }
 
-  /* Before & After Proof Cards — 20px outer / 12px inner concentric + capsule badges */
-  .paid-proof-gallery {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  .paid-reference .ns-review {
+    padding: 20px 0 0;
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    background: transparent;
+    box-shadow: none;
   }
-  .paid-proof-gallery::-webkit-scrollbar { display: none; }
-  .paid-proof-gallery:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 6px; }
+
+  .paid-reference .ns-review-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Before & After Proof Cards */
   .paid-proof-card {
-    padding: 10px;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    background: #f8fafc;
+    padding: 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
   }
+
   .paid-proof-frame {
     overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid rgb(15 28 46 / 8%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
   }
+
   .paid-proof-badge {
     position: absolute;
     z-index: 2;
     bottom: 8px;
     left: 8px;
-    padding: 3px 9px;
-    border-radius: 9999px;
-    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: .04em;
     line-height: 1.3;
-    text-transform: uppercase;
-    backdrop-filter: blur(6px);
   }
-  .paid-proof-badge-before {
-    background: rgb(15 28 46 / 74%);
-    color: #ffffff;
-  }
-  .paid-proof-badge-after {
-    background: rgb(18 50 91 / 92%);
-    color: #ffffff;
-  }
-  .paid-proof-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 14px;
-  }
-  .paid-proof-controls button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid #d5dfec;
-    border-radius: 9999px;
-    color: var(--color-primary);
-    background: #fff;
-    font-weight: 700;
-    cursor: pointer;
-    transition: border-color .15s, background-color .15s;
-  }
-  .paid-proof-controls button:hover { border-color: var(--color-primary); background: #f4f7fb; }
 
-  /* 3-Step Process Band — 16px cards + circular step badges */
+  .paid-proof-badge-before {
+    background: rgb(17 25 39 / 82%);
+    color: var(--color-paper);
+  }
+
+  .paid-proof-badge-after {
+    background: var(--color-navy);
+    color: var(--color-paper);
+  }
+
+  /* 3-Step Process Band */
   .paid-process-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
+
   .paid-process-step {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 16px;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: #ffffff;
+    padding: 16px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
   }
+
   .paid-process-num {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
-    border-radius: 9999px;
-    background: var(--color-selected);
-    border: 1px solid #c9daef;
-    font-size: 13px;
-    font-weight: 800;
+    border-radius: var(--radius-sm);
+    background: var(--color-band);
+    border: 1px solid var(--color-hairline);
+    font-size: 14px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--color-primary);
+    color: var(--color-navy);
   }
 
-  /* Modern Rounded FAQ Stack */
+  /* FAQ Stack */
   .paid-faq-stack {
     display: grid;
-    gap: 10px;
+    gap: 8px;
   }
+
   .paid-faq-item {
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: #f8fafc;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
     overflow: hidden;
-    transition: border-color .15s, background-color .15s;
+    transition: border-color var(--motion-press);
   }
+
   .paid-faq-item:hover {
-    border-color: #cbd5e1;
-    background: #ffffff;
+    border-color: var(--color-slate);
   }
+
   .paid-faq-toggle {
     display: grid;
     place-items: center;
     width: 28px;
     height: 28px;
     flex-shrink: 0;
-    border-radius: 9999px;
-    background: #ffffff;
-    border: 1px solid #dce5f0;
+    border-radius: var(--radius-sm);
+    background: var(--color-band);
+    border: 1px solid var(--color-hairline);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
-    color: var(--color-primary);
+    color: var(--color-navy);
   }
 
-  /* Closing Callout Card (#paid-footer) — 20px Soft Sheet + Tactile Secondary Pills */
+  /* Closing Callout Card (#paid-footer) */
   .paid-reference #paid-footer {
-    border: 1px solid #dde5f0;
-    border-radius: 20px;
-    background: linear-gradient(180deg, #f4f8fc 0%, #ffffff 100%);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--color-band);
     padding: 24px;
     color: var(--color-ink);
-    box-shadow: 0 12px 32px -20px rgb(15 28 46 / 12%);
+    box-shadow: none;
   }
+
   .paid-reference #paid-footer h2 {
-    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.18;
     color: var(--color-ink);
   }
+
   .paid-closing-actions {
     display: grid;
     gap: 12px;
     margin-top: 20px;
   }
+
   .paid-closing-primary,
   .paid-dock-primary {
     display: inline-flex;
@@ -572,92 +680,161 @@
     justify-content: center;
     gap: 8px;
     min-height: 48px;
-    padding: 12px 22px;
-    border-radius: 14px;
-    background: var(--color-primary);
-    color: #ffffff;
-    font-size: 15.5px;
+    min-width: 44px;
+    padding: 12px 24px;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-size: 16px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 4px 14px -4px rgb(18 50 91 / 42%);
-    transition: background-color .15s, transform .15s;
+    box-shadow: none;
+    transition: background-color var(--motion-press), border-color var(--motion-press), transform var(--motion-press);
   }
+
   .paid-closing-primary:hover,
   .paid-dock-primary:hover {
-    background: var(--color-primary-light);
+    background: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
   }
+
+  .paid-closing-primary:active,
+  .paid-dock-primary:active {
+    transform: scale(0.985);
+  }
+
   .paid-closing-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
+
   .paid-closing-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    border: 1px solid #d5dfec;
-    background: #ffffff;
-    font-size: 13.5px;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-navy);
+    background: var(--color-paper);
+    font-size: 14px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--color-navy);
     text-decoration: none;
-    transition: border-color .15s, background-color .15s;
+    transition: background-color var(--motion-press), border-color var(--motion-press);
   }
+
   .paid-closing-chip:hover {
-    border-color: var(--color-primary);
-    background: #f4f7fb;
+    background: var(--color-band);
   }
 
-  /* Calm Grounding Legal Footer with Safe-Area Clearance for Mobile Dock */
+  /* Legal Footer with Safe-Area Clearance for Mobile Dock */
   .paid-legal-footer {
-    background: var(--color-primary-dark);
+    background: var(--color-navy);
     color: var(--color-on-dark);
-    padding: 24px 0 calc(88px + env(safe-area-inset-bottom, 0px));
+    padding: 24px 0 calc(92px + env(safe-area-inset-bottom, 0px));
   }
 
-  .paid-sticky-cta { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .paid-sticky-cta {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
 
   @media (min-width: 640px) {
+    .paid-topbar-area {
+      display: inline;
+    }
+
     .paid-flow .paid-flow-form,
-    .paid-reference .qf { padding: 24px; }
-    .paid-flow-form .qf-head { margin-bottom: 12px; padding-bottom: 11px; }
-    .paid-flow-form .qf-head h2 { font-size: 24px; }
-    .paid-flow-form .qf-head p { display: block; font-size: 14.5px; }
+    .paid-reference .qf,
+    .paid-calc-sheet {
+      padding: 24px;
+    }
+
     .paid-flow-form .ns-price-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
-    .paid-flow-form .ns-price-fields input,
-    .paid-flow-form .ns-price-fields select { min-height: 48px; }
-    .paid-flow .ns-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .paid-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .paid-review-kicker { align-self: auto; }
-    .paid-closing-primary { width: fit-content; }
+
+    .paid-flow .ns-reviews {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .paid-process-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .paid-review-kicker {
+      align-self: auto;
+    }
+
+    .paid-closing-primary {
+      width: fit-content;
+    }
   }
 
   @media (min-width: 768px) {
-    .paid-legal-footer { padding-block: 26px; }
+    .paid-legal-footer {
+      padding-block: 28px;
+    }
   }
 
   @media (min-width: 1024px) {
-    .paid-reference .paid-wordmark { width: 190px; }
+    .paid-reference .paid-wordmark {
+      width: 190px;
+    }
+
+    .paid-h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      font-variation-settings: "opsz" 60;
+    }
+
+    .paid-subhead {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
     .paid-hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 464px);
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 480px);
       align-items: start;
-      gap: 56px;
+      gap: 48px;
     }
-    .paid-hero-story { display: grid; gap: 22px; min-width: 0; }
-    .paid-hero-media { margin-top: 0; }
+
+    .paid-hero-story {
+      display: grid;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .paid-hero-media {
+      margin-top: 0;
+    }
+
     .paid-flow .paid-flow-form,
-    .paid-reference .qf { padding: 28px; }
-    .paid-reference .ns-trust-list { padding-block: 44px; gap: 28px; }
-    .paid-reference #paid-footer { padding: 32px; }
+    .paid-reference .qf,
+    .paid-calc-sheet {
+      padding: 28px;
+    }
+
+    .paid-reference #paid-footer {
+      padding: 32px;
+    }
+
+    .paid-reference #paid-footer h2 {
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .paid-flow .ns-reviews {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 }

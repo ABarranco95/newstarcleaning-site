@@ -22,11 +22,11 @@ function firstInSession(key: string): boolean {
 type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type ExitSnapshot = { secondsOnPage: number; maxScrollPct: number; lastField: string };
 type Visit = { startedAt: number; lastField: string; maxScrollPct: number; lastExit: ExitSnapshot | null };
-type PaidPageContext = { service: string; city: string; intent: string };
+type PaidPageContext = { service: string; city: string; intent: string; source?: string; page?: string };
 
 function trackedControl(target: EventTarget | null): FormControl | undefined {
   if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) return;
-  if (target.disabled || target.closest("[hidden], .hidden") || !target.closest("#booking-form form") || !isPaidFormField(target.name)) return;
+  if (target.disabled || target.closest("[hidden], .hidden") || (!target.closest("#booking-form form") && !target.closest("#lp-conversion-card form")) || !isPaidFormField(target.name)) return;
   if (target instanceof HTMLInputElement && target.type === "hidden") return;
   return target;
 }
@@ -37,12 +37,18 @@ function hasValidValue(control: FormControl): boolean {
   return Boolean(control.value.trim());
 }
 
-export function usePaidDropOffTracking({ service, city, intent }: PaidPageContext) {
+export function usePaidDropOffTracking({
+  service,
+  city,
+  intent,
+  source = "google-ads",
+  page = "/google-ads",
+}: PaidPageContext) {
   const visitRef = useRef<Visit | null>(null);
 
   useEffect(() => {
     const visit = visitRef.current ||= { startedAt: performance.now(), lastField: "none", maxScrollPct: 0, lastExit: null };
-    const context = { source: "google-ads", page: "/google-ads", service, city, intent };
+    const context = { source, page, service, city, intent };
     const emit = (name: FunnelEventName, details: { field?: string; section?: string; lastField?: string; maxScrollPct?: number; secondsOnPage?: number }) => {
       try {
         trackFunnelEvent(name, { ...context, ...details });
@@ -131,5 +137,5 @@ export function usePaidDropOffTracking({ service, city, intent }: PaidPageContex
       window.removeEventListener("pagehide", onExit);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [service, city, intent]);
+  }, [service, city, intent, source, page]);
 }
