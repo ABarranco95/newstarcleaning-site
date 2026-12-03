@@ -221,26 +221,26 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 onPointerCancel={handlePointerUp}
                 className={`work-slider-canvas${isDragging ? " is-dragging" : ""}`}
               >
-                <div
-                  className="work-slider-bg"
-                  role="img"
-                  aria-label={activePair.after.alt}
-                  style={{
-                    backgroundImage: `url(${activePair.after.src})`,
-                  }}
+                <Image
+                  src={activePair.after.src}
+                  alt={activePair.after.alt}
+                  fill
+                  sizes="(min-width: 1024px) 760px, (min-width: 640px) 92vw, 100vw"
+                  className="work-slider-img"
+                  draggable={false}
                 />
 
                 <div
                   className="work-slider-before"
                   style={{ clipPath: `inset(0 ${100 - sliderPercent}% 0 0)` }}
                 >
-                  <div
-                    className="work-slider-bg"
-                    role="img"
-                    aria-label={activePair.before.alt}
-                    style={{
-                      backgroundImage: `url(${activePair.before.src})`,
-                    }}
+                  <Image
+                    src={activePair.before.src}
+                    alt={activePair.before.alt}
+                    fill
+                    sizes="(min-width: 1024px) 760px, (min-width: 640px) 92vw, 100vw"
+                    className="work-slider-img"
+                    draggable={false}
                   />
                 </div>
 

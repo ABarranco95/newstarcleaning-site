@@ -252,6 +252,7 @@ export default function OurWorkPage() {
         eyebrow="New Star Cleaning | Fresno, Clovis & Madera"
         title="Before and after photos from local New Star jobs"
         description="Inspect real shower enclosures, porcelain tubs, gas cooktops, return vents, appliance add-ons, and vacant turnovers cleaned by New Star Cleaning across Fresno, Clovis, and Madera."
+        photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
@@ -328,7 +329,7 @@ export default function OurWorkPage() {
             </div>
             <div>
               <div className="site-actions mt-0">
-                <HomeBookingLink placement="footer" />
+                <HomeBookingLink />
                 <Suspense fallback={null}>
                   <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
                 </Suspense>

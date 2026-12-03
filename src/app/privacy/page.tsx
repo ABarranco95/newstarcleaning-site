@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { business, shawEntity, shawEntityLive } from "@/lib/business";
 import { socialMetadata } from "@/lib/socialMeta";
@@ -22,19 +23,23 @@ export default function PrivacyPolicy() {
   return (
     <div className="site-reference">
       <div className="site-document">
+        <nav aria-label="Breadcrumb" className="site-breadcrumbs">
+          <Link href="/">Home</Link>
+          <span aria-current="page">Privacy Policy</span>
+        </nav>
         <h1 className="font-bold text-ink mb-2">
           Privacy policy
         </h1>
-        <p className="text-mute mb-12">
+        <p className="text-sm text-slate mb-10">
           Last Updated: November 25, 2026
         </p>
 
-        <div className="prose prose-gray max-w-none space-y-8">
+        <div className="max-w-[66ch] space-y-8 text-base text-ink lg:text-lg">
           <section>
             <h2 className="font-bold text-ink mb-3">
               1. Introduction
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               NEW STAR CLEANING LLC (&ldquo;New Star Cleaning,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
               &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy
               Policy describes how we collect, use, disclose, and safeguard your
@@ -42,7 +47,7 @@ export default function PrivacyPolicy() {
               (newstarcleaning.com), use our services, or communicate with us,
               including via SMS/text messaging.
             </p>
-            <p className="text-ink-soft leading-relaxed mt-3">
+            <p className="text-ink leading-relaxed mt-3">
               By using our website or services, you consent to the data
               practices described in this policy. If you do not agree with the
               terms of this Privacy Policy, please do not use our services.
@@ -53,10 +58,10 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               2. Information we collect
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-3">
+            <p className="text-ink leading-relaxed mb-3">
               We may collect the following types of personal information:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-ink-soft">
+            <ul className="list-disc pl-6 space-y-2 text-ink">
               <li>
                 <strong>Contact Information:</strong> Name, phone number, email
                 address, and mailing/service address
@@ -88,10 +93,10 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               3. How we use your information
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-3">
+            <p className="text-ink leading-relaxed mb-3">
               We use the information we collect for the following purposes:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-ink-soft">
+            <ul className="list-disc pl-6 space-y-2 text-ink">
               <li>To provide, maintain, and improve our cleaning services</li>
               <li>
                 To communicate with you about appointments, including
@@ -113,12 +118,12 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               4. SMS/text messaging policy
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
+            <p className="text-ink leading-relaxed mb-4">
               When you provide your phone number and consent to receive text
               messages from New Star Cleaning, you may receive the following
               types of messages:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-ink-soft mb-4">
+            <ul className="list-disc pl-6 space-y-2 text-ink mb-4">
               <li>Appointment confirmations and scheduling updates</li>
               <li>Appointment reminders</li>
               <li>Service follow-ups and satisfaction check-ins</li>
@@ -134,7 +139,7 @@ export default function PrivacyPolicy() {
                 <h3 className="font-bold text-ink">
                   Message frequency
                 </h3>
-                <p className="text-ink-soft text-sm">
+                <p className="text-ink leading-relaxed">
                   Message frequency varies based on your service interactions.
                   Typically, you may receive 1-4 messages per service
                   interaction (booking, reminder, follow-up, review request).
@@ -146,7 +151,7 @@ export default function PrivacyPolicy() {
                 <h3 className="font-bold text-ink">
                   Message and data rates
                 </h3>
-                <p className="text-ink-soft text-sm">
+                <p className="text-ink leading-relaxed">
                   Message and data rates may apply. Please contact your wireless
                   carrier for details about your messaging plan.
                 </p>
@@ -156,7 +161,7 @@ export default function PrivacyPolicy() {
                 <h3 className="font-bold text-ink">
                   Opt-out instructions
                 </h3>
-                <p className="text-ink-soft text-sm">
+                <p className="text-ink leading-relaxed">
                   You may opt out of receiving text messages at any time by
                   replying <strong>STOP</strong> to any message you receive from
                   us. After opting out, you will receive a one-time confirmation
@@ -169,7 +174,7 @@ export default function PrivacyPolicy() {
                 <h3 className="font-bold text-ink">
                   Help
                 </h3>
-                <p className="text-ink-soft text-sm">
+                <p className="text-ink leading-relaxed">
                   For help or questions about our text messaging program, reply{" "}
                   <strong>HELP</strong> to any message or contact us using the
                   information provided at the bottom of this policy.
@@ -180,7 +185,7 @@ export default function PrivacyPolicy() {
                 <h3 className="font-bold text-ink">
                   No mobile information sharing
                 </h3>
-                <p className="text-ink-soft text-sm">
+                <p className="text-ink leading-relaxed">
                   We do not sell, rent, loan, trade, lease, or otherwise transfer
                   for profit any phone numbers or personal information collected
                   through our SMS/text messaging program to any third party.
@@ -193,11 +198,11 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               5. Information sharing and disclosure
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-3">
+            <p className="text-ink leading-relaxed mb-3">
               We do not sell your personal information. We may share your
               information only in the following circumstances:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-ink-soft">
+            <ul className="list-disc pl-6 space-y-2 text-ink">
               <li>
                 <strong>Service Providers:</strong> With vetted third-party
                 service providers who assist us in operating our business (e.g.,
@@ -223,7 +228,7 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               6. Data security
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               We implement reasonable administrative, technical, and physical
               security measures to protect your personal information from
               unauthorized access, alteration, disclosure, or destruction. However,
@@ -236,7 +241,7 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               7. Data retention
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               We retain your personal information for as long as necessary to
               fulfill the purposes for which it was collected, including to
               satisfy legal, accounting, or reporting requirements. Service
@@ -249,13 +254,13 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               8. Cookies and tracking technologies
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               Our website may use cookies and similar tracking technologies to
               enhance your browsing experience and collect usage data. You can
               control cookie preferences through your browser settings. Disabling
               cookies may affect the functionality of our website.
             </p>
-            <p className="text-ink-soft leading-relaxed mt-3">
+            <p className="text-ink leading-relaxed mt-3">
               We use Microsoft Clarity and Microsoft Advertising to see how
               visitors use our website, including clicks, scrolling and page
               behavior, through behavioral metrics, heatmaps and session
@@ -268,7 +273,7 @@ export default function PrivacyPolicy() {
                 href="https://www.microsoft.com/privacy/privacystatement"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline"
+                className="text-navy underline underline-offset-4"
               >
                 Microsoft Privacy Statement
               </a>
@@ -280,11 +285,11 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               9. Your rights
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-3">
+            <p className="text-ink leading-relaxed mb-3">
               Depending on your location, you may have the following rights
               regarding your personal information:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-ink-soft">
+            <ul className="list-disc pl-6 space-y-2 text-ink">
               <li>The right to access your personal information</li>
               <li>The right to correct inaccurate information</li>
               <li>The right to request deletion of your information</li>
@@ -294,7 +299,7 @@ export default function PrivacyPolicy() {
                 time
               </li>
             </ul>
-            <p className="text-ink-soft leading-relaxed mt-3">
+            <p className="text-ink leading-relaxed mt-3">
               California residents may have additional rights under the
               California Consumer Privacy Act (CCPA). To exercise any of these
               rights, please contact us using the information below.
@@ -305,7 +310,7 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               10. Children&apos;s privacy
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               Our services are not directed to individuals under the age of 18.
               We do not knowingly collect personal information from children
               under 18. If we learn that we have collected personal information
@@ -318,7 +323,7 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               11. Changes to this privacy policy
             </h2>
-            <p className="text-ink-soft leading-relaxed">
+            <p className="text-ink leading-relaxed">
               We may update this Privacy Policy from time to time. Any changes
               will be posted on this page with an updated &ldquo;Last Updated&rdquo; date.
               We encourage you to review this policy periodically. Your
@@ -331,35 +336,38 @@ export default function PrivacyPolicy() {
             <h2 className="font-bold text-ink mb-3">
               12. Contact us
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
+            <p className="text-ink leading-relaxed mb-4">
               If you have any questions about this Privacy Policy, our data
               practices, or your rights, please contact us:
             </p>
-            <div className="text-ink-soft space-y-1">
+            <div className="text-ink space-y-2">
               <p>
                 <strong>NEW STAR CLEANING LLC</strong>
               </p>
               <p>{shawEntityLive ? shawEntity.formattedAddress : "Fresno, CA"}</p>
-              <p>
-                Phone:{" "}
-                <a href={business.phoneHref} className="text-primary underline tabular-nums">
+              <p className="flex flex-wrap items-center gap-x-2">
+                <span>Phone:</span>
+                <a
+                  href={business.phoneHref}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
+                >
                   {business.phoneDisplay}
                 </a>
               </p>
-              <p>
-                Email:{" "}
+              <p className="flex flex-wrap items-center gap-x-2">
+                <span>Email:</span>
                 <a
                   href={`mailto:${business.email}`}
-                  className="text-primary underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4 break-all"
                 >
                   {business.email}
                 </a>
               </p>
-              <p>
-                Website:{" "}
+              <p className="flex flex-wrap items-center gap-x-2">
+                <span>Website:</span>
                 <a
                   href={business.siteUrl}
-                  className="text-primary underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
                 >
                   newstarcleaning.com
                 </a>

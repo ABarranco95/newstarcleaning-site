@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 const dispatchProse = [
-  "For standard maintained homes (from $165), deep cleaning resets (from $235), and vacant move-in or move-out turnovers (from $325) under 3,500 square feet, our online booking calculator shows your exact flat rate immediately and lets you lock an open Monday through Saturday 30-minute arrival window starting two days out with $0 charged today.",
+  "For standard maintained homes (from $165), deep cleaning resets (from $235), and vacant move-in or move-out turnovers (from $325) under 3,500 square feet, our online booking calculator shows your exact flat rate immediately and lets you lock an open Monday through Saturday 30-minute arrival window starting two days out with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
   "Prefer a quick text or phone quote, or pricing a custom estate at 3,500+ square feet? Text or call (559) 785-2822 with your five-digit ZIP code, bedroom and bathroom count, approximate square footage, and if you want inside-oven (+$45), empty-refrigerator (+$35), interior-window (+$6-$9), or carpet-shampooing (+$60/room) extras. If heavy grease, hard-water scale, or remodel dust is involved, attaching two quick kitchen and bathroom photos lets us lock a firm number without guesswork.",
   "Office managers, clinic administrators, property managers, and general contractors can request an on-site walkthrough or photo review through our commercial intake page. Commercial schedules run month-to-month, no long contracts, and New Star Cleaning is liability insured with a certificate of insurance (COI) available on request.",
 ] as const;
@@ -68,25 +67,14 @@ export default function ContactPage() {
         eyebrow="Fresno, Clovis & Madera dispatch desk"
         title="Call, text, or request an upfront quote"
         description="Reach our local Fresno dispatch desk directly by phone, text message, or online quote form. We confirm residential pricing, open arrival windows, and commercial walkthroughs across Fresno, Clovis, and Madera."
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={homeResultPhotos[0].src}
-                alt={homeResultPhotos[0].alt}
-                fill
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <div className="grid divide-y divide-hairline rounded-[14px] border border-hairline bg-paper px-5 py-1 text-base lg:text-lg">
           <div className="py-2">
             <MarketPhone
-              className="flex min-h-[48px] items-center justify-between gap-3 font-bold text-navy hover:underline"
+              className="flex min-h-[48px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
               location="contact_hero"
             >
               <span>Call dispatch: </span>
@@ -99,7 +87,7 @@ export default function ContactPage() {
           <div className="py-2">
             <MarketPhone
               text
-              className="flex min-h-[48px] items-center justify-between gap-3 font-bold text-navy hover:underline"
+              className="flex min-h-[48px] min-w-[44px] items-center justify-between gap-3 font-bold text-navy hover:underline"
               location="contact_hero_text"
             >
               <span>Text our team: </span>
@@ -112,7 +100,7 @@ export default function ContactPage() {
           <div className="py-2">
             <a
               href={`mailto:${business.email}`}
-              className="flex min-h-[48px] flex-wrap items-center justify-between gap-x-3 gap-y-1 font-bold text-navy hover:underline"
+              className="flex min-h-[48px] min-w-[44px] flex-wrap items-center justify-between gap-x-3 gap-y-1 font-bold text-navy hover:underline"
             >
               <span>Email dispatch</span>
               <span className="break-all text-sm font-normal text-slate">
@@ -198,12 +186,10 @@ export default function ContactPage() {
               Quotes, rescheduling, and COI requests
             </h2>
             <p className="site-intro">
-              Need an answer right away? Call or text{" "}
-              <a href={business.phoneHref} className="font-bold text-navy underline underline-offset-4">
-                {business.phoneDisplay}
-              </a>{" "}
-              during Monday through Saturday dispatch hours.
+              Need an answer right away? Call or text during Monday through Saturday dispatch
+              hours.
             </p>
+            <MarketPhone className="site-hero-phone mt-4" location="contact_faq" />
           </div>
           <FaqList faqs={[...contactFaqs]} />
         </div>

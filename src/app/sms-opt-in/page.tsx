@@ -27,7 +27,7 @@ export default function SmsOptIn() {
       <section className="site-form-layout">
         <div className="site-form-heading">
           <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">New Star</Link>
+            <Link href="/">Home</Link>
             <span aria-current="page">SMS Opt-In</span>
           </nav>
           <h1>Text updates, if you want them</h1>
@@ -50,30 +50,34 @@ export default function SmsOptIn() {
               frequency varies (typically 1-4 messages per service interaction). Message and
               data rates may apply. Consent is not required to purchase goods or services.
               You can opt out at any time by replying STOP. For help, reply HELP or contact
-              us at{" "}
+              us using the links below.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a
                 href={`mailto:${business.email}`}
-                className="font-bold text-navy underline underline-offset-4"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
               >
                 {business.email}
-              </a>{" "}
-              or call{" "}
+              </a>
               <a
                 href={business.phoneHref}
-                className="font-bold text-navy underline underline-offset-4 tabular-nums"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
               >
                 {business.phoneDisplay}
               </a>
-              . See our{" "}
-              <Link href="/privacy" className="font-bold text-navy underline underline-offset-4">
+              <Link
+                href="/privacy"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
+              >
                 Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link href="/terms" className="font-bold text-navy underline underline-offset-4">
+              </Link>
+              <Link
+                href="/terms"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
+              >
                 Terms of Service
-              </Link>{" "}
-              for details.
-            </p>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

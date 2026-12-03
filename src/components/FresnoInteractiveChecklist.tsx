@@ -502,6 +502,7 @@ export default function FresnoInteractiveChecklist() {
                         <th scope="row">{row.task}</th>
                         {activeTier === "all" || activeTier === "standard" ? (
                           <td
+                            data-tier="Standard ($165+)"
                             className={activeTier === "standard" ? "is-selected-col" : undefined}
                           >
                             <span className={statusClassName(row.standard)}>
@@ -510,12 +511,16 @@ export default function FresnoInteractiveChecklist() {
                           </td>
                         ) : null}
                         {activeTier === "all" || activeTier === "deep" ? (
-                          <td className={activeTier === "deep" ? "is-selected-col" : undefined}>
+                          <td
+                            data-tier="Deep ($235+)"
+                            className={activeTier === "deep" ? "is-selected-col" : undefined}
+                          >
                             <span className={statusClassName(row.deep)}>{row.deep}</span>
                           </td>
                         ) : null}
                         {activeTier === "all" || activeTier === "move-out" ? (
                           <td
+                            data-tier="Move-Out ($325+)"
                             className={activeTier === "move-out" ? "is-selected-col" : undefined}
                           >
                             <span className={statusClassName(row.moveOut)}>

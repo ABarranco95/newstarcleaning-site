@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -67,18 +66,7 @@ export default function ChecklistPage() {
         eyebrow="45-point residential specification"
         title="45-point room-by-room cleaning checklist"
         description="Every New Star Cleaning visit in Fresno, Clovis, and Madera follows this exact 45-point residential specification. Compare what is included in Standard ($165+), Deep ($235+), and empty-home Move-In / Move-Out ($325+) cleaning before you book."
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={kitchenSurfacesPhoto.src}
-                alt={kitchenSurfacesPhoto.alt}
-                fill
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        photo={kitchenSurfacesPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
@@ -116,12 +104,12 @@ export default function ChecklistPage() {
           </div>
 
           <div>
-            <h2>Not part of our cleaning service</h2>
+            <h2>Scope boundaries</h2>
             <p className="site-intro">
               We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration sit outside our scope.
             </p>
             <div className="site-disclosures mt-6">
-              <details open>
+              <details>
                 <summary>Not included</summary>
                 <ul className="site-list">
                   {serviceLimitations.map((item) => (
@@ -164,12 +152,12 @@ export default function ChecklistPage() {
               <p className="site-intro">
                 Choose Standard ($165+), Deep ($235+), or empty-home Move-Out ($325+), enter
                 your Fresno, Clovis, or Madera ZIP code, and reserve online with $0 charged
-                today.
+                today. Free cancel or reschedule up to 24 hours before (50% after).
               </p>
             </div>
             <div>
               <div className="site-actions mt-0">
-                <HomeBookingLink placement="footer" />
+                <HomeBookingLink />
                 <Suspense fallback={null}>
                   <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
                 </Suspense>

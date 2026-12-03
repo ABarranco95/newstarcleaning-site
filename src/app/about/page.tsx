@@ -137,29 +137,26 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div
-            className="cost-guide-table-wrap"
-            tabIndex={0}
-            role="region"
+          <dl
+            className="divide-y divide-hairline rounded-[14px] border border-hairline bg-paper"
             aria-label="New Star Cleaning company facts"
           >
-            <table className="site-comparison">
-              <tbody>
-                {companyFactRows.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    <td className="tabular-nums">{value}</td>
-                  </tr>
-                ))}
-                {shawEntityLive ? (
-                  <tr>
-                    <th scope="row">Fresno office address</th>
-                    <td>{shawEntity.formattedAddress}</td>
-                  </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
+            {companyFactRows.map(([label, value]) => (
+              <div
+                key={label}
+                className="grid gap-1 px-5 py-4 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)] sm:gap-6 sm:px-6"
+              >
+                <dt className="text-base font-bold text-ink lg:text-lg">{label}</dt>
+                <dd className="text-base text-slate tabular-nums lg:text-lg">{value}</dd>
+              </div>
+            ))}
+            {shawEntityLive ? (
+              <div className="grid gap-1 px-5 py-4 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)] sm:gap-6 sm:px-6">
+                <dt className="text-base font-bold text-ink lg:text-lg">Fresno office address</dt>
+                <dd className="text-base text-slate lg:text-lg">{shawEntity.formattedAddress}</dd>
+              </div>
+            ) : null}
+          </dl>
         </div>
       </section>
 
@@ -175,7 +172,7 @@ export default function AboutPage() {
           {standardsSteps.map((step) => (
             <article key={step.title} className="border-t border-hairline pt-6">
               <h3>{step.title}</h3>
-              <p className="mt-4 leading-relaxed text-slate">{step.body}</p>
+              <p className="mt-4 text-base leading-relaxed text-slate lg:text-lg">{step.body}</p>
               {"link" in step && step.link ? (
                 <Link href={step.link.href} className="home-text-link mt-4">
                   {step.link.label}
@@ -230,11 +227,12 @@ export default function AboutPage() {
               <p className="site-intro">
                 Select Standard ($165+), Deep ($235+), or empty-home Move-Out ($325+) and
                 pick an open Monday through Saturday window online with $0 charged today.
+                Free cancel or reschedule up to 24 hours before (50% after).
               </p>
             </div>
             <div>
               <div className="site-actions mt-0">
-                <HomeBookingLink placement="footer" />
+                <HomeBookingLink />
                 <Suspense fallback={null}>
                   <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
                 </Suspense>
