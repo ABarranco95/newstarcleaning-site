@@ -21,6 +21,7 @@ function assert(condition, message) {
 
 const layout = read("src/app/layout.tsx");
 const footer = read("src/components/Footer.tsx") + read("src/components/HomeFooter.tsx");
+const homeQuoteLink = read("src/components/HomeQuoteLink.tsx");
 const home = read("src/app/page.tsx");
 const quickQuoteForm = read("src/components/QuickQuoteForm.tsx");
 const priceForm = read("src/components/PriceLeadForm.tsx");
@@ -65,7 +66,8 @@ assert(
 assert(
   !footer.includes("ContactForm") &&
     !footer.includes("home-footer-cta") &&
-    footer.includes("<HomeQuoteLink") && footer.includes("siteQuoteHref(pathname"),
+    footer.includes("<HomeQuoteLink") &&
+    homeQuoteLink.includes("siteQuoteHref(pathname"),
   "footer keeps contextual quote access without a repeating CTA band or site-wide form",
 );
 
@@ -228,9 +230,9 @@ assert(
 assert(
   instantCalcSource.includes("<ShareQuoteButton") &&
     shareButtonSource.includes("Share / copy quote link") &&
-    shareButtonSource.includes("Link copied!") &&
+    shareButtonSource.includes('"Link copied"') &&
     priceForm.includes("Share / copy quote link") &&
-    priceForm.includes("Link copied!") &&
+    priceForm.includes('"Link copied"') &&
     instantCalcSource.includes('params.get("beds")') &&
     instantCalcSource.includes('params.get("baths")') &&
     instantCalcSource.includes('params.get("sqft")') &&
