@@ -116,33 +116,23 @@ export default async function BlogPostPage({ params }: RouteParams) {
     <div className="site-reference">
       {costGuide ? (
         <section className="site-hero-band">
-          <div className="cost-guide-hero">
-            <div className="cost-guide-copy">
+          <div className="cost-guide-hero lg:grid-rows-[auto_1fr] lg:gap-y-6">
+            <div className="cost-guide-copy lg:col-start-1 lg:row-start-1">
               <nav className="site-breadcrumbs" aria-label="Breadcrumb">
                 <Link href="/" className="inline-flex min-h-[44px] min-w-[44px] items-center">
                   New Star
                 </Link>
                 <Link href="/blog">Cleaning guides</Link>
               </nav>
-              <p className="site-eyebrow">
-                {post.category} · Fresno, Clovis &amp; Madera
+              <p className="site-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>{post.category}</span>
+                <span>Fresno, Clovis &amp; Madera</span>
               </p>
               <h1>{stripTrailingPeriod(post.title)}</h1>
               <ProofRow tone="light" />
               <p className="cost-guide-lead">{costGuide.leadLine}</p>
-              <div className="cost-guide-tiers">
-                {costGuide.snapshotCards.map((card) => (
-                  <div key={card.label} className="cost-guide-tier">
-                    <div className="cost-guide-tier-head">
-                      <strong>{card.label}</strong>
-                      <span className="cost-guide-tier-price">{card.price}</span>
-                    </div>
-                    <p>{card.detail}</p>
-                  </div>
-                ))}
-              </div>
             </div>
-            <div className="cost-guide-picker">
+            <div className="cost-guide-picker lg:col-start-2 lg:row-start-1 lg:row-span-2">
               <Suspense fallback={null}>
                 {useInlineInstantCalculator ? (
                   <FresnoInstantPriceCalculator
@@ -165,6 +155,19 @@ export default async function BlogPostPage({ params }: RouteParams) {
                 )}
               </Suspense>
             </div>
+            <div className="cost-guide-tiers mt-0 lg:col-start-1 lg:row-start-2">
+              {costGuide.snapshotCards.map((card) => (
+                <div key={card.label} className="cost-guide-tier">
+                  <div className="cost-guide-tier-head">
+                    <strong className="text-[16px] font-bold leading-[1.35] text-[#111927] lg:text-[18px]">
+                      {card.label}
+                    </strong>
+                    <span className="cost-guide-tier-price">{card.price}</span>
+                  </div>
+                  <p>{card.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : (
@@ -176,17 +179,18 @@ export default async function BlogPostPage({ params }: RouteParams) {
               </Link>
               <Link href="/blog">Cleaning guides</Link>
             </nav>
-            <p className="site-eyebrow">
-              {post.category} · Fresno, Clovis &amp; Madera
+            <p className="site-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>{post.category}</span>
+              <span>Fresno, Clovis &amp; Madera</span>
             </p>
             <h1 className="max-w-[24ch] text-[#111927]">
               {stripTrailingPeriod(post.title)}
             </h1>
-            <p className="mt-4 text-[14px] tabular-nums text-[#525D6E]">
-              By {blogAuthor.name},{" "}
-              <time dateTime={post.publishedAt}>{formattedDate}</time> ·{" "}
-              {post.readMinutes} min read
-            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] tabular-nums text-[#525D6E]">
+              <span>By {blogAuthor.name}</span>
+              <time dateTime={post.publishedAt}>{formattedDate}</time>
+              <span>{post.readMinutes} min read</span>
+            </div>
           </div>
         </header>
       )}
@@ -195,11 +199,11 @@ export default async function BlogPostPage({ params }: RouteParams) {
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,66ch)_280px] lg:justify-between lg:gap-12">
           <article className="min-w-0 max-w-[66ch] text-[16px] leading-[1.55] text-[#111927] lg:text-[18px] lg:leading-[1.6]">
             {costGuide ? (
-              <p className="mb-6 text-[14px] tabular-nums text-[#525D6E]">
-                By {blogAuthor.name},{" "}
-                <time dateTime={post.publishedAt}>{formattedDate}</time> ·{" "}
-                {post.readMinutes} min read
-              </p>
+              <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] tabular-nums text-[#525D6E]">
+                <span>By {blogAuthor.name}</span>
+                <time dateTime={post.publishedAt}>{formattedDate}</time>
+                <span>{post.readMinutes} min read</span>
+              </div>
             ) : null}
 
             <section
@@ -216,17 +220,23 @@ export default async function BlogPostPage({ params }: RouteParams) {
 
             {costGuide ? (
               <div
-                className="cost-guide-table-wrap"
+                className="cost-guide-table-wrap overflow-x-auto"
                 tabIndex={0}
                 role="region"
                 aria-label={costGuide.comparisonTable.caption}
               >
-                <table className="site-comparison">
-                  <caption>{costGuide.comparisonTable.caption}</caption>
+                <table className="site-comparison w-full text-left text-[16px] leading-[1.55] lg:text-[18px] lg:leading-[1.6]">
+                  <caption className="text-left text-[16px] font-bold lg:text-[18px]">
+                    {costGuide.comparisonTable.caption}
+                  </caption>
                   <thead>
                     <tr>
                       {costGuide.comparisonTable.headers.map((header) => (
-                        <th key={header} scope="col">
+                        <th
+                          key={header}
+                          scope="col"
+                          className="type-meta text-left font-bold text-[#0E2A4D]"
+                        >
                           {header}
                         </th>
                       ))}
@@ -235,9 +245,18 @@ export default async function BlogPostPage({ params }: RouteParams) {
                   <tbody>
                     {costGuide.comparisonTable.rows.map((row) => (
                       <tr key={row[0]}>
-                        <th scope="row">{row[0]}</th>
-                        <td className="tabular-nums">{row[1]}</td>
-                        <td>{row[2]}</td>
+                        <th
+                          scope="row"
+                          className="text-left align-top font-bold text-[#111927]"
+                        >
+                          {row[0]}
+                        </th>
+                        <td className="text-left align-top tabular-nums text-[#111927]">
+                          {row[1]}
+                        </td>
+                        <td className="text-left align-top text-[#525D6E]">
+                          {row[2]}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -254,7 +273,7 @@ export default async function BlogPostPage({ params }: RouteParams) {
                       <li key={item.index}>
                         <a
                           href={`#section-${item.index}`}
-                          className="inline-flex min-h-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
                         >
                           {item.heading}
                         </a>
@@ -264,7 +283,7 @@ export default async function BlogPostPage({ params }: RouteParams) {
                       <li>
                         <a
                           href="#guide-faqs"
-                          className="inline-flex min-h-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
                         >
                           Frequently asked questions
                         </a>
@@ -295,17 +314,23 @@ export default async function BlogPostPage({ params }: RouteParams) {
 
                 {section.table ? (
                   <div
-                    className="cost-guide-table-wrap"
+                    className="cost-guide-table-wrap overflow-x-auto"
                     tabIndex={0}
                     role="region"
                     aria-label={section.table.caption}
                   >
-                    <table className="site-comparison">
-                      <caption>{section.table.caption}</caption>
+                    <table className="site-comparison w-full text-left text-[16px] leading-[1.55] lg:text-[18px] lg:leading-[1.6]">
+                      <caption className="text-left text-[16px] font-bold lg:text-[18px]">
+                        {section.table.caption}
+                      </caption>
                       <thead>
                         <tr>
                           {section.table.headers.map((header) => (
-                            <th key={header} scope="col">
+                            <th
+                              key={header}
+                              scope="col"
+                              className="type-meta text-left font-bold text-[#0E2A4D]"
+                            >
                               {header}
                             </th>
                           ))}
@@ -314,9 +339,18 @@ export default async function BlogPostPage({ params }: RouteParams) {
                       <tbody>
                         {section.table.rows.map((row) => (
                           <tr key={row[0]}>
-                            <th scope="row">{row[0]}</th>
-                            <td>{row[1]}</td>
-                            <td>{row[2]}</td>
+                            <th
+                              scope="row"
+                              className="text-left align-top font-bold text-[#111927]"
+                            >
+                              {row[0]}
+                            </th>
+                            <td className="text-left align-top text-[#111927]">
+                              {row[1]}
+                            </td>
+                            <td className="text-left align-top text-[#525D6E]">
+                              {row[2]}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -366,8 +400,9 @@ export default async function BlogPostPage({ params }: RouteParams) {
                 className="mt-12 scroll-mt-24 border-t border-[#E0E4EA] pt-10"
                 aria-labelledby="blog-calc-title"
               >
-                <p className="ns-kicker">
-                  Instant estimate · Fresno, Clovis &amp; Madera
+                <p className="ns-kicker flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>Instant estimate</span>
+                  <span>Fresno, Clovis &amp; Madera</span>
                 </p>
                 <h2 id="blog-calc-title" className="mt-2 mb-5 text-[#111927]">
                   Check your flat-rate price in 60 seconds
@@ -394,11 +429,11 @@ export default async function BlogPostPage({ params }: RouteParams) {
               <p className="text-[14px] font-bold text-[#0E2A4D]">
                 Fresno, Clovis &amp; Madera
               </p>
-              <h2 className="type-h2 mt-2 text-[#111927]">
+              <h3 className="mt-2 font-sans text-[16px] font-bold leading-[1.35] text-ink lg:text-[18px]">
                 {isCommercialGuide
                   ? "Commercial & residential scope"
                   : "Published starting floors"}
-              </h2>
+              </h3>
 
               {isCommercialGuide ? (
                 <>
@@ -413,7 +448,7 @@ export default async function BlogPostPage({ params }: RouteParams) {
                 </>
               ) : (
                 <p className="mt-3 text-[14px] leading-[1.45] text-[#525D6E]">
-                  Liability insured, COI available on request. $0 charged today.
+                  Liability insured, COI available on request. $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).
                 </p>
               )}
 
@@ -474,7 +509,7 @@ export default async function BlogPostPage({ params }: RouteParams) {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="inline-flex min-h-[44px] items-center text-[14px] font-bold text-[#0E2A4D] underline underline-offset-4 hover:text-[#111927]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center text-[14px] font-bold text-[#0E2A4D] underline underline-offset-4 hover:text-[#111927]"
                       >
                         {link.label}
                       </Link>
