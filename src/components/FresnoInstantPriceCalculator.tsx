@@ -235,6 +235,13 @@ export default function FresnoInstantPriceCalculator({
 
   const effectiveCity = (defaultCity || urlCity || "").trim();
   const isCustomLarge = Boolean(activePreset.isCustom);
+  const hasFirstCleanOffer = activeOffer === "first_deep_20" && !isCustomLarge;
+  const discountedOneTimeDollars = hasFirstCleanOffer
+    ? Math.round(activeDollars * 0.8)
+    : activeDollars;
+  const discountedFirstStandardDollars = hasFirstCleanOffer
+    ? Math.round(estimate.standardOneTime * 0.8)
+    : estimate.standardOneTime;
 
   const recurringPreview = useMemo(() => {
     if (isCustomLarge) return null;
@@ -267,10 +274,11 @@ export default function FresnoInstantPriceCalculator({
     query.set("service", activeTabMeta.slug);
     if (effectiveCity) query.set("city", effectiveCity);
     if (portalFrequency) query.set("frequency", portalFrequency);
+    if (activeOffer === "first_deep_20") query.set("offer", activeOffer);
     if (referralHints.explicitZip) query.set("zip", referralHints.explicitZip);
     applyReferralHintsToSearchParams(query, referralHints);
     return `/book-now?${query.toString()}`;
-  }, [activeTabMeta.slug, effectiveCity, portalFrequency, referralHints]);
+  }, [activeOffer, activeTabMeta.slug, effectiveCity, portalFrequency, referralHints]);
 
   const neighborBadgeText = useMemo(
     () =>
@@ -310,7 +318,7 @@ export default function FresnoInstantPriceCalculator({
       : "Get exact quote";
 
   const ctaClassName =
-    "fresno-calc-cta inline-flex min-h-[48px] min-w-[44px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[10px] border border-gold bg-gold px-6 py-3 text-center text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985] whitespace-nowrap";
+    "fresno-calc-cta inline-flex min-h-[48px] min-w-[44px] w-full sm:w-auto sm:min-w-[216px] items-center justify-center rounded-[10px] border border-gold bg-gold px-6 py-3 text-center text-[16px] lg:text-[18px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985] whitespace-nowrap";
 
   const ssrBookingHref = resolvedBookingUrl
     ? buildSsrCalculatorBookingHref({
@@ -343,7 +351,7 @@ export default function FresnoInstantPriceCalculator({
         <div
           role="status"
           data-testid="neighbor-invite-badge"
-          className="mb-4 flex items-start gap-2.5 rounded-[10px] border border-hairline bg-band px-3.5 py-2.5 text-[14px] leading-5 text-ink"
+          className="mb-4 flex items-start gap-2.5 border-b border-hairline pb-3 text-[14px] leading-5 text-ink"
         >
           <svg
             viewBox="0 0 20 20"
@@ -369,8 +377,8 @@ export default function FresnoInstantPriceCalculator({
       ) : null}
 
       {activeOffer === "first_deep_20" ? (
-        <p className="mb-4 rounded-[10px] border border-hairline bg-band px-3.5 py-2 text-[14px] font-bold text-navy">
-          20% off your first clean applies at booking.
+        <p className="mb-4 border-b border-hairline pb-3 text-[14px] font-bold text-navy">
+          20% off your first clean is reflected below and carries into booking.
         </p>
       ) : null}
 
@@ -495,7 +503,7 @@ export default function FresnoInstantPriceCalculator({
               >
                 <span>{opt.label}</span>
                 {opt.shortTag ? (
-                  <span className={selected ? "font-bold text-gold" : "font-bold text-success"}>
+                  <span className={selected ? "font-bold text-gold" : "font-bold text-navy"}>
                     {opt.shortTag}
                   </span>
                 ) : null}
@@ -514,7 +522,7 @@ export default function FresnoInstantPriceCalculator({
         <div className="min-w-0">
           <p className="text-[14px] font-normal text-slate">{priceCaption}</p>
           {isCustomLarge ? (
-            <p className="mt-1 text-[18px] font-bold text-ink">
+            <p className="mt-1 text-[16px] font-bold text-ink lg:text-[18px]">
               Custom walkthrough or photo quote
             </p>
           ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
@@ -525,7 +533,7 @@ export default function FresnoInstantPriceCalculator({
                 </span>
                 <span className="text-[14px] font-normal text-slate">/ visit</span>
                 {standardSavings > 0 ? (
-                  <span className="text-[14px] font-bold text-success tabular-nums">
+                  <span className="text-[14px] font-bold text-navy tabular-nums">
                     Save ${standardSavings}/visit ongoing
                   </span>
                 ) : null}
@@ -534,15 +542,29 @@ export default function FresnoInstantPriceCalculator({
                 data-testid="fresno-calculator-recurring-parity"
                 className="mt-1 text-[14px] font-bold text-ink tabular-nums"
               >
-                First visit: ${estimate.standardOneTime}, then ${activeDollars}/visit
+                {hasFirstCleanOffer
+                  ? `First visit: $${discountedFirstStandardDollars} with 20% off your first clean ($${estimate.standardOneTime} regular), then $${activeDollars}/visit`
+                  : `First visit: $${estimate.standardOneTime}, then $${activeDollars}/visit`}
               </p>
             </div>
           ) : (
-            <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[36px] leading-[1.1] font-bold tracking-[-0.015em] text-ink tabular-nums lg:text-[52px] lg:leading-[1.08]">
-                ${activeDollars}
-              </span>
-              <span className="text-[14px] font-normal text-slate">flat rate</span>
+            <div className="mt-1">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="text-[36px] leading-[1.1] font-bold tracking-[-0.015em] text-ink tabular-nums lg:text-[52px] lg:leading-[1.08]">
+                  ${hasFirstCleanOffer ? discountedOneTimeDollars : activeDollars}
+                </span>
+                <span className="text-[14px] font-normal text-slate">
+                  {hasFirstCleanOffer ? "first clean" : "flat rate"}
+                </span>
+              </div>
+              {hasFirstCleanOffer ? (
+                <p
+                  data-testid="fresno-calculator-offer-savings"
+                  className="mt-1 text-[14px] font-bold text-navy tabular-nums"
+                >
+                  with 20% off your first clean (${activeDollars} regular)
+                </p>
+              ) : null}
             </div>
           )}
         </div>
@@ -563,6 +585,7 @@ export default function FresnoInstantPriceCalculator({
                   refCode={referralHints.ref}
                   hood={referralHints.hood}
                   day={referralHints.day}
+                  offer={activeOffer || undefined}
                   sourcePage={pathname}
                   ctaLocation="instant_calculator"
                   label={ctaLabel}
@@ -584,14 +607,14 @@ export default function FresnoInstantPriceCalculator({
       {recurringPreview ? (
         <p
           data-testid="recurring-savings-preview"
-          className="mt-4 rounded-[10px] border border-hairline bg-band px-3.5 py-2.5 text-[14px] font-normal leading-5 text-ink"
+          className="mt-4 border-t border-hairline pt-3 text-[14px] font-normal leading-[1.45] text-ink"
         >
           {recurringPreview.message}
         </p>
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px] text-slate">
-        <span>Customize add-ons and pick your open date next. Nothing charged today.</span>
+        <span>Customize add-ons and pick your open date next. Nothing charged today; free cancel or reschedule up to 24 hours before (50% after).</span>
         <div className="flex flex-wrap items-center gap-3">
           {!isCustomLarge ? (
             <ShareQuoteButton

@@ -38,7 +38,7 @@ export default function GoogleMapEmbed({
           href={mapsHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="home-text-link inline-flex min-h-[44px] items-center"
+          className="home-text-link inline-flex min-h-[44px] min-w-[44px] items-center lg:text-[18px]"
         >
           {mapsLabel}
         </a>

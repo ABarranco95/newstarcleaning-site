@@ -663,7 +663,7 @@ export default function CommercialQuoteForm({
 
         <div data-quote-step="1" hidden={step !== 1}>
           <p ref={step === 1 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title">
-            Step 1 of 2 · <b>{isProjectService ? "The project" : "The property"}</b>
+            Step 1 of 2: <b>{isProjectService ? "The project" : "The property"}</b>
           </p>
 
           {error && step === 1 ? (
@@ -920,7 +920,7 @@ export default function CommercialQuoteForm({
             <div>
               <p className="nq-summary-line">
                 {formData.service || "Walkthrough"}, {formData.propertyType || "Property"},{" "}
-                {sqftLabels[formData.sqft] || formData.sqft} sq ft · {formData.city}
+                {sqftLabels[formData.sqft] || formData.sqft} sq ft, {formData.city}
               </p>
             </div>
             <button
@@ -933,7 +933,7 @@ export default function CommercialQuoteForm({
           </div>
 
           <p ref={step === 2 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title">
-            Step 2 of 2 · <b>Contact &amp; scope</b>
+            Step 2 of 2: <b>Contact &amp; scope</b>
           </p>
 
           {error && step === 2 ? (

@@ -13,7 +13,7 @@ const steps = [
   },
   {
     title: "Book online",
-    body: "Choose a day and time. A card on file holds the booking, and nothing is charged when you book.",
+    body: "Choose a day and time. A card on file holds the booking with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
   },
   {
     title: "We clean and you check",
@@ -46,9 +46,8 @@ export default function HowItWorks({
         {showFootnote ? (
           <p className="ns-process-note">
             We place a hold for the visit total within 24 hours before the cleaning and charge it
-            after the cleaning is finished. Free cancellation until 24 hours before your arrival
-            window; inside 24 hours, 50% of that visit is charged. Recurring service is
-            month-to-month, no long contracts.
+            after the cleaning is finished. Free cancel or reschedule up to 24 hours before (50%
+            after). Recurring residential service runs cleaning to cleaning with no contracts.
           </p>
         ) : null}
         {actions ? (

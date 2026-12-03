@@ -257,7 +257,7 @@ export default function InteractiveScopeExplorer({
     <div
       id={id}
       data-testid="interactive-scope-explorer"
-      className={`rounded-[14px] border border-hairline bg-band ${compact ? "p-4 sm:p-6" : "p-4 sm:p-6"}`}
+      className={`border-t border-hairline ${compact ? "pt-4 sm:pt-6" : "pt-4 sm:pt-6"}`}
     >
       {/* 1. Segmented Tier Switcher */}
       <div
@@ -339,7 +339,7 @@ export default function InteractiveScopeExplorer({
         id={`${uid}-panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`${uid}-tab-${activeTab}`}
-        className="mt-4 rounded-[14px] border border-hairline bg-paper px-4 py-2 sm:px-6 sm:py-3"
+        className="mt-4 border-t border-hairline pt-2 sm:pt-3"
       >
         {activeTab === "addons" ? (
           <div>
@@ -357,7 +357,7 @@ export default function InteractiveScopeExplorer({
                       <span
                         className={`shrink-0 rounded-[6px] border px-2.5 py-1 text-sm font-bold tabular-nums ${
                           includedNow
-                            ? "border-hairline bg-band text-success"
+                            ? "border-navy bg-band text-navy"
                             : "border-hairline bg-band text-navy"
                         }`}
                       >
@@ -395,7 +395,7 @@ export default function InteractiveScopeExplorer({
                       hideDesktopBottomBorder ? "" : "sm:border-b sm:border-hairline"
                     }`}
                   >
-                    <span className={highlighted ? "text-navy" : "text-success"}>
+                    <span className={highlighted ? "text-navy" : "text-ink"}>
                       <CheckMark />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -417,7 +417,7 @@ export default function InteractiveScopeExplorer({
             </ul>
 
             {upgradeTasks.length > 0 ? (
-              <div className="my-3 rounded-[10px] border border-hairline bg-band p-4">
+              <div className="mt-4 border-t border-hairline pt-4">
                 <p className="text-sm font-bold text-ink">
                   Available in higher tiers for this room:
                 </p>

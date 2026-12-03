@@ -4,6 +4,7 @@ import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
 import "./brand-system.css";
+import "./fresno-flagship.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SchemaMarkup from "@/components/SchemaMarkup";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | New Star Cleaning",
   },
   description:
-    "Fresno house cleaning services from local house cleaners serving Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning.",
+    "Local house cleaning in Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning with insured local crews.",
   keywords: [
     "house cleaning Fresno",
     "fresno house cleaning services",

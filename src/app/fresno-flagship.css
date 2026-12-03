@@ -309,6 +309,11 @@
       line-height: 1.6;
     }
 
+    .fresno-starter-select,
+    .home-reference .fresno-hero-phone {
+      font-size: 18px;
+    }
+
     .home-reference .fresno-hero .hx-photo-frame {
       aspect-ratio: 4 / 5;
     }

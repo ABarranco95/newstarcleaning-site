@@ -287,8 +287,8 @@ export default function FresnoBeforeAfterSlider({
         <div className="flex flex-col justify-between gap-6 border-t border-hairline pt-6 lg:col-span-4">
           <div>
             <p className="text-[14px] font-bold text-navy">{activeSurface.scopeLine}</p>
-            <h3 className="mt-2 text-[18px] font-bold text-ink">{activeSurface.title}</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-slate">
+            <h3 className="mt-2 text-[16px] font-bold text-ink lg:text-[18px]">{activeSurface.title}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-slate lg:text-[18px]">
               {activeSurface.detailLine}
             </p>
 
@@ -368,7 +368,7 @@ export default function FresnoBeforeAfterSlider({
             </div>
             <Link
               href="/our-work"
-              className="inline-flex min-h-[44px] items-center text-[16px] font-bold text-navy underline underline-offset-4 hover:text-ink"
+              className="inline-flex min-h-[44px] items-center text-[16px] font-bold text-navy underline underline-offset-4 hover:text-ink lg:text-[18px]"
             >
               See all 14 job photos
             </Link>

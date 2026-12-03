@@ -315,6 +315,7 @@ export type PriceLeadFormProps = {
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
   expanded?: boolean;
+  offer?: string;
 };
 
 export default function PriceLeadForm(props: PriceLeadFormProps) {
@@ -338,6 +339,7 @@ function PriceLeadFormContent({
   onStickyPaidClick,
   directBookingUrl,
   expanded = false,
+  offer,
   pathname,
 }: PriceLeadFormProps & { pathname: string }) {
   // A page that pins a cleaning type (service pages, paid variants) has to
@@ -371,6 +373,7 @@ function PriceLeadFormContent({
   const [tracking, setTracking] = useState<Record<string, string>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [prefillFrequency, setPrefillFrequency] = useState("");
+  const [activeOffer, setActiveOffer] = useState(offer ?? "");
   const [quoteLinkCopied, setQuoteLinkCopied] = useState(false);
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
   const containerRef = useRef<HTMLDivElement>(null);
@@ -419,9 +422,31 @@ function PriceLeadFormContent({
   const resolvedBookingUrl = directBookingUrl === undefined ? resolveDirectBookingUrl() : directBookingUrl;
   const bookableService: ResidentialService =
     draft.service === "Deep cleaning" || draft.service === "Move-in / move-out cleaning" ? draft.service : "Standard recurring cleaning";
+  const resolvedOffer = (offer || activeOffer || "").trim();
+  const hasFirstCleanOffer = resolvedOffer === "first_deep_20";
+  const readyOfferDisplay = (() => {
+    if (!ready || !hasFirstCleanOffer || ready.onlineBookingBlocked || ready.priceLowCents === undefined) {
+      return null;
+    }
+    const lowReg = Math.floor(ready.priceLowCents / 100);
+    const highReg =
+      ready.priceHighCents !== undefined
+        ? Math.ceil(Math.max(ready.priceHighCents, ready.priceLowCents) / 100)
+        : lowReg;
+    const lowDisc = Math.round(lowReg * 0.8);
+    const highDisc = Math.round(highReg * 0.8);
+    const discLabel =
+      lowDisc === highDisc
+        ? previewCurrency.format(lowDisc)
+        : `${previewCurrency.format(lowDisc)}–${previewCurrency.format(highDisc)}`;
+    const regLabel = ready.range ?? ready.low;
+    return { discLabel, regLabel };
+  })();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const incomingOffer = params.get("offer");
+    if (incomingOffer) setActiveOffer(incomingOffer.trim());
     const hints = captureReferralUrlHints(params);
     setReferralHints(hints);
     const explicitZip = normalizedZip(params.get("zip") || params.get("nsc_zip")) || "";
@@ -683,6 +708,7 @@ function PriceLeadFormContent({
           quoteWebsiteUrl: contact.quoteWebsiteUrl,
           ...tracking,
           ...attribution,
+          ...(resolvedOffer === "first_deep_20" ? { offer: "first_deep_20" } : {}),
           homeSize: leadHomeSize,
           source,
           sourceForm: source,
@@ -749,7 +775,11 @@ function PriceLeadFormContent({
         phone: contact.phone.trim(),
         smsOptIn,
         line: summaryLine,
-        price: ready ? ready.range ?? ready.low : "Price confirmed with you",
+        price: readyOfferDisplay
+          ? `${readyOfferDisplay.discLabel} (${readyOfferDisplay.regLabel} regular)`
+          : ready
+            ? ready.range ?? ready.low
+            : "Price confirmed with you",
         ready: Boolean(ready),
         market: marketId,
         acceptedSnapshot: apexAccepted ? submittedSnapshot : null,
@@ -842,6 +872,7 @@ function PriceLeadFormContent({
       ref: referralHints.ref,
       hood: referralHints.hood,
       day: referralHints.day,
+      offer: resolvedOffer === "first_deep_20" ? "first_deep_20" : undefined,
       internal,
       attribution,
     });
@@ -943,7 +974,11 @@ function PriceLeadFormContent({
         ? "Get a quote"
         : "See your price";
 
-  const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
+  const summaryPrice = readyOfferDisplay
+    ? `${readyOfferDisplay.discLabel} (${readyOfferDisplay.regLabel} regular)`
+    : ready
+      ? ready.range ?? ready.low
+      : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
   const neighborBadgeText = walkthrough
     ? null
@@ -1024,6 +1059,12 @@ function PriceLeadFormContent({
     const lowFormatted = previewCurrency.format(lowDollars);
     const highFormatted = previewCurrency.format(highDollars);
     const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
+    const discountedLowDollars = Math.round(lowDollars * 0.8);
+    const discountedHighDollars = Math.round(highDollars * 0.8);
+    const discountedRange =
+      discountedLowDollars === discountedHighDollars
+        ? previewCurrency.format(discountedLowDollars)
+        : `${previewCurrency.format(discountedLowDollars)}–${previewCurrency.format(discountedHighDollars)}`;
     const biweeklyDollars =
       serviceType === "STANDARD"
         ? Math.round(
@@ -1040,6 +1081,7 @@ function PriceLeadFormContent({
         : null;
     return {
       range,
+      discountedRange,
       biweekly:
         biweeklyDollars !== null && biweeklyDollars < lowDollars
           ? previewCurrency.format(biweeklyDollars)
@@ -1100,17 +1142,22 @@ function PriceLeadFormContent({
       return (
         <>
           <p className="ns-price-label">Your price</p>
-          <p className="ns-price-value">{ready.range ?? ready.low}</p>
+          <p className="ns-price-value">{readyOfferDisplay ? readyOfferDisplay.discLabel : (ready.range ?? ready.low)}</p>
+          {readyOfferDisplay ? (
+            <p className="ns-price-recurring" data-testid="price-form-offer-savings">
+              with 20% off your first clean ({readyOfferDisplay.regLabel} regular)
+            </p>
+          ) : null}
           <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-2.5 rounded-[10px] border border-hairline bg-band px-3 py-2 text-sm font-normal leading-5 text-ink"
+              className="mt-3 border-t border-hairline pt-2.5 text-sm font-normal leading-[1.45] text-ink"
             >
               {recurringPreview.message}
             </p>
           ) : ready.biweekly ? (
-            <p className="ns-price-recurring">Every other week: <strong>{ready.biweekly}</strong> a visit</p>
+            <p className="ns-price-recurring">Every other week: {ready.biweekly} a visit</p>
           ) : null}
           {ready.onlineBookingBlocked ? (
             <p className="ns-price-help">Homes 3,500 sq ft and up are confirmed directly with our team before booking.</p>
@@ -1145,10 +1192,14 @@ function PriceLeadFormContent({
     if (instantPreview) {
       return (
         <>
-          <p className="ns-price-label">Estimated price · Fresno, Clovis &amp; Madera</p>
-          <p className="ns-price-value">{instantPreview.range}</p>
-          {instantPreview.biweekly ? (
-            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit, no contracts</p>
+          <p className="ns-price-label">Estimated price for Fresno, Clovis &amp; Madera</p>
+          <p className="ns-price-value">{hasFirstCleanOffer ? instantPreview.discountedRange : instantPreview.range}</p>
+          {hasFirstCleanOffer ? (
+            <p className="ns-price-recurring" data-testid="price-form-offer-savings">
+              with 20% off your first clean ({instantPreview.range} regular)
+            </p>
+          ) : instantPreview.biweekly ? (
+            <p className="ns-price-recurring">Bi-weekly upkeep: {instantPreview.biweekly}/visit, no contracts</p>
           ) : (
             <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           )}
@@ -1197,6 +1248,7 @@ function PriceLeadFormContent({
               refCode={referralHints.ref}
               hood={referralHints.hood}
               day={referralHints.day}
+              offer={resolvedOffer === "first_deep_20" ? "first_deep_20" : undefined}
               source={source}
               ctaLocation={paidSearch ? "paid_live_price" : "organic_live_price"}
             />
@@ -1669,6 +1721,7 @@ function PriceLeadFormContent({
       ref: referralHints.ref,
       hood: referralHints.hood,
       day: referralHints.day,
+      offer: resolvedOffer === "first_deep_20" ? "first_deep_20" : undefined,
       internal,
       attribution,
     });
@@ -1841,10 +1894,12 @@ function PriceLeadFormContent({
                   aria-describedby={field("output")}
                 />
               </div>
-              <div className="ns-price-home-summary">
-                <span id={field("summary")}>{draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</span>
-                <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
-              </div>
+              {!homeExpanded ? (
+                <div className="ns-price-home-summary">
+                  <span id={field("summary")}>{draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</span>
+                  <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
+                </div>
+              ) : null}
               <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>
                 <div>
                   <label htmlFor={field("bedrooms")}>Bedrooms</label>
@@ -1886,7 +1941,7 @@ function PriceLeadFormContent({
             </button>
             <p className="ns-price-help">
               {showPreZipBooking
-                ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today."
+                ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today. Free cancel or reschedule up to 24 hours before (50% after)."
                 : "Enter your 5-digit ZIP above to see your price right here. No phone number needed."}
             </p>
           </>

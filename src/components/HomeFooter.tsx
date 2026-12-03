@@ -113,23 +113,32 @@ export default function HomeFooter() {
                   <br />
                 </>
               ) : null}
-              <a href={business.phoneHref} data-phone-location="footer_address">
+              <a
+                href={business.phoneHref}
+                data-phone-location="footer_address"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center"
+              >
                 {business.phoneDisplay}
               </a>
               <br />
-              Mon-Sat 8am-6pm
+              {business.hoursDisplay}
             </address>
             <div className="home-footer-contact">
-              <a href={business.phoneHref.replace("tel:", "sms:")}>Text us</a>
+              <a
+                href={business.phoneHref.replace("tel:", "sms:")}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center"
+              >
+                Text us
+              </a>
               <HomeBookingLink placement="footer" onDark />
-              <HomeQuoteLink className="home-text-link home-text-link-light">
+              <HomeQuoteLink className="home-text-link home-text-link-light inline-flex min-h-[44px] min-w-[44px] items-center">
                 Get a quote
               </HomeQuoteLink>
               <a
                 href={activeMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="home-text-link home-text-link-light"
+                className="home-text-link home-text-link-light inline-flex min-h-[44px] min-w-[44px] items-center"
               >
                 Google Business Profile
               </a>
@@ -143,7 +152,9 @@ export default function HomeFooter() {
                 <ul>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href}>{label}</Link>
+                      <Link href={href} className="inline-flex min-h-[44px] min-w-[44px] items-center">
+                        {label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -161,7 +172,9 @@ export default function HomeFooter() {
                 <ul>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href}>{label}</Link>
+                      <Link href={href} className="inline-flex min-h-[44px] min-w-[44px] items-center">
+                        {label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -173,8 +186,12 @@ export default function HomeFooter() {
         <div className="home-footer-legal">
           <span>© New Star Cleaning LLC</span>
           <div>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+            <Link href="/privacy" className="inline-flex min-h-[44px] min-w-[44px] items-center">
+              Privacy
+            </Link>
+            <Link href="/terms" className="inline-flex min-h-[44px] min-w-[44px] items-center">
+              Terms
+            </Link>
           </div>
         </div>
       </div>

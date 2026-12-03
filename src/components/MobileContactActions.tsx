@@ -17,16 +17,17 @@ export default function MobileContactActions() {
 
   useEffect(() => {
     const targets = document.querySelectorAll(
-      "#quote, #quote-form, main form, [data-price-picker], [data-testid='fresno-instant-calculator']",
+      "#quote, #quote-form, main form, [data-price-picker], [data-testid='fresno-instant-calculator'], .site-hero-action, .site-links, .ns-moon-haze-stage, footer",
     );
     const visible = new Set<Element>();
     const syncInitial = () => {
       const vh = window.innerHeight || 0;
+      const isShortPage = document.documentElement.scrollHeight <= vh + 160;
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.height > 0 && rect.top < vh && rect.bottom > 0) visible.add(el);
       });
-      setQuoteInView(visible.size ? pathname : null);
+      setQuoteInView(isShortPage || visible.size ? pathname : null);
     };
     syncInitial();
     const observer = new IntersectionObserver((entries) => {
@@ -34,7 +35,9 @@ export default function MobileContactActions() {
         if (entry.isIntersecting) visible.add(entry.target);
         else visible.delete(entry.target);
       }
-      setQuoteInView(visible.size ? pathname : null);
+      const vh = window.innerHeight || 0;
+      const isShortPage = document.documentElement.scrollHeight <= vh + 160;
+      setQuoteInView(isShortPage || visible.size ? pathname : null);
     });
     targets.forEach((quote) => observer.observe(quote));
     return () => observer.disconnect();
@@ -66,7 +69,11 @@ export default function MobileContactActions() {
 
   return (
     <>
-      <div className="mobile-contact-spacer" aria-hidden="true" />
+      <div
+        className="mobile-contact-spacer"
+        aria-hidden="true"
+        hidden={editing || quoteInView === pathname}
+      />
       <nav
         aria-label="Contact New Star Cleaning"
         data-mobile-contact

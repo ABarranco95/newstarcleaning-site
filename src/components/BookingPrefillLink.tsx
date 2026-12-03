@@ -72,6 +72,17 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
       ? "paid_success_card"
       : "quote_success";
 
+  const resolvedOffer = (() => {
+    if (typeof window === "undefined") return undefined;
+    try {
+      const parsed = new URL(window.location.search || "", window.location.origin);
+      const val = parsed.searchParams.get("offer");
+      return val === "first_deep_20" ? "first_deep_20" : undefined;
+    } catch {
+      return undefined;
+    }
+  })();
+
   // Private detail carryover needs the Apex booking-tab receiver. When disabled,
   // offer the attributed booking link carrying non-PII home hints.
   if (process.env.NEXT_PUBLIC_BOOKING_PREFILL_ENABLED !== "true") {
@@ -87,6 +98,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
             bedrooms={activeHints.bedrooms}
             bathrooms={activeHints.bathrooms}
             addons={activeHints.addons}
+            offer={resolvedOffer}
             snapshot={snapshot}
             sourcePage={sourcePage}
             ctaLocation={ctaLocation}
@@ -127,6 +139,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
             ref: referral.ref,
             hood: referral.hood,
             day: referral.day,
+            offer: resolvedOffer,
             internal: hydratedSnapshot.nsinternal === "1",
             attribution,
           });
@@ -146,7 +159,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
       >
         Continue booking with my details
       </button>
-      <p className="mt-2 text-xs leading-relaxed text-ink-soft">Review your home details and price before booking. $0 charged today.</p>
+      <p className="mt-2 text-xs leading-relaxed text-ink-soft">Review your home details and price before booking. $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).</p>
       {status ? <p role="status" className="mt-3 text-sm leading-relaxed text-ink-soft">{messages[status]}</p> : null}
       {pending ? <button type="button" onClick={() => cancelRef.current?.()} className="mt-3 min-h-10 text-sm font-semibold text-primary underline">Stop detail carryover</button> : null}
       <Suspense fallback={<a href={baseUrl} className="mt-3 block min-h-10 text-sm font-semibold text-primary underline">Book without transferring personal details</a>}>
@@ -159,6 +172,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
           bedrooms={activeHints.bedrooms}
           bathrooms={activeHints.bathrooms}
           addons={activeHints.addons}
+          offer={resolvedOffer}
           sourcePage={sourcePage}
           ctaLocation={ctaLocation}
           transferHomeDetails={false}

@@ -20,6 +20,7 @@ type QuickQuoteFormProps = {
   paidFlow?: boolean;
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
+  offer?: string;
 };
 
 /**
@@ -41,6 +42,7 @@ export default function QuickQuoteForm({
   stickyPaidCta = false,
   onStickyPaidClick,
   directBookingUrl,
+  offer,
 }: QuickQuoteFormProps) {
   const service = normalizeServiceParam(defaultService || null) || defaultService || "";
   return (
@@ -74,6 +76,7 @@ export default function QuickQuoteForm({
         stickyPaidCta={stickyPaidCta}
         onStickyPaidClick={onStickyPaidClick}
         directBookingUrl={directBookingUrl}
+        offer={offer}
       />
       {paidSearch ? decisionProof : null}
     </div>

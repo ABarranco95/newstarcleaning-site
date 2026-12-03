@@ -310,10 +310,10 @@
 
   .service-editorial .se-matrix-head h3 {
     margin-top: 4px;
-    font-family: var(--font-display);
-    font-size: 24px;
+    font-family: var(--font-sans);
+    font-size: 16px;
     font-weight: 700;
-    line-height: 1.18;
+    line-height: 1.35;
     color: var(--color-ink);
   }
 
@@ -537,8 +537,8 @@
     }
 
     .service-editorial .se-matrix-head h3 {
-      font-size: 32px;
-      line-height: 1.15;
+      font-size: 18px;
+      line-height: 1.35;
     }
 
     .service-editorial .se-fit {

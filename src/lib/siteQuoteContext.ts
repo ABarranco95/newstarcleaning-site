@@ -19,8 +19,19 @@ export function siteQuoteParams(pathname: string, search: string) {
       set("city", cityLabels[pathname.slice(prefix.length)]);
     }
   }
-  if (pathname === "/services/commercial-cleaning") set("service", "Office / commercial cleaning");
-  if (pathname === "/services/post-construction-cleaning") set("service", "Post-construction cleaning");
+  if (
+    pathname === "/services/commercial-cleaning" ||
+    pathname === "/blog/commercial-cleaning-cost-fresno" ||
+    pathname === "/blog/janitorial-franchise-vs-local-commercial-cleaning-fresno"
+  ) {
+    set("service", "Office / commercial cleaning");
+  }
+  if (
+    pathname === "/services/post-construction-cleaning" ||
+    pathname === "/blog/post-construction-cleaning-cost-fresno"
+  ) {
+    set("service", "Post-construction cleaning");
+  }
   if (pathname === "/commercial-quote" && !isBusinessCleaning(params.get("service"))) set("service", "Office / commercial cleaning");
   set("market", "fresno");
   return params;

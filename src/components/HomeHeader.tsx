@@ -159,7 +159,7 @@ export default function HomeHeader() {
       }}
     >
       <div className="home-header-inner">
-        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark">
+        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark shrink-0">
           <Image
             src="/brand/nsc-lockup-horizontal.svg"
             alt="New Star Cleaning"

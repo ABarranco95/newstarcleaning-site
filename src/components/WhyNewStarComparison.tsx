@@ -36,7 +36,7 @@ export const COMPARISON_COLUMNS: ReadonlyArray<ComparisonColumnMeta> = [
   {
     key: "newStar",
     title: "New Star Cleaning",
-    subtitle: "Local Fresno, Clovis & Madera crews · Liability insured",
+    subtitle: "Local Fresno, Clovis & Madera crews, insured",
     featured: true,
   },
   {
@@ -94,7 +94,7 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
       "You never prepay a stranger or get locked into corporate auto-drafts: $0 is charged when you book, and your card is captured only after your cleaning is finished.",
     newStarLead: "$0 charged today, card charged only after completion",
     newStarDetail:
-      "Reserve your arrival window for $0 today. A routine authorization hold places 24 hours ahead and settles only once the clean is done.",
+      "Reserve your arrival window for $0 today. A routine authorization hold places 24 hours ahead and settles only once the clean is done. Free cancel or reschedule up to 24 hours before (50% after).",
     franchisesLead: "Upfront prepayment or rigid franchise billing",
     franchisesDetail:
       "Pre-visit charges, corporate billing holds, and inflexible office fee schedules before anyone steps inside.",
@@ -146,7 +146,7 @@ function PositiveCheckIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 h-4 w-4 shrink-0 text-success"
+      className="mt-0.5 h-4 w-4 shrink-0 text-navy"
     >
       <path d="M16.5 5.5 8.25 13.75 4 9.5" />
     </svg>
@@ -257,8 +257,8 @@ export default function WhyNewStarComparison({
       </div>
 
       <div
-        className={`rounded-[14px] border border-hairline bg-paper ${
-          compact ? "p-4 sm:p-5" : "p-4 sm:p-6"
+        className={`border-t border-hairline ${
+          compact ? "pt-4 sm:pt-5" : "pt-4 sm:pt-6"
         }`}
       >
         {/* Interactive Priority Filter Tablist */}
@@ -305,7 +305,7 @@ export default function WhyNewStarComparison({
           <div
             aria-live="polite"
             data-testid="comparison-priority-takeaway"
-            className="mt-4 rounded-[10px] border border-hairline bg-band px-4 py-3 text-base leading-relaxed text-ink lg:text-lg"
+            className="mt-4 border-t border-hairline pt-3 text-base leading-relaxed text-ink lg:text-lg"
           >
             <span className="font-bold text-navy">
               Why {focusedRow.label.toLowerCase()} matters locally:{" "}
@@ -328,7 +328,7 @@ export default function WhyNewStarComparison({
             <div className="self-end text-sm font-bold text-slate">
               What matters
             </div>
-            <div className="rounded-[10px] border border-navy bg-band px-4 py-3">
+            <div className="border-b-2 border-navy px-3 py-2">
               <p className="text-sm font-bold text-navy">
                 {COMPARISON_COLUMNS[0].title}
               </p>
@@ -337,7 +337,7 @@ export default function WhyNewStarComparison({
               </p>
             </div>
             {showFranchises ? (
-              <div className="rounded-[10px] border border-hairline bg-band px-4 py-3">
+              <div className="px-3 py-2">
                 <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[1].title}
                 </p>
@@ -347,7 +347,7 @@ export default function WhyNewStarComparison({
               </div>
             ) : null}
             {showSolo ? (
-              <div className="rounded-[10px] border border-hairline bg-band px-4 py-3">
+              <div className="px-3 py-2">
                 <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[2].title}
                 </p>
@@ -383,7 +383,7 @@ export default function WhyNewStarComparison({
                 </div>
 
                 {/* Column 1: New Star Cleaning */}
-                <div className="rounded-[10px] border border-navy bg-paper p-4">
+                <div className="bg-band px-3 py-3">
                   <p className="mb-1 text-sm font-bold text-navy lg:hidden">
                     New Star Cleaning
                   </p>
@@ -402,7 +402,7 @@ export default function WhyNewStarComparison({
 
                 {/* Column 2: National Franchises */}
                 {showFranchises ? (
-                  <div className="rounded-[10px] border border-hairline bg-band p-4">
+                  <div className="px-3 py-3">
                     <p className="mb-1 text-sm font-bold text-slate lg:hidden">
                       National Franchises
                     </p>
@@ -422,7 +422,7 @@ export default function WhyNewStarComparison({
 
                 {/* Column 3: Random Solo Apps / Listings */}
                 {showSolo ? (
-                  <div className="rounded-[10px] border border-hairline bg-band p-4">
+                  <div className="px-3 py-3">
                     <p className="mb-1 text-sm font-bold text-slate lg:hidden">
                       Random Solo Apps / Listings
                     </p>

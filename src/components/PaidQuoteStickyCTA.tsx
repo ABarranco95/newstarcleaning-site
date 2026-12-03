@@ -34,11 +34,23 @@ export default function PaidQuoteStickyCTA({
   useEffect(() => {
     const form = formRef?.current;
     const scope = activeStep ? form?.querySelector(`[data-quote-step="${activeStep}"]`) : form;
-    const actions = scope?.querySelectorAll<HTMLButtonElement>(
-      'button[type="submit"], [data-paid-booking] button, [data-quote-next]',
+    const actions = scope?.querySelectorAll<HTMLElement>(
+      'button[type="submit"], [data-paid-booking] button, [data-quote-next], .fresno-calc-cta',
     );
     if (!actions?.length || typeof IntersectionObserver === "undefined") return;
     const visibility = new Map<Element, boolean>();
+    const syncInitial = () => {
+      const vh = window.innerHeight || 0;
+      let anyVisible = false;
+      actions.forEach((action) => {
+        const rect = action.getBoundingClientRect();
+        const visible = rect.height > 0 && rect.top < vh + 120 && rect.bottom > 0;
+        visibility.set(action, visible);
+        if (visible) anyVisible = true;
+      });
+      setActionInView(anyVisible);
+    };
+    syncInitial();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) visibility.set(entry.target, entry.isIntersecting);
@@ -91,9 +103,10 @@ export default function PaidQuoteStickyCTA({
     <div
       data-sticky-paid
       data-action-in-view={actionInView ? "true" : undefined}
+      hidden={actionInView}
       role="region"
       aria-label="Quick contact and booking actions"
-      className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-paper md:hidden"
+      className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-paper data-[action-in-view=true]:hidden md:hidden"
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
         <a

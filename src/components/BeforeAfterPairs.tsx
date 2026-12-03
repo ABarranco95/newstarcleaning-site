@@ -25,14 +25,20 @@ export default function BeforeAfterPairs({
   children,
 }: BeforeAfterPairsProps) {
   return (
-    <div className="home-ba-grid" data-work-photo="pairs">
+    <div
+      className="home-ba-grid"
+      data-pair-count={pairs.length}
+      data-work-photo="pairs"
+    >
       {pairs.map((pair) => {
         const title =
           Object.entries(titles).find(([key]) => pair.before.src.includes(key))?.[1] ??
           pair.after.caption;
-        const addon = /optional add-ons/i.test(pair.label);
         return (
           <article className="home-ba-pair" key={pair.before.src}>
+            <Title className="mb-2 text-[16px] font-bold text-ink lg:text-[18px]">
+              {title}
+            </Title>
             <div className="home-ba-pair-images">
               {(["before", "after"] as const).map((stage) => (
                 <div className="home-comparison-image" key={stage}>
@@ -45,14 +51,8 @@ export default function BeforeAfterPairs({
                   <span className="home-ba-tag">
                     {stage === "before" ? "Before" : "After"}
                   </span>
-                  {addon ? (
-                    <span className="home-ba-tag home-ba-addon">Add-on</span>
-                  ) : null}
                 </div>
               ))}
-            </div>
-            <div className="home-ba-pair-label">
-              <Title>{title}</Title>
             </div>
           </article>
         );

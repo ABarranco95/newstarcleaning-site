@@ -177,6 +177,11 @@
     text-wrap: pretty;
   }
 
+  b,
+  strong {
+    font-weight: 700;
+  }
+
   /* iOS zoom guard: all form fields compute to >= 16px on mobile */
   input,
   select,
