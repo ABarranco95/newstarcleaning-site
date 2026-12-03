@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import SiteHero from "@/components/SiteHero";
 import ProofRow from "@/components/ProofRow";
+import GoogleRating from "@/components/GoogleRating";
+import ReviewCards from "@/components/ReviewCards";
 import MarketPhone from "@/components/MarketPhone";
 import Icon from "@/components/Icon";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import { business, businessAreaServed } from "@/lib/business";
-import { emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
+import { googleReviews } from "@/lib/googleReviews";
 
 import "@/components/service-editorial.css";
 
 const renderedTitle = "Commercial Cleaning: Fresno, Clovis & Madera | New Star";
 const pageDescription =
-  "Month-to-month, no long contracts commercial and office cleaning across Fresno, Clovis, and Madera. Liability insured with COI available on request.";
+  "Commercial and office cleaning in Fresno, Clovis, and Madera on month-to-month terms with no long contracts. Insured with COI available on request.";
 
 export const metadata: Metadata = {
   title: { absolute: renderedTitle },
@@ -77,24 +78,24 @@ const industries = [
 
 const process = [
   {
-    title: "1. Quick facility intake",
+    title: "1. Share your space details",
     description:
-      "Share your address, approximate square footage, facility type, preferred schedule, and priority areas.",
+      "Send your address, approximate square footage, building type, preferred schedule, and priority rooms.",
   },
   {
-    title: "2. On-site walkthrough or photo review",
+    title: "2. Quick call, photos, or site walk",
     description:
-      "We walk the restrooms, breakrooms, offices, common areas, and floors with you and note keys, alarms, and access windows.",
+      "Straightforward offices can often be quoted from details and photos, or we walk the space with you to confirm keys, alarms, and access.",
   },
   {
-    title: "3. Written flat proposal",
+    title: "3. Get a written commercial quote",
     description:
-      "You receive a written room-by-room task list, visit frequency, consumables responsibility, exclusions, and custom flat quote before anything starts.",
+      "You get a clear room-by-room task list, visit schedule, consumables plan, exclusions, and flat rate in writing before we start.",
   },
   {
-    title: "4. Start with one paid clean",
+    title: "4. Start with one visit",
     description:
-      "Test our crew on a single paid visit before setting up a weekly, multi-day, or monthly recurring schedule that runs month-to-month, no long contracts.",
+      "Try our crew on a single paid clean first. Ongoing weekly, multi-day, or monthly schedules run month-to-month, no long contracts.",
   },
 ];
 
@@ -137,8 +138,31 @@ const heroPoints = [
   "Month-to-month, no long contracts",
   "Liability insured, certificate of insurance (COI) available on request",
   "Start with one paid cleaning before any recurring plan",
-  "Walkthrough-based custom flat quote with a written task list",
+  "Written flat-rate quote from your property details or a quick site walk",
 ];
+
+const commercialHeroSpecs = [
+  {
+    term: "Service area",
+    detail: "Fresno, Clovis, and Madera workplaces, clinics, and common areas",
+  },
+  {
+    term: "Contract terms",
+    detail: "Month-to-month, no long contracts; start with one paid visit first",
+  },
+  {
+    term: "Insurance",
+    detail: "Liability insured, certificate of insurance (COI) available on request",
+  },
+  {
+    term: "Scheduling",
+    detail: "Daytime, after-hours evening, or weekend windows confirmed in writing",
+  },
+];
+
+const commercialReviews = ["merle-f", "nicholas-m", "miranda-g"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
 
 const quoteService = "Office / commercial cleaning";
 const source = "organic_commercial_cleaning_service";
@@ -149,27 +173,26 @@ export default function CommercialCleaningPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Commercial & office cleaning"
+        eyebrow="Fresno, Clovis & Madera workplaces"
         title="Commercial & office cleaning in Fresno, Clovis & Madera"
-        description="Walkthrough-scoped commercial cleaning across Fresno, Clovis, and Madera for offices, clinics, behavioral-health and recovery residences, retail spaces, and shared facilities, month-to-month, no long contracts."
+        description="Reliable cleaning for offices, clinics, recovery residences, retail spaces, and shared buildings. Recurring service runs month-to-month, no long contracts, and we send a written quote from your space details or a quick site walk."
         breadcrumbs={[
           { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
         visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame rounded-[14px]">
-              <Image
-                src={emptyHomeResultPhotos[1].src}
-                alt={emptyHomeResultPhotos[1].alt}
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
+          <aside className="se-hero-spec" aria-label="Commercial cleaning terms">
+            <h2 className="se-hero-spec-title">Commercial terms at a glance</h2>
+            <dl className="se-hero-spec-list">
+              {commercialHeroSpecs.map((item) => (
+                <div key={item.term}>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         }
       >
         <ul className="site-hero-points">
@@ -182,7 +205,7 @@ export default function CommercialCleaningPage() {
         </ul>
         <div className="site-actions">
           <a href="#quote" className="home-button">
-            Request a walkthrough
+            Request a commercial quote
           </a>
           <MarketPhone className="site-hero-phone" location="commercial_service_hero">
             Call{" "}
@@ -198,24 +221,24 @@ export default function CommercialCleaningPage() {
         <div className="site-copy">
           <h2 id="commercial-request-title">Tell us about your workplace</h2>
           <p className="site-intro">
-            We review your space, access, frequency, and priority areas before sending a written
-            custom flat quote. New Star Cleaning is liability insured, certificate of insurance
-            (COI) available on request, and every recurring schedule runs month-to-month, no long
+            Share your square footage, schedule, and priority rooms for a written flat-rate quote,
+            or set up a quick site walk when needed. We are insured with a certificate of insurance
+            (COI) available on request, and recurring accounts stay month-to-month, no long
             contracts.
           </p>
           <p className="site-note">
-            Start with one paid cleaning to verify our work before setting up recurring visits.
+            Start with one paid cleaning to see our crew&apos;s work before setting up recurring visits.
           </p>
           <div className="site-links">
-            <Link href={quoteHref}>Open the standalone commercial intake sheet</Link>
+            <Link href={quoteHref}>Open the full-page commercial quote form</Link>
           </div>
         </div>
         <div id="quote" className="site-form-panel">
           <CommercialQuoteForm
             defaultService={quoteService}
             source={source}
-            title="Request a walkthrough"
-            subtitle="Share your facility details. We confirm scope and schedule before proposing work."
+            title="Request a commercial quote"
+            subtitle="Share your square footage and cleaning needs for a written commercial quote."
           />
         </div>
       </section>
@@ -227,13 +250,13 @@ export default function CommercialCleaningPage() {
       >
         <div className="site-section service-editorial">
           <div className="site-copy">
-            <p className="ns-kicker">Written room-by-room specification</p>
+            <p className="ns-kicker">Room-by-room commercial checklist</p>
             <h2 id="commercial-scope-title" className="mt-2">
               The everyday cleaning your workplace needs
             </h2>
             <p className="site-intro">
-              During the walkthrough, we build a clear room-by-room task list around your staff,
-              clients, and operating hours.
+              We put together a clear room-by-room task list built around your staff, visitors, and
+              business hours.
             </p>
           </div>
           <div
@@ -247,14 +270,14 @@ export default function CommercialCleaningPage() {
               <thead>
                 <tr>
                   <th scope="col">Zone</th>
-                  <th scope="col">Walkthrough specification</th>
+                  <th scope="col">Included commercial work</th>
                 </tr>
               </thead>
               <tbody>
                 {scopeLedger.map((row) => (
                   <tr key={row.area}>
                     <th scope="row">{row.area}</th>
-                    <td data-label="Walkthrough specification">{row.details}</td>
+                    <td data-label="Included commercial work">{row.details}</td>
                   </tr>
                 ))}
               </tbody>
@@ -301,7 +324,7 @@ export default function CommercialCleaningPage() {
           <div className="site-copy">
             <p className="ns-kicker">How it works</p>
             <h2 id="commercial-process-title" className="mt-2">
-              From walkthrough to start date
+              How commercial quoting works
             </h2>
           </div>
           <ol className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -320,13 +343,25 @@ export default function CommercialCleaningPage() {
         </div>
       </section>
 
+      <section className="site-section" aria-labelledby="commercial-reviews-title">
+        <div className="ns-section-head">
+          <div>
+            <h2 id="commercial-reviews-title" className="ns-h2">
+              What Fresno, Clovis &amp; Madera clients say
+            </h2>
+          </div>
+          <GoogleRating prominent />
+        </div>
+        <ReviewCards reviews={commercialReviews} lead />
+      </section>
+
       <section
         className="site-section site-split site-rule"
         aria-labelledby="commercial-faq-title"
       >
         <div>
-          <h2 id="commercial-faq-title">Before the walkthrough</h2>
-          <p className="site-note">We serve workplaces across our core service footprint:</p>
+          <h2 id="commercial-faq-title">Common commercial questions</h2>
+          <p className="site-note">Serving offices and workplaces across:</p>
           <div className="site-links">
             <Link href="/cleaning-services-fresno">Fresno cleaning services</Link>
             <Link href="/cleaning-services-clovis">Clovis cleaning services</Link>
@@ -335,7 +370,7 @@ export default function CommercialCleaningPage() {
           <div className="site-links">
             <Link href="/blog/commercial-cleaning-cost-fresno">Commercial cleaning cost guide</Link>
             <Link href="/services/post-construction-cleaning">
-              Finishing a build or renovation? See post-construction cleaning
+              Post-construction and remodel final cleaning
             </Link>
           </div>
         </div>
@@ -358,16 +393,16 @@ export default function CommercialCleaningPage() {
                   Month-to-month, no long contracts. COI available on request.
                 </p>
                 <h2 id="commercial-closing-title" className="mt-2">
-                  Schedule your facility walkthrough
+                  Get a written commercial quote
                 </h2>
                 <p className="site-intro">
-                  Request a written custom flat quote online or call our Fresno dispatch desk at{" "}
+                  Send your building details online for a written quote, or call or text us at{" "}
                   {business.phoneDisplay}.
                 </p>
               </div>
               <div className="site-actions">
                 <Link href={quoteHref} className="home-button">
-                  Request walkthrough
+                  Request a commercial quote
                 </Link>
                 <a href={business.phoneHref} className="home-button-secondary">
                   Call {business.phoneDisplay}

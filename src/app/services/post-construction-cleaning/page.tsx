@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import SiteHero from "@/components/SiteHero";
 import ProofRow from "@/components/ProofRow";
+import GoogleRating from "@/components/GoogleRating";
+import ReviewCards from "@/components/ReviewCards";
 import MarketPhone from "@/components/MarketPhone";
 import Icon from "@/components/Icon";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import { business, businessAreaServed } from "@/lib/business";
-import { emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
+import { googleReviews } from "@/lib/googleReviews";
 
 import "@/components/service-editorial.css";
 
@@ -36,14 +37,14 @@ const scopeLedger = [
       "Once dusty trades wrap up, we remove fine construction dust across accessible horizontal surfaces, kitchens, bathrooms, fixtures, trim, doors, vents, baseboards, and finished floors.",
   },
   {
-    phase: "Turnover & presentation detail",
+    phase: "Cabinets, fixtures & interior glass",
     details:
-      "Empty cabinet and drawer interiors, appliance surfaces, closet shelving, reachable interior glass, dusty tracks, manufacturer stickers, and light adhesive residue scoped cleanly into your written proposal.",
+      "Empty cabinet and drawer interiors, appliance exteriors, closet shelving, reachable interior glass, and dusty window tracks. Manufacturer stickers and light adhesive removal can be added after we inspect the surfaces.",
   },
   {
     phase: "Punch-return visit",
     details:
-      "Need a second pass after final trade touch-ups or client walkthroughs? We price a targeted punch-return visit once trade traffic is complete.",
+      "If final trade touch-ups or client walkthroughs create new dust, we can schedule and price a targeted return pass once trade traffic wraps up.",
   },
   {
     phase: "Insurance & terms",
@@ -77,19 +78,19 @@ const projectTypes = [
 
 const process = [
   {
-    title: "1. Project intake",
+    title: "1. Share project details",
     description:
-      "Share the job address, square footage, build stage, required handoff date, site contact, and current photos or plans.",
+      "Send the job address, square footage, build stage, target handoff date, and current site photos or plans.",
   },
   {
-    title: "2. Walkthrough & scope",
+    title: "2. Photo review or site walk",
     description:
-      "We separate final clean, interior glass and sticker detail, and any return visits so the proposal matches the actual site condition.",
+      "We review your photos or walk the site to confirm dust stage, interior glass, any sticker removal, and return passes.",
   },
   {
-    title: "3. Written flat proposal",
+    title: "3. Written project quote",
     description:
-      "You get included rooms, exclusions, utility and access assumptions, custom flat quote, and handoff timing in writing before dispatch.",
+      "You get included areas, exclusions, utility requirements, flat pricing, and handoff timing in writing before work starts.",
   },
   {
     title: "4. Handoff check",
@@ -141,10 +142,33 @@ const boundaries = [
 
 const heroPoints = [
   "Liability insured, certificate of insurance (COI) available on request",
-  "Walkthrough or photo review before we quote",
-  "Walkthrough-based custom flat quote with written handoff scope",
+  "Quoted from project details and photos, or a quick site walk",
+  "Written flat-rate quote built around your handoff date",
   "Start with one build; repeat accounts run month-to-month, no long contracts",
 ];
+
+const projectHeroSpecs = [
+  {
+    term: "Service area",
+    detail: "New builds, remodels, and tenant improvements in Fresno, Clovis, and Madera",
+  },
+  {
+    term: "Site readiness",
+    detail: "Bulk debris cleared, dusty trades substantially finished, water and power on",
+  },
+  {
+    term: "Insurance",
+    detail: "Liability insured, certificate of insurance (COI) available on request",
+  },
+  {
+    term: "Builder terms",
+    detail: "Start with one project; ongoing builder accounts run month-to-month, no long contracts",
+  },
+];
+
+const projectReviews = ["merle-f", "joel-s", "daumdatta"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
 
 const quoteService = "Post-construction cleaning";
 const source = "organic_post_construction_service";
@@ -157,25 +181,24 @@ export default function PostConstructionCleaningPage() {
       <SiteHero
         eyebrow="Fresno, Clovis & Madera project cleaning"
         title="Post-construction cleaning in Fresno, Clovis & Madera"
-        description="Final interior cleaning for new homes, remodels, and commercial tenant improvements across Fresno, Clovis, and Madera, scoped in writing around your handoff date."
+        description="Final interior dust removal for new builds, remodels, and tenant improvements in Fresno, Clovis, and Madera. Send your square footage, photos, and handoff date for a written quote."
         breadcrumbs={[
           { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
         visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame rounded-[14px]">
-              <Image
-                src={emptyHomeResultPhotos[0].src}
-                alt={emptyHomeResultPhotos[0].alt}
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
+          <aside className="se-hero-spec" aria-label="Post-construction cleaning requirements">
+            <h2 className="se-hero-spec-title">Handoff details at a glance</h2>
+            <dl className="se-hero-spec-list">
+              {projectHeroSpecs.map((item) => (
+                <div key={item.term}>
+                  <dt>{item.term}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         }
       >
         <ul className="site-hero-points">
@@ -188,7 +211,7 @@ export default function PostConstructionCleaningPage() {
         </ul>
         <div className="site-actions">
           <a href="#quote" className="home-button">
-            Request a walkthrough
+            Get a written quote
           </a>
           <MarketPhone className="site-hero-phone" location="construction_service_hero">
             Call{" "}
@@ -202,26 +225,26 @@ export default function PostConstructionCleaningPage() {
         aria-labelledby="construction-request-title"
       >
         <div className="site-copy">
-          <h2 id="construction-request-title">What is your handoff date?</h2>
+          <h2 id="construction-request-title">Get a written post-construction quote</h2>
           <p className="site-intro">
-            For builders, general contractors, remodelers, and property owners preparing for
-            occupancy. New Star Cleaning is liability insured, certificate of insurance (COI)
-            available on request, and confirms scope, custom flat pricing, and timing in writing.
+            For general contractors, custom builders, remodelers, and property owners getting ready
+            for handoff. We are insured with a certificate of insurance (COI) available on request,
+            and we confirm scope, flat pricing, and timing in writing.
           </p>
           <p className="site-note">
             Start with one paid home, unit, renovation, or project phase. Repeat accounts run
             month-to-month, no long contracts.
           </p>
           <div className="site-links">
-            <Link href={quoteHref}>Open the standalone commercial intake sheet</Link>
+            <Link href={quoteHref}>Open the full-page commercial quote form</Link>
           </div>
         </div>
         <div id="quote" className="site-form-panel">
           <CommercialQuoteForm
             defaultService={quoteService}
             source={source}
-            title="Request a project walkthrough"
-            subtitle="Share the site details and required handoff date. We confirm scope and schedule before proposing work."
+            title="Request a written project quote"
+            subtitle="Share your square footage, build stage, and handoff date for a written quote."
           />
         </div>
       </section>
@@ -233,7 +256,7 @@ export default function PostConstructionCleaningPage() {
       >
         <div className="site-section service-editorial">
           <div className="site-copy">
-            <p className="ns-kicker">Written handoff specification</p>
+            <p className="ns-kicker">Post-construction checklist</p>
             <h2 id="construction-scope-title" className="mt-2">
               Final cleaning, ready for handoff
             </h2>
@@ -253,14 +276,14 @@ export default function PostConstructionCleaningPage() {
               <thead>
                 <tr>
                   <th scope="col">Phase</th>
-                  <th scope="col">Written proposal specification</th>
+                  <th scope="col">Included final-clean work</th>
                 </tr>
               </thead>
               <tbody>
                 {scopeLedger.map((row) => (
                   <tr key={row.phase}>
                     <th scope="row">{row.phase}</th>
-                    <td data-label="Written proposal specification">{row.details}</td>
+                    <td data-label="Included final-clean work">{row.details}</td>
                   </tr>
                 ))}
               </tbody>
@@ -307,7 +330,7 @@ export default function PostConstructionCleaningPage() {
           <div className="site-copy">
             <p className="ns-kicker">How it works</p>
             <h2 id="construction-process-title" className="mt-2">
-              From project intake to handoff
+              How post-construction quoting works
             </h2>
           </div>
           <ol className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -326,13 +349,25 @@ export default function PostConstructionCleaningPage() {
         </div>
       </section>
 
+      <section className="site-section" aria-labelledby="construction-reviews-title">
+        <div className="ns-section-head">
+          <div>
+            <h2 id="construction-reviews-title" className="ns-h2">
+              What Fresno, Clovis &amp; Madera clients say
+            </h2>
+          </div>
+          <GoogleRating prominent />
+        </div>
+        <ReviewCards reviews={projectReviews} lead />
+      </section>
+
       <section
         className="site-section site-split site-rule"
         aria-labelledby="construction-faq-title"
       >
         <div>
           <h2 id="construction-faq-title">Before the final clean</h2>
-          <p className="site-note">We support job sites across our core service footprint:</p>
+          <p className="site-note">Serving job sites and remodels across:</p>
           <div className="site-links">
             <Link href="/cleaning-services-fresno">Cleaning services in Fresno</Link>
             <Link href="/cleaning-services-clovis">Cleaning services in Clovis</Link>
@@ -343,7 +378,7 @@ export default function PostConstructionCleaningPage() {
               Post-construction cleaning cost guide
             </Link>
             <Link href="/services/commercial-cleaning">
-              Need ongoing workplace cleaning? See commercial cleaning
+              Ongoing office and commercial cleaning
             </Link>
           </div>
         </div>
@@ -366,16 +401,16 @@ export default function PostConstructionCleaningPage() {
                   Liability insured, COI available on request. Written flat proposals.
                 </p>
                 <h2 id="construction-closing-title" className="mt-2">
-                  Lock in your project walkthrough
+                  Get a written post-construction quote
                 </h2>
                 <p className="site-intro">
-                  Send your build stage and handoff date online, or call our Fresno dispatch desk at{" "}
+                  Send your square footage and handoff date online, or call or text us at{" "}
                   {business.phoneDisplay}.
                 </p>
               </div>
               <div className="site-actions">
                 <Link href={quoteHref} className="home-button">
-                  Request walkthrough
+                  Get a written quote
                 </Link>
                 <a href={business.phoneHref} className="home-button-secondary">
                   Call {business.phoneDisplay}

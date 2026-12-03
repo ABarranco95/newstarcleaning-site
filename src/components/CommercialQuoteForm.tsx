@@ -183,8 +183,8 @@ function FieldLabel({
 }
 
 export default function CommercialQuoteForm({
-  title = "Request a walkthrough",
-  subtitle = "Tell us about the property or project. We confirm scope and availability before proposing work.",
+  title = "Request a commercial quote",
+  subtitle = "Share your square footage and cleaning needs for a written flat-rate quote.",
   source = "organic_commercial_quote_page",
   defaultService,
   defaultCity,
@@ -338,7 +338,7 @@ export default function CommercialQuoteForm({
       errors.service = "Select the type of commercial or project cleaning needed.";
     }
     if (!formData.propertyType.trim()) {
-      errors.propertyType = "Select the property category for this walkthrough.";
+      errors.propertyType = "Select your property type.";
     }
     if (!formData.city.trim()) {
       errors.city = "Enter the property city or ZIP code in Fresno, Clovis, or Madera.";
@@ -379,7 +379,7 @@ export default function CommercialQuoteForm({
     const phoneDigits = trimmedPhone.replace(/\D/g, "");
     if (!trimmedPhone || !PHONE_REGEX.test(trimmedPhone) || phoneDigits.length < 10) {
       errors.phone =
-        "Enter a valid 10-digit phone number so we can confirm your walkthrough time.";
+        "Enter a valid 10-digit phone number so we can follow up on your quote.";
     }
 
     const trimmedEmail = formData.email.trim();
@@ -604,8 +604,8 @@ export default function CommercialQuoteForm({
         </div>
         <h2>Request received</h2>
         <p>
-          We will review the property or project details and reach out to set up the walkthrough or
-          photo review before any pricing is confirmed.{" "}
+          We have your details and will follow up with a written quote or set up a quick call or
+          site walk if needed.{" "}
           {submittedExpectation || replyWindowExpectation()}
         </p>
         <a
@@ -613,7 +613,7 @@ export default function CommercialQuoteForm({
           className="qf-success-call min-h-[44px]"
           data-phone-location="commercial_quote_success"
         >
-          Urgent deadline? Call {BUSINESS.phoneDisplay}
+          For a tight deadline, call {BUSINESS.phoneDisplay}
         </a>
         <button
           type="button"
@@ -632,11 +632,11 @@ export default function CommercialQuoteForm({
   const activeStepErrors = Object.entries(fieldErrors) as [keyof CommercialFormState, string][];
 
   return (
-    <div ref={containerRef} className="qf">
-      <div className="qf-head mb-4">
+    <div ref={containerRef} className="qf !p-4 sm:!p-6">
+      <div className="qf-head !mb-3 !pb-3">
         <h2>{title}</h2>
         {subtitle ? <p>{subtitle}</p> : null}
-        <div className="qf-progress" data-steps="2" aria-hidden="true">
+        <div className="qf-progress !mt-3" data-steps="2" aria-hidden="true">
           <span data-done="true" />
           <span data-done={step === 2} />
         </div>
@@ -662,7 +662,7 @@ export default function CommercialQuoteForm({
         </div>
 
         <div data-quote-step="1" hidden={step !== 1}>
-          <p ref={step === 1 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title">
+          <p ref={step === 1 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title !my-2.5">
             Step 1 of 2: <b>{isProjectService ? "The project" : "The property"}</b>
           </p>
 
@@ -670,7 +670,7 @@ export default function CommercialQuoteForm({
             <div
               role="alert"
               aria-live="assertive"
-              className="qf-error mb-4 border-[#AD1A2D] text-[#AD1A2D]"
+              className="qf-error mb-3 border-[#AD1A2D] text-[#AD1A2D]"
             >
               <p className="font-bold">{error}</p>
               {activeStepErrors.length > 0 ? (
@@ -683,7 +683,7 @@ export default function CommercialQuoteForm({
             </div>
           ) : null}
 
-          <div className="qf-stack">
+          <div className="qf-stack !gap-3">
             <div>
               <FieldLabel htmlFor={fieldId("service")} required>
                 Type of work
@@ -742,8 +742,8 @@ export default function CommercialQuoteForm({
               ) : null}
             </div>
 
-            <div className="qf-row qf-row-2">
-              <div>
+            <div className="qf-row qf-row-2 !gap-3">
+              <div className="min-w-0">
                 <FieldLabel htmlFor={fieldId("city")} required>
                   City or ZIP
                 </FieldLabel>
@@ -755,7 +755,7 @@ export default function CommercialQuoteForm({
                   value={formData.city}
                   onChange={(event) => updateField("city", event.target.value)}
                   autoComplete="address-level2"
-                  placeholder="e.g. Fresno, Clovis, or 93720"
+                  placeholder="Fresno, Clovis, or ZIP"
                   aria-invalid={Boolean(fieldErrors.city)}
                   aria-describedby={fieldErrors.city ? fieldId("city-error") : undefined}
                   className={fieldClass}
@@ -767,7 +767,7 @@ export default function CommercialQuoteForm({
                 ) : null}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <FieldLabel htmlFor={fieldId("sqft")} required>
                   Approx. sq ft
                 </FieldLabel>
@@ -796,8 +796,8 @@ export default function CommercialQuoteForm({
               </div>
             </div>
 
-            <div className="qf-row qf-row-2">
-              <div>
+            <div className="qf-row qf-row-2 !gap-3">
+              <div className="min-w-0">
                 <FieldLabel htmlFor={fieldId("commercialFrequency")} required>
                   {isProjectService ? "Project need" : "Frequency needed"}
                 </FieldLabel>
@@ -839,7 +839,7 @@ export default function CommercialQuoteForm({
                 ) : null}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <FieldLabel htmlFor={fieldId("timeline")} required>
                   Timeline
                 </FieldLabel>
@@ -901,14 +901,14 @@ export default function CommercialQuoteForm({
             ) : null}
           </div>
 
-          <div className="qf-actions">
+          <div className="qf-actions !mt-4">
             <button type="submit" className="qf-submit min-h-[48px]">
-              Continue to contact
+              Next: contact details
             </button>
           </div>
           <p className="qf-fine">
             <span>
-              Next: who to send the walkthrough and written proposal to. No payment required.
+              Next: where to send your written quote. No card required.
             </span>
           </p>
         </div>
@@ -917,7 +917,7 @@ export default function CommercialQuoteForm({
           <div className="nq-summary">
             <div>
               <p className="nq-summary-line">
-                {formData.service || "Walkthrough"}, {formData.propertyType || "Property"},{" "}
+                {formData.service || "Commercial quote"}, {formData.propertyType || "Property"},{" "}
                 {sqftLabels[formData.sqft] || formData.sqft} sq ft, {formData.city}
               </p>
             </div>
@@ -1032,7 +1032,7 @@ export default function CommercialQuoteForm({
                   value={formData.email}
                   onChange={(event) => updateField("email", event.target.value)}
                   autoComplete="email"
-                  placeholder="For the written proposal"
+                  placeholder="For your written quote"
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={fieldErrors.email ? fieldId("email-error") : undefined}
                   className={fieldClass}
@@ -1107,7 +1107,7 @@ export default function CommercialQuoteForm({
             <div className="qf-row qf-row-2">
               <div>
                 <FieldLabel htmlFor={fieldId("walkthroughPreference")} optional>
-                  Scoping preference
+                  Quote preference
                 </FieldLabel>
                 <select
                   id={fieldId("walkthroughPreference")}
@@ -1179,7 +1179,7 @@ export default function CommercialQuoteForm({
               Back
             </button>
             <button type="submit" disabled={isSubmitting} className="qf-submit min-h-[48px]">
-              {isSubmitting ? "Sending request" : "Request a walkthrough"}
+              {isSubmitting ? "Sending request" : "Request commercial quote"}
             </button>
           </div>
 

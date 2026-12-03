@@ -10,7 +10,6 @@ import Icon from "@/components/Icon";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PhotoStrip from "@/components/PhotoStrip";
-import ServiceProof from "@/components/ServiceProof";
 import HowItWorks from "@/components/HowItWorks";
 import PricePicker from "@/components/PricePicker";
 import PriceCtaBand from "@/components/PriceCtaBand";
@@ -20,9 +19,11 @@ import WorkPhoto from "@/components/WorkPhoto";
 import {
   bathroomResultPhotos,
   emptyHomeResultPhotos,
+  heroSafeRealWorkPhotos,
   homeResultPhotos,
-  pickUnusedPhoto,
+  pickHeroSafePhoto,
   showerDetailPair,
+  vanityDetailPhoto,
 } from "@/lib/realWorkPhotos";
 import type { ServiceDefinition } from "@/lib/services";
 import { clientPrepChecklist, getFullIncludedList, moveOutConditionNote } from "@/lib/services";
@@ -36,11 +37,11 @@ const siteUrl = "https://newstarcleaning.com";
 
 const heroDescriptions = {
   "standard-cleaning":
-    "Starting from $165 for maintained Fresno, Clovis, and Madera homes: kitchen, bathrooms, dusting, and floors on a weekly, bi-weekly, monthly, or one-time schedule.",
+    "Consistent house cleaning across Fresno, Clovis, and Madera starting at $165. We bring our own supplies and take care of kitchens, bathrooms, dusting, and floors on your schedule.",
   "deep-cleaning":
-    "Starting from $235 for Fresno, Clovis, and Madera homes: kitchen, bathrooms, and floors, plus extra time on shower buildup, baseboards, door frames, vent covers, and reachable fixtures.",
+    "Detailed house cleaning in Fresno, Clovis, and Madera starting at $235. Ideal for first-time visits and seasonal catch-ups when showers, baseboards, vents, and trim need extra attention.",
   "move-out-cleaning":
-    "Starting from $325 for empty Fresno, Clovis, and Madera homes: kitchens, bathrooms, floors, baseboards, fixtures, and inside every cleared cabinet, drawer, and closet.",
+    "Vacant-home cleaning across Fresno, Clovis, and Madera starting at $325. We clean kitchens, bathrooms, baseboards, and floors, and wipe inside cleared cabinets, drawers, and closets.",
 };
 
 const reviewTopics = {
@@ -107,25 +108,37 @@ export default function ServiceDetailPage({
   const isStandard = service.slug === "standard-cleaning";
   const isDeep = service.slug === "deep-cleaning";
   const directBookingUrl = resolveDirectBookingUrl();
+  const heroPhoto = isMoveOut
+    ? pickHeroSafePhoto([homeResultPhotos[0], bathroomResultPhotos[1], vanityDetailPhoto])
+    : pickHeroSafePhoto([presentation.photo]);
+  const standardProofPhotos = [
+    homeResultPhotos[0],
+    bathroomResultPhotos[0],
+    vanityDetailPhoto,
+    bathroomResultPhotos[2],
+  ];
+  const moveOutProofPhotos = [
+    bathroomResultPhotos[0],
+    vanityDetailPhoto,
+    emptyHomeResultPhotos[5],
+    bathroomResultPhotos[2],
+  ];
+  const proofUsed = isStandard ? standardProofPhotos : isMoveOut ? moveOutProofPhotos : [];
   const contextPhoto = isStandard
-    ? homeResultPhotos[1]
+    ? pickHeroSafePhoto([bathroomResultPhotos[1], emptyHomeResultPhotos[5]], [heroPhoto, ...proofUsed])
     : isDeep
-      ? bathroomResultPhotos[1]
-      : homeResultPhotos[0];
-  const bandPhoto = pickUnusedPhoto(
-    [bathroomResultPhotos[0], bathroomResultPhotos[2], homeResultPhotos[2]],
-    [presentation.photo, contextPhoto, ...(isStandard ? presentation.proofPhotos : [])],
+      ? pickHeroSafePhoto([bathroomResultPhotos[1], vanityDetailPhoto], [heroPhoto])
+      : pickHeroSafePhoto([bathroomResultPhotos[1], homeResultPhotos[2]], [heroPhoto, ...proofUsed]);
+  const bandPhoto = pickHeroSafePhoto(
+    isDeep
+      ? [homeResultPhotos[0], vanityDetailPhoto, homeResultPhotos[2]]
+      : heroSafeRealWorkPhotos,
+    [heroPhoto, contextPhoto, ...proofUsed],
   );
   const floorLabel = service.startingPrice ? `From $${service.startingPrice}` : null;
-  const moveOutProofPhotos = [
-    emptyHomeResultPhotos[0],
-    emptyHomeResultPhotos[1],
-    emptyHomeResultPhotos[3],
-    emptyHomeResultPhotos[4],
-  ];
 
   return (
-    <div className="site-reference">
+    <div className="site-reference se-detail-page">
       <SiteHero
         eyebrow={
           service.startingPrice
@@ -138,8 +151,8 @@ export default function ServiceDetailPage({
           <figure className="site-hero-photo" data-work-photo="hero">
             <div className="site-hero-photo-frame">
               <Image
-                src={presentation.photo.src}
-                alt={presentation.photo.alt}
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
                 fill
                 priority
                 fetchPriority="high"
@@ -159,54 +172,67 @@ export default function ServiceDetailPage({
           source={`organic_${service.slug}_service_price`}
           leadSource={`organic_${service.slug}_service`}
           service={quoteFormService(service)}
+          lockService
           directBookingUrl={directBookingUrl}
           quoteHref="#price"
         />
       </SiteHero>
 
-      <section className="site-muted">
-        <div className="site-section">
+      <section className="site-muted" aria-labelledby="service-reviews-title">
+        <div className="ns-section">
           <div className="ns-section-head">
             <div>
-              <h2>
-                {isStandard
-                  ? "Rooms we have cleaned"
-                  : isMoveOut
-                    ? "Empty homes we have cleaned"
-                    : "Deep cleaning, before and after"}
+              <h2 id="service-reviews-title" className="ns-h2">
+                What customers say
               </h2>
             </div>
+            <GoogleRating prominent />
           </div>
-          {isDeep ? (
-            <FresnoBeforeAfterSlider
-              leadBeforeImage={
-                <Image
-                  src={showerDetailPair.before.src}
-                  alt={showerDetailPair.before.alt}
-                  fill
-                  sizes="(min-width: 1024px) 780px, 94vw"
-                  className="object-cover"
-                />
-              }
-              leadAfterImage={
-                <Image
-                  src={showerDetailPair.after.src}
-                  alt={showerDetailPair.after.alt}
-                  fill
-                  sizes="(min-width: 1024px) 780px, 94vw"
-                  className="object-cover"
-                />
-              }
-            />
-          ) : isMoveOut ? (
-            <PhotoStrip photos={moveOutProofPhotos} />
-          ) : (
-            <ServiceProof service={service} />
-          )}
+          <ReviewCards topic={reviewTopics[service.slug]} lead />
         </div>
       </section>
 
-      <div className="service-editorial">
+      <section className="site-section">
+        <div className="ns-section-head">
+          <div>
+            <h2>
+              {isStandard
+                ? "Rooms we have cleaned"
+                : isMoveOut
+                  ? "Homes we have cleaned"
+                  : "Deep cleaning, before and after"}
+            </h2>
+          </div>
+        </div>
+        {isDeep ? (
+          <FresnoBeforeAfterSlider
+            leadBeforeImage={
+              <Image
+                src={showerDetailPair.before.src}
+                alt={showerDetailPair.before.alt}
+                fill
+                sizes="(min-width: 1024px) 780px, 94vw"
+                className="object-cover"
+              />
+            }
+            leadAfterImage={
+              <Image
+                src={showerDetailPair.after.src}
+                alt={showerDetailPair.after.alt}
+                fill
+                sizes="(min-width: 1024px) 780px, 94vw"
+                className="object-cover"
+              />
+            }
+          />
+        ) : isMoveOut ? (
+          <PhotoStrip photos={moveOutProofPhotos} />
+        ) : (
+          <PhotoStrip photos={standardProofPhotos} />
+        )}
+      </section>
+
+      <div className="service-editorial site-muted">
         <section className="site-section">
           <div className="site-split">
             <div className="se-fit-copy">
@@ -259,8 +285,8 @@ export default function ServiceDetailPage({
               {isDeep && (
                 <>
                   <p className="se-lead">
-                    We provide deep cleaning across Fresno, Clovis, and Madera starting at $235.
-                    Tell us about the rooms and buildup that need the most attention.
+                    Let us know if hard-water shower glass, kitchen grease, or pet hair along the
+                    baseboards need extra focus so we schedule the right time block.
                   </p>
                   <ul className="home-scope-includes mt-6">
                     {deepTargets.map((item) => (
@@ -291,12 +317,15 @@ export default function ServiceDetailPage({
         </section>
       </div>
 
-      <section id="whats-included" className="site-muted scroll-mt-24">
+      <section id="whats-included" className="scroll-mt-24">
         <div className="site-section">
           <div className="site-copy mb-6">
             <h2>{service.name}: room by room</h2>
             <p className="site-intro">{service.description}</p>
-            <p className="site-note">{presentation.boundary}</p>
+            <p className="site-note">
+              Covers {fullIncluded.map((group) => group.title.toLowerCase()).join(", ")}.{" "}
+              {presentation.boundary}
+            </p>
             <div className="site-links">
               <Link href="/checklist" className="home-text-link">
                 Compare all 45 checklist points side by side
@@ -311,32 +340,6 @@ export default function ServiceDetailPage({
           <div className="service-editorial mt-8">
             <div className="site-disclosures">
               <details>
-                <summary>Full {service.shortName.toLowerCase()} room-by-room list</summary>
-                <div className="grid gap-6 pb-2 lg:grid-cols-3">
-                  {fullIncluded.map((group) => (
-                    <div key={group.title} className="min-w-0">
-                      <h3 className="text-base font-bold text-ink lg:text-lg">{group.title}</h3>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </details>
-              <details>
-                <summary>Optional add-ons (quoted before arrival)</summary>
-                <dl>
-                  {service.availableAddOns.map((addon) => (
-                    <div key={addon.title}>
-                      <dt>{addon.title}</dt>
-                      <dd>{addon.description}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-              <details>
                 <summary>Before your appointment and home prep</summary>
                 <div>
                   <ul>
@@ -349,28 +352,22 @@ export default function ServiceDetailPage({
                   </ul>
                 </div>
               </details>
-              <details>
-                <summary>Not included in residential visits</summary>
-                <ul>
-                  {service.notIncluded.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
             </div>
           </div>
         </div>
       </section>
 
       {(isStandard || isMoveOut) && (
-        <section id="apartments" className="site-section scroll-mt-24">
+        <section id="apartments" className="site-muted scroll-mt-24">
+          <div className="site-section">
           {isStandard ? (
             <div className="site-copy">
               <h2>Apartment cleaning</h2>
               <p className="site-intro">
                 We clean apartments, condos, and duplexes on the same checklist as a house, priced
                 by size and condition starting at $165. When you send the address, tell us the
-                floor, where to park, and any gate or door code. Moving out of the apartment? See{" "}
+                floor, where to park, and any gate or door code. For vacant turnovers and lease
+                handoffs, see{" "}
                 <Link href="/services/move-out-cleaning#apartments" className="home-text-link">
                   move-out cleaning
                 </Link>
@@ -411,6 +408,7 @@ export default function ServiceDetailPage({
               </div>
             </div>
           )}
+          </div>
         </section>
       )}
 
@@ -418,29 +416,15 @@ export default function ServiceDetailPage({
         <HowItWorks />
       </div>
 
-      <section className="site-muted" aria-labelledby="service-reviews-title">
-        <div className="ns-section">
-          <div className="ns-section-head">
-            <div>
-              <h2 id="service-reviews-title" className="ns-h2">
-                What customers say
-              </h2>
-            </div>
-            <GoogleRating prominent />
-          </div>
-          <ReviewCards topic={reviewTopics[service.slug]} lead />
-        </div>
-      </section>
-
       {!isMoveOut && (
         <PriceCtaBand
           photo={bandPhoto}
-          line="Pick the cleaning and put in your ZIP. You will see your price before anything is booked."
+          line="Enter your ZIP code and home details above to see your flat rate before booking."
           phoneLocation="service_price_band"
         />
       )}
 
-      <section className="site-muted">
+      <section className={isMoveOut ? "site-muted" : "site-rule"}>
         <div className="site-section site-split">
           <div className="site-copy">
             <h2>Good to know before you book</h2>
@@ -449,7 +433,6 @@ export default function ServiceDetailPage({
                 { city: "Fresno", href: `/${service.slug}-fresno` },
                 { city: "Clovis", href: `/${service.slug}-clovis` },
                 { city: "Madera", href: `/${service.slug}-madera` },
-                { city: "North Fresno", href: `/${service.slug}-north-fresno` },
               ].map(({ city, href }) => (
                 <Link key={city} href={href} className="home-text-link">
                   {isDeep
@@ -480,21 +463,6 @@ export default function ServiceDetailPage({
                 </Link>
               )}
             </div>
-            {directBookingUrl ? (
-              <div className="site-actions">
-                <Suspense fallback={null}>
-                  <BookingPortalLink
-                    baseUrl={directBookingUrl}
-                    service={quoteFormService(service)}
-                    sourcePage={`/services/${service.slug}`}
-                    ctaLocation="service_details"
-                    label="Book online"
-                    showIcon={false}
-                    className="home-button"
-                  />
-                </Suspense>
-              </div>
-            ) : null}
           </div>
           <div>
             {service.faqs && service.faqs.length > 0 && (
@@ -512,7 +480,7 @@ export default function ServiceDetailPage({
                 href="/contact"
                 className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
               >
-                Still have questions? Contact us
+                Contact us if you have a specific question
               </Link>
             </div>
           </div>
@@ -532,9 +500,8 @@ export default function ServiceDetailPage({
                   Book your {service.shortName.toLowerCase()} online
                 </h2>
                 <p className="site-intro">
-                  Reserve your open arrival window online at your flat rate, jump back to the
-                  instant calculator above, or call or text our Fresno team directly.{" "}
-                  {business.hoursDisplay}.
+                  Pick an open day online, check your flat rate above, or call or text us directly
+                  in Fresno. {business.hoursDisplay}.
                 </p>
               </div>
               <div className="grid gap-3">
@@ -542,7 +509,7 @@ export default function ServiceDetailPage({
                   <Suspense
                     fallback={
                       <a href="#price" className="home-button w-full">
-                        Jump to instant calculator
+                        See price form
                       </a>
                     }
                   >
@@ -562,7 +529,7 @@ export default function ServiceDetailPage({
                   </Link>
                 )}
                 <a href="#price" className="home-button-secondary w-full">
-                  Jump to instant calculator
+                  See price form
                 </a>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
                   <a

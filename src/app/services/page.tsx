@@ -6,7 +6,6 @@ import { Suspense } from "react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
-import ServiceContextLink from "@/components/ServiceContextLink";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import GoogleRating from "@/components/GoogleRating";
 import HomeBookingLink from "@/components/HomeBookingLink";
@@ -19,6 +18,7 @@ import {
   cleanBathroomPhoto,
   emptyHomeResultPhotos,
   homeResultPhotos,
+  vanityDetailPhoto,
 } from "@/lib/realWorkPhotos";
 import { googleReviews } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
@@ -60,7 +60,7 @@ const residentialTiers = [
     startingAt: "From $165",
     scope:
       "Kitchen counters, stovetop, microwave interior when empty, scrubbed sinks, sanitized bathrooms, accessible dusting, and vacuumed or mopped floors.",
-    fit: "Built for already-maintained homes in Fresno, Clovis, and Madera on a weekly, bi-weekly, monthly, or one-time schedule.",
+    fit: "Good fit for homes in Fresno, Clovis, and Madera that already stay picked up and want weekly, bi-weekly, monthly, or one-time care.",
   },
   {
     slug: "deep-cleaning" as const,
@@ -69,8 +69,8 @@ const residentialTiers = [
     name: "Deep house cleaning",
     startingAt: "From $235",
     scope:
-      "Everything in standard cleaning plus focused scrubbing for shower glass and tile buildup, hand-wiped baseboards, door frames, switch plates, vent covers, reachable ceiling fans, and floor edges.",
-    fit: "Built for first-time visits, seasonal resets, or homes with mineral scale and settled dust that routine upkeep misses.",
+      "Kitchens, bathrooms, dusting, and floors plus extra scrubbing on shower glass and tile buildup, hand-wiped baseboards, door frames, switch plates, vent covers, ceiling fans, and floor edges.",
+    fit: "Best for first-time visits, seasonal catch-up cleans, or homes with hard-water scale and settled dust.",
   },
   {
     slug: "move-out-cleaning" as const,
@@ -80,7 +80,7 @@ const residentialTiers = [
     startingAt: "From $325",
     scope:
       "Full empty-home deep clean across kitchens, bathrooms, baseboards, trim, reachable blinds, and edge-to-edge floors, plus wiping inside every cleared cabinet, drawer, vanity, and closet.",
-    fit: "Built for vacant houses, apartments, escrow closings, and landlord unit turns. Inside oven and empty fridge are optional add-ons.",
+    fit: "For empty houses, apartments, escrow closings, and rental turns. Inside the oven and empty refrigerator are optional add-ons.",
   },
 ];
 
@@ -91,10 +91,10 @@ const businessTiers = [
     name: "Office & commercial cleaning",
     href: "/services/commercial-cleaning",
     quoteHref: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=services_hub",
-    startingAt: "Walkthrough flat quote",
+    startingAt: "Custom written quote",
     scope:
-      "Offices, clinics, behavioral-health and recovery residences, retail storefronts, and property-management common areas. Runs month-to-month, no long contracts, with a written room-by-room task list.",
-    fit: "Liability insured, certificate of insurance (COI) available on request. Start with one paid visit first.",
+      "Offices, clinics, recovery residences, retail storefronts, and property-management common areas. Quoted from your square footage and scope or a quick site walk, month-to-month, no long contracts.",
+    fit: "Insured with a certificate of insurance (COI) available on request. Start with one paid visit first.",
   },
   {
     tierLabel: "Construction handoff",
@@ -102,43 +102,10 @@ const businessTiers = [
     name: "Post-construction cleaning",
     href: "/services/post-construction-cleaning",
     quoteHref: "/commercial-quote?service=Post-construction%20cleaning&source=services_hub",
-    startingAt: "Walkthrough flat quote",
+    startingAt: "Custom written quote",
     scope:
-      "Final interior drywall dust removal across vents, trim, doors, baseboards, cleared cabinets, fixtures, restrooms, reachable interior glass, and finished floors once dusty trades wrap up.",
-    fit: "Built for general contractors, custom home builders, remodelers, and tenant improvements. Liability insured, COI available on request.",
-  },
-];
-
-const comparisonRows = [
-  {
-    name: "Standard & recurring",
-    pricing: "From $165 flat",
-    bestFor: "Maintained homes (weekly, bi-weekly, monthly, or one-time)",
-    included: "Kitchen, bathrooms, dusting, accessible glass, floors, empty microwave",
-  },
-  {
-    name: "Deep cleaning",
-    pricing: "From $235 flat",
-    bestFor: "First-time visits, seasonal resets, visible buildup",
-    included: "Standard scope plus shower buildup, baseboards, door frames, vents, fans",
-  },
-  {
-    name: "Move-in / move-out",
-    pricing: "From $325 flat",
-    bestFor: "Vacant homes, apartments, escrow closings, lease turns",
-    included: "Deep scope plus inside cleared cabinets, drawers, vanities, and closets",
-  },
-  {
-    name: "Office & commercial",
-    pricing: "Walkthrough proposal",
-    bestFor: "Offices, clinics, recovery residences, retail, common areas",
-    included: "Month-to-month, no long contracts; written scope; COI available on request",
-  },
-  {
-    name: "Post-construction",
-    pricing: "Walkthrough proposal",
-    bestFor: "New builds, remodels, commercial tenant improvements",
-    included: "Fine dust capture, cleared cabinets, fixtures, finished floors; COI ready",
+      "Final interior drywall dust removal across vents, trim, doors, baseboards, cleared cabinets, fixtures, restrooms, reachable interior glass, and finished floors once dusty trades finish.",
+    fit: "For general contractors, custom builders, remodelers, and tenant improvements. Insured, COI available on request.",
   },
 ];
 
@@ -159,16 +126,16 @@ const hubWorkPhotos = [
   homeResultPhotos[2],
   cleanBathroomPhoto,
   emptyHomeResultPhotos[5],
-  homeResultPhotos[1],
+  vanityDetailPhoto,
 ];
 
 export default function ServicesPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Fresno, Clovis & Madera cleaning services"
+        eyebrow="Residential & commercial cleaning"
         title="House and commercial cleaning services in Fresno, Clovis & Madera"
-        description="Compare flat-rate residential tiers starting at $165 standard, $235 deep, and $325 empty-home move-out, plus walkthrough-scoped commercial and post-construction cleaning."
+        description="Upfront flat rates for homes starting at $165 standard, $235 deep, and $325 empty move-out, plus written quotes for offices and post-construction cleanups."
         visual={
           <figure className="site-hero-photo" data-work-photo="hero">
             <div className="site-hero-photo-frame">
@@ -184,7 +151,10 @@ export default function ServicesPage() {
           </figure>
         }
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "New Star", href: "/" }]}
+        breadcrumbs={[
+          { label: "New Star", href: "/" },
+          { label: "Services", href: "/services" },
+        ]}
       >
         <div className="site-actions">
           <HomeBookingLink />
@@ -206,6 +176,20 @@ export default function ServicesPage() {
         </div>
       </SiteHero>
 
+      <section className="site-muted" aria-labelledby="services-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="services-reviews-title" className="ns-h2">
+                What customers say
+              </h2>
+            </div>
+            <GoogleRating prominent />
+          </div>
+          <ReviewCards reviews={reviews} lead />
+        </div>
+      </section>
+
       <section
         id="compare"
         className="ns-section scroll-mt-24"
@@ -213,9 +197,9 @@ export default function ServicesPage() {
       >
         <div className="ns-section-head">
           <div>
-            <p className="ns-kicker">Published starting floors and walkthrough proposals</p>
+            <p className="ns-kicker">Residential and commercial options</p>
             <h2 id="services-compare-title" className="ns-h2">
-              Which cleaning service fits your property?
+              Compare our five cleaning services
             </h2>
           </div>
           <Link href="/checklist" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
@@ -243,33 +227,20 @@ export default function ServicesPage() {
                   <p>{tier.scope}</p>
                   <p>{tier.fit}</p>
                   <div className="se-matrix-links mt-3">
-                    <Suspense
-                      fallback={
-                        <>
-                          <Link
-                            href={`/services/${tier.slug}?service=${tier.slug}`}
-                            data-service-guide-link={tier.slug}
-                            data-service-guide-action="details"
-                          >
-                            {tier.short} details
-                          </Link>
-                          <Link
-                            href={`/services/${tier.slug}?service=${tier.slug}#quote`}
-                            data-service-guide-link={tier.slug}
-                            data-service-guide-action="quote"
-                          >
-                            Get a quote
-                          </Link>
-                        </>
-                      }
+                    <Link
+                      href={`/services/${tier.slug}`}
+                      data-service-guide-link={tier.slug}
+                      data-service-guide-action="details"
                     >
-                      <ServiceContextLink service={tier.slug}>
-                        {tier.short} details
-                      </ServiceContextLink>
-                      <ServiceContextLink service={tier.slug} quote>
-                        Get a quote
-                      </ServiceContextLink>
-                    </Suspense>
+                      {tier.short} details
+                    </Link>
+                    <Link
+                      href={`/services/${tier.slug}#quote`}
+                      data-service-guide-link={tier.slug}
+                      data-service-guide-action="quote"
+                    >
+                      Get a quote
+                    </Link>
                   </div>
                 </div>
                 <div className="se-matrix-actions">
@@ -319,49 +290,15 @@ export default function ServicesPage() {
                   <p>{tier.fit}</p>
                   <div className="se-matrix-links mt-3">
                     <Link href={tier.href}>See {tier.short} details</Link>
-                    <Link href={tier.quoteHref}>Request walkthrough</Link>
                   </div>
                 </div>
                 <div className="se-matrix-actions">
                   <Link href={tier.quoteHref} className="home-button-secondary">
-                    Request walkthrough
+                    Request a quote
                   </Link>
                 </div>
               </article>
             ))}
-          </div>
-
-          <div
-            className="mt-8 se-ledger-wrap overflow-x-auto"
-            tabIndex={0}
-            role="region"
-            aria-label="Services comparison table"
-          >
-            <table className="se-ledger">
-              <caption className="sr-only">
-                Comparison of New Star Cleaning residential and commercial services
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Service</th>
-                  <th scope="col">Pricing model</th>
-                  <th scope="col">Best fit</th>
-                  <th scope="col">Included highlights</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.name}>
-                    <th scope="row">{row.name}</th>
-                    <td data-label="Pricing model" className="font-bold text-navy tabular-nums">
-                      {row.pricing}
-                    </td>
-                    <td data-label="Best fit">{row.bestFor}</td>
-                    <td data-label="Included highlights">{row.included}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
 
@@ -378,7 +315,7 @@ export default function ServicesPage() {
         <div className="ns-section">
           <div className="ns-section-head">
             <div>
-              <p className="ns-kicker">Real New Star residential appointments</p>
+              <p className="ns-kicker">Completed local home cleanings</p>
               <h2 id="services-work-title" className="ns-h2">
                 Recent work across Fresno, Clovis &amp; Madera
               </h2>
@@ -395,21 +332,7 @@ export default function ServicesPage() {
         <HowItWorks priceHref="/book-now#price" />
       </div>
 
-      <section className="site-muted" aria-labelledby="services-reviews-title">
-        <div className="ns-section">
-          <div className="ns-section-head">
-            <div>
-              <h2 id="services-reviews-title" className="ns-h2">
-                What customers say
-              </h2>
-            </div>
-            <GoogleRating prominent />
-          </div>
-          <ReviewCards reviews={reviews} lead />
-        </div>
-      </section>
-
-      <section aria-labelledby="services-areas-title">
+      <section className="site-muted" aria-labelledby="services-areas-title">
         <div className="ns-section">
           <div className="ns-section-head">
             <div>
@@ -450,12 +373,12 @@ export default function ServicesPage() {
               <div>
                 <p className="ns-kicker">Standard $165, Deep $235, Move-Out $325</p>
                 <h2 id="services-closing-title" className="mt-2">
-                  See your price before booking
+                  Check your price and book online
                 </h2>
                 <p className="site-intro">
-                  Choose your residential tier and home size to see your flat rate online, or
-                  request a commercial walkthrough across Fresno, Clovis, and Madera. $0 charged
-                  today. Free cancel or reschedule up to 24 hours before (50% after).
+                  Enter your ZIP code and home size to see your flat rate online, or request a
+                  written commercial quote in Fresno, Clovis, and Madera. $0 charged today, with
+                  free cancellation up to 24 hours before your visit (50% after).
                 </p>
               </div>
               <div className="site-actions">
@@ -473,7 +396,7 @@ export default function ServicesPage() {
                   href="/commercial-quote"
                   className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
                 >
-                  Commercial walkthrough
+                  Request a commercial quote
                 </Link>
               </div>
             </div>
