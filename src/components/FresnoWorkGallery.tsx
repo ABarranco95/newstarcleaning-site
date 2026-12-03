@@ -297,7 +297,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
               </div>
             </div>
 
-            <aside className="work-stage-panel">
+            <div className="work-stage-panel">
               <span
                 className={`work-scope-tag${activePair.isAddOn ? " is-addon" : " is-included"}`}
               >
@@ -317,7 +317,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   Read the 45-point checklist
                 </Link>
               </div>
-            </aside>
+            </div>
           </div>
         </div>
       </section>

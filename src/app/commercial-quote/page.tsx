@@ -102,7 +102,7 @@ export default function CommercialQuotePage() {
         <div className="se-intake-grid">
           <div className="min-w-0">
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
+              <Link href="/">New Star</Link>
               <Link href="/services">Services</Link>
             </nav>
             <p className="ns-kicker mt-2">Commercial &amp; post-construction intake</p>
@@ -200,7 +200,12 @@ export default function CommercialQuotePage() {
             </div>
           </div>
 
-          <div className="mt-8 se-ledger-wrap">
+          <div
+            className="mt-8 se-ledger-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Commercial and post-construction facility types"
+          >
             <table className="se-ledger">
               <caption className="sr-only">
                 Fresno, Clovis, and Madera commercial and post-construction facility types

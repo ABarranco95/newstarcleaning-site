@@ -119,7 +119,9 @@ export default async function BlogPostPage({ params }: RouteParams) {
           <div className="cost-guide-hero">
             <div className="cost-guide-copy">
               <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
+                <Link href="/" className="inline-flex min-h-[44px] min-w-[44px] items-center">
+                  New Star
+                </Link>
                 <Link href="/blog">Cleaning guides</Link>
               </nav>
               <p className="site-eyebrow">
@@ -169,7 +171,9 @@ export default async function BlogPostPage({ params }: RouteParams) {
         <header className="site-hero-band">
           <div className="mx-auto max-w-[1200px] px-5 py-8 md:px-8 lg:px-10 lg:py-12">
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
+              <Link href="/" className="inline-flex min-h-[44px] min-w-[44px] items-center">
+                New Star
+              </Link>
               <Link href="/blog">Cleaning guides</Link>
             </nav>
             <p className="site-eyebrow">
@@ -390,7 +394,7 @@ export default async function BlogPostPage({ params }: RouteParams) {
               <p className="text-[14px] font-bold text-[#0E2A4D]">
                 Fresno, Clovis &amp; Madera
               </p>
-              <h2 className="mt-2 text-[24px] leading-[1.18] text-[#111927]">
+              <h2 className="type-h2 mt-2 text-[#111927]">
                 {isCommercialGuide
                   ? "Commercial & residential scope"
                   : "Published starting floors"}
@@ -487,8 +491,8 @@ export default async function BlogPostPage({ params }: RouteParams) {
         className="ns-moon-haze-stage"
         aria-labelledby="blog-post-closing-heading"
       >
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div className="max-w-[66ch]">
                 <GoogleRating />

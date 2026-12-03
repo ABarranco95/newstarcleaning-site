@@ -446,11 +446,10 @@ export default function FresnoInteractiveChecklist() {
               : countIncludedForTier(room.rows, activeTier);
 
           return (
-            <section
+            <div
               key={room.id}
               id={room.id}
               className="fcl-room-section"
-              aria-labelledby={`${room.id}-heading`}
             >
               <div className="fcl-room-head">
                 <h2 id={`${room.id}-heading`}>{room.h2}</h2>
@@ -465,7 +464,7 @@ export default function FresnoInteractiveChecklist() {
                 className="fcl-table-wrap"
                 tabIndex={0}
                 role="region"
-                aria-label={room.h2}
+                aria-label={`${room.h2} comparison table`}
               >
                 <table className="fcl-table">
                   <thead>
@@ -529,7 +528,7 @@ export default function FresnoInteractiveChecklist() {
                   </tbody>
                 </table>
               </div>
-            </section>
+            </div>
           );
         })}
       </div>

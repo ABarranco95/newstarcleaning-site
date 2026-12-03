@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
@@ -116,10 +117,21 @@ export default function ServiceDetailPage({
         title={h1}
         description={intro ?? heroDescriptions[service.slug]}
         descriptionBeforeProof={Boolean(intro)}
-        photo={presentation.photo}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={presentation.photo.src}
+                alt={presentation.photo.alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
-          { label: "Home", href: "/" },
+          { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
       >
@@ -253,7 +265,12 @@ export default function ServiceDetailPage({
           />
 
           <div className="service-editorial mt-8">
-            <div className="se-ledger-wrap">
+            <div
+              className="se-ledger-wrap"
+              tabIndex={0}
+              role="region"
+              aria-label={`${service.name} room-by-room included scope`}
+            >
               <table className="se-ledger">
                 <caption className="sr-only">
                   {service.name} room-by-room included scope
@@ -286,7 +303,7 @@ export default function ServiceDetailPage({
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
                 <h3>Optional add-ons (quoted before arrival)</h3>
-                <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate">
+                <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
                   {service.availableAddOns.map((addon) => (
                     <div key={addon.title} className="border-t border-hairline pt-3 first:border-t-0 first:pt-0">
                       <dt className="font-bold text-ink">{addon.title}</dt>
@@ -298,7 +315,7 @@ export default function ServiceDetailPage({
               <div className="space-y-6">
                 <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
                   <h3>Before your appointment</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
                     {service.scopeNotes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
@@ -306,7 +323,7 @@ export default function ServiceDetailPage({
                 </div>
                 <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
                   <h3>Prepare your home</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
                     {clientPrepChecklist.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -314,7 +331,7 @@ export default function ServiceDetailPage({
                 </div>
                 <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
                   <h3>Not included in residential visits</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
                     {service.notIncluded.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -484,8 +501,8 @@ export default function ServiceDetailPage({
       </section>
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="service-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker">

@@ -23,7 +23,7 @@ const initialFormState: FormState = {
 };
 
 const fieldClass =
-  "block w-full min-h-[48px] rounded-[10px] border border-slate bg-paper px-4 py-3 text-base text-ink placeholder:text-slate outline-none transition-colors focus:border-navy";
+  "block w-full min-h-[48px] rounded-[10px] border border-slate bg-paper px-4 py-3 text-base text-ink placeholder:text-slate outline-none transition-colors focus:border-navy lg:text-lg";
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
@@ -106,7 +106,7 @@ export default function SmsOptInForm() {
           </svg>
         </div>
         <h3 className="font-bold text-ink">You are opted in</h3>
-        <p className="mt-2 text-base leading-relaxed text-slate">
+        <p className="mt-2 text-base leading-relaxed text-slate lg:text-lg">
           We received your SMS consent and will use this number for cleaning service updates.
         </p>
       </div>
@@ -207,17 +207,26 @@ export default function SmsOptInForm() {
             number provided. Messages may include appointment confirmations, reminders, and
             service updates. Message frequency varies. Message and data rates may apply.
             Consent is not a condition of purchase. Reply <strong>STOP</strong> to opt out at
-            any time. Reply <strong>HELP</strong> for assistance. View our{" "}
-            <Link href="/privacy" className="font-bold text-navy underline underline-offset-4">
-              Privacy Policy
-            </Link>{" "}
-            and{" "}
-            <Link href="/terms" className="font-bold text-navy underline underline-offset-4">
-              Terms of Service
-            </Link>
-            .
+            any time. Reply <strong>HELP</strong> for assistance.
           </span>
         </label>
+        <p className="mt-2 pl-8 text-sm leading-relaxed text-slate">
+          View our{" "}
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4"
+          >
+            Privacy Policy
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/terms"
+            className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4"
+          >
+            Terms of Service
+          </Link>
+          .
+        </p>
       </div>
 
       {error ? (

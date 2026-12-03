@@ -92,7 +92,7 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: true,
     h1: "House cleaning services in Fresno, CA",
     description:
-      "Locally owned in Fresno since 2020, New Star Cleaning handles recurring upkeep (from $165), buildup deep resets (from $235), and empty-home move-outs (from $325) with exact flat-rate totals shown before you book.",
+      "Locally owned in Fresno, New Star Cleaning handles recurring upkeep (from $165), buildup deep resets (from $235), and empty-home move-outs (from $325) with exact flat-rate totals shown before you book.",
     servedZips: ["93711", "93720", "93727", "93728", "93730"],
     neighborhoods: [
       "North Fresno",
@@ -142,7 +142,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         heading: "Sunnyside (93727), Tower District (93728), and Central Fresno turnovers",
         detail:
-          "Southeast around Sunnyside Country Club, Kings Canyon, and Tulare corridors alongside central blocks in the Tower District and Fresno High, our dispatch desk balances larger ranch properties with historic 1920s bungalows, duplexes, and courtyard walk-ups. Older kitchens and vintage subway-tile baths need hand-wiped degreasing and non-abrasive scrubbing rather than gritty powders. Sharing alley garage notes, shared driveway parking, or realtor lockbox details when booking lets our crews unload quickly and finish before escrow walkthroughs. Landlords and sellers across 93727 and 93728 rely on our vacant $325+ move-out tier because cleared kitchen cabinets, drawers, and closets come included automatically without hidden room surcharges.",
+          "Southeast around Sunnyside Country Club, Kings Canyon, and Ventura St corridors alongside central blocks in the Tower District and Fresno High, our dispatch desk balances larger ranch properties with historic 1920s bungalows, duplexes, and courtyard walk-ups. Older kitchens and vintage subway-tile baths need hand-wiped degreasing and non-abrasive scrubbing rather than gritty powders. Sharing alley garage notes, shared driveway parking, or realtor lockbox details when booking lets our crews unload quickly and finish before escrow walkthroughs. Landlords and sellers across 93727 and 93728 rely on our vacant $325+ move-out tier because cleared kitchen cabinets, drawers, and closets come included automatically without hidden room surcharges.",
       },
     ],
     localContent:

@@ -99,7 +99,7 @@ export default function BlogIndexPage() {
         eyebrow="Cleaning notes and pricing guides"
         title="House and commercial cleaning guides for Fresno, Clovis & Madera"
         description="Published 2026 pricing guides, neighborhood surface checklists, empty-home turnover rules, and workplace comparisons from New Star Cleaning."
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <nav
           aria-label="Guide categories"
@@ -171,13 +171,13 @@ export default function BlogIndexPage() {
                         <p className="text-[14px] tabular-nums text-[#525D6E]">
                           {post.category} · {post.readMinutes} min read
                         </p>
-                        <h3 className="mt-2 text-[18px] font-bold leading-[1.35] text-[#111927] group-hover:text-[#0E2A4D] group-hover:underline group-hover:underline-offset-4">
+                        <h3 className="mt-2 text-base font-bold leading-[1.35] text-[#111927] group-hover:text-[#0E2A4D] group-hover:underline group-hover:underline-offset-4 lg:text-lg">
                           {post.title}
                         </h3>
-                        <p className="mt-2 text-[16px] leading-[1.55] text-[#525D6E]">
+                        <p className="mt-2 text-base leading-[1.55] text-[#525D6E] lg:text-lg lg:leading-[1.6]">
                           {post.excerpt}
                         </p>
-                        <span className="mt-2 inline-flex min-h-[44px] items-center text-[16px] font-bold text-[#0E2A4D] underline underline-offset-4">
+                        <span className="mt-2 inline-flex min-h-[44px] items-center text-base font-bold text-[#0E2A4D] underline underline-offset-4 lg:text-lg">
                           Read guide
                         </span>
                       </div>
@@ -194,8 +194,8 @@ export default function BlogIndexPage() {
         className="ns-moon-haze-stage"
         aria-labelledby="blog-closing-heading"
       >
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
               <div className="max-w-[66ch]">
                 <p className="text-[14px] text-[#525D6E]">

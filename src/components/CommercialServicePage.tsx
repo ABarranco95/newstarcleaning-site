@@ -56,7 +56,7 @@ export default function CommercialServicePage({
       <section className="border-b border-hairline bg-paper text-ink">
         <div className="mx-auto max-w-[1200px] px-5 pb-14 pt-10 md:px-8 lg:px-10 lg:pb-20 lg:pt-14">
           <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">New Star</Link>
             <Link href="/services">Services</Link>
           </nav>
           <div className="grid items-start gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
@@ -79,7 +79,7 @@ export default function CommercialServicePage({
                   ? "For the final handoff"
                   : "For the places you work"}
               </h2>
-              <ul className="mt-4 space-y-3 text-base leading-relaxed text-slate">
+              <ul className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
                 {bestFor.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -102,7 +102,7 @@ export default function CommercialServicePage({
                 className="rounded-[var(--radius-lg)] border border-hairline border-t-2 border-t-navy bg-paper p-6"
               >
                 <h3>{scope.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-slate">{scope.description}</p>
+                <p className="mt-3 text-base leading-relaxed text-slate lg:text-lg">{scope.description}</p>
               </article>
             ))}
           </div>
@@ -115,11 +115,11 @@ export default function CommercialServicePage({
           <ol className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-4">
             {process.map((step, index) => (
               <li key={step.title} className="border-t-2 border-hairline pt-4">
-                <span className="block text-base font-bold text-navy tabular-nums">
+                <span className="block text-base font-bold text-navy tabular-nums lg:text-lg">
                   0{index + 1}
                 </span>
-                <strong className="mt-2 block text-lg font-bold text-ink">{step.title}</strong>
-                <span className="mt-1.5 block text-base leading-relaxed text-slate">
+                <strong className="mt-2 block text-base font-bold text-ink lg:text-lg">{step.title}</strong>
+                <span className="mt-1.5 block text-base leading-relaxed text-slate lg:text-lg">
                   {step.description}
                 </span>
               </li>
@@ -167,7 +167,7 @@ export default function CommercialServicePage({
               Call {business.phoneDisplay}
             </a>
           </div>
-          <p className="mt-6 text-base text-slate">
+          <p className="mt-6 text-base text-slate lg:text-lg">
             {pagePath.includes("construction")
               ? "Need ongoing workplace cleaning? "
               : "Finishing a build or renovation? "}

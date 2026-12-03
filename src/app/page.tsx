@@ -142,9 +142,7 @@ export default function Home() {
                   alt={hero.alt}
                   width={1536}
                   height={2048}
-                  preload
-                  fetchPriority="high"
-                  sizes="(min-width: 1024px) 540px, 100vw"
+                  sizes="(min-width: 1024px) 520px, 350px"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -154,7 +152,7 @@ export default function Home() {
               <div className="fresno-hero-contact">
                 <a
                   href={business.phoneHref}
-                  className="fresno-hero-phone"
+                  className="fresno-hero-phone lg:text-lg"
                   data-phone-location="home_hero"
                 >
                   <Icon name="phone" />
@@ -163,7 +161,7 @@ export default function Home() {
                 <span className="fresno-hero-hours">{business.hoursDisplay}</span>
               </div>
 
-              <Link href="/checklist" className="home-text-link">
+              <Link href="/checklist" className="home-text-link lg:text-lg">
                 45-point checklist
               </Link>
             </div>
@@ -200,7 +198,7 @@ export default function Home() {
                 or Madera.
               </p>
             </div>
-            <Link href="/our-work" className="home-text-link">
+            <Link href="/our-work" className="home-text-link lg:text-lg">
               See all our work
             </Link>
           </div>
@@ -242,7 +240,7 @@ export default function Home() {
                 empty-home Move-In / Move-Out cleaning from $325.
               </p>
             </div>
-            <Link href="/checklist" className="home-text-link">
+            <Link href="/checklist" className="home-text-link lg:text-lg">
               Compare 45-point checklist
             </Link>
           </div>
@@ -258,21 +256,23 @@ export default function Home() {
 
           <div className="home-commercial-band">
             <div>
-              <h3>Commercial &amp; post-construction cleaning in Fresno, Clovis &amp; Madera</h3>
-              <p>
+              <h3 className="text-base lg:text-lg">
+                Commercial &amp; post-construction cleaning in Fresno, Clovis &amp; Madera
+              </h3>
+              <p className="text-base lg:text-lg">
                 Offices, clinics, and remodel handoffs are scoped from a walkthrough with written
                 proposals on month-to-month, no long contracts terms. Liability insured, COI
                 available on request.
               </p>
             </div>
             <div className="home-commercial-actions">
-              <Link href="/services/commercial-cleaning" className="home-text-link">
+              <Link href="/services/commercial-cleaning" className="home-text-link lg:text-lg">
                 Commercial cleaning
               </Link>
-              <Link href="/services/post-construction-cleaning" className="home-text-link">
+              <Link href="/services/post-construction-cleaning" className="home-text-link lg:text-lg">
                 Post-construction cleaning
               </Link>
-              <Link href="/commercial-quote" className="home-service-book">
+              <Link href="/commercial-quote" className="home-service-book lg:text-lg">
                 Request a walkthrough
               </Link>
             </div>
@@ -292,14 +292,14 @@ export default function Home() {
                 corridors in Madera. Same flat-rate pricing across all three cities.
               </p>
             </div>
-            <Link href="/service-areas" className="home-text-link">
+            <Link href="/service-areas" className="home-text-link lg:text-lg">
               All service areas
             </Link>
           </div>
 
           <nav className="ns-city-links" aria-label="Fresno, Clovis and Madera cleaning areas">
             {coverageHubs.map((hub) => (
-              <Link key={hub.href} href={hub.href}>
+              <Link key={hub.href} href={hub.href} className="lg:text-lg">
                 {hub.label}
               </Link>
             ))}
@@ -307,10 +307,10 @@ export default function Home() {
 
           <div className="mt-8 grid gap-6 border-t border-hairline pt-6 lg:grid-cols-2 lg:items-start">
             <div>
-              <h3 className="text-[18px] font-bold text-ink">Fresno cleaning cost guides</h3>
+              <h3 className="text-base font-bold text-ink lg:text-lg">Fresno cleaning cost guides</h3>
               <div className="mt-2 flex flex-col items-start gap-1">
                 {costGuides.map((guide) => (
-                  <Link key={guide.href} href={guide.href} className="home-text-link">
+                  <Link key={guide.href} href={guide.href} className="home-text-link lg:text-lg">
                     {guide.label}
                   </Link>
                 ))}
@@ -318,8 +318,8 @@ export default function Home() {
             </div>
 
             <div>
-              <h3 className="text-[18px] font-bold text-ink">Google Business Profile</h3>
-              <p className="mt-2 max-w-[54ch] text-[16px] leading-[1.55] text-slate">
+              <h3 className="text-base font-bold text-ink lg:text-lg">Google Business Profile</h3>
+              <p className="mt-2 max-w-[54ch] text-base leading-[1.55] text-slate lg:text-lg lg:leading-[1.6]">
                 See our active service-area listing, hours, and customer feedback on Google Maps.
               </p>
               <div className="mt-2">
@@ -327,7 +327,7 @@ export default function Home() {
                   href={business.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="home-text-link"
+                  className="home-text-link lg:text-lg"
                 >
                   View our Google Business Profile
                 </a>
@@ -345,7 +345,7 @@ export default function Home() {
             <h2 id="home-faq-title" className="fresno-h2">
               Common questions before your visit
             </h2>
-            <Link href="/checklist" className="home-text-link">
+            <Link href="/checklist" className="home-text-link lg:text-lg">
               See the full checklist
             </Link>
           </div>
@@ -354,8 +354,8 @@ export default function Home() {
       </section>
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="home-quote-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker">Upfront flat rate, nothing charged today</p>
@@ -367,7 +367,9 @@ export default function Home() {
                   above, or call or text our local Fresno desk. {business.hoursDisplay}.
                 </p>
                 <div className="mt-4">
-                  <HomeQuoteLink className="home-text-link">Request a custom quote</HomeQuoteLink>
+                  <HomeQuoteLink className="home-text-link lg:text-lg">
+                    Request a custom quote
+                  </HomeQuoteLink>
                 </div>
               </div>
               <div className="grid gap-3">
@@ -399,7 +401,7 @@ export default function Home() {
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1">
                   <a
                     href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link"
+                    className="home-text-link lg:text-lg"
                     data-phone-location="home_quote"
                   >
                     <Icon name="message" />
@@ -407,7 +409,7 @@ export default function Home() {
                   </a>
                   <a
                     href={business.phoneHref}
-                    className="home-text-link"
+                    className="home-text-link lg:text-lg"
                     data-phone-location="home_quote_call"
                   >
                     <Icon name="phone" />

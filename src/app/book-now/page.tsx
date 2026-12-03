@@ -86,7 +86,7 @@ export default function BookNow() {
         <div className="cost-guide-hero">
           <div className="cost-guide-copy">
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
+              <Link href="/">New Star</Link>
               <span aria-current="page">Book online</span>
             </nav>
             <p className="site-eyebrow">
@@ -105,14 +105,15 @@ export default function BookNow() {
               aria-label="Published starting price floors"
             >
               {tierFloors.map((tier) => (
-                <div key={tier.name} className="py-3.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-base font-bold text-ink">{tier.name}</dt>
-                    <dd className="shrink-0 text-sm font-bold text-navy tabular-nums">
-                      {tier.price}
-                    </dd>
-                  </div>
-                  <dd className="mt-1 text-sm leading-relaxed text-slate">{tier.summary}</dd>
+                <div
+                  key={tier.name}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 py-3.5"
+                >
+                  <dt className="text-base font-bold text-ink lg:text-lg">{tier.name}</dt>
+                  <dd className="shrink-0 text-sm font-bold text-navy tabular-nums">
+                    {tier.price}
+                  </dd>
+                  <dd className="col-span-2 text-sm leading-relaxed text-slate">{tier.summary}</dd>
                 </div>
               ))}
             </dl>
@@ -217,8 +218,8 @@ export default function BookNow() {
         className="ns-moon-haze-stage"
         aria-labelledby="book-now-closing-title"
       >
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker">Ready when you are</p>

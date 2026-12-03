@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -66,9 +67,20 @@ export default function ChecklistPage() {
         eyebrow="45-point residential specification"
         title="45-point room-by-room cleaning checklist"
         description="Every New Star Cleaning visit in Fresno, Clovis, and Madera follows this exact 45-point residential specification. Compare what is included in Standard ($165+), Deep ($235+), and empty-home Move-In / Move-Out ($325+) cleaning before you book."
-        photo={kitchenSurfacesPhoto}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={kitchenSurfacesPhoto.src}
+                alt={kitchenSurfacesPhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <div className="site-actions">
           <HomeBookingLink />
@@ -145,8 +157,8 @@ export default function ChecklistPage() {
       </section>
 
       <section className="ns-moon-haze-stage" aria-labelledby="checklist-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet site-split">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
             <div>
               <h2 id="checklist-closing-title">Ready to see your flat-rate price?</h2>
               <p className="site-intro">

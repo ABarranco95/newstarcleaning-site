@@ -778,7 +778,7 @@ const componentStubs = Object.fromEntries([...comboSource.matchAll(/import (\w+)
   .map(([, name, module]) => [module, { default: name }]));
 const element = (type, props) => ({ type, props: props || {} });
 const comboPage = loadTs(site, "src/components/ServiceCityPage.tsx", { modules: {
-  ...componentStubs, react: { Suspense: "suspense" }, "next/link": { default: "a" },
+  ...componentStubs, react: { Suspense: "suspense" }, "next/image": { default: "img" }, "next/link": { default: "a" },
   "react/jsx-runtime": { jsx: element, jsxs: element, Fragment: "fragment" },
   "next/navigation": { notFound: unexpected("unknown combo route") },
   "@/lib/bookingPortal": { resolveDirectBookingUrl: () => null },

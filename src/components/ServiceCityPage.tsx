@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -157,6 +158,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
 
   const assignedReview =
     googleReviews.find((review) => review.id === content?.assignedReviewId) ?? googleReviews[0];
+  const heroPhoto = content?.photo ?? presentation.photo;
   const proofPhotos = workPhotosForTier(service.slug);
 
   const canonicalUrl = `${SITE_URL}/${serviceCity}`;
@@ -171,10 +173,21 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       <SiteHero
         title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`}
         description={content?.heroDescription ?? presentation.summary}
-        photo={content?.photo ?? presentation.photo}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
-          { label: "Home", href: "/" },
+          { label: "New Star", href: "/" },
           { label: cityName, href: `/cleaning-services-${citySlug}` },
           {
             label: service.shortName,
@@ -207,13 +220,18 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               {scopeHeading}
             </h2>
           </div>
-          <Link href="/checklist" className="home-text-link">
+          <Link href="/checklist" className="home-text-link lg:text-lg">
             Full {cityName} checklist
           </Link>
         </div>
 
-        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]">
-          <table className="w-full border-collapse text-left text-[16px] leading-[1.55]">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={`${cityName} included scope`}
+          className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]"
+        >
+          <table className="w-full border-collapse text-left text-base leading-[1.55] lg:text-lg lg:leading-[1.6]">
             <tbody>
               {scopeRows.map(([areaLabel, taskSummary]) => (
                 <tr key={areaLabel} className="border-b border-[var(--color-hairline)]">
@@ -248,7 +266,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             <h2 id="combo-work-title" className="ns-h2">
               {cityName} {service.shortName.toLowerCase()} work
             </h2>
-            <Link href="/our-work" className="home-text-link">
+            <Link href="/our-work" className="home-text-link lg:text-lg">
               More photos
             </Link>
           </div>
@@ -268,8 +286,8 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
 
       <section className="ns-moon-haze-stage" aria-labelledby="combo-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker tabular-nums">
@@ -312,7 +330,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                 </Link>
                 <a
                   href={business.phoneHref}
-                  className="home-text-link justify-center tabular-nums"
+                  className="home-text-link justify-center tabular-nums lg:text-lg"
                   data-phone-location="service_city_closing"
                 >
                   {business.phoneDisplay}

@@ -248,7 +248,8 @@
       top: 74px;
     }
 
-    .fcl-table tbody th {
+    .fcl-table tbody th,
+    .fcl-cta-row p {
       font-size: 18px;
       line-height: 1.55;
     }

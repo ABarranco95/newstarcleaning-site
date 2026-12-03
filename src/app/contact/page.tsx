@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
@@ -67,11 +68,22 @@ export default function ContactPage() {
         eyebrow="Fresno, Clovis & Madera dispatch desk"
         title="Call, text, or request an upfront quote"
         description="Reach our local Fresno dispatch desk directly by phone, text message, or online quote form. We confirm residential pricing, open arrival windows, and commercial walkthroughs across Fresno, Clovis, and Madera."
-        photo={homeResultPhotos[0]}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={homeResultPhotos[0].src}
+                alt={homeResultPhotos[0].alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
-        <div className="grid divide-y divide-hairline rounded-[14px] border border-hairline bg-paper px-5 py-1 text-base">
+        <div className="grid divide-y divide-hairline rounded-[14px] border border-hairline bg-paper px-5 py-1 text-base lg:text-lg">
           <div className="py-2">
             <MarketPhone
               className="flex min-h-[48px] items-center justify-between gap-3 font-bold text-navy hover:underline"

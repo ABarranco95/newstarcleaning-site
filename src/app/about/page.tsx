@@ -99,7 +99,7 @@ export default function AboutPage() {
         description="New Star Cleaning started in Fresno in 2020 with a plain premise: show homeowners the real flat price upfront, send an insured crew with every tool and supply needed, and stand behind a written room-by-room checklist across Fresno, Clovis, and Madera."
         visual={<OwnerPhoto />}
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <div className="site-actions">
           <HomeBookingLink />
@@ -223,8 +223,8 @@ export default function AboutPage() {
       <MarketAreas />
 
       <section className="ns-moon-haze-stage" aria-labelledby="about-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet site-split">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
             <div>
               <h2 id="about-closing-title">See your upfront flat-rate price</h2>
               <p className="site-intro">

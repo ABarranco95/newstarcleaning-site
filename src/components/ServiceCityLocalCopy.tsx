@@ -69,18 +69,15 @@ export function ServiceCityLocalIntro({
           ))}
           <div className="site-links">
             {orderedLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="home-text-link">
+              <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                 {item.label}
               </Link>
             ))}
           </div>
         </div>
-        <aside
-          className="rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-band)] p-6"
-          aria-labelledby="city-route-notes-title"
-        >
+        <div className="rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-band)] p-6">
           <h3 id="city-route-notes-title">Local route ledger for {cityName}</h3>
-          <ul className="site-list">
+          <ul className="site-list lg:text-lg">
             {content.homeNotes.map((note) => (
               <li key={note}>{note}</li>
             ))}
@@ -88,7 +85,7 @@ export function ServiceCityLocalIntro({
           <p className="mt-4 border-t border-[var(--color-hairline)] pt-4 text-[14px] leading-[1.45] text-[var(--color-slate)]">
             {content.routePlanningNote}
           </p>
-        </aside>
+        </div>
       </div>
       {content.localGuideSections && content.localGuideSections.length > 0 ? (
         <div className="mt-12 grid gap-8 border-t border-[var(--color-hairline)] pt-10 lg:grid-cols-2 lg:gap-12">

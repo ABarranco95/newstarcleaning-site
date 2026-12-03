@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
@@ -10,6 +11,7 @@ import MarketPhone from "@/components/MarketPhone";
 import ProofRow from "@/components/ProofRow";
 import { FaqSchema } from "@/components/SchemaMarkup";
 import SiteHero from "@/components/SiteHero";
+import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
@@ -113,25 +115,45 @@ const serviceAreasFaqs = [
 ];
 
 export default function ServiceAreasPage() {
+  const directBookingUrl = resolveDirectBookingUrl();
+  const heroPhoto = bathroomResultPhotos[1];
+
   return (
     <div className="site-reference">
       <SiteHero
         eyebrow="Service areas"
         title="House cleaning service areas across Fresno, Clovis, and Madera"
         description="New Star Cleaning dispatches local residential and commercial crews from Fresno across three connected Central Valley markets: Fresno, Clovis, and Madera. Enter your ZIP code in the price calculator or choose your community below to check route cadence, arrival windows, and published starting floors ($165 standard, $235 deep, and $325 empty-home move-out)."
-        photo={bathroomResultPhotos[1]}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <div className="site-actions">
-          <HomeBookingLink />
+          {directBookingUrl ? (
+            <HomeBookingLink />
+          ) : (
+            <Link href="/book-now" className="home-button">
+              Book online
+            </Link>
+          )}
           <HomeQuoteLink className="home-button-secondary">See your price</HomeQuoteLink>
         </div>
         <div className="site-actions">
-          <a href="#cities" className="home-text-link">
+          <a href="#cities" className="home-text-link lg:text-lg">
             Browse served cities
           </a>
-          <MarketPhone className="site-hero-phone" location="areas_hero" />
+          <MarketPhone className="site-hero-phone lg:text-lg" location="areas_hero" />
         </div>
       </SiteHero>
 
@@ -156,9 +178,14 @@ export default function ServiceAreasPage() {
             </div>
           </div>
 
-          <div className="mt-10 min-w-0 overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]">
-            <table className="site-comparison">
-              <caption className="text-[16px] font-bold text-[var(--color-ink)]">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Service areas comparison"
+            className="mt-10 min-w-0 overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]"
+          >
+            <table className="site-comparison lg:text-lg">
+              <caption className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
                 Served Central Valley cities, ZIP codes, and dispatch cadence
               </caption>
               <thead>
@@ -203,7 +230,7 @@ export default function ServiceAreasPage() {
             </p>
             <div className="site-links pt-2">
               {fresnoHubLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="home-text-link">
+                <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                   {item.label}
                 </Link>
               ))}
@@ -220,7 +247,7 @@ export default function ServiceAreasPage() {
             </p>
             <div className="site-links pt-2">
               {clovisMaderaLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="home-text-link">
+                <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                   {item.label}
                 </Link>
               ))}
@@ -236,12 +263,12 @@ export default function ServiceAreasPage() {
         </div>
 
         <div className="mt-12 border-t border-[var(--color-hairline)] pt-10">
-          <h3 className="text-[18px] font-bold text-[var(--color-ink)]">
+          <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
             City and neighborhood cleaning routes by service tier
           </h3>
           <div className="site-links mt-4">
             {neighborhoodServiceLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="home-text-link">
+              <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                 {item.label}
               </Link>
             ))}
@@ -263,8 +290,8 @@ export default function ServiceAreasPage() {
       </section>
 
       <section className="ns-moon-haze-stage" aria-labelledby="service-areas-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
                 <p className="type-meta text-[var(--color-slate)]">
@@ -281,13 +308,19 @@ export default function ServiceAreasPage() {
                 </p>
               </div>
               <div className="grid min-w-0 gap-3">
-                <HomeBookingLink />
+                {directBookingUrl ? (
+                  <HomeBookingLink />
+                ) : (
+                  <Link href="/book-now" className="home-button w-full">
+                    Book online
+                  </Link>
+                )}
                 <HomeQuoteLink className="home-button-secondary w-full">
                   See your price online
                 </HomeQuoteLink>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
-                  <MarketPhone text label={`Text ${business.phoneDisplay}`} className="home-text-link tabular-nums" />
-                  <MarketPhone label={`Call ${business.phoneDisplay}`} className="home-text-link tabular-nums" />
+                  <MarketPhone text label={`Text ${business.phoneDisplay}`} className="home-text-link tabular-nums lg:text-lg" />
+                  <MarketPhone label={`Call ${business.phoneDisplay}`} className="home-text-link tabular-nums lg:text-lg" />
                 </div>
               </div>
             </div>

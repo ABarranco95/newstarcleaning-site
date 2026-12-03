@@ -20,13 +20,13 @@ export default function CityLinks({ omit, allAreas = false }: CityLinksProps) {
           <Link
             key={city.slug}
             href={`/cleaning-services-${city.slug}`}
-            className="inline-flex min-h-[44px] items-center"
+            className="inline-flex min-h-[44px] items-center lg:text-lg"
           >
             House cleaning in {city.name}, CA
           </Link>
         ))}
       {allAreas ? (
-        <Link href="/service-areas" className="inline-flex min-h-[44px] items-center">
+        <Link href="/service-areas" className="inline-flex min-h-[44px] items-center lg:text-lg">
           All service areas
         </Link>
       ) : null}

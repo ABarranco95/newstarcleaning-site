@@ -563,11 +563,18 @@
       padding-block: var(--space-24);
     }
 
+    .work-category-nav a,
     .work-ba-note,
     .work-gallery-head p,
-    .work-stage-panel p {
+    .work-stage-panel p,
+    .work-stage-link,
+    .work-lightbox-title {
       font-size: 18px;
       line-height: 1.6;
+    }
+
+    .work-lightbox-nav {
+      font-size: 32px;
     }
 
     .work-stage-grid {

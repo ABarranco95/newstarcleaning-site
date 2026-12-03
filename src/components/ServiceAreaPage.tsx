@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
@@ -120,10 +121,21 @@ export default function ServiceAreaPage({
       <SiteHero
         title={area.h1}
         description={area.description}
-        photo={heroPhoto}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
-          { label: "Home", href: "/" },
+          { label: "New Star", href: "/" },
           { label: "Service areas", href: "/service-areas" },
         ]}
       >
@@ -179,7 +191,7 @@ export default function ServiceAreaPage({
                     href={shawEntity.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="home-text-link mt-2"
+                    className="home-text-link mt-2 lg:text-lg"
                   >
                     Get directions on Google Maps
                   </a>
@@ -193,7 +205,7 @@ export default function ServiceAreaPage({
                 <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
                   {headings.homeProfiles}
                 </h3>
-                <ul className="site-list">
+                <ul className="site-list lg:text-lg">
                   {area.homeProfiles.map((profile) => (
                     <li key={profile}>{profile}</li>
                   ))}
@@ -201,7 +213,7 @@ export default function ServiceAreaPage({
                 <h3 className="mt-6 text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
                   {headings.commonJobs}
                 </h3>
-                <ul className="site-list">
+                <ul className="site-list lg:text-lg">
                   {area.commonJobs.map((job) => (
                     <li key={job}>{job}</li>
                   ))}
@@ -221,7 +233,7 @@ export default function ServiceAreaPage({
                   <dt className="min-w-0 text-[16px] font-bold leading-[1.35] text-[var(--color-ink)] lg:text-[18px]">
                     {guide.heading}
                   </dt>
-                  <dd className="min-w-0 text-[16px] leading-[1.55] text-[var(--color-slate)]">
+                  <dd className="min-w-0 text-base leading-[1.55] text-[var(--color-slate)] lg:text-lg lg:leading-[1.6]">
                     {guide.detail}
                   </dd>
                 </div>
@@ -238,7 +250,7 @@ export default function ServiceAreaPage({
               {headings.tiers}
             </h2>
           </div>
-          <Link href="/checklist" className="home-text-link">
+          <Link href="/checklist" className="home-text-link lg:text-lg">
             {headings.checklistLink}
           </Link>
         </div>
@@ -250,18 +262,18 @@ export default function ServiceAreaPage({
               className="grid gap-4 py-6 md:grid-cols-[minmax(0,0.28fr)_minmax(0,0.48fr)_minmax(0,0.24fr)] md:items-center"
             >
               <div className="min-w-0">
-                <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
+                <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
                   {row.tier}
                 </h3>
-                <p className="mt-1 text-[20px] font-bold tabular-nums text-[var(--color-navy)]">
+                <p className="mt-1 text-base font-bold tabular-nums text-[var(--color-navy)] lg:text-lg">
                   {row.floor}
                 </p>
               </div>
-              <p className="min-w-0 text-[16px] leading-[1.55] text-[var(--color-slate)]">
+              <p className="min-w-0 text-base leading-[1.55] text-[var(--color-slate)] lg:text-lg lg:leading-[1.6]">
                 {row.summary}
               </p>
               <div className="min-w-0 md:text-right">
-                <Link href={row.href} className="home-text-link">
+                <Link href={row.href} className="home-text-link lg:text-lg">
                   {row.ctaLabel}
                 </Link>
               </div>
@@ -271,12 +283,12 @@ export default function ServiceAreaPage({
 
         <div className="site-local-plan mt-8">
           <div className="min-w-0 space-y-4">
-            <h3 className="text-[18px] font-bold text-[var(--color-ink)]">{headings.pricing}</h3>
-            <p className="max-w-[66ch] text-[16px] leading-[1.55] text-[var(--color-slate)]">
+            <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">{headings.pricing}</h3>
+            <p className="max-w-[66ch] text-base leading-[1.55] text-[var(--color-slate)] lg:text-lg lg:leading-[1.6]">
               {area.localContent}
             </p>
             {area.localProofParts ? (
-              <p className="max-w-[66ch] text-[16px] leading-[1.55] text-[var(--color-slate)]">
+              <p className="max-w-[66ch] text-base leading-[1.55] text-[var(--color-slate)] lg:text-lg lg:leading-[1.6]">
                 {area.localProofParts.before}
                 <Link
                   href="/cleaning-services-fresno"
@@ -287,7 +299,7 @@ export default function ServiceAreaPage({
                 {area.localProofParts.after}
               </p>
             ) : (
-              <p className="max-w-[66ch] text-[16px] leading-[1.55] text-[var(--color-slate)]">
+              <p className="max-w-[66ch] text-base leading-[1.55] text-[var(--color-slate)] lg:text-lg lg:leading-[1.6]">
                 {area.localProof}
               </p>
             )}
@@ -312,14 +324,14 @@ export default function ServiceAreaPage({
             <h2 id="area-results-title" className="ns-h2">
               {headings.results}
             </h2>
-            <Link href="/our-work" className="home-text-link">
+            <Link href="/our-work" className="home-text-link lg:text-lg">
               {headings.workLink}
             </Link>
           </div>
           <BeforeAfterPairs pairs={areaProofPairs} />
 
           <div className="mt-12 border-t border-[var(--color-hairline)] pt-8">
-            <h3 className="mb-4 text-[18px] font-bold text-[var(--color-ink)]">
+            <h3 className="mb-4 text-base font-bold text-[var(--color-ink)] lg:text-lg">
               {headings.feedback}
             </h3>
             <ReviewCards topic="home" reviews={areaReviews} lead />
@@ -335,12 +347,12 @@ export default function ServiceAreaPage({
             </h2>
             <div className="site-links mt-4">
               {area.contextualBodyLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="home-text-link">
+                <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                   {item.label}
                 </Link>
               ))}
               {extraGuides.map((guide) => (
-                <Link key={guide.href} href={guide.href} className="home-text-link">
+                <Link key={guide.href} href={guide.href} className="home-text-link lg:text-lg">
                   {guide.label}
                 </Link>
               ))}
@@ -348,14 +360,14 @@ export default function ServiceAreaPage({
 
             {area.slug === "fresno" ? (
               <div className="mt-8 border-t border-[var(--color-hairline)] pt-6">
-                <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
+                <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
                   Fresno neighborhood tier routes
                 </h3>
                 <div className="site-links mt-3">
                   {fresnoNeighborhoodServiceRoutes
                     .filter((item) => !contextualHrefs.has(item.href))
                     .map((item) => (
-                      <Link key={item.href} href={item.href} className="home-text-link">
+                      <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
                         {item.label}
                       </Link>
                     ))}
@@ -365,7 +377,7 @@ export default function ServiceAreaPage({
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-[18px] font-bold text-[var(--color-ink)]">{headings.nearby}</h3>
+            <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">{headings.nearby}</h3>
             <div className="site-links mt-4">
               {area.nearbyAreas
                 .filter((nearby) => serviceAreaSlug(nearby) !== area.slug)
@@ -373,28 +385,28 @@ export default function ServiceAreaPage({
                   <Link
                     key={nearby}
                     href={`/cleaning-services-${serviceAreaSlug(nearby)}`}
-                    className="home-text-link"
+                    className="home-text-link lg:text-lg"
                   >
                     {nearby} cleaning hub
                   </Link>
                 ))}
-              <Link href="/service-areas" className="home-text-link">
+              <Link href="/service-areas" className="home-text-link lg:text-lg">
                 Service map
               </Link>
             </div>
             {isCity ? (
               <div className="mt-6 border-t border-[var(--color-hairline)] pt-6">
-                <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
+                <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
                   Workplace &amp; remodel cleaning in {area.name}
                 </h3>
                 <div className="site-links mt-2">
-                  <Link href="/services/commercial-cleaning" className="home-text-link">
+                  <Link href="/services/commercial-cleaning" className="home-text-link lg:text-lg">
                     Commercial suites
                   </Link>
-                  <Link href="/services/post-construction-cleaning" className="home-text-link">
+                  <Link href="/services/post-construction-cleaning" className="home-text-link lg:text-lg">
                     Post-construction final cleans
                   </Link>
-                  <Link href="/commercial-quote" className="home-text-link">
+                  <Link href="/commercial-quote" className="home-text-link lg:text-lg">
                     Walkthrough inquiry
                   </Link>
                 </div>
@@ -418,8 +430,8 @@ export default function ServiceAreaPage({
       </section>
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="area-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
                 <p className="type-meta text-[var(--color-slate)]">{headings.closingKicker}</p>
@@ -461,7 +473,7 @@ export default function ServiceAreaPage({
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
                   <a
                     href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link tabular-nums"
+                    className="home-text-link tabular-nums lg:text-lg"
                     data-phone-location="area_quote_text"
                   >
                     <Icon name="message" />
@@ -469,7 +481,7 @@ export default function ServiceAreaPage({
                   </a>
                   <a
                     href={business.phoneHref}
-                    className="home-text-link tabular-nums"
+                    className="home-text-link tabular-nums lg:text-lg"
                     data-phone-location="area_quote"
                   >
                     <Icon name="phone" />

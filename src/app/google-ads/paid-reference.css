@@ -4,6 +4,11 @@
     height: auto;
   }
 
+  .paid-reference select,
+  .paid-reference input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 44px;
+  }
+
   /* Focused Conversion Split top bar */
   .paid-topbar {
     background: var(--color-navy);
@@ -569,7 +574,7 @@
     left: 8px;
     padding: 2px 8px;
     border-radius: var(--radius-sm);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -799,6 +804,22 @@
     .paid-subhead {
       font-size: 18px;
       line-height: 1.6;
+    }
+
+    .paid-flow-form .qf-head h2 {
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .paid-offer-title,
+    .paid-flow-form .ns-price-fields input,
+    .paid-flow-form .ns-price-fields select,
+    .paid-reference .qf-input,
+    .paid-scope-row-title,
+    .paid-faq-toggle,
+    .paid-closing-primary,
+    .paid-dock-primary {
+      font-size: 18px;
     }
 
     .paid-hero-grid {

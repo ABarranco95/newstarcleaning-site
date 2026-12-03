@@ -11,7 +11,7 @@ export function ServiceAreasSchema() {
 }
 
 export function MarketAboutIntro() {
-  return <>We&apos;ve cleaned homes since 2020, starting in the Fresno area. {business.serviceAreaDescription}. If something we agreed to clean gets missed, I want to hear about it.</>;
+  return <>We&apos;ve cleaned homes across the Fresno area. {business.serviceAreaDescription}. If something we agreed to clean gets missed, I want to hear about it.</>;
 }
 
 export function MarketCoverage({ booking = false }: { booking?: boolean }) {
@@ -27,10 +27,10 @@ export function MarketBusinessNote() {
           Alongside residential routes, New Star Cleaning scopes professional offices, dental and outpatient suites, group homes, recovery residences, and post-construction final cleans across Fresno, Clovis, and Madera. Every commercial engagement starts with an on-site walkthrough or photo review, runs month-to-month, no long contracts, and comes liability insured with a certificate of insurance (COI) available on request.
         </p>
         <div className="site-links">
-          <Link href="/services/commercial-cleaning" className="home-text-link">
+          <Link href="/services/commercial-cleaning" className="home-text-link lg:text-lg">
             Month-to-month commercial cleaning
           </Link>
-          <Link href="/commercial-quote" className="home-text-link">
+          <Link href="/commercial-quote" className="home-text-link lg:text-lg">
             Request a workplace walkthrough
           </Link>
         </div>
@@ -61,7 +61,7 @@ export default function MarketAreas({ home = false, directory = false }: { home?
             <Link
               key={city}
               href={`/cleaning-services-${citySlug(city)}`}
-              className="inline-flex min-h-[44px] items-center"
+              className="inline-flex min-h-[44px] items-center lg:text-lg"
             >
               {city} house cleaning services
             </Link>
@@ -71,7 +71,7 @@ export default function MarketAreas({ home = false, directory = false }: { home?
                 <Link
                   key={city}
                   href={`/cleaning-services-${citySlug(city)}`}
-                  className="inline-flex min-h-[44px] items-center"
+                  className="inline-flex min-h-[44px] items-center lg:text-lg"
                 >
                   House cleaning in {city}
                 </Link>
@@ -80,7 +80,7 @@ export default function MarketAreas({ home = false, directory = false }: { home?
         </nav>
       </div>
       {!directory ? (
-        <Link href="/service-areas" className="home-text-link">
+        <Link href="/service-areas" className="home-text-link lg:text-lg">
           All Fresno, Clovis &amp; Madera service areas
         </Link>
       ) : null}

@@ -305,7 +305,7 @@ export default function WhyNewStarComparison({
           <div
             aria-live="polite"
             data-testid="comparison-priority-takeaway"
-            className="mt-4 rounded-[10px] border border-hairline bg-band px-4 py-3 text-base leading-relaxed text-ink"
+            className="mt-4 rounded-[10px] border border-hairline bg-band px-4 py-3 text-base leading-relaxed text-ink lg:text-lg"
           >
             <span className="font-bold text-navy">
               Why {focusedRow.label.toLowerCase()} matters locally:{" "}
@@ -368,7 +368,7 @@ export default function WhyNewStarComparison({
               >
                 {/* Row Heading */}
                 <div className="flex items-center justify-between lg:items-start lg:pt-2">
-                  <h3 className="text-base font-bold text-ink">
+                  <h3 className="text-base font-bold text-ink lg:text-lg">
                     {row.label}
                   </h3>
                   {activePriority === "all" ? (
@@ -390,7 +390,7 @@ export default function WhyNewStarComparison({
                   <div className="flex items-start gap-2.5">
                     <PositiveCheckIcon />
                     <div className="min-w-0">
-                      <p className="text-base font-bold leading-snug text-ink">
+                      <p className="text-base font-bold leading-snug text-ink lg:text-lg">
                         {row.newStarLead}
                       </p>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate">
@@ -409,7 +409,7 @@ export default function WhyNewStarComparison({
                     <div className="flex items-start gap-2.5">
                       <TradeoffCrossIcon />
                       <div className="min-w-0">
-                        <p className="text-base font-bold leading-snug text-ink">
+                        <p className="text-base font-bold leading-snug text-ink lg:text-lg">
                           {row.franchisesLead}
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-slate">
@@ -429,7 +429,7 @@ export default function WhyNewStarComparison({
                     <div className="flex items-start gap-2.5">
                       <TradeoffCrossIcon />
                       <div className="min-w-0">
-                        <p className="text-base font-bold leading-snug text-ink">
+                        <p className="text-base font-bold leading-snug text-ink lg:text-lg">
                           {row.soloLead}
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-slate">

@@ -251,7 +251,7 @@
   }
 
   .service-editorial .se-room h3 {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--color-ink);
   }
@@ -319,7 +319,7 @@
 
   .service-editorial .se-matrix-price {
     margin-top: var(--space-2);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--color-navy);
     font-variant-numeric: tabular-nums;
@@ -476,7 +476,7 @@
   }
 
   .service-editorial .se-local-block h3 {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .service-editorial .se-local-block ul {
@@ -521,13 +521,24 @@
     }
 
     .service-editorial .se-lead,
+    .service-editorial .se-cadence-term,
     .service-editorial .se-cadence-note,
+    .service-editorial .se-room h3,
     .service-editorial .se-room li,
+    .service-editorial .se-matrix-price,
     .service-editorial .se-matrix-scope p,
+    .service-editorial .se-matrix-links a,
+    .service-editorial .se-ledger,
     .service-editorial .se-intake-facts dd,
+    .service-editorial .se-local-block h3,
     .service-editorial .se-local-block ul {
       font-size: 18px;
       line-height: 1.6;
+    }
+
+    .service-editorial .se-matrix-head h3 {
+      font-size: 32px;
+      line-height: 1.15;
     }
 
     .service-editorial .se-fit {

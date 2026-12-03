@@ -170,10 +170,10 @@ export default function HomeServices({
                   scope="col"
                   className="w-[26%] border-l border-hairline px-5 py-5 align-top"
                 >
-                  <span className="block text-[18px] font-bold leading-[1.35] text-ink">
+                  <span className="block text-base font-bold leading-[1.35] text-ink lg:text-lg">
                     {choice.label}
                   </span>
-                  <span className="mt-1 block text-[16px] font-bold text-navy tabular-nums">
+                  <span className="mt-1 block text-base font-bold text-navy tabular-nums lg:text-lg">
                     from ${choice.floor}
                   </span>
                   <span className="mt-1 block text-[14px] font-normal leading-[1.45] text-slate">
@@ -192,7 +192,7 @@ export default function HomeServices({
               >
                 <th
                   scope="row"
-                  className="block pb-3 text-[16px] font-bold leading-[1.35] text-ink md:table-cell md:px-5 md:py-4 md:align-top"
+                  className="block pb-3 text-base font-bold leading-[1.35] text-ink md:table-cell md:px-5 md:py-4 md:align-top lg:text-lg"
                 >
                   {row.area}
                 </th>
@@ -228,8 +228,8 @@ export default function HomeServices({
                 const utmSourceValue = query.get("utm_source") || undefined;
                 const isPrimary = choice.slug === "deep-cleaning";
                 const buttonClassName = isPrimary
-                  ? "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-gold bg-gold px-4 py-2.5 text-center text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
-                  : "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2.5 text-center text-[16px] font-bold text-navy transition-colors hover:bg-band active:scale-[0.985]";
+                  ? "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-gold bg-gold px-4 py-2.5 text-center text-base font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985] lg:text-lg"
+                  : "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2.5 text-center text-base font-bold text-navy transition-colors hover:bg-band active:scale-[0.985] lg:text-lg";
 
                 const ssrPortalAnchor = directBookingUrl ? (
                   <a
@@ -254,7 +254,7 @@ export default function HomeServices({
                     className="block border-t border-hairline py-4 first-of-type:border-t-0 first-of-type:pt-0 last-of-type:pb-0 md:table-cell md:border-t-0 md:border-l md:border-hairline md:px-5 md:py-5 md:align-top"
                   >
                     <div className="mb-3 flex items-baseline justify-between gap-2 md:hidden">
-                      <span className="text-[16px] font-bold text-ink">{choice.label}</span>
+                      <span className="text-base font-bold text-ink lg:text-lg">{choice.label}</span>
                       <span className="text-[14px] font-bold text-navy tabular-nums">
                         from ${choice.floor}
                       </span>

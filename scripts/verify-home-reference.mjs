@@ -254,18 +254,23 @@ assert(
     home.includes("<HomeServices") &&
     home.includes("<FresnoInstantPriceCalculator") &&
     home.includes("<FaqSchema") &&
-    home.includes('fetchPriority="high"') &&
+    home.includes('data-work-photo="hero"') &&
+    home.includes("aspect-[4/5]") &&
+    !home.includes('fetchPriority="high"') &&
+    !home.includes("preload") &&
     home.includes("width={1536}") &&
     home.includes("height={2048}"),
-  "homepage renders v2 hero photo with explicit dimensions & fetchPriority, calculator, reviews, services table, and FaqSchema",
+  "homepage renders v2 4:5 hero photo with explicit dimensions without mobile-LCP-blocking preload, calculator, reviews, services table, and FaqSchema",
 );
 assert(
   !home.includes("<figcaption") && !home.includes("<TrustStrip") && !home.includes("/illustrations/cleaning-"),
   "homepage renders zero photo captions, zero 4-stat virtue strips, and zero clip-art illustrations",
 );
 assert(
-  (home.match(/ns-moon-haze-stage/g) || []).length === 1 && home.includes("ns-moon-haze-sheet"),
-  "homepage renders Moon haze at most once as the closing mat framing a paper sheet",
+  (home.match(/moon-haze/g) || []).length === 1 &&
+    home.includes("ns-moon-haze-stage") &&
+    home.includes("rounded-[14px] border border-hairline bg-paper"),
+  "homepage renders Moon haze exactly once as the closing mat framing a paper sheet",
 );
 assert(
   !/blur-3xl|line-clamp|RealWorkGallery|QuotePathPanel|BeforeAfterCarousel|shadow-soft|shadow-elev|rounded-full/.test(home) &&

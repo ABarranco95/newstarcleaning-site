@@ -157,7 +157,7 @@ export default function PostConstructionCleaningPage() {
         title="Post-construction cleaning in Fresno, Clovis & Madera"
         description="Final interior cleaning for new homes, remodels, and commercial tenant improvements across Fresno, Clovis, and Madera, scoped in writing around your handoff date."
         breadcrumbs={[
-          { label: "Home", href: "/" },
+          { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
@@ -165,7 +165,7 @@ export default function PostConstructionCleaningPage() {
           <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6 text-ink">
             <p className="ns-kicker">Handoff summary</p>
             <h2 className="mt-2">Clean, dust-free handoffs on deadline</h2>
-            <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate">
+            <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
               <div>
                 <dt className="font-bold text-ink">Service area</dt>
                 <dd>Fresno, Clovis, and Madera job sites.</dd>
@@ -250,7 +250,12 @@ export default function PostConstructionCleaningPage() {
               fixtures, cabinetry, bathrooms, and finished floors.
             </p>
           </div>
-          <div className="mt-8 se-ledger-wrap">
+          <div
+            className="mt-8 se-ledger-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Post-construction cleaning phases and scope"
+          >
             <table className="se-ledger">
               <caption className="sr-only">Post-construction cleaning phases and scope</caption>
               <thead>
@@ -300,7 +305,7 @@ export default function PostConstructionCleaningPage() {
               className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6"
             >
               <h3>{item.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate">{item.description}</p>
+              <p className="mt-3 text-base leading-relaxed text-slate lg:text-lg">{item.description}</p>
             </article>
           ))}
         </div>
@@ -320,10 +325,10 @@ export default function PostConstructionCleaningPage() {
                 <span className="block text-sm font-bold text-navy tabular-nums">
                   0{index + 1}
                 </span>
-                <h3 className="mt-2 text-lg font-bold text-ink">
+                <h3 className="mt-2 text-base font-bold text-ink lg:text-lg">
                   {step.title.replace(/^\d+\.\s*/, "")}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-slate">{step.description}</p>
+                <p className="mt-2 text-base leading-relaxed text-slate lg:text-lg">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -362,8 +367,8 @@ export default function PostConstructionCleaningPage() {
       </section>
 
       <section className="ns-moon-haze-stage" aria-labelledby="construction-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="site-split items-center">
               <div>
                 <p className="ns-kicker">

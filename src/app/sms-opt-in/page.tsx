@@ -27,7 +27,7 @@ export default function SmsOptIn() {
       <section className="site-form-layout">
         <div className="site-form-heading">
           <nav className="site-breadcrumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">New Star</Link>
             <span aria-current="page">SMS Opt-In</span>
           </nav>
           <h1>Text updates, if you want them</h1>

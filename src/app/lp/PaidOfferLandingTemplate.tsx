@@ -109,7 +109,7 @@ function LpFaqAccordion({ faqs }: { faqs: readonly PaidOfferFaq[] }) {
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-[16px] font-bold text-ink transition-colors hover:text-navy md:px-5"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy md:px-5 lg:text-lg"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
@@ -122,7 +122,7 @@ function LpFaqAccordion({ faqs }: { faqs: readonly PaidOfferFaq[] }) {
             id={`paid-faq-panel-${index}`}
             role="region"
             aria-labelledby={`paid-faq-trigger-${index}`}
-            className={openIndex === index ? "px-4 pb-4 text-[16px] leading-6 text-slate md:px-5 md:pb-5" : "hidden"}
+            className={openIndex === index ? "px-4 pb-4 text-base leading-6 text-slate md:px-5 md:pb-5 lg:text-lg" : "hidden"}
           >
             {faq.answer}
           </div>
@@ -310,9 +310,7 @@ export default function PaidOfferLandingTemplate({
                         src={heroPhoto.src}
                         alt={heroPhoto.alt}
                         fill
-                        preload
-                        fetchPriority="high"
-                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        sizes="(min-width: 1024px) 480px, 348px"
                         className="object-cover"
                       />
                     </div>
@@ -439,7 +437,7 @@ export default function PaidOfferLandingTemplate({
             {processSteps.map(([number, label]) => (
               <div key={number} className="paid-process-step">
                 <span className="paid-process-num">{number}</span>
-                <span className="text-[16px] font-bold text-ink">{label}</span>
+                <span className="text-base font-bold text-ink lg:text-lg">{label}</span>
               </div>
             ))}
           </div>
@@ -460,7 +458,7 @@ export default function PaidOfferLandingTemplate({
 
           <div id="paid-footer">
             <h2>{isCommercial ? "Scope your project" : "Ready to check your price?"}</h2>
-            <p className="mt-3 max-w-md text-[16px] leading-6 text-slate">
+            <p className="mt-3 max-w-md text-base leading-6 text-slate lg:text-lg">
               {isCommercial
                 ? "Share your square footage, dust stage, and target handoff date for a written proposal. Liability insured, COI available on request. Month-to-month, no long contracts."
                 : "See your exact price online before booking, pick an open Mon-Sat slot starting 2 days out, and pay $0 today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
@@ -522,11 +520,17 @@ export default function PaidOfferLandingTemplate({
               {business.phoneDisplay}
             </a>
           </p>
-          <div className="flex items-center gap-4">
-            <a href="/privacy" className="underline underline-offset-4 hover:text-white">
+          <div className="flex items-center gap-2">
+            <a
+              href="/privacy"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
+            >
               Privacy
             </a>
-            <a href="/terms" className="underline underline-offset-4 hover:text-white">
+            <a
+              href="/terms"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
+            >
               Terms
             </a>
           </div>

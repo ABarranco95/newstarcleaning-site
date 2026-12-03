@@ -294,7 +294,7 @@ export default function InteractiveScopeExplorer({
       </div>
 
       {/* Live Tier Summary Line */}
-      <p aria-live="polite" className="mt-4 px-1 text-base leading-relaxed text-slate">
+      <p aria-live="polite" className="mt-4 px-1 text-base leading-relaxed text-slate lg:text-lg">
         <strong className="font-bold text-ink">{currentTierMeta.fullLabel}: </strong>
         <span>{currentTierMeta.summary}</span>
       </p>
@@ -353,7 +353,7 @@ export default function InteractiveScopeExplorer({
                     className={`py-4 ${isLastPair ? "" : "sm:border-b sm:border-hairline"}`}
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-base font-bold text-ink">{addon.name}</h3>
+                      <h3 className="text-base font-bold text-ink lg:text-lg">{addon.name}</h3>
                       <span
                         className={`shrink-0 rounded-[6px] border px-2.5 py-1 text-sm font-bold tabular-nums ${
                           includedNow
@@ -391,7 +391,7 @@ export default function InteractiveScopeExplorer({
                 return (
                   <li
                     key={task.text}
-                    className={`flex items-start gap-3 py-3.5 text-base leading-relaxed text-ink ${
+                    className={`flex items-start gap-3 py-3.5 text-base leading-relaxed text-ink lg:text-lg ${
                       hideDesktopBottomBorder ? "" : "sm:border-b sm:border-hairline"
                     }`}
                   >

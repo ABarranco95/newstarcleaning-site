@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -168,9 +169,20 @@ export default function ServicesPage() {
         eyebrow="Fresno, Clovis & Madera cleaning services"
         title="House and commercial cleaning services in Fresno, Clovis & Madera"
         description="Compare flat-rate residential tiers starting at $165 standard, $235 deep, and $325 empty-home move-out, plus walkthrough-scoped commercial and post-construction cleaning."
-        photo={homeResultPhotos[0]}
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame">
+              <Image
+                src={homeResultPhotos[0].src}
+                alt={homeResultPhotos[0].alt}
+                fill
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
+        }
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
         <div className="site-actions">
           <HomeBookingLink />
@@ -218,7 +230,7 @@ export default function ServicesPage() {
                   <h3>
                     <Link
                       href={`/services/${tier.slug}`}
-                      className="hover:text-navy hover:underline hover:underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center hover:text-navy hover:underline hover:underline-offset-4"
                     >
                       {tier.name}
                     </Link>
@@ -293,7 +305,7 @@ export default function ServicesPage() {
                   <h3>
                     <Link
                       href={tier.href}
-                      className="hover:text-navy hover:underline hover:underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center hover:text-navy hover:underline hover:underline-offset-4"
                     >
                       {tier.name}
                     </Link>
@@ -317,7 +329,12 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          <div className="mt-8 se-ledger-wrap">
+          <div
+            className="mt-8 se-ledger-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Services comparison table"
+          >
             <table className="se-ledger">
               <caption className="sr-only">
                 Comparison of New Star Cleaning residential and commercial services
@@ -414,7 +431,7 @@ export default function ServicesPage() {
                 href={`/cleaning-services-${area.slug}`}
                 className="flex min-h-20 flex-col justify-center gap-2 border-t border-hairline py-4 text-navy hover:underline hover:underline-offset-4"
               >
-                <strong className="text-xl font-bold">{area.name}</strong>
+                <strong className="text-base font-bold lg:text-lg">{area.name}</strong>
                 <span className="text-sm text-slate">{area.county}</span>
               </Link>
             ))}
@@ -423,8 +440,8 @@ export default function ServicesPage() {
       </section>
 
       <section className="ns-moon-haze-stage" aria-labelledby="services-closing-title">
-        <div className="ns-moon-haze-inner">
-          <div className="ns-moon-haze-sheet">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
+          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="site-split items-center">
               <div>
                 <p className="ns-kicker">Standard $165, Deep $235, Move-Out $325</p>
