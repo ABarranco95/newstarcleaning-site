@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
-import Image from "next/image";
-import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { Suspense } from "react";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import ServiceContextLink from "@/components/ServiceContextLink";
@@ -12,10 +11,14 @@ import GoogleRating from "@/components/GoogleRating";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import HowItWorks from "@/components/HowItWorks";
 import MarketPhone from "@/components/MarketPhone";
+import PhotoStrip from "@/components/PhotoStrip";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
-import Icon, { type IconName } from "@/components/Icon";
-import { homeResultPhotos, cleanBathroomPhoto, emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
+import {
+  cleanBathroomPhoto,
+  emptyHomeResultPhotos,
+  homeResultPhotos,
+} from "@/lib/realWorkPhotos";
 import { googleReviews } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
@@ -26,16 +29,17 @@ import "@/components/service-editorial.css";
 
 const siteUrl = "https://newstarcleaning.com";
 const directBookingUrl = resolveDirectBookingUrl();
+const renderedTitle = "Cleaning Services in Fresno & Clovis | New Star Cleaning";
+const metaDescription =
+  "Compare standard ($165+), deep ($235+), move-out ($325+), commercial, and post-construction cleaning across Fresno, Clovis, and Madera. Book online.";
 
 export const metadata: Metadata = {
-  title: "House Cleaning Services in Fresno, Clovis & Madera",
-  description:
-    "Compare recurring, deep, move-out, commercial, and post-construction cleaning services in Fresno, Clovis, and Madera. Standard from $165, deep from $235, move-out from $325.",
+  title: { absolute: renderedTitle },
+  description: metaDescription,
   alternates: { canonical: "/services" },
   ...socialMetadata({
-    title: "House Cleaning Services in Fresno, Clovis & Madera | New Star Cleaning",
-    description:
-      "Compare local house, office, and post-construction cleaning services, starting prices, and included work across Fresno, Clovis, and Madera.",
+    title: renderedTitle,
+    description: metaDescription,
     url: `${siteUrl}/services`,
   }),
 };
@@ -46,152 +50,434 @@ const serviceLinks = {
   "move-out-cleaning": "/services/move-out-cleaning",
 } as const;
 
-const guides = [
+const residentialTiers = [
   {
-    slug: "standard-cleaning",
+    slug: "standard-cleaning" as const,
+    tierLabel: "Residential upkeep",
     short: "Standard",
-    name: "Recurring & standard cleaning",
-    startingAt: "$165",
-    photo: homeResultPhotos[2],
-    fit: "Keep up with the rooms you use every day. We clean the kitchen and bathrooms, dust accessible surfaces, and vacuum or mop the floors.",
-    pick: "For an already-maintained home, once or on a weekly, bi-weekly, or monthly schedule. If there's heavy buildup, start with a deep clean.",
+    name: "Standard & recurring house cleaning",
+    startingAt: "From $165",
+    scope:
+      "Kitchen counters, stovetop, microwave interior when empty, scrubbed sinks, sanitized bathrooms, accessible dusting, and vacuumed or mopped floors.",
+    fit: "Built for already-maintained homes in Fresno, Clovis, and Madera on a weekly, bi-weekly, monthly, or one-time schedule.",
   },
   {
-    slug: "deep-cleaning",
+    slug: "deep-cleaning" as const,
+    tierLabel: "Residential reset",
     short: "Deep",
-    name: "Deep cleaning",
-    startingAt: "$235",
-    photo: cleanBathroomPhoto,
-    fit: "Kitchens, bathrooms, and floors, plus dedicated time for shower buildup, baseboards, door frames, vent covers, and reachable fixtures.",
-    pick: "Choose this for a first-time reset or when buildup has settled in. Oven, fridge, cabinet interiors, interior windows, and carpet shampooing are optional add-ons.",
+    name: "Deep house cleaning",
+    startingAt: "From $235",
+    scope:
+      "Everything in standard cleaning plus focused scrubbing for shower glass and tile buildup, hand-wiped baseboards, door frames, switch plates, vent covers, reachable ceiling fans, and floor edges.",
+    fit: "Built for first-time visits, seasonal resets, or homes with mineral scale and settled dust that routine upkeep misses.",
   },
   {
-    slug: "move-out-cleaning",
+    slug: "move-out-cleaning" as const,
+    tierLabel: "Empty-home turnover",
     short: "Move-out",
-    name: "Move-in / move-out",
-    startingAt: "$325",
-    photo: emptyHomeResultPhotos[5],
-    fit: "An empty home cleaned for the move: kitchens, bathrooms, floors, baseboards, fixtures, and inside empty cabinets, drawers, and closets.",
-    pick: "For moving out, moving in, or rental turnovers. Oven and fridge interiors, interior glass, tracks, and carpet shampooing are optional add-ons. We can't promise a deposit return.",
+    name: "Move-in & move-out cleaning",
+    startingAt: "From $325",
+    scope:
+      "Full empty-home deep clean across kitchens, bathrooms, baseboards, trim, reachable blinds, and edge-to-edge floors, plus wiping inside every cleared cabinet, drawer, vanity, and closet.",
+    fit: "Built for vacant houses, apartments, escrow closings, and landlord unit turns. Inside oven and empty fridge are optional add-ons.",
   },
-] as const;
+];
 
-const projectServices: { name: string; short: string; href: string; description: string; fit: string; icon: IconName }[] = [
+const businessTiers = [
   {
-    name: "Office & commercial cleaning",
+    tierLabel: "Commercial janitorial",
     short: "commercial",
+    name: "Office & commercial cleaning",
     href: "/services/commercial-cleaning",
-    description:
-      "Walkthrough-based cleaning for offices, clinics, behavioral-health and recovery facilities, and commercial spaces, backed by general liability insurance and a written task list.",
-    fit: "Offices, clinics, recovery residences, retail, and property managers",
-    icon: "clipboard",
+    quoteHref: "/commercial-quote?service=Office%20%2F%20commercial%20cleaning&source=services_hub",
+    startingAt: "Walkthrough flat quote",
+    scope:
+      "Offices, clinics, behavioral-health and recovery residences, retail storefronts, and property-management common areas. Runs month-to-month, no long contracts, with a written room-by-room task list.",
+    fit: "Liability insured, certificate of insurance (COI) available on request. Start with one paid visit first.",
   },
   {
-    name: "Post-construction cleaning",
+    tierLabel: "Construction handoff",
     short: "post-construction",
+    name: "Post-construction cleaning",
     href: "/services/post-construction-cleaning",
-    description:
-      "Final interior cleaning after new builds, remodels, and tenant improvements. We put scope, handoff dates, and return visits in writing.",
-    fit: "Builders, remodelers, owners, and project teams",
-    icon: "calendar",
+    quoteHref: "/commercial-quote?service=Post-construction%20cleaning&source=services_hub",
+    startingAt: "Walkthrough flat quote",
+    scope:
+      "Final interior drywall dust removal across vents, trim, doors, baseboards, cleared cabinets, fixtures, restrooms, reachable interior glass, and finished floors once dusty trades wrap up.",
+    fit: "Built for general contractors, custom home builders, remodelers, and tenant improvements. Liability insured, COI available on request.",
+  },
+];
+
+const comparisonRows = [
+  {
+    name: "Standard & recurring",
+    pricing: "From $165 flat",
+    bestFor: "Maintained homes (weekly, bi-weekly, monthly, or one-time)",
+    included: "Kitchen, bathrooms, dusting, accessible glass, floors, empty microwave",
+  },
+  {
+    name: "Deep cleaning",
+    pricing: "From $235 flat",
+    bestFor: "First-time visits, seasonal resets, visible buildup",
+    included: "Standard scope plus shower buildup, baseboards, door frames, vents, fans",
+  },
+  {
+    name: "Move-in / move-out",
+    pricing: "From $325 flat",
+    bestFor: "Vacant homes, apartments, escrow closings, lease turns",
+    included: "Deep scope plus inside cleared cabinets, drawers, vanities, and closets",
+  },
+  {
+    name: "Office & commercial",
+    pricing: "Walkthrough proposal",
+    bestFor: "Offices, clinics, recovery residences, retail, common areas",
+    included: "Month-to-month, no long contracts; written scope; COI available on request",
+  },
+  {
+    name: "Post-construction",
+    pricing: "Walkthrough proposal",
+    bestFor: "New builds, remodels, commercial tenant improvements",
+    included: "Fine dust capture, cleared cabinets, fixtures, finished floors; COI ready",
   },
 ];
 
 const serviceSchemaItems = [
   ...services.map((service) => ({ name: service.name, href: serviceLinks[service.slug] })),
-  ...projectServices.map((service) => ({ name: service.name, href: service.href })),
+  ...businessTiers.map((service) => ({ name: service.name, href: service.href })),
 ];
 
 const primaryAreas = serviceAreas.filter((area) =>
   ["fresno", "clovis", "madera"].includes(area.slug),
 );
 
-const reviews = ["merle-f", "daumdatta", "joel-s"].map((id) => googleReviews.find((review) => review.id === id)!);
+const reviews = ["merle-f", "daumdatta", "joel-s"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
+
+const hubWorkPhotos = [
+  homeResultPhotos[2],
+  cleanBathroomPhoto,
+  emptyHomeResultPhotos[5],
+  homeResultPhotos[1],
+];
 
 export default function ServicesPage() {
   return (
     <div className="site-reference">
-      <SiteHero eyebrow="Services" title="House cleaning services in Fresno, Clovis & Madera." description="Standard cleaning from $165, deep cleaning from $235, and move-in/move-out from $325 — plus walkthrough-scoped commercial and post-construction cleaning." photo={homeResultPhotos[0]} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }]}>
-        <div className="site-actions"><HomeBookingLink /><Suspense fallback={<Link href="/book-now" className="home-button-secondary">Get a quote</Link>}><HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink></Suspense></div><div className="site-actions"><a href="#compare" className="home-text-link">Compare services ↓</a><MarketPhone className="site-hero-phone" location="services_hero" /></div>
+      <SiteHero
+        eyebrow="Fresno, Clovis & Madera cleaning services"
+        title="House and commercial cleaning services in Fresno, Clovis & Madera"
+        description="Compare flat-rate residential tiers starting at $165 standard, $235 deep, and $325 empty-home move-out, plus walkthrough-scoped commercial and post-construction cleaning."
+        photo={homeResultPhotos[0]}
+        proof={<ProofRow tone="light" />}
+        breadcrumbs={[{ label: "Home", href: "/" }]}
+      >
+        <div className="site-actions">
+          <HomeBookingLink />
+          <Suspense
+            fallback={
+              <Link href="/book-now" className="home-button-secondary">
+                Get a quote
+              </Link>
+            }
+          >
+            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+          </Suspense>
+        </div>
+        <div className="site-actions">
+          <a href="#compare" className="home-text-link min-h-[44px] inline-flex items-center">
+            Compare all 5 services
+          </a>
+          <MarketPhone className="site-hero-phone" location="services_hero" />
+        </div>
       </SiteHero>
 
-      <section id="compare" className="ns-section scroll-mt-24" aria-labelledby="services-compare-title">
+      <section
+        id="compare"
+        className="ns-section scroll-mt-24"
+        aria-labelledby="services-compare-title"
+      >
         <div className="ns-section-head">
-          <div><h2 id="services-compare-title" className="ns-h2">Which cleaning do you need?</h2></div>
-          <Link href="/checklist" className="home-text-link">Full checklists <span aria-hidden="true">→</span></Link>
+          <div>
+            <p className="ns-kicker">Published starting floors and walkthrough proposals</p>
+            <h2 id="services-compare-title" className="ns-h2">
+              Which cleaning service fits your property?
+            </h2>
+          </div>
+          <Link href="/checklist" className="home-text-link min-h-[44px] inline-flex items-center">
+            View 45-point checklist
+          </Link>
         </div>
-        <div className="service-editorial [&_.se-guide]:gap-6 [&_.se-guide-body_p]:text-base">
-          <div className="se-guide">
-            {guides.map((guide) => (
-              <article key={guide.slug} className="se-guide-card">
-                <figure><div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]"><Image src={guide.photo.src} alt={guide.photo.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" className="object-cover" /></div><figcaption className="mt-2 text-[13px] text-mute">{guide.photo.caption} · New Star job</figcaption></figure>
-                <div className="se-guide-body">
-                  <h3>{guide.name}</h3>
-                  <p className="mt-1 text-base font-bold text-primary">From {guide.startingAt}</p>
-                  <p>{guide.fit}</p>
-                  <p>{guide.pick}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    {directBookingUrl ? (
-                      <Suspense fallback={<Link href={`/book-now?service=${guide.slug}`} className="home-button">Book online</Link>}>
-                        <BookingPortalLink
-                          baseUrl={directBookingUrl}
-                          service={bookingServiceName(guide.slug)}
-                          sourcePage="/services"
-                          ctaLocation="services_hub_card"
-                          label={`Book ${guide.short.toLowerCase()}`}
-                          showIcon={false}
-                          className="home-button"
-                        />
-                      </Suspense>
-                    ) : (
-                      <Link href={`/book-now?service=${guide.slug}`} className="home-button">Get a quote</Link>
-                    )}
-                  </div>
-                  <div className="se-guide-links">
-                    <Suspense fallback={<><Link href={`/services/${guide.slug}?service=${guide.slug}`} data-service-guide-link={guide.slug} data-service-guide-action="details">{guide.short} details</Link><Link href={`/services/${guide.slug}?service=${guide.slug}#quote`} data-service-guide-link={guide.slug} data-service-guide-action="quote">Get a quote</Link></>}>
-                      <ServiceContextLink service={guide.slug}>{guide.short} details</ServiceContextLink>
-                      <ServiceContextLink service={guide.slug} quote>Get a quote</ServiceContextLink>
+
+        <div className="service-editorial">
+          <div className="se-matrix">
+            {residentialTiers.map((tier) => (
+              <article key={tier.slug} className="se-matrix-row">
+                <div className="se-matrix-head">
+                  <p className="se-matrix-tier">{tier.tierLabel}</p>
+                  <h3>
+                    <Link
+                      href={`/services/${tier.slug}`}
+                      className="hover:text-navy hover:underline hover:underline-offset-4"
+                    >
+                      {tier.name}
+                    </Link>
+                  </h3>
+                  <p className="se-matrix-price">{tier.startingAt}</p>
+                </div>
+                <div className="se-matrix-scope">
+                  <p>{tier.scope}</p>
+                  <p>{tier.fit}</p>
+                  <div className="se-matrix-links mt-3">
+                    <Suspense
+                      fallback={
+                        <>
+                          <Link
+                            href={`/services/${tier.slug}?service=${tier.slug}`}
+                            data-service-guide-link={tier.slug}
+                            data-service-guide-action="details"
+                          >
+                            {tier.short} details
+                          </Link>
+                          <Link
+                            href={`/services/${tier.slug}?service=${tier.slug}#quote`}
+                            data-service-guide-link={tier.slug}
+                            data-service-guide-action="quote"
+                          >
+                            Get a quote
+                          </Link>
+                        </>
+                      }
+                    >
+                      <ServiceContextLink service={tier.slug}>
+                        {tier.short} details
+                      </ServiceContextLink>
+                      <ServiceContextLink service={tier.slug} quote>
+                        Get a quote
+                      </ServiceContextLink>
                     </Suspense>
                   </div>
+                </div>
+                <div className="se-matrix-actions">
+                  {directBookingUrl ? (
+                    <Suspense
+                      fallback={
+                        <Link href={`/book-now?service=${tier.slug}`} className="home-button">
+                          Book {tier.short.toLowerCase()}
+                        </Link>
+                      }
+                    >
+                      <BookingPortalLink
+                        baseUrl={directBookingUrl}
+                        service={bookingServiceName(tier.slug)}
+                        sourcePage="/services"
+                        ctaLocation="services_hub_card"
+                        label={`Book ${tier.short.toLowerCase()}`}
+                        showIcon={false}
+                        className="home-button"
+                      />
+                    </Suspense>
+                  ) : (
+                    <Link href={`/book-now?service=${tier.slug}`} className="home-button">
+                      Get a quote
+                    </Link>
+                  )}
+                </div>
+              </article>
+            ))}
+
+            {businessTiers.map((tier) => (
+              <article key={tier.href} className="se-matrix-row">
+                <div className="se-matrix-head">
+                  <p className="se-matrix-tier">{tier.tierLabel}</p>
+                  <h3>
+                    <Link
+                      href={tier.href}
+                      className="hover:text-navy hover:underline hover:underline-offset-4"
+                    >
+                      {tier.name}
+                    </Link>
+                  </h3>
+                  <p className="se-matrix-price">{tier.startingAt}</p>
+                </div>
+                <div className="se-matrix-scope">
+                  <p>{tier.scope}</p>
+                  <p>{tier.fit}</p>
+                  <div className="se-matrix-links mt-3">
+                    <Link href={tier.href}>See {tier.short} details</Link>
+                    <Link href={tier.quoteHref}>Request walkthrough</Link>
+                  </div>
+                </div>
+                <div className="se-matrix-actions">
+                  <Link href={tier.quoteHref} className="home-button-secondary">
+                    Request walkthrough
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
+
+          <div className="mt-8 se-ledger-wrap">
+            <table className="se-ledger">
+              <caption className="sr-only">
+                Comparison of New Star Cleaning residential and commercial services
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">Pricing model</th>
+                  <th scope="col">Best fit</th>
+                  <th scope="col">Included highlights</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.name}>
+                    <th scope="row">{row.name}</th>
+                    <td className="font-bold text-navy tabular-nums">{row.pricing}</td>
+                    <td>{row.bestFor}</td>
+                    <td>{row.included}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-        <p className="home-service-notes">Oven and fridge interiors, interior window glass, reachable window tracks, and carpet shampooing are optional add-ons. Cabinet interiors are optional for standard and deep cleaning (included when empty on move-out). Price depends on size, condition, frequency, and requested work. Laundry, dishes, bed making, organizing, and packing are not included.</p>
+
+        <p className="home-service-notes mt-6">
+          Oven and fridge interiors, interior window glass, reachable window tracks, and carpet
+          shampooing are optional add-ons. Cabinet interiors are optional for standard and deep
+          cleaning and included when empty on move-out. Price depends on home size, condition,
+          frequency, and requested work. Laundry, dishes, bed making, organizing, and packing are
+          not included.
+        </p>
       </section>
 
-      <section className="site-muted"><div className="ns-section" aria-labelledby="services-business-title">
-        <div className="ns-section-head"><div><h2 id="services-business-title" className="ns-h2">For offices, facilities &amp; job sites.</h2><p className="ns-lead">Walkthrough or photo review first, written task list and price before we start. We carry general liability insurance.</p></div></div>
-        <div className="site-directory site-directory-cards site-directory-two">
-          {projectServices.map((service) => (
-            <article key={service.href}>
-              <span className="site-card-icon"><Icon name={service.icon} /></span>
-              <h3><Link href={service.href}>{service.name}</Link></h3>
-              <p>{service.description}</p>
-              <p className="site-card-meta">{service.fit}</p>
-              <Link href={service.href} className="home-text-link">See {service.short} details <span aria-hidden="true">→</span></Link>
-            </article>
-          ))}
+      <section className="site-muted" aria-labelledby="services-work-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <p className="ns-kicker">Real New Star residential appointments</p>
+              <h2 id="services-work-title" className="ns-h2">
+                Recent work across Fresno, Clovis &amp; Madera
+              </h2>
+            </div>
+            <Link href="/our-work" className="home-text-link min-h-[44px] inline-flex items-center">
+              See more real work
+            </Link>
+          </div>
+          <PhotoStrip photos={hubWorkPhotos} />
         </div>
-      </div></section>
-      <div className="bg-white [&_.site-muted]:bg-white"><HowItWorks priceHref="/book-now#price" /></div>
-      <section className="site-muted" aria-labelledby="services-reviews-title"><div className="ns-section"><div className="ns-section-head"><div><h2 id="services-reviews-title" className="ns-h2">What customers say.</h2></div><GoogleRating prominent /></div><ReviewCards reviews={reviews} lead /></div></section>
+      </section>
+
+      <div className="bg-white [&_.site-muted]:bg-white">
+        <HowItWorks priceHref="/book-now#price" />
+      </div>
+
+      <section className="site-muted" aria-labelledby="services-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="services-reviews-title" className="ns-h2">
+                What customers say
+              </h2>
+            </div>
+            <GoogleRating prominent />
+          </div>
+          <ReviewCards reviews={reviews} lead />
+        </div>
+      </section>
+
       <section aria-labelledby="services-areas-title">
         <div className="ns-section">
-          <div className="ns-section-head"><div><h2 id="services-areas-title" className="ns-h2">Service areas near you.</h2><p className="ns-lead">Serving Fresno, Clovis, Madera, and nearby Fresno neighborhoods including North Fresno, Woodward Park, Fig Garden, and Tower District.</p></div><Link href="/service-areas" className="home-text-link">All service areas <span aria-hidden="true">→</span></Link></div>
+          <div className="ns-section-head">
+            <div>
+              <h2 id="services-areas-title" className="ns-h2">
+                Service areas near you
+              </h2>
+              <p className="ns-lead">
+                Serving Fresno, Clovis, Madera, and nearby Fresno neighborhoods including North
+                Fresno, Woodward Park, Fig Garden, and Tower District.
+              </p>
+            </div>
+            <Link
+              href="/service-areas"
+              className="home-text-link min-h-[44px] inline-flex items-center"
+            >
+              All service areas
+            </Link>
+          </div>
           <div className="grid gap-6 sm:grid-cols-3">
-            {primaryAreas.map((area) => <Link key={area.slug} href={`/cleaning-services-${area.slug}`} className="flex min-h-20 flex-col justify-center gap-2 border-t border-line py-4 text-primary"><strong className="text-xl">{area.name} →</strong><span className="text-sm text-mute">{area.county}</span></Link>)}
+            {primaryAreas.map((area) => (
+              <Link
+                key={area.slug}
+                href={`/cleaning-services-${area.slug}`}
+                className="flex min-h-20 flex-col justify-center gap-2 border-t border-hairline py-4 text-navy hover:underline hover:underline-offset-4"
+              >
+                <strong className="text-xl font-bold">{area.name}</strong>
+                <span className="text-sm text-slate">{area.county}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="site-muted"><div className="site-section site-split"><h2>See your price.</h2><div><p className="site-intro">Pick the cleaning and your home size, then book a time online.</p><div className="site-actions"><HomeBookingLink placement="footer" /><Suspense fallback={null}><HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink></Suspense></div></div></div></section>
-      <BreadcrumbSchema items={[{ name: "Home", url: siteUrl }, { name: "Services", url: `${siteUrl}/services` }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "ItemList", name: "New Star Cleaning services",
-        itemListElement: serviceSchemaItems.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.name, url: `${siteUrl}${service.href}` })),
-      }) }} />
+      <section className="ns-moon-haze-stage" aria-labelledby="services-closing-title">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
+            <div className="site-split items-center">
+              <div>
+                <p className="ns-kicker">Standard $165, Deep $235, Move-Out $325</p>
+                <h2 id="services-closing-title" className="mt-2">
+                  See your price before booking
+                </h2>
+                <p className="site-intro">
+                  Choose your residential tier and home size to see your flat rate online, or
+                  request a commercial walkthrough across Fresno, Clovis, and Madera.
+                </p>
+              </div>
+              <div className="site-actions">
+                <HomeBookingLink placement="footer" />
+                <Suspense
+                  fallback={
+                    <Link href="/book-now" className="home-button-secondary">
+                      Get a quote
+                    </Link>
+                  }
+                >
+                  <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+                </Suspense>
+                <Link href="/commercial-quote" className="home-text-link min-h-[44px] inline-flex items-center">
+                  Commercial walkthrough
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: siteUrl },
+          { name: "Services", url: `${siteUrl}/services` },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "New Star Cleaning services",
+            itemListElement: serviceSchemaItems.map((service, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: service.name,
+              url: `${siteUrl}${service.href}`,
+            })),
+          }),
+        }}
+      />
     </div>
   );
 }

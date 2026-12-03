@@ -158,10 +158,13 @@ assert(
 );
 
 assert(
-  deepPage.includes("Optional add-ons quoted separately") &&
-    moveOutPage.includes("empty cabinet and closet interiors") &&
-    moveOutPage.includes("Oven and refrigerator interiors are optional add-ons") &&
-    !moveOutPage.toLowerCase().includes("same-week"),
+  deepPage.includes("from $235") &&
+    !deepPage.toLowerCase().includes("inside oven included") &&
+    moveOutPage.includes("from $325") &&
+    moveOutPage.includes("cleared cabinets, drawers, closets") &&
+    services.includes("Oven and refrigerator interiors available as add-ons") &&
+    !moveOutPage.toLowerCase().includes("same-week") &&
+    !moveOutPage.toLowerCase().includes("deposit back"),
   "service metadata avoids base-scope overpromises",
 );
 

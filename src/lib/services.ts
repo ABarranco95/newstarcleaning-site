@@ -128,7 +128,7 @@ export const services: ServiceDefinition[] = [
       "Families with kids or pets who need floors, kitchens, and bathrooms maintained",
       "Clients whose home is picked up enough for surfaces to be accessible",
     ],
-    schemaServiceType: "HouseCleaning",
+    schemaServiceType: "Standard and recurring house cleaning",
     processSteps: [
       {
         title: "Quote and confirm",
@@ -275,7 +275,7 @@ export const services: ServiceDefinition[] = [
       "Seasonal resets and homes that need more detail than standard cleaning",
       "Homes with buildup on reachable surfaces, fixtures, baseboards, and floors",
     ],
-    schemaServiceType: "HouseCleaning",
+    schemaServiceType: "Deep house cleaning",
     processSteps: [
       {
         title: "Scope review",
@@ -431,7 +431,7 @@ export const services: ServiceDefinition[] = [
       "Buyers and sellers between closing dates",
       "Empty homes that need surfaces reset before move-in",
     ],
-    schemaServiceType: "HouseCleaning",
+    schemaServiceType: "Move-in and move-out cleaning",
     processSteps: [
       {
         title: "Schedule and confirm",

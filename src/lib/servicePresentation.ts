@@ -51,7 +51,7 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
   },
   "deep-cleaning": {
     photo: cleanBathroomPhoto,
-    summary: "Kitchen, bathrooms, and floors, plus dedicated time for shower buildup, baseboards, door frames, vent covers, and reachable fixtures.",
+    summary: "Kitchen, bathrooms, and floors, plus extra time for shower buildup, baseboards, door frames, vent covers, and reachable fixtures.",
     boundary: "Oven, fridge, cabinet interiors, interior windows, and carpet shampooing are optional add-ons.",
     lead: "For the buildup you notice every time you walk past it. We clean the kitchen, bathrooms and floors, then spend more time on shower detail, baseboards, door frames and reachable fixtures.",
     proofLayout: "reveal",
