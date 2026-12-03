@@ -66,6 +66,75 @@ const FLAT_TIER_SCOPE_ROWS = [
   },
 ] as const;
 
+const FOCUSED_SCOPE_BY_TIER: Record<
+  "STANDARD" | "DEEP" | "MOVE_OUT",
+  {
+    readonly heading: string;
+    readonly rows: readonly { readonly tier: string; readonly floor: string; readonly summary: string }[];
+  }
+> = {
+  STANDARD: {
+    heading: "What standard cleaning covers",
+    rows: [
+      {
+        tier: "Kitchens & surfaces",
+        floor: "Included",
+        summary: "Counters, backsplash, stovetop, sinks, exterior appliances, and empty microwave interior.",
+      },
+      {
+        tier: "Bathrooms & bedrooms",
+        floor: "Included",
+        summary: "Toilets, tubs, showers, mirrors, vanity surfaces, and accessible dusting throughout.",
+      },
+      {
+        tier: "Floors & finish",
+        floor: "From $165",
+        summary: "Vacuumed and mopped hard floors and carpeted areas on every visit, supplies included.",
+      },
+    ],
+  },
+  DEEP: {
+    heading: "What deep cleaning covers",
+    rows: [
+      {
+        tier: "Bathrooms & shower glass",
+        floor: "Included",
+        summary: "Extended scrubbing on shower glass, tile, grout lines, tubs, vanities, mirrors, and chrome fixtures.",
+      },
+      {
+        tier: "Baseboards, doors & vents",
+        floor: "Included",
+        summary: "Hand-wiped baseboards, door frames, light switch plates, return vents, window sills, and reachable ceiling fans.",
+      },
+      {
+        tier: "Kitchens & floors",
+        floor: "From $235",
+        summary: "Counters, stovetop, sinks, cabinet fronts, appliance exteriors, and edge-to-edge vacuumed and mopped floors.",
+      },
+    ],
+  },
+  MOVE_OUT: {
+    heading: "What empty-home move-out cleaning covers",
+    rows: [
+      {
+        tier: "Cleared cabinets, drawers & closets",
+        floor: "Included",
+        summary: "Wiped interiors and shelves of empty kitchen cabinets, bathroom vanities, drawers, and closets.",
+      },
+      {
+        tier: "Kitchens & bathrooms",
+        floor: "Included",
+        summary: "Scrubbed counters, stovetop, sinks, showers, tubs, tile, toilets, mirrors, and chrome fixtures.",
+      },
+      {
+        tier: "Baseboards, trim & floors",
+        floor: "From $325",
+        summary: "Hand-wiped baseboards, door frames, vents, reachable fans, light blind dusting, and edge-to-edge floors.",
+      },
+    ],
+  },
+};
+
 const ADD_ON_SUMMARY_LINE =
   "Optional upfront extras: Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room.";
 
@@ -272,7 +341,7 @@ export default function PaidOfferLandingTemplate({
       </header>
 
       <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-4 sm:py-6 lg:py-8">
+        <div className="home-wrap py-3 sm:py-6 lg:py-8">
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
@@ -374,27 +443,24 @@ export default function PaidOfferLandingTemplate({
                 </div>
               )}
 
-              <div className="paid-under-form">
-                <div className="paid-under-row">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    data-phone-location="paid_under_form"
-                    className="paid-under-chip"
-                  >
-                    <Icon name="message" className="h-4 w-4" />
-                    <span>{`Text ${business.phoneDisplay}`}</span>
-                  </a>
-                  <span className="paid-under-meta">
-                    {isCommercial
-                      ? `${business.hoursDisplay}, month-to-month, no long contracts`
-                      : business.hoursDisplay}
-                  </span>
+              {isCommercial ? (
+                <div className="paid-under-form">
+                  <div className="paid-under-row">
+                    <a
+                      href={business.phoneHref.replace("tel:", "sms:")}
+                      data-phone-location="paid_under_form"
+                      className="paid-under-chip"
+                    >
+                      <Icon name="message" className="h-4 w-4" />
+                      <span>{`Text ${business.phoneDisplay}`}</span>
+                    </a>
+                    <span className="paid-under-meta">{business.hoursDisplay}</span>
+                  </div>
+                  <p className="text-[14px] leading-5 text-slate">{lateCancelDisclosure}</p>
                 </div>
-                <p className="text-[14px] leading-5 text-slate">{lateCancelDisclosure}</p>
-                {regularFloorsReference ? (
-                  <p className="text-[14px] leading-5 text-slate">{regularFloorsReference}</p>
-                ) : null}
-              </div>
+              ) : regularFloorsReference ? (
+                <p className="mt-3 text-[14px] leading-5 text-slate">{regularFloorsReference}</p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -404,10 +470,15 @@ export default function PaidOfferLandingTemplate({
         <section className="border-b border-hairline bg-paper" aria-labelledby="paid-scope-summary-title">
           <div className="home-wrap py-12 md:py-16">
             <h2 id="paid-scope-summary-title" className="type-h2 text-ink">
-              What each cleaning service covers
+              {lockService
+                ? FOCUSED_SCOPE_BY_TIER[defaultCalculatorTier].heading
+                : "What each cleaning service covers"}
             </h2>
             <div className="paid-scope-rows mt-6">
-              {FLAT_TIER_SCOPE_ROWS.map((row) => (
+              {(lockService
+                ? FOCUSED_SCOPE_BY_TIER[defaultCalculatorTier].rows
+                : FLAT_TIER_SCOPE_ROWS
+              ).map((row) => (
                 <div key={row.tier} className="paid-scope-row">
                   <div className="paid-scope-row-head">
                     <span className="paid-scope-row-title">{row.tier}</span>
@@ -429,6 +500,11 @@ export default function PaidOfferLandingTemplate({
               <h2 id="paid-reviews-title" className="type-h2 text-ink">
                 What customers say on Google
               </h2>
+              {isCommercial ? (
+                <p className="mt-1 text-[14px] text-slate">
+                  Verified Google reviews from Fresno, Clovis, and Madera clients.
+                </p>
+              ) : null}
             </div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <GoogleRating prominent />

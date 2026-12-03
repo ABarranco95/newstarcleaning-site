@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { emptyHomeResultPhotos, heroSafeRealWorkPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
+import { homeResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/move-out";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto = pickHeroSafePhoto([emptyHomeResultPhotos[5], ...heroSafeRealWorkPhotos]);
+const heroPhoto = pickHeroSafePhoto([homeResultPhotos[0]]);
 
 export default function MoveOutLandingPage() {
   return (

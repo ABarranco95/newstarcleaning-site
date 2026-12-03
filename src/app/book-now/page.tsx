@@ -18,7 +18,7 @@ import { googleReviews } from "@/lib/googleReviews";
 import { socialMetadata } from "@/lib/socialMeta";
 
 const directBookingUrl = resolveDirectBookingUrl();
-const featuredReview = googleReviews.find((review) => review.id === "merle-f")!;
+const featuredReview = googleReviews.find((review) => review.id === "nicholas-m")!;
 const bookNowReviews = ["merle-f", "daumdatta", "joel-s"].map(
   (id) => googleReviews.find((review) => review.id === id)!,
 );
@@ -92,9 +92,6 @@ export default function BookNow() {
               <Link href="/">New Star</Link>
               <span aria-current="page">Book online</span>
             </nav>
-            <p className="site-eyebrow mb-1">
-              Online price check &amp; booking
-            </p>
             <h1 id="book-now-heading">Book house cleaning in Fresno, Clovis &amp; Madera</h1>
             <p className="cost-guide-lead mt-2 lg:mt-4">
               Enter your ZIP code and home details to see your flat rate, then pick an open Monday

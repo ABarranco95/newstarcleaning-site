@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { vanityDetailPhoto } from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/post-construction";
@@ -34,7 +34,7 @@ export default function PostConstructionLandingPage() {
       lateCancelDisclosure="No card needed to request a written commercial quote. Call or text (559) 785-2822 for tight handoff dates."
       primaryCtaLabel="Get a written commercial quote"
       defaultCommercialService="Post-construction cleaning"
-      heroPhoto={vanityDetailPhoto}
+      heroPhoto={pickHeroSafePhoto(bathroomResultPhotos)}
       scopeRows={[
         [
           "Fine drywall dust",

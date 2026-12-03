@@ -87,7 +87,7 @@ const CITY_LABELS: Record<CityKey, string> = {
 const RESIDENTIAL_PROOF_ROW = [
   "Supplies and vacuums brought to every visit",
   "Open Mon-Sat starting 2 days out",
-  "$0 charged today; card billed after cleaning",
+  "24-hour make-it-right promise",
 ] as const;
 
 const COMMERCIAL_PROOF_ROW = [
@@ -670,6 +670,113 @@ function ZeroSurpriseScopeSummary({
   );
 }
 
+function PaidSplitRevealCard({ pair }: { pair: ProofPair }) {
+  const [pos, setPos] = useState<number>(50);
+  const draggingRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const updateFromClientX = (clientX: number) => {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const nextPct = ((clientX - rect.left) / rect.width) * 100;
+    setPos(Math.min(95, Math.max(5, nextPct)));
+  };
+
+  return (
+    <article className="paid-proof-card min-w-0">
+      <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[14px]">
+        <span className="font-bold text-ink">{pair.title}</span>
+        {pair.addOnPrice ? <span className="font-bold text-navy">{pair.addOnPrice}</span> : null}
+      </div>
+      <div
+        ref={stageRef}
+        onPointerDown={(event) => {
+          if (event.button !== 0 && event.pointerType === "mouse") return;
+          draggingRef.current = true;
+          event.currentTarget.setPointerCapture?.(event.pointerId);
+          updateFromClientX(event.clientX);
+        }}
+        onPointerMove={(event) => {
+          if (!draggingRef.current) return;
+          updateFromClientX(event.clientX);
+        }}
+        onPointerUp={() => {
+          draggingRef.current = false;
+        }}
+        onPointerCancel={() => {
+          draggingRef.current = false;
+        }}
+        className="paid-proof-frame relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y bg-band select-none"
+      >
+        <Image
+          src={pair.after.src}
+          alt={pair.after.alt}
+          fill
+          sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 360px"
+          className="pointer-events-none object-cover select-none"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none"
+          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+        >
+          <Image
+            src={pair.before.src}
+            alt={pair.before.alt}
+            fill
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 360px"
+            className="pointer-events-none object-cover select-none"
+          />
+        </div>
+        <div
+          className="absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-paper"
+          style={{ left: `${pos}%` }}
+        >
+          <div
+            role="slider"
+            tabIndex={0}
+            aria-label={`Compare ${pair.title} before and after cleaning`}
+            aria-valuemin={5}
+            aria-valuemax={95}
+            aria-valuenow={Math.round(pos)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                setPos((current) => Math.max(5, current - 5));
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                setPos((current) => Math.min(95, current + 5));
+              } else if (event.key === "Home") {
+                event.preventDefault();
+                setPos(5);
+              } else if (event.key === "End") {
+                event.preventDefault();
+                setPos(95);
+              }
+            }}
+            className="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-[10px] border-2 border-navy bg-paper text-navy focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.25}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5"
+            >
+              <path d="m9 8-4 4 4 4" />
+              <path d="m15 8 4 4-4 4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
   const pairs = order.map((key) => ({ key, ...PROOF_PAIRS[key] }));
 
@@ -678,8 +785,9 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
       <div className="site-section">
         <div>
           {/* Real New Star work */}
+          {/* Six real before-and-after results */}
           <h2 id="paid-proof-title" className="type-h2 text-ink">
-            Six real before-and-after results
+            Before and after results from local homes
           </h2>
         </div>
 
@@ -691,28 +799,7 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
           className="paid-proof-gallery mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 lg:grid-cols-3"
         >
           {pairs.map((pair) => (
-            <article key={pair.key} className="paid-proof-card min-w-0">
-              <div className="mb-1.5 grid grid-cols-2 gap-2 text-[14px] font-bold text-slate">
-                <span>Before</span>
-                <span>After</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {(["before", "after"] as const).map((stage) => {
-                  const image = pair[stage];
-                  return (
-                    <div key={stage} className="paid-proof-frame relative aspect-[4/5] bg-band">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        sizes="(max-width: 639px) 46vw, (max-width: 1023px) 23vw, 180px"
-                        className="object-cover"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
+            <PaidSplitRevealCard key={pair.key} pair={pair} />
           ))}
         </div>
         <p id="paid-proof-caption" className="mt-4 max-w-3xl text-[14px] leading-6 text-slate">

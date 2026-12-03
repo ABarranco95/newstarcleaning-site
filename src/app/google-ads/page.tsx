@@ -21,11 +21,6 @@ const META_BY_INTENT = {
     description:
       "See your exact cleaning price online before booking in Fresno, Clovis, and Madera. Open Mon-Sat starting 2 days out. $0 charged today; insured crew.",
   },
-  firstDeep20: {
-    title: "20% Off Your First Clean in Fresno | New Star Cleaning",
-    description:
-      "Get 20% off your first clean in Fresno, Clovis, and Madera. See your exact price online before booking, pick a Mon-Sat slot, and pay $0 today to hold.",
-  },
   move: {
     title: "Empty-Home Move-Out Cleaning Fresno | New Star Cleaning",
     description:
@@ -52,7 +47,6 @@ export async function generateMetadata({ searchParams }: PaidPageProps): Promise
   const params = await searchParams;
   const lane = (firstParam(params.lane) || "").trim().toLowerCase();
   const service = (firstParam(params.service) || "").trim().toLowerCase();
-  const offer = (firstParam(params.offer) || "").trim().toLowerCase();
 
   let selected: { readonly title: string; readonly description: string } = META_BY_INTENT.default;
   if (lane.includes("post") || service.includes("post")) {
@@ -64,8 +58,6 @@ export async function generateMetadata({ searchParams }: PaidPageProps): Promise
     service.includes("office")
   ) {
     selected = META_BY_INTENT.commercial;
-  } else if (offer === "first_deep_20") {
-    selected = META_BY_INTENT.firstDeep20;
   } else if (lane.includes("move") || service.includes("move")) {
     selected = META_BY_INTENT.move;
   } else if (lane.includes("deep") || service.includes("deep")) {
@@ -95,7 +87,7 @@ export default async function GoogleAdsLandingPage({ searchParams }: PaidPagePro
         service={firstParam(params.service)}
         city={firstParam(params.city)}
         frequency={firstParam(params.frequency)}
-        offer={firstParam(params.offer)}
+        offer={null}
       />
     </div>
   );
