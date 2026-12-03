@@ -126,7 +126,10 @@ export default function ServiceAreasPage() {
         descriptionBeforeProof
         photo={heroPhoto}
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "Home", href: "/" }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Service Areas", href: "/service-areas" },
+        ]}
       >
         <div className="site-actions">
           {directBookingUrl ? (
@@ -289,7 +292,7 @@ export default function ServiceAreasPage() {
                 <div className="min-w-0">
                   <Link
                     href={group.hubHref}
-                    className="inline-flex min-h-[44px] items-center text-base font-bold text-[var(--color-ink)] underline-offset-4 hover:text-[var(--color-navy)] hover:underline lg:text-lg"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-base font-bold text-[var(--color-ink)] underline-offset-4 hover:text-[var(--color-navy)] hover:underline lg:text-lg"
                   >
                     {group.city}
                   </Link>
@@ -328,11 +331,11 @@ export default function ServiceAreasPage() {
       </section>
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="service-areas-closing-title">
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
-          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
-                <h2 id="service-areas-closing-title" className="ns-h2">
+                <h2 id="service-areas-closing-title" className="ns-h2 !mt-0">
                   Confirm your address and see your exact price
                 </h2>
                 <p className="site-intro">

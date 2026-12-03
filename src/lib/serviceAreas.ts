@@ -256,7 +256,7 @@ export const serviceAreas: ServiceArea[] = [
     nearbyAreas: ["Fresno", "Woodward Park", "North Fresno", "Madera"],
     routeDispatchHeading: "Cleaning newer Clovis tracts and older Old Town homes",
     routeDispatchParagraphs: [
-      "Clovis routes split between high-square-footage master-planned subdivisions in 93619 and 93611 and older character properties around 93612. East along Highway 168 in Harlan Ranch, Loma Vista, Heritage Grove, Clovis North, and gated Quail Lake, two-story residences feature continuous porcelain plank or LVP downstairs, expansive quartz waterfall islands, five-burner gas cooktops, and three or four bathrooms. Ongoing foothill grading and nearby homebuilding push fine pale dust onto white five-inch baseboards, window tracks, stair banisters, and ceiling return grilles every week.",
+      "Clovis jobs split between larger newer two-story homes in 93619 and 93611 and older houses around 93612. East along Highway 168 in Harlan Ranch, Loma Vista, Heritage Grove, Clovis North, and gated Quail Lake, two-story homes usually have continuous tile or vinyl plank downstairs, wide quartz islands, five-burner gas cooktops, and three or four bathrooms. Ongoing foothill grading and nearby homebuilding push fine pale dust onto white five-inch baseboards, window tracks, stair banisters, and ceiling return grilles every week.",
       "Closer to Pollasky Avenue, Old Town Clovis, and Tarpey Village (93612), mature trees shade single-story ranch layouts with ceramic tile grout and paneled wood doors that need real hand wiping. We send 1 to 2 cleaners (or 3 on larger deep and move-out jobs) across Clovis Monday through Saturday with zero travel fees, bringing vacuums, clean microfiber cloths, and neutral floor cleaners.",
     ],
     headings: {
@@ -579,7 +579,7 @@ export const serviceAreas: ServiceArea[] = [
       pricing: "How North Fresno pricing works",
       results: "Before and after work from our crews",
       workLink: "View more job photos",
-      feedback: "Note from a recurring client",
+      feedback: "What clients say on Google",
       guides: "North Fresno route links and neighborhood guides",
       nearby: "Other areas we serve",
       faq: "North Fresno house cleaning questions",
@@ -607,12 +607,12 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "Homes up to 3,499 square feet show a flat price online from your bedrooms, bathrooms, and square footage. Homes at 3,500 square feet and larger on deep or empty move-out cleans get a quick photo check first so we confirm crew size and your flat rate upfront.",
     localProof:
-      "North Fresno is the densest recurring route zone for our Fresno house cleaners. Hundreds of happy clients rely on our pH-neutral stone care, commercial HEPA vacuums, supplies included, and post-completion card capture.",
+      "North Fresno is one of the busiest areas for our Fresno house cleaners. Hundreds of happy clients count on our stone-safe products, supplies included, and knowing your card is charged only after the cleaning is finished.",
     localProofParts: {
-      before: "North Fresno is the densest recurring route zone for our ",
+      before: "North Fresno is one of the busiest areas for our ",
       anchor: "Fresno house cleaners",
       after:
-        ". Hundreds of happy clients rely on our pH-neutral stone care, commercial HEPA vacuums, supplies included, and post-completion card capture.",
+        ". Hundreds of happy clients count on our stone-safe products, supplies included, and knowing your card is charged only after the cleaning is finished.",
     },
     homeProfiles: [
       "Golf-course and gated two-story estates in Copper River, Alicante, and Fort Washington (93730, 93720)",
@@ -716,7 +716,7 @@ export const serviceAreas: ServiceArea[] = [
     nearbyAreas: ["Fresno", "North Fresno", "Woodward Park", "Tower District", "Clovis"],
     routeDispatchHeading: "Caring for Old Fig Garden hardwood floors and vintage bath tile",
     routeDispatchParagraphs: [
-      "Old Fig Garden stands apart from newer Fresno tract developments in both materials and layout. Wide tree-lined lots under mature deodar cedars, pines, and sycamores surround sprawling single-story ranch houses, mid-century modern residences, and remodeled traditional estates. Inside, formal living rooms, dens, sunrooms, and long bedroom hallways often run across site-finished white oak, parquet, brick pavers, slate entries, and original colored ceramic bathroom tile.",
+      "Old Fig Garden homes are built differently from newer Fresno tracts. Wide shaded lots hold single-story ranch houses, mid-century homes, and remodeled older properties. Inside, formal living rooms, dens, sunrooms, and long bedroom hallways often run across site-finished white oak, parquet, brick pavers, slate entries, and original colored ceramic bathroom tile.",
       "Canopy pollen in spring and dry needle drop through summer push fine outdoor grit onto porch thresholds, brick hearths, louvered wood shutters, and deep window casings. Our Fig Garden crews dry-vacuum floor seams carefully before using controlled damp microfiber pads that never puddle on wood, and scrub vintage porcelain tubs and stone showers without harsh scouring powders or acid sprays.",
     ],
     headings: {
@@ -853,7 +853,7 @@ export const serviceAreas: ServiceArea[] = [
     county: "Fresno County",
     areaType: "Fresno neighborhood",
     isPrimary: false,
-    h1: "House cleaning services in Woodward Park, Fresno",
+    h1: "House cleaning in Woodward Park, Fresno",
     description:
       "Our teams work around Woodward Park and Friant Road six days a week, cleaning two-story family houses and patio homes with all supplies included. Enter your ZIP and home details below to check your flat price.",
     servedZips: ["93720", "93730"],
@@ -1003,7 +1003,7 @@ export const serviceAreas: ServiceArea[] = [
     county: "Fresno County",
     areaType: "Fresno neighborhood",
     isPrimary: false,
-    h1: "House cleaning services in Tower District, Fresno",
+    h1: "House cleaning in Tower District, Fresno",
     description:
       "We clean older Craftsman bungalows and rental units across the Tower District using gentle products safe for original hardwood and vintage tile. Enter your ZIP and unit size below to see your flat rate upfront.",
     servedZips: ["93728"],

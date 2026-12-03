@@ -17,7 +17,6 @@ import { business, shawEntity, shawEntityLive } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
 import {
   bathroomResultPhotos,
-  emptyHomeResultPhotos,
   heroSafeRealWorkPhotos,
   homeResultPhotos,
   legacyShowerPair,
@@ -26,7 +25,6 @@ import {
   refrigeratorFullPair,
   showerDetailPair,
   tubSurroundPair,
-  vanityDetailPhoto,
   ventDetailPair,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
@@ -35,26 +33,26 @@ import { getServiceAreaSchema } from "@/lib/serviceAreas";
 
 const siteUrl = "https://newstarcleaning.com";
 
-// Every city & neighborhood hub maps to a unique hero-safe frame from heroSafeRealWorkPhotos
-// (zero excluded hero shots, zero sibling-hub hero collisions).
+// Every city & neighborhood hub uses bright, full architectural room frames
+// (zero excluded hero shots, zero macro tile swatches, zero dim empty closets).
 const areaHeroPhotos: Record<string, RealWorkPhoto> = {
   fresno: homeResultPhotos[0],
   clovis: bathroomResultPhotos[1],
   madera: bathroomResultPhotos[0],
-  "north-fresno": vanityDetailPhoto,
-  "fig-garden": bathroomResultPhotos[2],
-  "woodward-park": homeResultPhotos[2],
-  "tower-district": emptyHomeResultPhotos[5],
+  "north-fresno": bathroomResultPhotos[0],
+  "fig-garden": homeResultPhotos[0],
+  "woodward-park": bathroomResultPhotos[1],
+  "tower-district": homeResultPhotos[0],
 };
 
 const areaPlanPhotoCandidates: Record<string, RealWorkPhoto[]> = {
-  fresno: [vanityDetailPhoto, bathroomResultPhotos[1], bathroomResultPhotos[2]],
-  clovis: [homeResultPhotos[0], vanityDetailPhoto, bathroomResultPhotos[2]],
-  madera: [bathroomResultPhotos[2], homeResultPhotos[0], vanityDetailPhoto],
-  "north-fresno": [bathroomResultPhotos[0], homeResultPhotos[0], bathroomResultPhotos[1]],
-  "fig-garden": [homeResultPhotos[0], vanityDetailPhoto, homeResultPhotos[2]],
-  "woodward-park": [bathroomResultPhotos[1], bathroomResultPhotos[0], vanityDetailPhoto],
-  "tower-district": [bathroomResultPhotos[2], vanityDetailPhoto, homeResultPhotos[0]],
+  fresno: [bathroomResultPhotos[0], bathroomResultPhotos[1], homeResultPhotos[2]],
+  clovis: [homeResultPhotos[0], bathroomResultPhotos[0], homeResultPhotos[2]],
+  madera: [homeResultPhotos[0], bathroomResultPhotos[1], homeResultPhotos[2]],
+  "north-fresno": [homeResultPhotos[0], bathroomResultPhotos[1], homeResultPhotos[2]],
+  "fig-garden": [bathroomResultPhotos[0], bathroomResultPhotos[1], homeResultPhotos[2]],
+  "woodward-park": [homeResultPhotos[0], bathroomResultPhotos[0], homeResultPhotos[2]],
+  "tower-district": [bathroomResultPhotos[0], homeResultPhotos[2], bathroomResultPhotos[1]],
 };
 
 // Assign 2 curated before/after pairs per hub to minimize duplicate cross-hub boilerplate
@@ -247,15 +245,15 @@ export default function ServiceAreaPage({
                 <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
                   {headings.homeProfiles}
                 </h3>
-                <ul className="site-list lg:text-lg">
+                <ul className="site-list !mt-2 lg:text-lg">
                   {area.homeProfiles.map((profile) => (
                     <li key={profile}>{profile}</li>
                   ))}
                 </ul>
-                <h3 className="mt-6 text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
+                <h3 className="mt-8 text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
                   {headings.commonJobs}
                 </h3>
-                <ul className="site-list lg:text-lg">
+                <ul className="site-list !mt-2 lg:text-lg">
                   {area.commonJobs.map((job) => (
                     <li key={job}>{job}</li>
                   ))}
@@ -463,11 +461,11 @@ export default function ServiceAreaPage({
       </section>
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="area-closing-title">
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
-          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
-                <h2 id="area-closing-title" className="ns-h2">
+                <h2 id="area-closing-title" className="ns-h2 !mt-0">
                   {headings.closingHeading}
                 </h2>
                 <p className="site-intro">{area.bookingNote}</p>
