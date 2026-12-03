@@ -357,7 +357,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Crews arrive liability insured with commercial HEPA vacuums and neutral floor cleaners safe for LVP and sealed stone.",
     ],
     routePlanningNote:
-      "Enter 93636 or 93637 in the calculator above to see instant pricing and open route dates, or text (559) 785-2822 if you need a specific weekday window.",
+      "Enter 93636 or 93637 with the price estimator on this page to see instant pricing and open route dates, or text (559) 785-2822 if you need a specific weekday window.",
     assignedReviewId: "miranda-g",
     photo: homeResultPhotos[2],
     scopeHeading: "Madera standard cleaning task summary",
@@ -452,7 +452,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Deep cleaning removes removable grime and buildup; permanent hard-water glass etching or worn caulk is noted honestly.",
     ],
     routePlanningNote:
-      "Check your exact Fresno deep-cleaning price online in 30 seconds and pick an open Mon-Sat arrival window starting two days out, with $0 charged today.",
+      "Check your exact Fresno deep-cleaning price online in 30 seconds and pick an open Mon-Sat arrival window starting two days out, with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "daumdatta",
     photo: kitchenSurfacesPhoto,
     scopeHeading: "Fresno deep cleaning task summary",
@@ -485,7 +485,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         heading: "Transparent Fresno deep-clean pricing, prep, and realistic boundaries",
         paragraphs: [
-          "Flat-rate pricing starts at $235 for compact apartments and 1-to-2-bedroom Fresno layouts, lands at $380 for a lived-in 3 bedroom, 2 bathroom, 1,500 square foot home before optional extras, and adjusts openly by square footage, bath count, and interior buildup inside the calculator above. Add inside-oven degreasing (+$45 when cool and empty), empty inside-refrigerator washing (+$35), reachable interior window panes (+$6 glass or +$9 with tracks), or carpet shampooing (+$60 per room) upfront so crew hours match the full list.",
+          "Flat-rate pricing starts at $235 for compact apartments and 1-to-2-bedroom Fresno layouts, lands at $380 for a lived-in 3 bedroom, 2 bathroom, 1,500 square foot home before optional extras, and adjusts openly by square footage, bath count, and interior buildup with the price estimator on this page. Add inside-oven degreasing (+$45 when cool and empty), empty inside-refrigerator washing (+$35), reachable interior window panes (+$6 glass or +$9 with tracks), or carpet shampooing (+$60 per room) upfront so crew hours match the full list.",
           "Before your Fresno crew arrives, clear sink dishes, floor clothing, bath bottles on tub ledges, and countertop clutter so cleaners can scrub directly down to the surfaces without spending paid time organizing belongings. We state surface boundaries plainly: deep cleaning lifts soap scum, cooking grease, dust, and removable mineral film, whereas permanently etched shower glass, peeling paint, or cracked caulk is material wear rather than dirt. You pay $0 when booking online, settle only after completion, carry zero ongoing contract obligation, and get our 24-hour make-it-right promise on every listed task.",
         ],
       },
@@ -548,7 +548,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Multi-cleaner teams handle 2,500-to-3,500+ sq ft Clovis two-story houses inside a single morning or afternoon window.",
     ],
     routePlanningNote:
-      "Daily Clovis crews serve 93611, 93612, and 93619 Monday through Saturday with $0 charged today and payment captured only after completion.",
+      "Daily Clovis crews serve 93611, 93612, and 93619 Monday through Saturday with $0 charged today and payment captured only after completion. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "joel-s",
     photo: vanityDetailPhoto,
     scopeHeading: "Clovis deep cleaning task summary",
@@ -582,7 +582,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
         heading: "One-time Clovis resets vs. building your recurring baseline",
         paragraphs: [
           "Plenty of Clovis residents book a single $235+ deep clean before Thanksgiving hosting, graduation weekends near Buchanan or Clovis East, or real-estate listing photos without ever signing up for recurring visits. Others use a deep clean as Visit #1 to clear accumulated shower scale, greasy range hoods, and dusty baseboards before dropping down to discounted weekly (20% off) or bi-weekly (15% off) standard upkeep starting on Visit #2. A lived-in 3 bed, 2 bath, 1,500 square foot Clovis house prices at $380 before optional add-ons, with larger 4- and 5-bedroom layouts scaling clearly online up to 3,499 square feet.",
-          "If your kitchen remodel just wrapped and contractors left heavy drywall dust, manufacturer glass stickers, or sawdust across bare rooms, choose our walkthrough-scoped post-construction final clean instead of residential deep cleaning. For normal lived-in Clovis homes, clear countertops, shower caddies, and bedroom floors before arrival so cleaners can dedicate every minute to scrubbing surfaces. Reserving online costs $0 today, liability insurance with COI on request covers every crew, and free rescheduling holds until 24 hours before your arrival window.",
+          "If your kitchen remodel just wrapped and contractors left heavy drywall dust, manufacturer glass stickers, or sawdust across bare rooms, choose our walkthrough-scoped post-construction final clean instead of residential deep cleaning. For normal lived-in Clovis homes, clear countertops, shower caddies, and bedroom floors before arrival so cleaners can dedicate every minute to scrubbing surfaces. Reserving online costs $0 today, liability insurance with COI on request covers every crew, and free cancel or reschedule holds up to 24 hours before (50% after).",
         ],
       },
     ],
@@ -609,7 +609,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does a 3-bedroom or 4-bedroom Clovis deep clean cost?",
         answer:
-          "A standard lived-in 3 bed, 2 bath, 1,500 sq ft Clovis home is $380 before optional add-ons, while larger 4-bed, 3-bath two-story floor plans scale upfront by square footage, bath count, and buildup level in the calculator above.",
+          "A standard lived-in 3 bed, 2 bath, 1,500 sq ft Clovis home is $380 before optional add-ons, while larger 4-bed, 3-bath two-story floor plans scale upfront by square footage, bath count, and buildup level with the price estimator on this page.",
       },
       {
         question: "What if contractors left heavy paint overspray or construction debris in our Clovis remodel?",
@@ -641,7 +641,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Well-water and municipal mineral spots on Madera shower glass and faucets get focused non-scratch scrubbing.",
       "HEPA filtration vacuums capture fine 93636 construction and orchard dust along baseboards, vents, and floor edges.",
       "Optional inside-oven (+$45), empty fridge (+$35), interior glass/tracks (+$6-$9), and carpet shampooing (+$60/rm) price upfront.",
-      "No trip surcharges in 93636 or 93637; reserve online with $0 charged today and pay after completion.",
+      "No trip surcharges in 93636 or 93637; reserve online with $0 charged today and pay after completion. Free cancel or reschedule up to 24 hours before (50% after).",
     ],
     routePlanningNote:
       "93636 Highway 41 homes connect to multiple weekly North Fresno loops; 93637 Madera addresses schedule onto confirmed Madera route days.",
@@ -677,7 +677,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         heading: "Planning crew size and route timing for a Madera deep reset",
         paragraphs: [
-          "Because Madera dispatches on structured route blocks out of Fresno, accurate upfront home sizing makes the visit run smoothly from start to finish. Entering exact bedrooms, bathrooms, square footage, and honest buildup in the calculator above sets your flat price immediately ($235 starting floor, $380 for a standard 3 bed, 2 bath, 1,500 square foot home before add-ons) and assigns the right two- or three-cleaner team so the house completes in one window. Highway 41 communities in 93636 tie into weekday Fresno loops, while west 93637 homes align best four to seven days ahead on scheduled route days.",
+          "Because Madera dispatches on structured route blocks out of Fresno, accurate upfront home sizing makes the visit run smoothly from start to finish. Entering exact bedrooms, bathrooms, square footage, and honest buildup with the price estimator on this page sets your flat price immediately ($235 starting floor, $380 for a standard 3 bed, 2 bath, 1,500 square foot home before add-ons) and assigns the right two- or three-cleaner team so the house completes in one window. Highway 41 communities in 93636 tie into weekday Fresno loops, while west 93637 homes align best four to seven days ahead on scheduled route days.",
           "Need oven degreasing ($45 when cool and empty), shelf-by-shelf fridge washing ($35 emptied), interior glass panes ($6 glass or $9 including tracks), or hot-water carpet extraction ($60 per room)? Pick those add-ons online beforehand so dispatch sends the proper extractor and crew hours. Nothing charges when reserving; your card authorizes within 24 hours before arrival and settles only after completion, backed by liability insurance (COI on request) and a no-charge 24-hour return if any listed task was missed.",
         ],
       },
@@ -777,7 +777,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
         heading: "Timing movers, utilities, and lease-sheet extras in Fresno",
         paragraphs: [
           "Smooth Fresno turnovers come down to trade order. Book our arrival window only after moving trucks, boxes, leftover garage clutter, touch-up painters, and carpet repair crews have completely cleared the address. Keep electricity, overhead lighting, hot water, and heating or air conditioning turned on until our team locks up so vacuums run safely and bathroom scrubbing reaches full temperature. If your lease checklist requires a cool, empty inside-oven degrease (+$45), emptied inside-refrigerator wash (+$35), reachable interior windows (+$6 glass or +$9 with tracks), or hot-water carpet shampooing (+$60 per room, +$45 per stairway, +$30 per hallway), select them upfront so your flat total stays exact.",
-          "Empty studios, 1-bedroom apartments, and compact 2-bedroom Fresno units in normal condition start at the $325 floor, while larger 3-to-5-bedroom houses scale openly by square footage, bath count, and condition. Reserve Monday through Saturday windows online starting two days out with $0 charged today, or call (559) 785-2822 for tight 48-hour closing checks. Every finished job carries an electronic receipt plus our 24-hour make-it-right return on missed scope items, while wear, paint, and deposit decisions remain separate with the landlord.",
+          "Empty studios, 1-bedroom apartments, and compact 2-bedroom Fresno units in normal condition start at the $325 floor, while larger 3-to-5-bedroom houses scale openly by square footage, bath count, and condition. Reserve Monday through Saturday windows online starting two days out with $0 charged today (free cancel or reschedule up to 24 hours before, 50% after), or call (559) 785-2822 for tight 48-hour closing checks. Every finished job carries an electronic receipt plus our 24-hour make-it-right return on missed scope items, while wear, paint, and deposit decisions remain separate with the landlord.",
         ],
       },
     ],
@@ -829,7 +829,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     local: [
       "Clovis move-in and move-out bookings typically cluster around tight escrow timelines in Harlan Ranch, Loma Vista, Heritage Grove, and Quail Lake, or single-family and townhome lease endings near Clovis North, Clovis East, and Old Town Clovis. When a 2,600-square-foot two-story house empties out, oversized island drawers, walk-in pantries, upstairs laundry cabinets, and three tiled bathrooms represent hours of interior wiping.",
       "Buyers taking keys on a newly constructed 93619 or 93611 home also book this exact empty-home tier before their moving van unloads, letting our team pull fine sawdust and drywall grit out of every cabinet box, closet shelf, vent cover, and LVP corner while rooms are clear.",
-      "Your flat price calculates upfront from square footage, bathroom count, condition, and any lease-required appliance or window add-ons, with $0 charged today and multi-cleaner dispatch matched to your closing calendar.",
+      "Your flat price calculates upfront from square footage, bathroom count, condition, and any lease-required appliance or window add-ons, with $0 charged today (free cancel or reschedule up to 24 hours before, 50% after) and multi-cleaner dispatch matched to your closing calendar.",
       "For sellers coordinating around title signing on Pollasky or Herndon, or property managers turning rentals near Clovis Unified schools during summer peak, two-to-three-person crews bring all vacuums, ladders for normal reach, and supplies so the house passes daylight walkthrough inspection in one visit.",
     ],
     homeNotes: [
@@ -933,7 +933,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Cleared kitchen cabinets, bathroom vanities, drawers, and closet interiors are wiped inside in the $325+ base rate.",
       "Optional add-ons: inside oven (+$45), empty fridge (+$35), reachable interior windows (+$6-$9), carpet shampoo (+$60/rm).",
       "Confirm water, lighting, and electrical outlets remain active in the vacant Madera home until completion.",
-      "Reserve your Madera window online with $0 charged today; free cancellation applies up to 24 hours prior.",
+      "Reserve your Madera window online with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
     ],
     routePlanningNote:
       "Check 93636 or 93637 pricing online now; for fixed closing dates inside 72 hours, call or text (559) 785-2822 to verify route alignment.",
@@ -970,7 +970,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
         heading: "Booking Madera route windows around escrow and key return dates",
         paragraphs: [
           "Because Madera crews dispatch on organized blocks from Fresno, reserving five to seven days ahead gives west-side 93637 addresses the best route fit, while Highway 41 tracts join regular North Fresno schedules. Confirm that movers, trash bags, leftover garage lumber, and repair contractors have left completely before arrival and that water, lights, and power stay turned on until finish. Include ranch gate PINs, gravel-driveway parking instructions, or realtor lockbox access in your booking notes so arrival starts on time.",
-          "Bundle closing or lease extras right inside the online calculator: oven cavity cleaning ($45 cool/empty), refrigerator shelf wash ($35 cleared), reachable interior windows ($6 pane or $9 tracks), empty garage or patio sweeping, or carpet extraction ($60 per room, $45 per staircase). Flat pricing displays upfront with $0 due today, liability insurance with COI on request backs every crew, free rescheduling applies until 24 hours prior, and any missed scope task gets a no-charge 24-hour revisit.",
+          "Bundle closing or lease extras right inside the online calculator: oven cavity cleaning ($45 cool/empty), refrigerator shelf wash ($35 cleared), reachable interior windows ($6 pane or $9 tracks), empty garage or patio sweeping, or carpet extraction ($60 per room, $45 per staircase). Flat pricing displays upfront with $0 due today (free cancel or reschedule up to 24 hours before, 50% after), liability insurance with COI on request backs every crew, and any missed scope task gets a no-charge 24-hour revisit.",
         ],
       },
     ],
@@ -1100,7 +1100,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Natural stone showers in 93730 and 93711 are detailed without vinegar or harsh acid descalers.",
     ],
     routePlanningNote:
-      "Enter 93720, 93730, or 93711 above to lock your flat rate and choose a Monday-Saturday window with $0 due today.",
+      "Enter 93720, 93730, or 93711 with the price estimator on this page to lock your flat rate and choose a Monday-Saturday window with $0 due today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "nicholas-m",
     photo: bathroomResultPhotos[1],
     contextualLinks: [
@@ -1283,7 +1283,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Travertine and granite surfaces in 93720 baths and kitchens are cleaned strictly with stone-safe neutral formulas.",
     ],
     routePlanningNote:
-      "Daily 93720 deep-clean slots open Monday through Saturday starting two days out; pay $0 today and settle after completion.",
+      "Daily 93720 deep-clean slots open Monday through Saturday starting two days out; pay $0 today and settle after completion. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "daisy-m",
     photo: cleanBathroomPhoto,
     contextualLinks: [
@@ -1472,7 +1472,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Estates under 3,500 sq ft price live online; larger footprints receive a fast photo review before locking your flat rate.",
     ],
     routePlanningNote:
-      "Book your Fig Garden deep clean online for Monday through Saturday windows starting two days out, with $0 charged today.",
+      "Book your Fig Garden deep clean online for Monday through Saturday windows starting two days out, with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "joel-s",
     photo: vanityDetailPhoto,
     contextualLinks: [
@@ -1658,7 +1658,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Age-related porcelain wear, failing old caulk, or stained grout is treated gently without false restoration promises.",
     ],
     routePlanningNote:
-      "Enter 93728 in the calculator above to view your flat rate and reserve a Monday-Saturday window with $0 charged today.",
+      "Enter 93728 with the price estimator on this page to view your flat rate and reserve a Monday-Saturday window with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "miranda-g",
     photo: bathroomResultPhotos[2],
     contextualLinks: [
@@ -1721,7 +1721,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Backed by our 24-hour make-it-right return on agreed tasks; landlord security-deposit decisions remain separate.",
     ],
     routePlanningNote:
-      "Check your 93728 move-out price online and lock a Monday-Saturday window starting two days out with $0 charged today.",
+      "Check your 93728 move-out price online and lock a Monday-Saturday window starting two days out with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).",
     assignedReviewId: "nicholas-m",
     photo: emptyHomeResultPhotos[3],
     contextualLinks: [

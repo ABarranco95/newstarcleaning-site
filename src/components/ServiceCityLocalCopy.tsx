@@ -58,8 +58,9 @@ export function ServiceCityLocalIntro({
   const orderedLinks = [...linkMap.values()];
 
   return (
-    <section className="site-section site-rule" aria-labelledby="city-service-local-title">
-      <div className="site-split">
+    <section className="site-muted" aria-labelledby="city-service-local-title">
+      <div className="site-section">
+        <div className="site-split">
         <div className="site-copy">
           <h2 id="city-service-local-title">{content.localHeading}</h2>
           {content.local.map((paragraph) => (
@@ -75,7 +76,7 @@ export function ServiceCityLocalIntro({
             ))}
           </div>
         </div>
-        <div className="rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-band)] p-6">
+        <div className="rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)] p-6">
           <h3 id="city-route-notes-title">Local route ledger for {cityName}</h3>
           <ul className="site-list lg:text-lg">
             {content.homeNotes.map((note) => (
@@ -101,6 +102,7 @@ export function ServiceCityLocalIntro({
           ))}
         </div>
       ) : null}
+      </div>
     </section>
   );
 }
@@ -114,8 +116,8 @@ export function ServiceCityFaqs({
   cityName: string;
 }) {
   return (
-    <section className="site-muted" aria-labelledby="city-service-faq-title">
-      <div className="site-section site-split">
+    <section className="site-section" aria-labelledby="city-service-faq-title">
+      <div className="site-split">
         <div className="site-copy">
           <h2 id="city-service-faq-title">
             {serviceLabels[content.serviceSlug]} questions in {cityName}

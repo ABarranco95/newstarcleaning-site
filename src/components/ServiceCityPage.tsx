@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -16,7 +15,9 @@ import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
 import {
   bathroomResultPhotos,
+  cleanBathroomPhoto,
   emptyHomeResultPhotos,
+  homeResultPhotos,
   kitchenSurfacesPhoto,
   vanityDetailPhoto,
   type RealWorkPhoto,
@@ -89,24 +90,52 @@ function quoteFormService(service: ServiceDefinition) {
       : "Move-in / move-out cleaning";
 }
 
-function workPhotosForTier(slug: ServiceDefinition["slug"]): RealWorkPhoto[] {
-  if (slug === "standard-cleaning") {
-    return servicePresentation["standard-cleaning"].proofPhotos;
+function photoFrameKey(photo: RealWorkPhoto): string {
+  return photo.src === cleanBathroomPhoto.src ? bathroomResultPhotos[0].src : photo.src;
+}
+
+function workPhotosForTier(
+  slug: ServiceDefinition["slug"],
+  heroPhoto?: RealWorkPhoto,
+): RealWorkPhoto[] {
+  const candidates: RealWorkPhoto[] =
+    slug === "standard-cleaning"
+      ? [
+          ...servicePresentation["standard-cleaning"].proofPhotos,
+          homeResultPhotos[1],
+          homeResultPhotos[2],
+        ]
+      : slug === "deep-cleaning"
+        ? [
+            bathroomResultPhotos[1],
+            bathroomResultPhotos[2],
+            vanityDetailPhoto,
+            kitchenSurfacesPhoto,
+            bathroomResultPhotos[0],
+            emptyHomeResultPhotos[3],
+          ]
+        : [
+            emptyHomeResultPhotos[0],
+            emptyHomeResultPhotos[1],
+            emptyHomeResultPhotos[4],
+            emptyHomeResultPhotos[5],
+            emptyHomeResultPhotos[3],
+            emptyHomeResultPhotos[2],
+          ];
+
+  const excludedFrame = heroPhoto ? photoFrameKey(heroPhoto) : null;
+  const seen = new Set<string>(excludedFrame ? [excludedFrame] : []);
+  const selected: RealWorkPhoto[] = [];
+
+  for (const candidate of candidates) {
+    const key = photoFrameKey(candidate);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    selected.push(candidate);
+    if (selected.length === 4) break;
   }
-  if (slug === "deep-cleaning") {
-    return [
-      bathroomResultPhotos[1],
-      bathroomResultPhotos[2],
-      vanityDetailPhoto,
-      kitchenSurfacesPhoto,
-    ];
-  }
-  return [
-    emptyHomeResultPhotos[0],
-    emptyHomeResultPhotos[1],
-    emptyHomeResultPhotos[4],
-    emptyHomeResultPhotos[5],
-  ];
+
+  return selected;
 }
 
 export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
@@ -159,12 +188,13 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const assignedReview =
     googleReviews.find((review) => review.id === content?.assignedReviewId) ?? googleReviews[0];
   const heroPhoto = content?.photo ?? presentation.photo;
-  const proofPhotos = workPhotosForTier(service.slug);
+  const proofPhotos = workPhotosForTier(service.slug, heroPhoto);
 
   const canonicalUrl = `${SITE_URL}/${serviceCity}`;
   const breadcrumbItems = [
     { name: "Home", url: SITE_URL },
     { name: `${cityName} Cleaning Services`, url: `${SITE_URL}/cleaning-services-${citySlug}` },
+    { name: service.shortName, url: `${SITE_URL}/services/${service.slug}` },
     { name: `${service.shortName} in ${cityName}`, url: canonicalUrl },
   ] as const;
 
@@ -173,25 +203,14 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       <SiteHero
         title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`}
         description={content?.heroDescription ?? presentation.summary}
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                fill
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        photo={heroPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "New Star", href: "/" },
           { label: cityName, href: `/cleaning-services-${citySlug}` },
           {
             label: service.shortName,
-            href: `/services/${service.slug}?city=${encodeURIComponent(cityName)}`,
+            href: `/services/${service.slug}`,
           },
         ]}
       >
@@ -206,11 +225,30 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         />
       </SiteHero>
 
+      <section
+        className="border-b border-[var(--color-hairline)] bg-[var(--color-paper)]"
+        aria-labelledby="combo-review-title"
+      >
+        <div className="mx-auto max-w-[var(--container-max)] px-5 py-12 md:px-8 lg:px-10 lg:py-16">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-start lg:gap-12">
+            <div className="min-w-0">
+              <p className="type-meta text-[var(--color-slate)]">Verbatim Google review</p>
+              <h2 id="combo-review-title" className="ns-h2 mt-2">
+                {cityName} client note
+              </h2>
+            </div>
+            <div className="min-w-0 max-w-[66ch] [&_.ns-reviews]:grid-cols-1 [&_.ns-review]:border-t-0 [&_.ns-review]:pt-0">
+              <ReviewCards reviews={[assignedReview]} />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {content ? <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} /> : null}
 
       <section
         id="whats-included"
-        className="site-section site-rule scroll-mt-24"
+        className="site-section scroll-mt-24"
         aria-labelledby="combo-included-title"
       >
         <div className="ns-section-head">
@@ -237,7 +275,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                 <tr key={areaLabel} className="border-b border-[var(--color-hairline)]">
                   <th
                     scope="row"
-                    className="w-[30%] min-w-[150px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)]"
+                    className="w-[30%] min-w-[120px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)] sm:min-w-[150px]"
                   >
                     {areaLabel}
                   </th>
@@ -247,7 +285,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               <tr>
                 <th
                   scope="row"
-                  className="w-[30%] min-w-[150px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)]"
+                  className="w-[30%] min-w-[120px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)] sm:min-w-[150px]"
                 >
                   {cityName} add-ons &amp; limits
                 </th>
@@ -274,18 +312,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         </div>
       </section>
 
-      <section className="site-section" aria-labelledby="combo-review-title">
-        <div className="ns-section-head">
-          <h2 id="combo-review-title" className="ns-h2">
-            {cityName} client note
-          </h2>
-        </div>
-        <ReviewCards reviews={[assignedReview]} />
-      </section>
-
       {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
 
-      <section className="ns-moon-haze-stage" aria-labelledby="combo-closing-title">
+      <section id="quote" className="ns-moon-haze-stage" aria-labelledby="combo-closing-title">
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
@@ -297,7 +326,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                   Schedule {service.shortName.toLowerCase()} in {cityName}
                 </h2>
                 <p className="site-intro">
-                  {content?.routePlanningNote ?? presentation.summary}
+                  Free cancel or reschedule up to 24 hours before (50% after). Call or text {business.phoneDisplay} for {cityName} timing.
                 </p>
               </div>
               <div className="grid gap-3">

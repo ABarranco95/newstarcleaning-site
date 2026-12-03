@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
@@ -123,19 +122,8 @@ export default function ServiceAreasPage() {
       <SiteHero
         eyebrow="Service areas"
         title="House cleaning service areas across Fresno, Clovis, and Madera"
-        description="New Star Cleaning dispatches local residential and commercial crews from Fresno across three connected Central Valley markets: Fresno, Clovis, and Madera. Enter your ZIP code in the price calculator or choose your community below to check route cadence, arrival windows, and published starting floors ($165 standard, $235 deep, and $325 empty-home move-out)."
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                fill
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        description="New Star Cleaning dispatches local residential and commercial crews from Fresno across three connected Central Valley markets: Fresno, Clovis, and Madera. Choose your city or neighborhood hub below, or open our online booking page to check your flat-rate price, route cadence, and arrival windows ($165 standard, $235 deep, and $325 empty-home move-out)."
+        photo={heroPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "New Star", href: "/" }]}
       >
@@ -184,23 +172,50 @@ export default function ServiceAreasPage() {
             aria-label="Service areas comparison"
             className="mt-10 min-w-0 overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]"
           >
-            <table className="site-comparison lg:text-lg">
-              <caption className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
+            <table className="block w-full border-collapse text-left text-base leading-[1.55] md:table lg:text-lg lg:leading-[1.6]">
+              <caption className="block w-full border-b border-[var(--color-hairline)] bg-[var(--color-band)] px-4 py-3 text-left text-base font-bold text-[var(--color-ink)] md:table-caption lg:text-lg">
                 Served Central Valley cities, ZIP codes, and dispatch cadence
               </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Market</th>
-                  <th scope="col">Primary ZIP codes</th>
-                  <th scope="col">Neighborhoods &amp; route cadence</th>
+              <thead className="sr-only md:not-sr-only md:table-header-group">
+                <tr className="border-b border-[var(--color-hairline)] bg-[var(--color-band)]">
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-[14px] font-bold text-[var(--color-navy)] md:w-[24%]"
+                  >
+                    Market
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-[14px] font-bold text-[var(--color-navy)] md:w-[28%]"
+                  >
+                    Primary ZIP codes
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-[14px] font-bold text-[var(--color-navy)]"
+                  >
+                    Neighborhoods &amp; route cadence
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="block divide-y divide-[var(--color-hairline)] md:table-row-group">
                 {coverageRows.map((row) => (
-                  <tr key={row.market}>
-                    <td className="font-bold text-[var(--color-ink)]">{row.market}</td>
-                    <td className="tabular-nums text-[var(--color-slate)]">{row.zips}</td>
-                    <td className="text-[var(--color-slate)]">{row.cadence}</td>
+                  <tr key={row.market} className="block px-4 py-4 md:table-row md:p-0">
+                    <td className="block py-1 font-bold text-[var(--color-ink)] md:table-cell md:px-4 md:py-3.5 md:align-top">
+                      {row.market}
+                    </td>
+                    <td className="block py-1 tabular-nums text-[var(--color-slate)] md:table-cell md:px-4 md:py-3.5 md:align-top">
+                      <span className="mr-1.5 text-[14px] font-bold text-[var(--color-ink)] md:hidden">
+                        Primary ZIP codes:
+                      </span>
+                      {row.zips}
+                    </td>
+                    <td className="block py-1 text-[var(--color-slate)] md:table-cell md:px-4 md:py-3.5 md:align-top">
+                      <span className="mr-1.5 text-[14px] font-bold text-[var(--color-ink)] md:hidden">
+                        Neighborhoods &amp; route cadence:
+                      </span>
+                      {row.cadence}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -256,13 +271,6 @@ export default function ServiceAreasPage() {
         </div>
 
         <div className="mt-12 border-t border-[var(--color-hairline)] pt-10">
-          <h2 className="ns-h2">Commercial suites and post-construction sites across all three cities</h2>
-          <p className="mt-4 max-w-[66ch] text-[16px] leading-[1.55] text-[var(--color-ink)] lg:text-[18px] lg:leading-[1.6]">
-            Alongside residential routes, New Star Cleaning scopes professional offices, dental and outpatient suites, group homes, recovery residences, and post-construction final cleans across Fresno, Clovis, and Madera. Every commercial engagement starts with an on-site walkthrough or photo review, runs month-to-month, no long contracts, and comes liability insured with a certificate of insurance (COI) available on request.
-          </p>
-        </div>
-
-        <div className="mt-12 border-t border-[var(--color-hairline)] pt-10">
           <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
             City and neighborhood cleaning routes by service tier
           </h3>
@@ -289,13 +297,13 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
-      <section className="ns-moon-haze-stage" aria-labelledby="service-areas-closing-title">
+      <section id="quote" className="ns-moon-haze-stage" aria-labelledby="service-areas-closing-title">
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
                 <p className="type-meta text-[var(--color-slate)]">
-                  Upfront flat rate | $0 charged today
+                  Upfront flat rate | $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).
                 </p>
                 <h2 id="service-areas-closing-title" className="ns-h2 mt-2">
                   Confirm your address and see your exact price

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
@@ -121,18 +120,7 @@ export default function ServiceAreaPage({
       <SiteHero
         title={area.h1}
         description={area.description}
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                fill
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        photo={heroPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "New Star", href: "/" },
@@ -148,6 +136,36 @@ export default function ServiceAreaPage({
           quoteHref="#price"
         />
       </SiteHero>
+
+      <section
+        className="border-b border-[var(--color-hairline)] bg-[var(--color-paper)]"
+        aria-labelledby="area-review-title"
+      >
+        <div className="mx-auto max-w-[var(--container-max)] px-5 py-12 md:px-8 lg:px-10 lg:py-16">
+          {areaReviews.length === 1 ? (
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-start lg:gap-12">
+              <div className="min-w-0">
+                <p className="type-meta text-[var(--color-slate)]">Verbatim Google review</p>
+                <h2 id="area-review-title" className="ns-h2 mt-2">
+                  {headings.feedback}
+                </h2>
+              </div>
+              <div className="min-w-0 max-w-[66ch] [&_.ns-reviews]:grid-cols-1 [&_.ns-review]:border-t-0 [&_.ns-review]:pt-0">
+                <ReviewCards topic="home" reviews={areaReviews} lead />
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="ns-section-head">
+                <h2 id="area-review-title" className="ns-h2">
+                  {headings.feedback}
+                </h2>
+              </div>
+              <ReviewCards topic="home" reviews={areaReviews} lead />
+            </div>
+          )}
+        </div>
+      </section>
 
       <section className="site-muted" aria-labelledby="area-dispatch-title">
         <div className="site-section">
@@ -170,15 +188,23 @@ export default function ServiceAreaPage({
                 ))}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 border-t border-[var(--color-hairline)] pt-5">
                 <h3 className="text-[16px] font-bold text-[var(--color-ink)] lg:text-[18px]">
                   {headings.neighborhoodsList}
                 </h3>
-                <div className="site-area-chips" aria-label={`${area.name} neighborhoods served`}>
+                <ul
+                  aria-label={`${area.name} neighborhoods served`}
+                  className="mt-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2"
+                >
                   {area.neighborhoods.map((neighborhood) => (
-                    <span key={neighborhood}>{neighborhood}</span>
+                    <li
+                      key={neighborhood}
+                      className="border-b border-[var(--color-hairline)] py-2.5 text-[16px] leading-[1.45] text-[var(--color-slate)] lg:text-[18px] lg:leading-[1.5]"
+                    >
+                      {neighborhood}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               {area.slug === "fresno" && shawEntityLive ? (
@@ -329,13 +355,6 @@ export default function ServiceAreaPage({
             </Link>
           </div>
           <BeforeAfterPairs pairs={areaProofPairs} />
-
-          <div className="mt-12 border-t border-[var(--color-hairline)] pt-8">
-            <h3 className="mb-4 text-base font-bold text-[var(--color-ink)] lg:text-lg">
-              {headings.feedback}
-            </h3>
-            <ReviewCards topic="home" reviews={areaReviews} lead />
-          </div>
         </div>
       </section>
 

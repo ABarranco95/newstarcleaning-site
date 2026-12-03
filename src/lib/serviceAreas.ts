@@ -148,7 +148,7 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "Pricing a Fresno visit starts with bedrooms, full and half bathrooms, square footage, and current surface condition rather than an open hourly clock. Homes up to 3,499 square feet calculate instantly online; properties at 3,500 square feet and above on deep or vacant cleans get a quick photo check so crew hours and your flat total lock in before arrival.",
     localProof:
-      "Hundreds of happy clients across Fresno book New Star Cleaning for weekly (20% off Visit #2+), bi-weekly (15% off Visit #2+), and monthly (10% off Visit #2+) upkeep, standalone seasonal deep cleans, and deadline-driven escrow or lease turnovers. Nothing is charged today when reserving online; a temporary card hold runs within 24 hours of arrival and captures only after work finishes.",
+      "Hundreds of happy clients across Fresno book New Star Cleaning for weekly (20% off Visit #2+), bi-weekly (15% off Visit #2+), and monthly (10% off Visit #2+) upkeep, standalone seasonal deep cleans, and deadline-driven escrow or lease turnovers. Nothing is charged today when reserving online; a temporary card hold runs within 24 hours of arrival and captures only after work finishes. Free cancel or reschedule up to 24 hours before (50% after).",
     homeProfiles: [
       "Two-story family houses and gated golf-course homes in Woodward Park and Copper River (93720, 93730)",
       "Custom ranch estates with hardwood, travertine, and shutters in Old Fig Garden and Palm Bluffs (93711)",
@@ -160,7 +160,7 @@ export const serviceAreas: ServiceArea[] = [
       "Vacant escrow and apartment move-in or move-out turnovers from $325",
     ],
     bookingNote:
-      "Open Monday-Saturday arrival windows start two days out across Fresno. Cancel or reschedule free up to 24 hours before arrival (50% fee inside 24 hours).",
+      "Open Monday-Saturday arrival windows start two days out across Fresno. Free cancel or reschedule up to 24 hours before (50% after).",
     ssrTierRows: [
       {
         tier: "Standard cleaning",
@@ -209,7 +209,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "When does New Star Cleaning charge my card on file?",
         answer:
-          "You pay $0 today when reserving your window. Roughly 24 hours before arrival we place a temporary authorization hold for your confirmed total, and payment captures only after the crew finishes cleaning.",
+          "You pay $0 today when reserving your window. Roughly 24 hours before arrival we place a temporary authorization hold for your confirmed total, and payment captures only after the crew finishes cleaning. Free cancel or reschedule up to 24 hours before (50% after).",
       },
       {
         question: "Do your Fresno cleaners bring supplies and carry liability insurance?",
@@ -298,13 +298,13 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "Your Clovis flat rate locks in online from actual square footage, bedrooms, bathrooms, and condition before we put a crew on the schedule. Recurring weekly (20% off), bi-weekly (15% off), and monthly (10% off) discounts start on Visit #2 while respecting the $165 visit minimum.",
     localProof:
-      "From brand-new builder handoffs in Loma Vista to long-time family homes near Old Town Clovis, hundreds of happy clients book our Fresno house cleaners on daily Clovis routes with our written 45-point checklist, $0 due at booking, and 24-hour make-it-right return on agreed tasks.",
+      "From brand-new builder handoffs in Loma Vista to long-time family homes near Old Town Clovis, hundreds of happy clients book our Fresno house cleaners on daily Clovis routes with our written 45-point checklist, $0 due at booking, and 24-hour make-it-right return on agreed tasks. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
       before:
         "From brand-new builder handoffs in Loma Vista to long-time family homes near Old Town Clovis, hundreds of happy clients book our ",
       anchor: "Fresno house cleaners",
       after:
-        " on daily Clovis routes with our written 45-point checklist, $0 due at booking, and 24-hour make-it-right return on agreed tasks.",
+        " on daily Clovis routes with our written 45-point checklist, $0 due at booking, and 24-hour make-it-right return on agreed tasks. Free cancel or reschedule up to 24 hours before (50% after).",
     },
     homeProfiles: [
       "Open-concept two-story family homes in Harlan Ranch, Loma Vista, and Heritage Grove (93619, 93611)",
@@ -454,12 +454,12 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "Because Madera crews dispatch from our Fresno base, 93636 Highway 41 stops connect directly onto North Fresno loops multiple days a week, while 93637 appointments confirm against scheduled Madera route days. Every Madera quote uses our published $165 / $235 / $325 floors with zero mileage fees.",
     localProof:
-      "Homeowners in Riverstone, Tesoro Viejo, Madera Ranchos, and 93637 see their exact price before booking, pay $0 upfront to reserve, and get a 2-to-3-cleaner team of insured Fresno house cleaners who bring commercial HEPA vacuums and supplies.",
+      "Homeowners in Riverstone, Tesoro Viejo, Madera Ranchos, and 93637 see their exact price before booking, pay $0 upfront to reserve, and get a 2-to-3-cleaner team of insured Fresno house cleaners who bring commercial HEPA vacuums and supplies. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
       before:
         "Homeowners in Riverstone, Tesoro Viejo, Madera Ranchos, and 93637 see their exact price before booking, pay $0 upfront to reserve, and get a 2-to-3-cleaner team of insured ",
       anchor: "Fresno house cleaners",
-      after: " who bring commercial HEPA vacuums and supplies.",
+      after: " who bring commercial HEPA vacuums and supplies. Free cancel or reschedule up to 24 hours before (50% after).",
     },
     homeProfiles: [
       "Master-planned new builds in Tesoro Viejo and Riverstone (93636) along Hwy 41 and Ave 12",
@@ -606,7 +606,7 @@ export const serviceAreas: ServiceArea[] = [
       },
     ],
     localContent:
-      "Homes up to 3,499 square feet price live in the calculator above from exact bedrooms, bathrooms, and square footage. Custom estates at 3,500 square feet and larger on deep or vacant cleans get a fast photo review so crew size and flat-rate pricing are confirmed upfront.",
+      "Homes up to 3,499 square feet price live with the price estimator on this page from exact bedrooms, bathrooms, and square footage. Custom estates at 3,500 square feet and larger on deep or vacant cleans get a fast photo review so crew size and flat-rate pricing are confirmed upfront.",
     localProof:
       "North Fresno is the densest recurring route zone for our Fresno house cleaners. Hundreds of happy clients rely on our pH-neutral stone care, commercial HEPA vacuums, supplies included, and post-completion card capture.",
     localProofParts: {
@@ -910,11 +910,11 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "Enter 93720 in the instant price calculator to view your flat rate for one-time or recurring service. Weekly plans save 20%, bi-weekly plans save 15%, and monthly plans save 10% starting on Visit #2.",
     localProof:
-      "From Woodward Lake cul-de-sacs to Friant Road townhomes, 93720 households get insured Fresno house cleaners, all supplies brought to the door, $0 charged at booking, and a 24-hour make-it-right promise.",
+      "From Woodward Lake cul-de-sacs to Friant Road townhomes, 93720 households get insured Fresno house cleaners, all supplies brought to the door, $0 charged at booking, and a 24-hour make-it-right promise. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
       before: "From Woodward Lake cul-de-sacs to Friant Road townhomes, 93720 households get insured ",
       anchor: "Fresno house cleaners",
-      after: ", all supplies brought to the door, $0 charged at booking, and a 24-hour make-it-right promise.",
+      after: ", all supplies brought to the door, $0 charged at booking, and a 24-hour make-it-right promise. Free cancel or reschedule up to 24 hours before (50% after).",
     },
     homeProfiles: [
       "Two-story family homes with three to four baths in Woodward Lake and Champlain/Perrin (93720)",
@@ -1060,12 +1060,12 @@ export const serviceAreas: ServiceArea[] = [
     localContent:
       "For everything from a compact one-bedroom 93728 apartment to a two-story historic home on Wilson Island, our online calculator prices from actual bedrooms, bathrooms, and square footage starting at $165 standard, $235 deep, and $325 vacant move-out.",
     localProof:
-      "Tower District homeowners, tenants, and small-plex landlords count on our Fresno house cleaners for upfront written scope, supplies and HEPA vacuums included, liability insurance, and $0 charged until the job is finished.",
+      "Tower District homeowners, tenants, and small-plex landlords count on our Fresno house cleaners for upfront written scope, supplies and HEPA vacuums included, liability insurance, and $0 charged until the job is finished. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
       before: "Tower District homeowners, tenants, and small-plex landlords count on our ",
       anchor: "Fresno house cleaners",
       after:
-        " for upfront written scope, supplies and HEPA vacuums included, liability insurance, and $0 charged until the job is finished.",
+        " for upfront written scope, supplies and HEPA vacuums included, liability insurance, and $0 charged until the job is finished. Free cancel or reschedule up to 24 hours before (50% after).",
     },
     homeProfiles: [
       "1920s-1940s Craftsman and Spanish Revival bungalows around Wishon, Echo, and Fresno High (93728)",
