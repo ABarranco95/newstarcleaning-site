@@ -300,6 +300,9 @@ export type PriceLeadFormProps = {
   priceSource?: string;
   service?: string;
   lockService?: boolean;
+  defaultBedrooms?: string;
+  defaultBathrooms?: string;
+  defaultSize?: string;
   defaultCity?: string;
   id?: string;
   paidSearch?: boolean;
@@ -325,6 +328,9 @@ function PriceLeadFormContent({
   priceSource,
   service,
   lockService = false,
+  defaultBedrooms,
+  defaultBathrooms,
+  defaultSize,
   defaultCity,
   id,
   paidSearch = false,
@@ -346,7 +352,12 @@ function PriceLeadFormContent({
   const normalizedPropService = service && !isCommercialService(service) ? normalizeServiceParam(service) : "";
   const pageDefaultService =
     normalizedPropService && normalizedPropService !== "Not sure yet" ? normalizedPropService : undefined;
-  const draft = useQuoteDraft(pathname, pageDefaultService);
+  const draft = useQuoteDraft(pathname, {
+    service: pageDefaultService,
+    bedrooms: defaultBedrooms,
+    bathrooms: defaultBathrooms,
+    size: defaultSize,
+  });
   const siteOrigin = useSyncExternalStore(subscribeOrigin, readOrigin, serverOrigin);
   const uid = useId();
   const field = (name: string) => `${uid}-${name}`;
@@ -472,9 +483,9 @@ function PriceLeadFormContent({
     ensureQuoteDraft(pathname, {
       ...(draftService ? { service: draftService } : {}),
       ...(queryZip ? { zip: queryZip } : {}),
-      ...(queryBeds ? { bedrooms: queryBeds } : {}),
-      ...(queryBaths ? { bathrooms: queryBaths } : {}),
-      ...(querySqft ? { size: querySqft } : {}),
+      ...(queryBeds || defaultBedrooms ? { bedrooms: queryBeds || defaultBedrooms } : {}),
+      ...(queryBaths || defaultBathrooms ? { bathrooms: queryBaths || defaultBathrooms } : {}),
+      ...(querySqft || defaultSize ? { size: querySqft || defaultSize } : {}),
     });
     setPrefillFrequency(
       normalizeFrequencyParam(

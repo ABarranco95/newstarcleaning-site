@@ -38,18 +38,47 @@ export function subscribeQuoteDraft(listener: () => void) {
   };
 }
 
-// A service page pins its own cleaning type, so the server has to render that
-// radio checked instead of flashing Standard until hydration.
-function initialDraft(defaultService?: string): QuoteDraft {
-  return defaultService && defaultService !== INITIAL.service ? { ...INITIAL, service: defaultService } : INITIAL;
+export type QuoteDraftDefaults = Partial<
+  Pick<QuoteDraft, "service" | "bedrooms" | "bathrooms" | "size">
+>;
+
+const initialDraftCache = new Map<string, QuoteDraft>();
+
+// A service or cost-guide page pins its own defaults, so the server renders those
+// values immediately instead of flashing Standard 3/2 until hydration.
+function initialDraft(defaults?: string | QuoteDraftDefaults): QuoteDraft {
+  const opts: QuoteDraftDefaults =
+    typeof defaults === "string" ? { service: defaults } : defaults ?? {};
+  const service = opts.service || INITIAL.service;
+  const bedrooms = opts.bedrooms || INITIAL.bedrooms;
+  const bathrooms = opts.bathrooms || INITIAL.bathrooms;
+  const size = opts.size || INITIAL.size;
+  if (
+    service === INITIAL.service &&
+    bedrooms === INITIAL.bedrooms &&
+    bathrooms === INITIAL.bathrooms &&
+    size === INITIAL.size
+  ) {
+    return INITIAL;
+  }
+  const cacheKey = `${service}|${bedrooms}|${bathrooms}|${size}`;
+  let cached = initialDraftCache.get(cacheKey);
+  if (!cached) {
+    cached = { ...INITIAL, service, bedrooms, bathrooms, size };
+    initialDraftCache.set(cacheKey, cached);
+  }
+  return cached;
 }
 
-export function readQuoteDraft(pathname: string, defaultService?: string): QuoteDraft {
-  return draftPath === pathname ? draft : initialDraft(defaultService);
+export function readQuoteDraft(
+  pathname: string,
+  defaults?: string | QuoteDraftDefaults,
+): QuoteDraft {
+  return draftPath === pathname ? draft : initialDraft(defaults);
 }
 
-export function serverQuoteDraft(defaultService?: string): QuoteDraft {
-  return initialDraft(defaultService);
+export function serverQuoteDraft(defaults?: string | QuoteDraftDefaults): QuoteDraft {
+  return initialDraft(defaults);
 }
 
 /** First caller wins; page-level defaults (pinned service, ?zip=) apply once per page. */
@@ -99,10 +128,13 @@ export function claimFormStart(): boolean {
   return true;
 }
 
-export function useQuoteDraft(pathname: string, defaultService?: string): QuoteDraft {
+export function useQuoteDraft(
+  pathname: string,
+  defaults?: string | QuoteDraftDefaults,
+): QuoteDraft {
   return useSyncExternalStore(
     subscribeQuoteDraft,
-    () => readQuoteDraft(pathname, defaultService),
-    () => serverQuoteDraft(defaultService),
+    () => readQuoteDraft(pathname, defaults),
+    () => serverQuoteDraft(defaults),
   );
 }

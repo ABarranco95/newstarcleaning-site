@@ -39,6 +39,9 @@ export interface FresnoInstantPriceCalculatorProps {
   compact?: boolean;
   offer?: string;
   lockService?: boolean;
+  defaultBeds?: number;
+  defaultBaths?: number;
+  defaultSqftId?: string;
   variant?: "hero" | "inline";
 }
 
@@ -131,6 +134,9 @@ export default function FresnoInstantPriceCalculator({
   compact = false,
   offer,
   lockService = false,
+  defaultBeds = 3,
+  defaultBaths = 2,
+  defaultSqftId = "1200-1799",
   variant = "inline",
 }: FresnoInstantPriceCalculatorProps) {
   const pathname = usePathname();
@@ -142,9 +148,9 @@ export default function FresnoInstantPriceCalculator({
   const [priceRevealed, setPriceRevealed] = useState<boolean>(false);
   const [service, setService] = useState<FresnoResidentialService>(defaultService);
   const [frequency, setFrequency] = useState<FresnoFrequency>("ONE_TIME");
-  const [beds, setBeds] = useState<number>(3);
-  const [baths, setBaths] = useState<number>(2);
-  const [sqftId, setSqftId] = useState<string>("1200-1799");
+  const [beds, setBeds] = useState<number>(defaultBeds);
+  const [baths, setBaths] = useState<number>(defaultBaths);
+  const [sqftId, setSqftId] = useState<string>(defaultSqftId);
   const [urlCity, setUrlCity] = useState<string>("");
   const [urlZip, setUrlZip] = useState<string>("");
   const [activeOffer, setActiveOffer] = useState<string>(offer ?? "");

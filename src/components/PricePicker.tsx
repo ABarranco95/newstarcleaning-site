@@ -11,6 +11,10 @@ interface PricePickerProps {
   service?: "Standard recurring cleaning" | "Deep cleaning" | "Move-in / move-out cleaning";
   /** hide the 3-service selector bar when mounted on a single-service page */
   lockService?: boolean;
+  /** optional home-size defaults (e.g. apartment move-out guides) */
+  defaultBedrooms?: string;
+  defaultBathrooms?: string;
+  defaultSize?: string;
   /** expand bedroom/bathroom/size controls on mobile (<768px) by default */
   expanded?: boolean;
   /** page default city, posted as `city` when the visitor never types one */
@@ -31,6 +35,9 @@ export default function PricePicker({
   leadSource,
   service,
   lockService,
+  defaultBedrooms,
+  defaultBathrooms,
+  defaultSize,
   expanded = false,
   defaultCity,
   directBookingUrl,
@@ -43,6 +50,9 @@ export default function PricePicker({
       priceSource={source}
       service={service}
       lockService={lockService}
+      defaultBedrooms={defaultBedrooms}
+      defaultBathrooms={defaultBathrooms}
+      defaultSize={defaultSize}
       defaultCity={defaultCity}
       directBookingUrl={directBookingUrl}
       expanded={expanded}
