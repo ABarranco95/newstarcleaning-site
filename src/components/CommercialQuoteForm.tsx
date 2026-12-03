@@ -324,15 +324,7 @@ export default function CommercialQuoteForm({
 
   const validateStep1 = (): { errors: FieldErrorMap; firstField: keyof CommercialFormState | null } => {
     const errors: FieldErrorMap = {};
-    const order: (keyof CommercialFormState)[] = [
-      "service",
-      "propertyType",
-      "city",
-      "sqft",
-      "commercialFrequency",
-      "timeline",
-      "deadline",
-    ];
+    const order: (keyof CommercialFormState)[] = ["service", "propertyType", "city", "sqft"];
 
     if (!formData.service.trim()) {
       errors.service = "Select the type of commercial or project cleaning needed.";
@@ -346,6 +338,23 @@ export default function CommercialQuoteForm({
     if (!formData.sqft.trim()) {
       errors.sqft = "Select the approximate square footage.";
     }
+
+    const firstField = order.find((key) => Boolean(errors[key])) ?? null;
+    return { errors, firstField };
+  };
+
+  const validateStep2 = (): { errors: FieldErrorMap; firstField: keyof CommercialFormState | null } => {
+    const errors: FieldErrorMap = {};
+    const order: (keyof CommercialFormState)[] = [
+      "commercialFrequency",
+      "timeline",
+      "deadline",
+      "name",
+      "phone",
+      "email",
+      "scope",
+    ];
+
     if (!formData.commercialFrequency.trim()) {
       errors.commercialFrequency = isProjectService
         ? "Select whether this is a one-time or phased build clean."
@@ -362,14 +371,6 @@ export default function CommercialQuoteForm({
         errors.deadline = deadlineMsg;
       }
     }
-
-    const firstField = order.find((key) => Boolean(errors[key])) ?? null;
-    return { errors, firstField };
-  };
-
-  const validateStep2 = (): { errors: FieldErrorMap; firstField: keyof CommercialFormState | null } => {
-    const errors: FieldErrorMap = {};
-    const order: (keyof CommercialFormState)[] = ["name", "phone", "email", "scope"];
 
     if (formData.name.trim().length < 2) {
       errors.name = "Enter the primary site or billing contact name.";
@@ -795,7 +796,68 @@ export default function CommercialQuoteForm({
                 ) : null}
               </div>
             </div>
+          </div>
 
+          <div className="qf-actions !mt-4">
+            <button type="submit" className="qf-submit min-h-[48px]">
+              Next: contact details
+            </button>
+          </div>
+          <p className="qf-fine">
+            <span>
+              Next: schedule and where to send your written quote. No card required.
+            </span>
+          </p>
+        </div>
+
+        <div data-quote-step="2" hidden={step !== 2}>
+          <div className="nq-summary">
+            <div>
+              <p className="nq-summary-line">
+                {formData.service || "Commercial quote"}, {formData.propertyType || "Property"},{" "}
+                {sqftLabels[formData.sqft] || formData.sqft} sq ft, {formData.city}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="nq-edit min-h-[44px] min-w-[44px]"
+              onClick={() => focusStep(1)}
+            >
+              Change
+            </button>
+          </div>
+
+          <p ref={step === 2 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title !my-2.5">
+            Step 2 of 2: <b>Schedule, contact &amp; scope</b>
+          </p>
+
+          {error && step === 2 ? (
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="qf-error mb-4 border-[#AD1A2D] text-[#AD1A2D]"
+            >
+              <p className="font-bold">{error}</p>
+              {activeStepErrors.length > 0 ? (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                  {activeStepErrors.map(([key, msg]) => (
+                    <li key={key}>{msg}</li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="nq-error-actions">
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="qf-error-action min-h-[44px]"
+                  data-phone-location="commercial_quote_error"
+                >
+                  Call {BUSINESS.phoneDisplay}
+                </a>
+              </div>
+            </div>
+          ) : null}
+
+          <div className="qf-stack !gap-3">
             <div className="qf-row qf-row-2 !gap-3">
               <div className="min-w-0">
                 <FieldLabel htmlFor={fieldId("commercialFrequency")} required>
@@ -899,69 +961,8 @@ export default function CommercialQuoteForm({
                 ) : null}
               </div>
             ) : null}
-          </div>
 
-          <div className="qf-actions !mt-4">
-            <button type="submit" className="qf-submit min-h-[48px]">
-              Next: contact details
-            </button>
-          </div>
-          <p className="qf-fine">
-            <span>
-              Next: where to send your written quote. No card required.
-            </span>
-          </p>
-        </div>
-
-        <div data-quote-step="2" hidden={step !== 2}>
-          <div className="nq-summary">
-            <div>
-              <p className="nq-summary-line">
-                {formData.service || "Commercial quote"}, {formData.propertyType || "Property"},{" "}
-                {sqftLabels[formData.sqft] || formData.sqft} sq ft, {formData.city}
-              </p>
-            </div>
-            <button
-              type="button"
-              className="nq-edit min-h-[44px] min-w-[44px]"
-              onClick={() => focusStep(1)}
-            >
-              Change
-            </button>
-          </div>
-
-          <p ref={step === 2 ? stepTitleRef : undefined} tabIndex={-1} className="qf-step-title">
-            Step 2 of 2: <b>Contact &amp; scope</b>
-          </p>
-
-          {error && step === 2 ? (
-            <div
-              role="alert"
-              aria-live="assertive"
-              className="qf-error mb-4 border-[#AD1A2D] text-[#AD1A2D]"
-            >
-              <p className="font-bold">{error}</p>
-              {activeStepErrors.length > 0 ? (
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-                  {activeStepErrors.map(([key, msg]) => (
-                    <li key={key}>{msg}</li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className="nq-error-actions">
-                <a
-                  href={BUSINESS.phoneHref}
-                  className="qf-error-action min-h-[44px]"
-                  data-phone-location="commercial_quote_error"
-                >
-                  Call {BUSINESS.phoneDisplay}
-                </a>
-              </div>
-            </div>
-          ) : null}
-
-          <div className="qf-stack">
-            <div className="qf-row qf-row-2">
+            <div className="qf-row qf-row-2 !gap-3">
               <div>
                 <FieldLabel htmlFor={fieldId("name")} required>
                   Contact name

@@ -15,10 +15,10 @@ import PhotoStrip from "@/components/PhotoStrip";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import {
+  bathroomResultPhotos,
   cleanBathroomPhoto,
   emptyHomeResultPhotos,
   homeResultPhotos,
-  vanityDetailPhoto,
 } from "@/lib/realWorkPhotos";
 import { googleReviews } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
@@ -126,7 +126,7 @@ const hubWorkPhotos = [
   homeResultPhotos[2],
   cleanBathroomPhoto,
   emptyHomeResultPhotos[5],
-  vanityDetailPhoto,
+  bathroomResultPhotos[1],
 ];
 
 export default function ServicesPage() {
@@ -184,7 +184,7 @@ export default function ServicesPage() {
                 What customers say
               </h2>
             </div>
-            <GoogleRating prominent />
+            <GoogleRating prominent showClientProof />
           </div>
           <ReviewCards reviews={reviews} lead />
         </div>

@@ -99,11 +99,10 @@ export default function CommercialQuotePage() {
               <Link href="/services">Services</Link>
             </nav>
             <h1 className="mt-1">Request a commercial quote in Fresno, Clovis &amp; Madera</h1>
-            <ProofRow tone="light" />
-            <p className="site-intro mt-3">
-              Send your square footage, schedule, and cleaning needs for a written flat-rate quote.
-              We price straightforward spaces from your details and photos, or do a quick site walk
-              when needed.
+            <ProofRow tone="light" commercial />
+            <p className="site-intro mt-2">
+              Send your square footage and building type for a written flat-rate quote. Straightforward
+              spaces can be quoted from details and photos, or we do a quick site walk when needed.
             </p>
           </div>
 
@@ -132,15 +131,8 @@ export default function CommercialQuotePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Terms</dt>
-                  <dd>Month-to-month, no long contracts. You can start with one paid visit first.</dd>
-                </div>
-                <div>
-                  <dt>Insurance</dt>
-                  <dd>
-                    Liability insured, certificate of insurance (COI) available on request for
-                    property managers, landlords, and general contractors.
-                  </dd>
+                  <dt>First visit</dt>
+                  <dd>Start with one paid clean or build phase before setting up recurring service.</dd>
                 </div>
                 <div>
                   <dt>Email</dt>
@@ -182,8 +174,7 @@ export default function CommercialQuotePage() {
       <section className="site-muted" aria-labelledby="walkthrough-process-title">
         <div className="site-section">
           <div className="site-copy">
-            <p className="ns-kicker">Straightforward pricing</p>
-            <h2 id="walkthrough-process-title" className="mt-2">
+            <h2 id="walkthrough-process-title">
               How we quote commercial and project work
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate lg:text-lg">
@@ -224,8 +215,7 @@ export default function CommercialQuotePage() {
 
       <section className="site-section site-split site-rule" aria-labelledby="commercial-quote-faq-title">
         <div className="site-copy">
-          <p className="ns-kicker">Good to know</p>
-          <h2 id="commercial-quote-faq-title" className="mt-2">
+          <h2 id="commercial-quote-faq-title">
             Scope details and common questions
           </h2>
           <p className="site-intro">

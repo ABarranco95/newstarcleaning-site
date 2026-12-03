@@ -135,28 +135,27 @@ const boundaries = [
 ];
 
 const heroPoints = [
-  "Month-to-month, no long contracts",
-  "Liability insured, certificate of insurance (COI) available on request",
-  "Start with one paid cleaning before any recurring plan",
-  "Written flat-rate quote from your property details or a quick site walk",
+  "Written flat-rate quote from your space details, photos, or a quick site walk",
+  "Start with one paid cleaning before setting up recurring visits",
+  "Daytime, after-hours evening, or weekend scheduling",
 ];
 
 const commercialHeroSpecs = [
   {
     term: "Service area",
-    detail: "Fresno, Clovis, and Madera workplaces, clinics, and common areas",
+    detail: "Fresno, Clovis, and Madera offices, clinics, retail, and common areas",
   },
   {
-    term: "Contract terms",
-    detail: "Month-to-month, no long contracts; start with one paid visit first",
+    term: "Supplies & equipment",
+    detail: "Crews bring commercial HEPA vacuums, microfiber systems, and supplies",
   },
   {
-    term: "Insurance",
-    detail: "Liability insured, certificate of insurance (COI) available on request",
+    term: "First visit",
+    detail: "Test our crew on a single paid clean before any recurring schedule",
   },
   {
-    term: "Scheduling",
-    detail: "Daytime, after-hours evening, or weekend windows confirmed in writing",
+    term: "Access & hours",
+    detail: "Keys, alarm procedures, and after-hours windows confirmed in writing",
   },
 ];
 
@@ -175,15 +174,21 @@ export default function CommercialCleaningPage() {
       <SiteHero
         eyebrow="Fresno, Clovis & Madera workplaces"
         title="Commercial & office cleaning in Fresno, Clovis & Madera"
-        description="Reliable cleaning for offices, clinics, recovery residences, retail spaces, and shared buildings. Recurring service runs month-to-month, no long contracts, and we send a written quote from your space details or a quick site walk."
+        description="Reliable cleaning for offices, clinics, recovery residences, retail spaces, and shared buildings. We send a written flat-rate quote from your space details or a quick site walk."
         breadcrumbs={[
           { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
-        proof={<ProofRow tone="light" />}
+        proof={<ProofRow tone="light" commercial />}
         visual={
-          <aside className="se-hero-spec" aria-label="Commercial cleaning terms">
-            <h2 className="se-hero-spec-title">Commercial terms at a glance</h2>
+          <div
+            className="se-hero-spec"
+            role="group"
+            aria-labelledby="commercial-hero-spec-title"
+          >
+            <h2 id="commercial-hero-spec-title" className="se-hero-spec-title">
+              Commercial scope at a glance
+            </h2>
             <dl className="se-hero-spec-list">
               {commercialHeroSpecs.map((item) => (
                 <div key={item.term}>
@@ -192,7 +197,7 @@ export default function CommercialCleaningPage() {
                 </div>
               ))}
             </dl>
-          </aside>
+          </div>
         }
       >
         <ul className="site-hero-points">
@@ -211,7 +216,6 @@ export default function CommercialCleaningPage() {
             Call{" "}
           </MarketPhone>
         </div>
-        <p className="site-note">Serving Fresno, Clovis &amp; Madera.</p>
       </SiteHero>
 
       <section
@@ -250,8 +254,7 @@ export default function CommercialCleaningPage() {
       >
         <div className="site-section service-editorial">
           <div className="site-copy">
-            <p className="ns-kicker">Room-by-room commercial checklist</p>
-            <h2 id="commercial-scope-title" className="mt-2">
+            <h2 id="commercial-scope-title">
               The everyday cleaning your workplace needs
             </h2>
             <p className="site-intro">
@@ -322,8 +325,7 @@ export default function CommercialCleaningPage() {
       <section className="site-muted" aria-labelledby="commercial-process-title">
         <div className="site-section">
           <div className="site-copy">
-            <p className="ns-kicker">How it works</p>
-            <h2 id="commercial-process-title" className="mt-2">
+            <h2 id="commercial-process-title">
               How commercial quoting works
             </h2>
           </div>
@@ -350,7 +352,7 @@ export default function CommercialCleaningPage() {
               What Fresno, Clovis &amp; Madera clients say
             </h2>
           </div>
-          <GoogleRating prominent />
+          <GoogleRating prominent showClientProof />
         </div>
         <ReviewCards reviews={commercialReviews} lead />
       </section>
@@ -389,10 +391,7 @@ export default function CommercialCleaningPage() {
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="site-split items-center">
               <div>
-                <p className="ns-kicker">
-                  Month-to-month, no long contracts. COI available on request.
-                </p>
-                <h2 id="commercial-closing-title" className="mt-2">
+                <h2 id="commercial-closing-title">
                   Get a written commercial quote
                 </h2>
                 <p className="site-intro">

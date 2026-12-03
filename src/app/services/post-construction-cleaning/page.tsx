@@ -141,10 +141,9 @@ const boundaries = [
 ];
 
 const heroPoints = [
-  "Liability insured, certificate of insurance (COI) available on request",
   "Quoted from project details and photos, or a quick site walk",
   "Written flat-rate quote built around your handoff date",
-  "Start with one build; repeat accounts run month-to-month, no long contracts",
+  "Start with one home, remodel, or phase before ongoing builder work",
 ];
 
 const projectHeroSpecs = [
@@ -157,12 +156,12 @@ const projectHeroSpecs = [
     detail: "Bulk debris cleared, dusty trades substantially finished, water and power on",
   },
   {
-    term: "Insurance",
-    detail: "Liability insured, certificate of insurance (COI) available on request",
+    term: "Supplies & equipment",
+    detail: "Crews bring commercial HEPA vacuums and interior finishing supplies",
   },
   {
-    term: "Builder terms",
-    detail: "Start with one project; ongoing builder accounts run month-to-month, no long contracts",
+    term: "Punch returns",
+    detail: "Optional targeted return pass available after late trade touch-ups",
   },
 ];
 
@@ -186,10 +185,16 @@ export default function PostConstructionCleaningPage() {
           { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
-        proof={<ProofRow tone="light" />}
+        proof={<ProofRow tone="light" commercial />}
         visual={
-          <aside className="se-hero-spec" aria-label="Post-construction cleaning requirements">
-            <h2 className="se-hero-spec-title">Handoff details at a glance</h2>
+          <div
+            className="se-hero-spec"
+            role="group"
+            aria-labelledby="project-hero-spec-title"
+          >
+            <h2 id="project-hero-spec-title" className="se-hero-spec-title">
+              Handoff details at a glance
+            </h2>
             <dl className="se-hero-spec-list">
               {projectHeroSpecs.map((item) => (
                 <div key={item.term}>
@@ -198,7 +203,7 @@ export default function PostConstructionCleaningPage() {
                 </div>
               ))}
             </dl>
-          </aside>
+          </div>
         }
       >
         <ul className="site-hero-points">
@@ -217,7 +222,6 @@ export default function PostConstructionCleaningPage() {
             Call{" "}
           </MarketPhone>
         </div>
-        <p className="site-note">Serving Fresno, Clovis &amp; Madera.</p>
       </SiteHero>
 
       <section
@@ -256,8 +260,7 @@ export default function PostConstructionCleaningPage() {
       >
         <div className="site-section service-editorial">
           <div className="site-copy">
-            <p className="ns-kicker">Post-construction checklist</p>
-            <h2 id="construction-scope-title" className="mt-2">
+            <h2 id="construction-scope-title">
               Final cleaning, ready for handoff
             </h2>
             <p className="site-intro">
@@ -328,8 +331,7 @@ export default function PostConstructionCleaningPage() {
       <section className="site-muted" aria-labelledby="construction-process-title">
         <div className="site-section">
           <div className="site-copy">
-            <p className="ns-kicker">How it works</p>
-            <h2 id="construction-process-title" className="mt-2">
+            <h2 id="construction-process-title">
               How post-construction quoting works
             </h2>
           </div>
@@ -356,7 +358,7 @@ export default function PostConstructionCleaningPage() {
               What Fresno, Clovis &amp; Madera clients say
             </h2>
           </div>
-          <GoogleRating prominent />
+          <GoogleRating prominent showClientProof />
         </div>
         <ReviewCards reviews={projectReviews} lead />
       </section>
@@ -397,10 +399,7 @@ export default function PostConstructionCleaningPage() {
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="site-split items-center">
               <div>
-                <p className="ns-kicker">
-                  Liability insured, COI available on request. Written flat proposals.
-                </p>
-                <h2 id="construction-closing-title" className="mt-2">
+                <h2 id="construction-closing-title">
                   Get a written post-construction quote
                 </h2>
                 <p className="site-intro">

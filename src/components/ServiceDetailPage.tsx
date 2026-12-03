@@ -12,18 +12,16 @@ import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PhotoStrip from "@/components/PhotoStrip";
 import HowItWorks from "@/components/HowItWorks";
 import PricePicker from "@/components/PricePicker";
-import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import WorkPhoto from "@/components/WorkPhoto";
 import {
   bathroomResultPhotos,
   emptyHomeResultPhotos,
-  heroSafeRealWorkPhotos,
   homeResultPhotos,
   pickHeroSafePhoto,
   showerDetailPair,
-  vanityDetailPhoto,
+  tubSurroundPair,
 } from "@/lib/realWorkPhotos";
 import type { ServiceDefinition } from "@/lib/services";
 import { clientPrepChecklist, getFullIncludedList, moveOutConditionNote } from "@/lib/services";
@@ -109,42 +107,37 @@ export default function ServiceDetailPage({
   const isDeep = service.slug === "deep-cleaning";
   const directBookingUrl = resolveDirectBookingUrl();
   const heroPhoto = isMoveOut
-    ? pickHeroSafePhoto([homeResultPhotos[0], bathroomResultPhotos[1], vanityDetailPhoto])
+    ? pickHeroSafePhoto([homeResultPhotos[0], bathroomResultPhotos[1], bathroomResultPhotos[0]])
     : pickHeroSafePhoto([presentation.photo]);
   const standardProofPhotos = [
     homeResultPhotos[0],
     bathroomResultPhotos[0],
-    vanityDetailPhoto,
+    bathroomResultPhotos[1],
     bathroomResultPhotos[2],
   ];
   const moveOutProofPhotos = [
     bathroomResultPhotos[0],
-    vanityDetailPhoto,
+    bathroomResultPhotos[1],
     emptyHomeResultPhotos[5],
     bathroomResultPhotos[2],
   ];
   const proofUsed = isStandard ? standardProofPhotos : isMoveOut ? moveOutProofPhotos : [];
   const contextPhoto = isStandard
-    ? pickHeroSafePhoto([bathroomResultPhotos[1], emptyHomeResultPhotos[5]], [heroPhoto, ...proofUsed])
+    ? pickHeroSafePhoto(
+        [tubSurroundPair.after, bathroomResultPhotos[1], homeResultPhotos[0]],
+        [heroPhoto, ...proofUsed],
+      )
     : isDeep
-      ? pickHeroSafePhoto([bathroomResultPhotos[1], vanityDetailPhoto], [heroPhoto])
-      : pickHeroSafePhoto([bathroomResultPhotos[1], homeResultPhotos[2]], [heroPhoto, ...proofUsed]);
-  const bandPhoto = pickHeroSafePhoto(
-    isDeep
-      ? [homeResultPhotos[0], vanityDetailPhoto, homeResultPhotos[2]]
-      : heroSafeRealWorkPhotos,
-    [heroPhoto, contextPhoto, ...proofUsed],
-  );
+      ? pickHeroSafePhoto([bathroomResultPhotos[1], homeResultPhotos[0]], [heroPhoto])
+      : pickHeroSafePhoto(
+          [tubSurroundPair.after, emptyHomeResultPhotos[5], bathroomResultPhotos[1]],
+          [heroPhoto, ...proofUsed],
+        );
   const floorLabel = service.startingPrice ? `From $${service.startingPrice}` : null;
 
   return (
     <div className="site-reference se-detail-page">
       <SiteHero
-        eyebrow={
-          service.startingPrice
-            ? `${service.shortName} from $${service.startingPrice}`
-            : service.shortName
-        }
         title={h1}
         description={intro ?? heroDescriptions[service.slug]}
         visual={
@@ -186,7 +179,7 @@ export default function ServiceDetailPage({
                 What customers say
               </h2>
             </div>
-            <GoogleRating prominent />
+            <GoogleRating prominent showClientProof />
           </div>
           <ReviewCards topic={reviewTopics[service.slug]} lead />
         </div>
@@ -335,6 +328,7 @@ export default function ServiceDetailPage({
 
           <InteractiveScopeExplorer
             defaultTier={isDeep ? "DEEP" : isMoveOut ? "MOVE_OUT" : "STANDARD"}
+            lockTier
           />
 
           <div className="service-editorial mt-8">
@@ -416,15 +410,7 @@ export default function ServiceDetailPage({
         <HowItWorks />
       </div>
 
-      {!isMoveOut && (
-        <PriceCtaBand
-          photo={bandPhoto}
-          line="Enter your ZIP code and home details above to see your flat rate before booking."
-          phoneLocation="service_price_band"
-        />
-      )}
-
-      <section className={isMoveOut ? "site-muted" : "site-rule"}>
+      <section className="site-muted">
         <div className="site-section site-split">
           <div className="site-copy">
             <h2>Good to know before you book</h2>
