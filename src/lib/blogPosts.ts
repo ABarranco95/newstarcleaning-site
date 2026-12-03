@@ -1366,11 +1366,6 @@ export const blogPosts: BlogPost[] = [
             "Insured corporate structure and branded uniforms, paired with franchise royalty markups, rotating crews, and call-center routing"
           ],
           [
-            "Uninsured solo cash cleaner",
-            "Informal $25-$40/hr cash or peer-app transfer, often estimated without a written scope",
-            "Lowest sticker rate, though homeowner often supplies products, carries property/injury exposure, and has no backup if the cleaner is sick"
-          ],
-          [
             "Lead-marketplace gig apps",
             "Low intro promo tied to recurring plan lock-ins or platform service fees",
             "Independent contractor roulette with varying supplies, inconsistent checklists, and ticket-only support"
