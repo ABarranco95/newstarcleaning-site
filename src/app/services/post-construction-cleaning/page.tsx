@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import SiteHero from "@/components/SiteHero";
@@ -9,10 +10,11 @@ import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import { business, businessAreaServed } from "@/lib/business";
+import { emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
 
 import "@/components/service-editorial.css";
 
-const renderedTitle = "Post-Construction Cleaning in Fresno | New Star Cleaning";
+const renderedTitle = "Post-Construction Cleaning: Fresno, Clovis & Madera";
 const pageDescription =
   "Scoped post-construction and remodel final cleaning across Fresno, Clovis, and Madera. Liability insured, COI available on request. Written proposals.";
 
@@ -161,29 +163,19 @@ export default function PostConstructionCleaningPage() {
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
-        aside={
-          <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6 text-ink">
-            <p className="ns-kicker">Handoff summary</p>
-            <h2 className="mt-2">Clean, dust-free handoffs on deadline</h2>
-            <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
-              <div>
-                <dt className="font-bold text-ink">Service area</dt>
-                <dd>Fresno, Clovis, and Madera job sites.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Insurance</dt>
-                <dd>Liability insured, certificate of insurance (COI) available on request.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Terms</dt>
-                <dd>Single build or repeat builder accounts, month-to-month, no long contracts.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Proposals</dt>
-                <dd>Site walkthrough or photo review with a written custom flat quote.</dd>
-              </div>
-            </dl>
-          </div>
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame rounded-[14px]">
+              <Image
+                src={emptyHomeResultPhotos[0].src}
+                alt={emptyHomeResultPhotos[0].alt}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
         }
       >
         <ul className="site-hero-points">
@@ -251,7 +243,7 @@ export default function PostConstructionCleaningPage() {
             </p>
           </div>
           <div
-            className="mt-8 se-ledger-wrap"
+            className="mt-8 se-ledger-wrap overflow-x-auto"
             tabIndex={0}
             role="region"
             aria-label="Post-construction cleaning phases and scope"
@@ -268,7 +260,7 @@ export default function PostConstructionCleaningPage() {
                 {scopeLedger.map((row) => (
                   <tr key={row.phase}>
                     <th scope="row">{row.phase}</th>
-                    <td>{row.details}</td>
+                    <td data-label="Written proposal specification">{row.details}</td>
                   </tr>
                 ))}
               </tbody>
@@ -289,23 +281,22 @@ export default function PostConstructionCleaningPage() {
 
       <section className="site-section" aria-labelledby="construction-projects-title">
         <div className="site-copy">
-          <p className="ns-kicker">Projects &amp; properties</p>
-          <h2 id="construction-projects-title" className="mt-2">
-            Industries &amp; projects we clean
-          </h2>
+          <h2 id="construction-projects-title">Industries &amp; projects we clean</h2>
           <p className="site-intro">
             From single-home remodels in Fig Garden and Clovis to commercial tenant improvements
             across Fresno and Madera, we match crew size to your walkthrough date.
           </p>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mt-8 border-b border-hairline">
           {projectTypes.map((item) => (
             <article
               key={item.title}
-              className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6"
+              className="grid gap-3 border-t border-hairline py-6 shadow-none lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-8"
             >
-              <h3>{item.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate lg:text-lg">{item.description}</p>
+              <h3 className="text-base font-bold text-ink lg:text-lg">{item.title}</h3>
+              <p className="max-w-[66ch] text-base leading-relaxed text-slate lg:text-lg">
+                {item.description}
+              </p>
             </article>
           ))}
         </div>
@@ -372,7 +363,7 @@ export default function PostConstructionCleaningPage() {
             <div className="site-split items-center">
               <div>
                 <p className="ns-kicker">
-                  Liability insured, COI available on request · Written flat proposals
+                  Liability insured, COI available on request. Written flat proposals.
                 </p>
                 <h2 id="construction-closing-title" className="mt-2">
                   Lock in your project walkthrough

@@ -176,6 +176,8 @@ export default function ServicesPage() {
                 src={homeResultPhotos[0].src}
                 alt={homeResultPhotos[0].alt}
                 fill
+                priority
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 520px, 348px"
               />
             </div>
@@ -197,7 +199,7 @@ export default function ServicesPage() {
           </Suspense>
         </div>
         <div className="site-actions">
-          <a href="#compare" className="home-text-link min-h-[44px] inline-flex items-center">
+          <a href="#compare" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
             Compare all 5 services
           </a>
           <MarketPhone className="site-hero-phone" location="services_hero" />
@@ -216,7 +218,7 @@ export default function ServicesPage() {
               Which cleaning service fits your property?
             </h2>
           </div>
-          <Link href="/checklist" className="home-text-link min-h-[44px] inline-flex items-center">
+          <Link href="/checklist" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
             View 45-point checklist
           </Link>
         </div>
@@ -330,7 +332,7 @@ export default function ServicesPage() {
           </div>
 
           <div
-            className="mt-8 se-ledger-wrap"
+            className="mt-8 se-ledger-wrap overflow-x-auto"
             tabIndex={0}
             role="region"
             aria-label="Services comparison table"
@@ -351,9 +353,11 @@ export default function ServicesPage() {
                 {comparisonRows.map((row) => (
                   <tr key={row.name}>
                     <th scope="row">{row.name}</th>
-                    <td className="font-bold text-navy tabular-nums">{row.pricing}</td>
-                    <td>{row.bestFor}</td>
-                    <td>{row.included}</td>
+                    <td data-label="Pricing model" className="font-bold text-navy tabular-nums">
+                      {row.pricing}
+                    </td>
+                    <td data-label="Best fit">{row.bestFor}</td>
+                    <td data-label="Included highlights">{row.included}</td>
                   </tr>
                 ))}
               </tbody>
@@ -379,7 +383,7 @@ export default function ServicesPage() {
                 Recent work across Fresno, Clovis &amp; Madera
               </h2>
             </div>
-            <Link href="/our-work" className="home-text-link min-h-[44px] inline-flex items-center">
+            <Link href="/our-work" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
               See more real work
             </Link>
           </div>
@@ -419,7 +423,7 @@ export default function ServicesPage() {
             </div>
             <Link
               href="/service-areas"
-              className="home-text-link min-h-[44px] inline-flex items-center"
+              className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
             >
               All service areas
             </Link>
@@ -450,11 +454,12 @@ export default function ServicesPage() {
                 </h2>
                 <p className="site-intro">
                   Choose your residential tier and home size to see your flat rate online, or
-                  request a commercial walkthrough across Fresno, Clovis, and Madera.
+                  request a commercial walkthrough across Fresno, Clovis, and Madera. $0 charged
+                  today. Free cancel or reschedule up to 24 hours before (50% after).
                 </p>
               </div>
               <div className="site-actions">
-                <HomeBookingLink placement="footer" />
+                <HomeBookingLink placement="hero" />
                 <Suspense
                   fallback={
                     <Link href="/book-now" className="home-button-secondary">
@@ -464,7 +469,10 @@ export default function ServicesPage() {
                 >
                   <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
                 </Suspense>
-                <Link href="/commercial-quote" className="home-text-link min-h-[44px] inline-flex items-center">
+                <Link
+                  href="/commercial-quote"
+                  className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
+                >
                   Commercial walkthrough
                 </Link>
               </div>

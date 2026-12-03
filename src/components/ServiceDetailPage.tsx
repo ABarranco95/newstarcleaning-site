@@ -7,7 +7,9 @@ import GoogleRating from "@/components/GoogleRating";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import Icon from "@/components/Icon";
+import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
+import PhotoStrip from "@/components/PhotoStrip";
 import ServiceProof from "@/components/ServiceProof";
 import HowItWorks from "@/components/HowItWorks";
 import PricePicker from "@/components/PricePicker";
@@ -15,7 +17,13 @@ import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import WorkPhoto from "@/components/WorkPhoto";
-import { bathroomResultPhotos, homeResultPhotos, pickUnusedPhoto } from "@/lib/realWorkPhotos";
+import {
+  bathroomResultPhotos,
+  emptyHomeResultPhotos,
+  homeResultPhotos,
+  pickUnusedPhoto,
+  showerDetailPair,
+} from "@/lib/realWorkPhotos";
 import type { ServiceDefinition } from "@/lib/services";
 import { clientPrepChecklist, getFullIncludedList, moveOutConditionNote } from "@/lib/services";
 import { business, businessAreaServed } from "@/lib/business";
@@ -109,14 +117,23 @@ export default function ServiceDetailPage({
     [presentation.photo, contextPhoto, ...(isStandard ? presentation.proofPhotos : [])],
   );
   const floorLabel = service.startingPrice ? `From $${service.startingPrice}` : null;
+  const moveOutProofPhotos = [
+    emptyHomeResultPhotos[0],
+    emptyHomeResultPhotos[1],
+    emptyHomeResultPhotos[3],
+    emptyHomeResultPhotos[4],
+  ];
 
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow={floorLabel ? `${service.shortName} · ${floorLabel}` : service.shortName}
+        eyebrow={
+          service.startingPrice
+            ? `${service.shortName} from $${service.startingPrice}`
+            : service.shortName
+        }
         title={h1}
         description={intro ?? heroDescriptions[service.slug]}
-        descriptionBeforeProof={Boolean(intro)}
         visual={
           <figure className="site-hero-photo" data-work-photo="hero">
             <div className="site-hero-photo-frame">
@@ -124,6 +141,8 @@ export default function ServiceDetailPage({
                 src={presentation.photo.src}
                 alt={presentation.photo.alt}
                 fill
+                priority
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 520px, 348px"
               />
             </div>
@@ -153,12 +172,37 @@ export default function ServiceDetailPage({
                 {isStandard
                   ? "Rooms we have cleaned"
                   : isMoveOut
-                    ? "Move-out add-ons, before and after"
+                    ? "Empty homes we have cleaned"
                     : "Deep cleaning, before and after"}
               </h2>
             </div>
           </div>
-          <ServiceProof service={service} />
+          {isDeep ? (
+            <FresnoBeforeAfterSlider
+              leadBeforeImage={
+                <Image
+                  src={showerDetailPair.before.src}
+                  alt={showerDetailPair.before.alt}
+                  fill
+                  sizes="(min-width: 1024px) 780px, 94vw"
+                  className="object-cover"
+                />
+              }
+              leadAfterImage={
+                <Image
+                  src={showerDetailPair.after.src}
+                  alt={showerDetailPair.after.alt}
+                  fill
+                  sizes="(min-width: 1024px) 780px, 94vw"
+                  className="object-cover"
+                />
+              }
+            />
+          ) : isMoveOut ? (
+            <PhotoStrip photos={moveOutProofPhotos} />
+          ) : (
+            <ServiceProof service={service} />
+          )}
         </div>
       </section>
 
@@ -265,79 +309,54 @@ export default function ServiceDetailPage({
           />
 
           <div className="service-editorial mt-8">
-            <div
-              className="se-ledger-wrap"
-              tabIndex={0}
-              role="region"
-              aria-label={`${service.name} room-by-room included scope`}
-            >
-              <table className="se-ledger">
-                <caption className="sr-only">
-                  {service.name} room-by-room included scope
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Room</th>
-                    <th scope="col">Included in {service.shortName.toLowerCase()}</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <div className="site-disclosures">
+              <details>
+                <summary>Full {service.shortName.toLowerCase()} room-by-room list</summary>
+                <div className="grid gap-6 pb-2 lg:grid-cols-3">
                   {fullIncluded.map((group) => (
-                    <tr key={group.title}>
-                      <th scope="row" className="w-[220px]">
-                        {group.title}
-                      </th>
-                      <td>
-                        <ul className="list-disc space-y-1.5 pl-5">
-                          {group.items.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </td>
-                    </tr>
+                    <div key={group.title} className="min-w-0">
+                      <h3 className="text-base font-bold text-ink lg:text-lg">{group.title}</h3>
+                      <ul>
+                        {group.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
-                <h3>Optional add-ons (quoted before arrival)</h3>
-                <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
+                </div>
+              </details>
+              <details>
+                <summary>Optional add-ons (quoted before arrival)</summary>
+                <dl>
                   {service.availableAddOns.map((addon) => (
-                    <div key={addon.title} className="border-t border-hairline pt-3 first:border-t-0 first:pt-0">
-                      <dt className="font-bold text-ink">{addon.title}</dt>
-                      <dd className="mt-1">{addon.description}</dd>
+                    <div key={addon.title}>
+                      <dt>{addon.title}</dt>
+                      <dd>{addon.description}</dd>
                     </div>
                   ))}
                 </dl>
-              </div>
-              <div className="space-y-6">
-                <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
-                  <h3>Before your appointment</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
+              </details>
+              <details>
+                <summary>Before your appointment and home prep</summary>
+                <div>
+                  <ul>
                     {service.scopeNotes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
-                  </ul>
-                </div>
-                <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
-                  <h3>Prepare your home</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
                     {clientPrepChecklist.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6">
-                  <h3>Not included in residential visits</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate lg:text-lg">
-                    {service.notIncluded.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              </details>
+              <details>
+                <summary>Not included in residential visits</summary>
+                <ul>
+                  {service.notIncluded.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </div>
         </div>
@@ -448,14 +467,14 @@ export default function ServiceDetailPage({
                     ? "/services/standard-cleaning"
                     : "/services/deep-cleaning"
                 }
-                className="home-text-link min-h-[44px] inline-flex items-center"
+                className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
               >
                 Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
               </Link>
               {isMoveOut && (
                 <Link
                   href="/blog/move-out-cleaning-checklist-before-inspection"
-                  className="home-text-link min-h-[44px] inline-flex items-center"
+                  className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
                 >
                   Fresno rental turnover guide
                 </Link>
@@ -491,7 +510,7 @@ export default function ServiceDetailPage({
             <div className="mt-4">
               <Link
                 href="/contact"
-                className="home-text-link min-h-[44px] inline-flex items-center"
+                className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
               >
                 Still have questions? Contact us
               </Link>
@@ -506,7 +525,8 @@ export default function ServiceDetailPage({
             <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div className="site-copy">
                 <p className="ns-kicker">
-                  Upfront flat rate{floorLabel ? ` (${floorLabel})` : ""} · $0 charged today
+                  Upfront flat rate{floorLabel ? ` (${floorLabel})` : ""}, $0 charged today. Free
+                  cancel or reschedule up to 24 hours before (50% after).
                 </p>
                 <h2 id="service-closing-title" className="mt-2">
                   Book your {service.shortName.toLowerCase()} online
@@ -547,7 +567,7 @@ export default function ServiceDetailPage({
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
                   <a
                     href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link min-h-[44px] inline-flex items-center gap-2"
+                    className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center gap-2"
                     data-phone-location="service_quote_text"
                   >
                     <Icon name="message" />
@@ -555,7 +575,7 @@ export default function ServiceDetailPage({
                   </a>
                   <a
                     href={business.phoneHref}
-                    className="home-text-link min-h-[44px] inline-flex items-center gap-2"
+                    className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center gap-2"
                     data-phone-location="service_quote"
                   >
                     <Icon name="phone" />

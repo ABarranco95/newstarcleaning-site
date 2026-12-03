@@ -85,7 +85,7 @@ const faqs = [
   {
     question: "How fast can we schedule an on-site walkthrough in Fresno, Clovis, or Madera?",
     answer:
-      "Submit your facility or project details above or call (559) 785-2822 during Monday-Saturday dispatch hours. For straightforward remodels or smaller suites, you can also text site photos for a faster written proposal.",
+      "Submit your facility or project details above or call (559) 785-2822 (Mon-Fri 8 AM to 6 PM, Sat 8 AM to 5 PM). For straightforward remodels or smaller suites, you can also text site photos for a faster written proposal.",
   },
   {
     question: "Do your commercial crews work evenings and weekends?",
@@ -100,21 +100,28 @@ export default function CommercialQuotePage() {
       <div className="service-editorial">
       <section className="border-b border-hairline bg-paper">
         <div className="se-intake-grid">
-          <div className="min-w-0">
+          <div className="se-intake-head">
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
               <Link href="/">New Star</Link>
               <Link href="/services">Services</Link>
             </nav>
-            <p className="ns-kicker mt-2">Commercial &amp; post-construction intake</p>
-            <h1 className="mt-2">Request a commercial or post-construction walkthrough</h1>
+            <h1 className="mt-1">Request a commercial walkthrough</h1>
             <ProofRow tone="light" />
-            <p className="site-intro">
-              Share your workplace, clinic, multi-unit turnover, or post-construction project details
-              to schedule an on-site walkthrough or photo review across Fresno, Clovis, and Madera.
-              We deliver a clear written room-by-room proposal and custom flat quote before any
-              work begins.
+            <p className="site-intro mt-3">
+              Share your workplace, clinic, multi-unit turnover, or post-construction project
+              details for a written room-by-room proposal across Fresno, Clovis, and Madera.
             </p>
+          </div>
 
+          <div id="quote-form" className="site-form-panel se-intake-form se-intake-form-sticky">
+            <CommercialQuoteForm
+              title="Facility or project intake"
+              subtitle="No payment or card required to request a walkthrough and written proposal."
+              source="organic_commercial_quote_page"
+            />
+          </div>
+
+          <div className="se-intake-details">
             <div className="se-intake-facts">
               <dl>
                 <div>
@@ -122,12 +129,12 @@ export default function CommercialQuotePage() {
                   <dd>
                     <a
                       href={business.phoneHref}
-                      className="font-bold text-navy underline underline-offset-4 tabular-nums"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
                       data-phone-location="commercial_quote_direct"
                     >
                       {business.phoneDisplay}
                     </a>{" "}
-                    ({business.hoursDisplay})
+                    <span>({business.hoursDisplay})</span>
                   </dd>
                 </div>
                 <div>
@@ -146,11 +153,11 @@ export default function CommercialQuotePage() {
                   <dd>
                     <a
                       href={`mailto:${business.email}`}
-                      className="font-bold text-navy underline underline-offset-4"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center font-bold text-navy underline underline-offset-4"
                     >
                       {business.email}
                     </a>{" "}
-                    for site plans, COI requests, or multi-site schedules.
+                    <span>for site plans, COI requests, or multi-site schedules.</span>
                   </dd>
                 </div>
               </dl>
@@ -159,7 +166,7 @@ export default function CommercialQuotePage() {
             <div className="mt-6 flex flex-wrap gap-4">
               <a
                 href={business.phoneHref}
-                className="btn btn-outline min-h-[44px]"
+                className="btn btn-outline min-h-[44px] min-w-[44px]"
                 data-phone-location="commercial_quote_call_cta"
               >
                 <Icon name="phone" />
@@ -167,21 +174,13 @@ export default function CommercialQuotePage() {
               </a>
               <a
                 href={business.phoneHref.replace("tel:", "sms:")}
-                className="home-text-link min-h-[44px] inline-flex items-center gap-2"
+                className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center gap-2"
                 data-phone-location="commercial_quote_text_cta"
               >
                 <Icon name="message" />
                 <span>Text site photos to {business.phoneDisplay}</span>
               </a>
             </div>
-          </div>
-
-          <div id="quote-form" className="site-form-panel se-intake-form-sticky">
-            <CommercialQuoteForm
-              title="Facility or project intake"
-              subtitle="No payment or card required to request a walkthrough and written proposal."
-              source="organic_commercial_quote_page"
-            />
           </div>
         </div>
       </section>
@@ -201,7 +200,7 @@ export default function CommercialQuotePage() {
           </div>
 
           <div
-            className="mt-8 se-ledger-wrap"
+            className="mt-8 se-ledger-wrap overflow-x-auto"
             tabIndex={0}
             role="region"
             aria-label="Commercial and post-construction facility types"
@@ -221,8 +220,8 @@ export default function CommercialQuotePage() {
                 {facilityCategories.map((item) => (
                   <tr key={item.category}>
                     <th scope="row">{item.category}</th>
-                    <td>{item.footprint}</td>
-                    <td>{item.scope}</td>
+                    <td data-label="Service area">{item.footprint}</td>
+                    <td data-label="Typical walkthrough scope">{item.scope}</td>
                   </tr>
                 ))}
               </tbody>

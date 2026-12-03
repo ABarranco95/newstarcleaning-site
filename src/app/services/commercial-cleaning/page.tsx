@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import SiteHero from "@/components/SiteHero";
@@ -9,10 +10,11 @@ import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import { business, businessAreaServed } from "@/lib/business";
+import { emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
 
 import "@/components/service-editorial.css";
 
-const renderedTitle = "Commercial & Office Cleaning Services in Fresno, CA";
+const renderedTitle = "Commercial Cleaning: Fresno, Clovis & Madera | New Star";
 const pageDescription =
   "Month-to-month, no long contracts commercial and office cleaning across Fresno, Clovis, and Madera. Liability insured with COI available on request.";
 
@@ -148,38 +150,26 @@ export default function CommercialCleaningPage() {
     <div className="site-reference">
       <SiteHero
         eyebrow="Commercial & office cleaning"
-        title="Commercial & office cleaning services in Fresno, CA"
+        title="Commercial & office cleaning in Fresno, Clovis & Madera"
         description="Walkthrough-scoped commercial cleaning across Fresno, Clovis, and Madera for offices, clinics, behavioral-health and recovery residences, retail spaces, and shared facilities, month-to-month, no long contracts."
         breadcrumbs={[
           { label: "New Star", href: "/" },
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
-        aside={
-          <div className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6 text-ink">
-            <p className="ns-kicker">Commercial walkthrough summary</p>
-            <h2 className="mt-2">Built around your facility and schedule</h2>
-            <dl className="mt-4 space-y-3 text-base leading-relaxed text-slate lg:text-lg">
-              <div>
-                <dt className="font-bold text-ink">Service area</dt>
-                <dd>Fresno, Clovis, and Madera business corridors.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Terms</dt>
-                <dd>Month-to-month, no long contracts. Start with one paid visit first.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Insurance</dt>
-                <dd>Liability insured, certificate of insurance (COI) available on request.</dd>
-              </div>
-              <div>
-                <dt className="font-bold text-ink">Pricing</dt>
-                <dd>
-                  Walkthrough or photo review followed by a custom flat quote in writing.
-                </dd>
-              </div>
-            </dl>
-          </div>
+        visual={
+          <figure className="site-hero-photo" data-work-photo="hero">
+            <div className="site-hero-photo-frame rounded-[14px]">
+              <Image
+                src={emptyHomeResultPhotos[1].src}
+                alt={emptyHomeResultPhotos[1].alt}
+                fill
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 520px, 348px"
+              />
+            </div>
+          </figure>
         }
       >
         <ul className="site-hero-points">
@@ -247,7 +237,7 @@ export default function CommercialCleaningPage() {
             </p>
           </div>
           <div
-            className="mt-8 se-ledger-wrap"
+            className="mt-8 se-ledger-wrap overflow-x-auto"
             tabIndex={0}
             role="region"
             aria-label="Commercial cleaning scope specification"
@@ -264,7 +254,7 @@ export default function CommercialCleaningPage() {
                 {scopeLedger.map((row) => (
                   <tr key={row.area}>
                     <th scope="row">{row.area}</th>
-                    <td>{row.details}</td>
+                    <td data-label="Walkthrough specification">{row.details}</td>
                   </tr>
                 ))}
               </tbody>
@@ -285,23 +275,22 @@ export default function CommercialCleaningPage() {
 
       <section className="site-section" aria-labelledby="commercial-industries-title">
         <div className="site-copy">
-          <p className="ns-kicker">Industries &amp; facilities</p>
-          <h2 id="commercial-industries-title" className="mt-2">
-            Industries &amp; facilities we clean
-          </h2>
+          <h2 id="commercial-industries-title">Industries &amp; facilities we clean</h2>
           <p className="site-intro">
             Locally owned in Fresno and responsive when your facility needs change. We work directly
             with office managers, clinic directors, and property managers.
           </p>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mt-8 border-b border-hairline">
           {industries.map((item) => (
             <article
               key={item.title}
-              className="rounded-[var(--radius-lg)] border border-hairline bg-white p-6"
+              className="grid gap-3 border-t border-hairline py-6 shadow-none lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-8"
             >
-              <h3>{item.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate lg:text-lg">{item.description}</p>
+              <h3 className="text-base font-bold text-ink lg:text-lg">{item.title}</h3>
+              <p className="max-w-[66ch] text-base leading-relaxed text-slate lg:text-lg">
+                {item.description}
+              </p>
             </article>
           ))}
         </div>
@@ -366,7 +355,7 @@ export default function CommercialCleaningPage() {
             <div className="site-split items-center">
               <div>
                 <p className="ns-kicker">
-                  Month-to-month, no long contracts · COI available on request
+                  Month-to-month, no long contracts. COI available on request.
                 </p>
                 <h2 id="commercial-closing-title" className="mt-2">
                   Schedule your facility walkthrough
