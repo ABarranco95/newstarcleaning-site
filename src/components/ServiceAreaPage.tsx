@@ -17,12 +17,12 @@ import { business, shawEntity, shawEntityLive } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
 import {
   bathroomResultPhotos,
-  cleanBathroomPhoto,
+  emptyHomeResultPhotos,
+  heroSafeRealWorkPhotos,
   homeResultPhotos,
-  kitchenSurfacesPhoto,
   legacyShowerPair,
   ovenInteriorPair,
-  pickUnusedPhoto,
+  pickHeroSafePhoto,
   refrigeratorFullPair,
   showerDetailPair,
   tubSurroundPair,
@@ -35,14 +35,26 @@ import { getServiceAreaSchema } from "@/lib/serviceAreas";
 
 const siteUrl = "https://newstarcleaning.com";
 
+// Every city & neighborhood hub maps to a unique hero-safe frame from heroSafeRealWorkPhotos
+// (zero excluded hero shots, zero sibling-hub hero collisions).
 const areaHeroPhotos: Record<string, RealWorkPhoto> = {
   fresno: homeResultPhotos[0],
   clovis: bathroomResultPhotos[1],
-  madera: cleanBathroomPhoto,
-  "north-fresno": homeResultPhotos[1],
-  "tower-district": homeResultPhotos[2],
-  "fig-garden": kitchenSurfacesPhoto,
-  "woodward-park": bathroomResultPhotos[0],
+  madera: bathroomResultPhotos[0],
+  "north-fresno": vanityDetailPhoto,
+  "fig-garden": bathroomResultPhotos[2],
+  "woodward-park": homeResultPhotos[2],
+  "tower-district": emptyHomeResultPhotos[5],
+};
+
+const areaPlanPhotoCandidates: Record<string, RealWorkPhoto[]> = {
+  fresno: [vanityDetailPhoto, bathroomResultPhotos[1], bathroomResultPhotos[2]],
+  clovis: [homeResultPhotos[0], vanityDetailPhoto, bathroomResultPhotos[2]],
+  madera: [bathroomResultPhotos[2], homeResultPhotos[0], vanityDetailPhoto],
+  "north-fresno": [bathroomResultPhotos[0], homeResultPhotos[0], bathroomResultPhotos[1]],
+  "fig-garden": [homeResultPhotos[0], vanityDetailPhoto, homeResultPhotos[2]],
+  "woodward-park": [bathroomResultPhotos[1], bathroomResultPhotos[0], vanityDetailPhoto],
+  "tower-district": [bathroomResultPhotos[2], vanityDetailPhoto, homeResultPhotos[0]],
 };
 
 // Assign 2 curated before/after pairs per hub to minimize duplicate cross-hub boilerplate
@@ -57,33 +69,26 @@ const areaProofPairMap = {
   "tower-district": [ventDetailPair, legacyShowerPair],
 } as const;
 
-// Assign 1 distinct uncut Google review per hub so long review quotes never inflate
-// cross-hub 5-gram shingle overlap.
+// Assign 3 uncut verbatim Google reviews per hub for a balanced 3-column hairline ledger
+// without repeating the same pairing across sibling hubs or inflating 5-gram overlap.
 const areaReviewIds: Record<string, string[]> = {
-  fresno: ["miranda-g"],
-  clovis: ["miranda-g"],
-  madera: ["joel-s"],
-  "north-fresno": ["nicholas-m"],
-  "fig-garden": ["daisy-m"],
-  "woodward-park": ["daumdatta"],
-  "tower-district": ["merle-f"],
+  fresno: ["merle-f", "nicholas-m", "daisy-m"],
+  clovis: ["daumdatta", "joel-s", "miranda-g"],
+  madera: ["joel-s", "nicholas-m", "daisy-m"],
+  "north-fresno": ["nicholas-m", "daumdatta", "daisy-m"],
+  "fig-garden": ["daisy-m", "merle-f", "miranda-g"],
+  "woodward-park": ["daumdatta", "nicholas-m", "miranda-g"],
+  "tower-district": ["merle-f", "joel-s", "miranda-g"],
 };
 
 const FRESNO_NEIGHBORHOODS = new Set(["tower-district", "fig-garden", "woodward-park"]);
+const FRESNO_SUB_HUBS = new Set(["north-fresno", "tower-district", "fig-garden", "woodward-park"]);
 
-const fresnoNeighborhoodServiceRoutes = [
-  { href: "/standard-cleaning-north-fresno", label: "North Fresno standard cleaning" },
-  { href: "/deep-cleaning-north-fresno", label: "North Fresno deep cleaning" },
-  { href: "/move-out-cleaning-north-fresno", label: "North Fresno move-out cleaning" },
-  { href: "/standard-cleaning-woodward-park", label: "Woodward Park standard cleaning" },
-  { href: "/deep-cleaning-woodward-park", label: "Woodward Park deep cleaning" },
-  { href: "/move-out-cleaning-woodward-park", label: "Woodward Park move-out cleaning" },
-  { href: "/standard-cleaning-fig-garden", label: "Fig Garden standard cleaning" },
-  { href: "/deep-cleaning-fig-garden", label: "Fig Garden deep cleaning" },
-  { href: "/move-out-cleaning-fig-garden", label: "Fig Garden move-out cleaning" },
-  { href: "/standard-cleaning-tower-district", label: "Tower District standard cleaning" },
-  { href: "/deep-cleaning-tower-district", label: "Tower District deep cleaning" },
-  { href: "/move-out-cleaning-tower-district", label: "Tower District move-out cleaning" },
+const fresnoNeighborhoodHubRoutes = [
+  { href: "/cleaning-services-north-fresno", label: "House cleaning in North Fresno" },
+  { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
+  { href: "/cleaning-services-fig-garden", label: "House cleaning in Fig Garden" },
+  { href: "/cleaning-services-tower-district", label: "House cleaning in Tower District" },
 ];
 
 export default function ServiceAreaPage({
@@ -95,17 +100,18 @@ export default function ServiceAreaPage({
 }) {
   const isCity = ["fresno", "clovis", "madera"].includes(area.slug);
   const isFresnoNeighborhood = FRESNO_NEIGHBORHOODS.has(area.slug);
-  const areaDisplay = isFresnoNeighborhood ? `${area.name}, Fresno` : `${area.name}, CA`;
+  const isFresnoSubHub = FRESNO_SUB_HUBS.has(area.slug);
+  const areaDisplay = isFresnoNeighborhood ? `${area.name}, Fresno, CA` : area.slug === "north-fresno" ? "North Fresno" : `${area.name}, CA`;
   const directBookingUrl = resolveDirectBookingUrl();
-  const heroPhoto = areaHeroPhotos[area.slug] ?? homeResultPhotos[0];
+  const heroPhoto = pickHeroSafePhoto([areaHeroPhotos[area.slug] ?? heroSafeRealWorkPhotos[0]]);
   const areaProofPairs = [
     ...(areaProofPairMap[area.slug as keyof typeof areaProofPairMap] ?? areaProofPairMap.fresno),
   ];
-  const planPhoto = pickUnusedPhoto(
-    [bathroomResultPhotos[1], vanityDetailPhoto, homeResultPhotos[1], homeResultPhotos[2]],
+  const planPhoto = pickHeroSafePhoto(
+    areaPlanPhotoCandidates[area.slug] ?? heroSafeRealWorkPhotos,
     [heroPhoto],
   );
-  const reviewIds = areaReviewIds[area.slug] ?? ["miranda-g"];
+  const reviewIds = areaReviewIds[area.slug] ?? ["merle-f", "nicholas-m", "daisy-m"];
   const areaReviews = reviewIds
     .map((id) => googleReviews.find((review) => review.id === id))
     .filter((review): review is NonNullable<typeof review> => Boolean(review));
@@ -114,18 +120,44 @@ export default function ServiceAreaPage({
 
   const contextualHrefs = new Set(area.contextualBodyLinks.map((link) => link.href));
   const extraGuides = (area.guideLinks ?? []).filter((guide) => !contextualHrefs.has(guide.href));
+  const nearbyLinks = area.nearbyAreas.filter((nearby) => {
+    const slug = serviceAreaSlug(nearby);
+    if (slug === area.slug) return false;
+    if (area.slug === "fresno" && FRESNO_SUB_HUBS.has(slug)) return false;
+    return true;
+  });
+  const breadcrumbs = isFresnoSubHub
+    ? [
+        { label: "Home", href: "/" },
+        { label: "Service areas", href: "/service-areas" },
+        { label: "Fresno", href: "/cleaning-services-fresno" },
+      ]
+    : [
+        { label: "Home", href: "/" },
+        { label: "Service areas", href: "/service-areas" },
+      ];
+  const breadcrumbSchemaItems = isFresnoSubHub
+    ? [
+        { name: "Home", url: siteUrl },
+        { name: "Service Areas", url: `${siteUrl}/service-areas` },
+        { name: "Fresno Cleaning Services", url: `${siteUrl}/cleaning-services-fresno` },
+        { name: `${area.name} Cleaning Services`, url: `${siteUrl}/cleaning-services-${area.slug}` },
+      ]
+    : [
+        { name: "Home", url: siteUrl },
+        { name: "Service Areas", url: `${siteUrl}/service-areas` },
+        { name: `${area.name} Cleaning Services`, url: `${siteUrl}/cleaning-services-${area.slug}` },
+      ];
 
   return (
     <div className="site-reference">
       <SiteHero
         title={area.h1}
         description={area.description}
+        descriptionBeforeProof
         photo={heroPhoto}
         proof={<ProofRow tone="light" />}
-        breadcrumbs={[
-          { label: "New Star", href: "/" },
-          { label: "Service areas", href: "/service-areas" },
-        ]}
+        breadcrumbs={breadcrumbs}
       >
         <PricePicker
           id="price"
@@ -142,28 +174,12 @@ export default function ServiceAreaPage({
         aria-labelledby="area-review-title"
       >
         <div className="mx-auto max-w-[var(--container-max)] px-5 py-12 md:px-8 lg:px-10 lg:py-16">
-          {areaReviews.length === 1 ? (
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-start lg:gap-12">
-              <div className="min-w-0">
-                <p className="type-meta text-[var(--color-slate)]">Verbatim Google review</p>
-                <h2 id="area-review-title" className="ns-h2 mt-2">
-                  {headings.feedback}
-                </h2>
-              </div>
-              <div className="min-w-0 max-w-[66ch] [&_.ns-reviews]:grid-cols-1 [&_.ns-review]:border-t-0 [&_.ns-review]:pt-0">
-                <ReviewCards topic="home" reviews={areaReviews} lead />
-              </div>
-            </div>
-          ) : (
-            <div>
-              <div className="ns-section-head">
-                <h2 id="area-review-title" className="ns-h2">
-                  {headings.feedback}
-                </h2>
-              </div>
-              <ReviewCards topic="home" reviews={areaReviews} lead />
-            </div>
-          )}
+          <div className="ns-section-head">
+            <h2 id="area-review-title" className="ns-h2">
+              {headings.feedback}
+            </h2>
+          </div>
+          <ReviewCards topic="home" reviews={areaReviews} lead />
         </div>
       </section>
 
@@ -172,7 +188,7 @@ export default function ServiceAreaPage({
           <div className="site-split">
             <div className="min-w-0">
               <p className="type-meta tabular-nums text-[var(--color-slate)]">
-                {area.areaType} | ZIPs: {area.servedZips.join(", ")}
+                ZIP codes served: {area.servedZips.join(", ")}
               </p>
               <h2 id="area-dispatch-title" className="ns-h2 mt-2">
                 {area.routeDispatchHeading}
@@ -380,10 +396,10 @@ export default function ServiceAreaPage({
             {area.slug === "fresno" ? (
               <div className="mt-8 border-t border-[var(--color-hairline)] pt-6">
                 <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">
-                  Fresno neighborhood tier routes
+                  Cleaning by Fresno neighborhood
                 </h3>
                 <div className="site-links mt-3">
-                  {fresnoNeighborhoodServiceRoutes
+                  {fresnoNeighborhoodHubRoutes
                     .filter((item) => !contextualHrefs.has(item.href))
                     .map((item) => (
                       <Link key={item.href} href={item.href} className="home-text-link lg:text-lg">
@@ -398,19 +414,17 @@ export default function ServiceAreaPage({
           <div className="min-w-0">
             <h3 className="text-base font-bold text-[var(--color-ink)] lg:text-lg">{headings.nearby}</h3>
             <div className="site-links mt-4">
-              {area.nearbyAreas
-                .filter((nearby) => serviceAreaSlug(nearby) !== area.slug)
-                .map((nearby) => (
-                  <Link
-                    key={nearby}
-                    href={`/cleaning-services-${serviceAreaSlug(nearby)}`}
-                    className="home-text-link lg:text-lg"
-                  >
-                    {nearby} cleaning hub
-                  </Link>
-                ))}
+              {nearbyLinks.map((nearby) => (
+                <Link
+                  key={nearby}
+                  href={`/cleaning-services-${serviceAreaSlug(nearby)}`}
+                  className="home-text-link lg:text-lg"
+                >
+                  House cleaning in {nearby}
+                </Link>
+              ))}
               <Link href="/service-areas" className="home-text-link lg:text-lg">
-                Service map
+                All service areas
               </Link>
             </div>
             {isCity ? (
@@ -420,13 +434,13 @@ export default function ServiceAreaPage({
                 </h3>
                 <div className="site-links mt-2">
                   <Link href="/services/commercial-cleaning" className="home-text-link lg:text-lg">
-                    Commercial suites
+                    Office and commercial cleaning
                   </Link>
                   <Link href="/services/post-construction-cleaning" className="home-text-link lg:text-lg">
-                    Post-construction final cleans
+                    Post-construction cleaning
                   </Link>
                   <Link href="/commercial-quote" className="home-text-link lg:text-lg">
-                    Walkthrough inquiry
+                    Request a commercial quote
                   </Link>
                 </div>
               </div>
@@ -453,8 +467,7 @@ export default function ServiceAreaPage({
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
               <div className="site-copy min-w-0">
-                <p className="type-meta text-[var(--color-slate)]">{headings.closingKicker}</p>
-                <h2 id="area-closing-title" className="ns-h2 mt-2">
+                <h2 id="area-closing-title" className="ns-h2">
                   {headings.closingHeading}
                 </h2>
                 <p className="site-intro">{area.bookingNote}</p>
@@ -513,13 +526,7 @@ export default function ServiceAreaPage({
         </div>
       </section>
 
-      <BreadcrumbSchema
-        items={[
-          { name: "Home", url: siteUrl },
-          { name: "Service Areas", url: `${siteUrl}/service-areas` },
-          { name: `${area.name} Cleaning Services`, url: `${siteUrl}/cleaning-services-${area.slug}` },
-        ]}
-      />
+      <BreadcrumbSchema items={breadcrumbSchemaItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

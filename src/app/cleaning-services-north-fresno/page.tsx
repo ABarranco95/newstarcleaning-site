@@ -5,7 +5,7 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "north-fresno")!;
 
-const pageTitle = "House Cleaning in North Fresno, CA | New Star Cleaning";
+const pageTitle = "House Cleaning in North Fresno | New Star Cleaning";
 const pageDescription =
   "Recurring, deep, and move-out house cleaning in North Fresno (93720, 93711, 93730), covering Woodward Park, Bullard, Palm Bluffs, and Copper River.";
 

@@ -92,7 +92,7 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: true,
     h1: "House cleaning services in Fresno, CA",
     description:
-      "Locally owned in Fresno, New Star Cleaning handles recurring upkeep (from $165), buildup deep resets (from $235), and empty-home move-outs (from $325) with exact flat-rate totals shown before you book.",
+      "We're a local Fresno team handling everything from regular home upkeep to full deep cleans and empty move-outs across town. Enter your ZIP and home size below to see a clear flat price before you book.",
     servedZips: ["93711", "93720", "93727", "93728", "93730"],
     neighborhoods: [
       "North Fresno",
@@ -108,54 +108,54 @@ export const serviceAreas: ServiceArea[] = [
     routeDispatchHeading: "How Fresno housing stock and water conditions shape the job",
     routeDispatchParagraphs: [
       "Fresno properties span a century of residential building styles, and no single timed routine fits all of them. North along Friant Road, Champlain, Perrin, and Copper River (93720 and 93730), crews work through 2,400-to-4,000-square-foot two-story homes where frameless walk-in showers collect municipal hard-water mineral spotting and wide tile or vinyl plank floors connect open kitchens to family rooms. Across Bullard, Palm Bluffs, Van Ness Extension (93711), and Old Fig Garden, mature redwoods and cedars shed fine outdoor dust onto deep window sills, louvered shutters, site-finished oak floors, and natural stone baths.",
-      "South toward the Tower District (93728) and east into Sunnyside (93727), jobs shift between 1920s Craftsman bungalows with original hex tile and built-in hutches, multi-unit duplex turnovers, and sprawling ranch estates near Sunnyside Country Club. Because Fresno is our dispatch base, two-to-three-cleaner teams run Monday through Saturday routes across every side of town, bringing commercial HEPA vacuums, microfiber systems, and surface-appropriate cleaning agents.",
+      "South toward the Tower District (93728) and east into Sunnyside (93727), we clean 1920s Craftsman bungalows with original hex tile, multi-unit duplex turnovers, and single-story ranch homes near Sunnyside Country Club. Because we are based right here in Fresno, we send 1 to 2 cleaners (or 3 on larger deep and move-out jobs) Monday through Saturday with vacuums, microfiber cloths, and surface-safe cleaners included.",
     ],
     headings: {
-      neighborhoodsList: "Active Fresno zones on daily loops",
-      homeProfiles: "Residential layouts we dispatch for in Fresno",
+      neighborhoodsList: "Fresno neighborhoods we clean",
+      homeProfiles: "Fresno homes we clean most often",
       commonJobs: "Frequent Fresno booking types",
-      corridors: "Fresno corridors, water minerals, and finish care",
-      tiers: "Published Fresno flat-rate service tiers",
-      checklistLink: "Inspect the 45-point checklist",
-      pricing: "How Fresno flat totals and arrival windows lock in",
-      results: "Completed Fresno cleaning transformations",
+      corridors: "How we clean across different parts of Fresno",
+      tiers: "Fresno cleaning services and starting rates",
+      checklistLink: "See the 45-point checklist",
+      pricing: "How Fresno pricing and scheduling work",
+      results: "Before and after work from our crews",
       workLink: "Browse all before and after photos",
-      feedback: "Google review from a Fresno client",
-      guides: "Fresno service routes and pricing guides",
-      nearby: "Connected city and neighborhood hubs",
+      feedback: "What clients say on Google",
+      guides: "Fresno cleaning pages and cost guides",
+      nearby: "Nearby areas we serve",
       faq: "Common Fresno house cleaning questions",
-      closingKicker: "Fresno dispatch | $0 due at booking",
-      closingHeading: "Reserve your Fresno arrival window",
-      secondaryCta: "Jump to Fresno calculator",
+      closingKicker: "Monday through Saturday in Fresno",
+      closingHeading: "Book your Fresno cleaning",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
-        heading: "Woodward Park, Champlain, and Copper River routes (93720 and 93730)",
+        heading: "Woodward Park and Copper River two-story homes (93720 & 93730)",
         detail:
-          "North-side Fresno residences along Friant Road, Shepherd Avenue, Champlain, and Copper River Ranch frequently run 2,600 to 4,200 square feet with vaulted entries, open stair spindles, dual-sink primary suites, and oversized kitchen islands. Municipal hard water leaves stubborn white spotting on frameless shower enclosures and dark chrome fixtures within weeks of heavy daily use. Dispatching multi-cleaner teams keeps upstairs bedrooms, carpeted landings, downstairs porcelain plank, and multi-bath resets moving together inside one confirmed arrival window rather than stretching into the evening. Families in 93720 and 93730 commonly pair an initial $235+ deep clean with bi-weekly maintenance so kitchen grease, window sill grit, and shower buildup never stack back up.",
+          "North-side Fresno homes along Friant Road, Shepherd Avenue, Champlain, and Copper River often run 2,600 to 4,200 square feet with vaulted entries, open stair spindles, dual-sink primary baths, and wide kitchen islands. Fresno tap water leaves white mineral spotting on frameless shower doors and dark fixtures within a few weeks. Sending 1 to 2 cleaners (or 3 on larger deep and move-out jobs) keeps upstairs bedrooms, stairs, downstairs hard floors, and multiple bathrooms moving together so the visit wraps up in one scheduled block. Many 93720 and 93730 families start with a $235+ deep clean and move onto bi-weekly upkeep afterward.",
       },
       {
-        heading: "Bullard, Palm Bluffs, Van Ness Extension, and Old Fig Garden (93711)",
+        heading: "Palm Bluffs and Old Fig Garden ranch homes (93711)",
         detail:
-          "West of Blackstone toward Bullard, Palm Bluffs, Van Ness Extension, and Old Fig Garden, residential layouts shift to sprawling single-story ranches and custom bluff estates shaded by mature cedars, redwoods, and sycamores. Spring pollen and summer dry needle drop drift across porch thresholds, brick hearths, wood plantation shutters, and deep window casings. Our Fresno crews dry-vacuum floor seams first and switch to low-moisture neutral microfiber pads on site-finished white oak, travertine, and slate so natural stone stays unetched and wood planks never cup. Flagging waxed hardwood, unsealed marble counters, or detached casitas when booking lets our dispatch lead pack the matching stone-safe sprays and assign accurate labor hours upfront.",
+          "West toward Bullard, Palm Bluffs, Van Ness Extension, and Old Fig Garden, floor plans shift to wide single-story ranches and custom bluff homes under mature cedars and sycamores. Spring pollen and summer dust settle across porch thresholds, brick hearths, wood shutters, and deep window sills. Our crews vacuum floor seams dry first and use lightly dampened neutral microfiber pads on white oak, travertine, and slate so stone stays clean without etching and wood planks stay flat. Note oiled wood, unsealed stone counters, or detached guest rooms when booking so we bring the right cleaners and schedule enough time.",
       },
       {
-        heading: "Sunnyside (93727), Tower District (93728), and Central Fresno turnovers",
+        heading: "Sunnyside ranches and Tower District bungalows (93727 & 93728)",
         detail:
-          "Southeast around Sunnyside Country Club, Kings Canyon, and Ventura St corridors alongside central blocks in the Tower District and Fresno High, our dispatch desk balances larger ranch properties with historic 1920s bungalows, duplexes, and courtyard walk-ups. Older kitchens and vintage subway-tile baths need hand-wiped degreasing and non-abrasive scrubbing rather than gritty powders. Sharing alley garage notes, shared driveway parking, or realtor lockbox details when booking lets our crews unload quickly and finish before escrow walkthroughs. Landlords and sellers across 93727 and 93728 rely on our vacant $325+ move-out tier because cleared kitchen cabinets, drawers, and closets come included automatically without hidden room surcharges.",
+          "Around Sunnyside Country Club in 93727 and central blocks in the Tower District and Fresno High (93728), we clean both larger ranch lots and 1920s bungalows or duplexes. Older kitchens and vintage subway-tile baths get hand degreasing and non-scratch scrubbing that protects old porcelain glaze. Sharing alley parking notes, shared driveway access, or lockbox codes when booking helps our team unload and finish ahead of walkthrough deadlines. Landlords and sellers in 93727 and 93728 book our $325+ empty-home move-out clean because cleared kitchen cabinets, drawers, and closets are wiped inside as part of the base rate.",
       },
     ],
     localContent:
-      "Pricing a Fresno visit starts with bedrooms, full and half bathrooms, square footage, and current surface condition rather than an open hourly clock. Homes up to 3,499 square feet calculate instantly online; properties at 3,500 square feet and above on deep or vacant cleans get a quick photo check so crew hours and your flat total lock in before arrival.",
+      "We price Fresno homes upfront from your bedroom count, full and half bathrooms, square footage, and current buildup so you never watch an hourly clock. Homes up to 3,499 square feet show a flat price online right away, and homes at 3,500 square feet or above on deep or empty move-out cleans get a quick photo check first so we confirm the right crew size and flat total.",
     localProof:
-      "Hundreds of happy clients across Fresno book New Star Cleaning for weekly (20% off Visit #2+), bi-weekly (15% off Visit #2+), and monthly (10% off Visit #2+) upkeep, standalone seasonal deep cleans, and deadline-driven escrow or lease turnovers. Nothing is charged today when reserving online; a temporary card hold runs within 24 hours of arrival and captures only after work finishes. Free cancel or reschedule up to 24 hours before (50% after).",
+      "Hundreds of happy clients across Fresno trust our insured local crews for regular weekly or bi-weekly upkeep, one-time seasonal deep cleans, and empty-home move-outs. Starting on your second recurring visit, weekly schedules save 20%, bi-weekly saves 15%, and monthly saves 10%. You pay $0 today when booking online, with a temporary card hold about 24 hours before arrival and final payment only after the cleaning is done. Free cancel or reschedule up to 24 hours before (50% after).",
     homeProfiles: [
       "Two-story family houses and gated golf-course homes in Woodward Park and Copper River (93720, 93730)",
       "Custom ranch estates with hardwood, travertine, and shutters in Old Fig Garden and Palm Bluffs (93711)",
       "Historic 1920s-1940s bungalows, courtyard apartments, and duplexes in Tower District (93728) and Sunnyside (93727)",
     ],
     commonJobs: [
-      "Weekly, bi-weekly, and monthly recurring house cleaning from $165",
+      "Recurring weekly or bi-weekly house cleaning from $165 (monthly available too)",
       "First-visit and seasonal deep cleaning resets from $235",
       "Vacant escrow and apartment move-in or move-out turnovers from $325",
     ],
@@ -166,7 +166,7 @@ export const serviceAreas: ServiceArea[] = [
         tier: "Standard cleaning",
         floor: "From $165",
         summary:
-          "Maintained Fresno kitchens, bathrooms, reachable dusting, and vacuumed/mopped floors; save 10% to 20% starting Visit #2.",
+          "Maintained Fresno kitchens, bathrooms, reachable dusting, and vacuumed or mopped floors, with 10% to 20% off starting on your second recurring visit.",
         href: "/standard-cleaning-fresno",
         ctaLabel: "Standard cleaning in Fresno",
       },
@@ -188,10 +188,9 @@ export const serviceAreas: ServiceArea[] = [
       },
     ],
     contextualBodyLinks: [
-      { href: "/standard-cleaning-woodward-park", label: "Standard cleaning in Woodward Park" },
-      { href: "/deep-cleaning-fig-garden", label: "Deep cleaning in Fig Garden" },
-      { href: "/move-out-cleaning-tower-district", label: "Move-out cleaning in Tower District" },
-      { href: "/deep-cleaning-north-fresno", label: "Deep cleaning in North Fresno" },
+      { href: "/services/standard-cleaning", label: "Standard house cleaning overview" },
+      { href: "/services/deep-cleaning", label: "Deep cleaning overview" },
+      { href: "/services/move-out-cleaning", label: "Move-in and move-out cleaning overview" },
       { href: "/blog/house-cleaning-cost-fresno", label: "2026 Fresno house cleaning cost guide" },
       { href: "/services/commercial-cleaning", label: "Month-to-month Fresno office cleaning" },
     ],
@@ -219,7 +218,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How do recurring Fresno discounts apply after the first visit?",
         answer:
-          "Your first visit establishes the baseline condition at regular flat-rate pricing, and starting on Visit #2 you automatically save 20% on weekly plans, 15% on bi-weekly plans, or 10% on monthly plans while respecting the $165 visit floor.",
+          "Your first clean sets the baseline at our regular flat rate, and starting on your second visit you save 20% weekly, 15% every two weeks, or 10% monthly while keeping the $165 visit minimum.",
       },
       {
         question: "What happens if an item on our Fresno cleaning checklist gets missed?",
@@ -242,7 +241,7 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: true,
     h1: "House cleaning services in Clovis, CA",
     description:
-      "Clovis homeowners across 93611, 93612, and 93619 book New Star Cleaning for recurring family-home upkeep (from $165), post-builder and hard-water deep cleans (from $235), and vacant escrow turnovers (from $325).",
+      "Our crews clean across Clovis Monday through Saturday, from newer two-story homes in Loma Vista and Harlan Ranch to older ranch houses near Old Town. Enter your ZIP and room count below to see your flat price.",
     servedZips: ["93611", "93612", "93619"],
     neighborhoods: [
       "Old Town Clovis",
@@ -255,48 +254,48 @@ export const serviceAreas: ServiceArea[] = [
       "Tarpey Village",
     ],
     nearbyAreas: ["Fresno", "Woodward Park", "North Fresno", "Madera"],
-    routeDispatchHeading: "Cleaning newer Clovis master-planned floor plans vs Old Town homes",
+    routeDispatchHeading: "Cleaning newer Clovis tracts and older Old Town homes",
     routeDispatchParagraphs: [
       "Clovis routes split between high-square-footage master-planned subdivisions in 93619 and 93611 and older character properties around 93612. East along Highway 168 in Harlan Ranch, Loma Vista, Heritage Grove, Clovis North, and gated Quail Lake, two-story residences feature continuous porcelain plank or LVP downstairs, expansive quartz waterfall islands, five-burner gas cooktops, and three or four bathrooms. Ongoing foothill grading and nearby homebuilding push fine pale dust onto white five-inch baseboards, window tracks, stair banisters, and ceiling return grilles every week.",
-      "Closer to Pollasky Avenue, Clovis Avenue, Old Town Clovis, and unincorporated Tarpey Village (93612), crews encounter mature shade trees, single-story ranch floor plans, textured ceramic grout, and paneled wood doors that call for hand wiping instead of a wide flat mop alone. Our Clovis teams run Monday through Saturday routes with zero travel surcharges, bringing neutral stone-safe sprays, HEPA filtration vacuums, and clean color-coded cloths to every house.",
+      "Closer to Pollasky Avenue, Old Town Clovis, and Tarpey Village (93612), mature trees shade single-story ranch layouts with ceramic tile grout and paneled wood doors that need real hand wiping. We send 1 to 2 cleaners (or 3 on larger deep and move-out jobs) across Clovis Monday through Saturday with zero travel fees, bringing vacuums, clean microfiber cloths, and neutral floor cleaners.",
     ],
     headings: {
       neighborhoodsList: "Clovis subdivisions and districts we serve",
       homeProfiles: "Clovis home styles on our daily calendar",
       commonJobs: "Popular Clovis residential appointments",
-      corridors: "Clovis neighborhoods, tract dust, and floor care",
-      tiers: "Clovis upfront residential tiers",
+      corridors: "Builder dust and floor care across Clovis",
+      tiers: "Clovis cleaning services and starting rates",
       checklistLink: "View full 45-point checklist",
       pricing: "How Clovis flat-rate quotes and schedules work",
-      results: "Recent Clovis before and after work",
+      results: "Before and after work from our crews",
       workLink: "Explore our photo gallery",
-      feedback: "Verified review from a homeowner",
+      feedback: "Customer feedback on Google",
       guides: "Clovis service pages and local articles",
-      nearby: "Surrounding Valley cleaning routes",
+      nearby: "Nearby areas we serve",
       faq: "Clovis house cleaning FAQs",
-      closingKicker: "Clovis daily loops | Pay after work finishes",
+      closingKicker: "Monday through Saturday in Clovis",
       closingHeading: "Schedule your Clovis home cleaning",
-      secondaryCta: "Open Clovis price estimator",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
-        heading: "Harlan Ranch, Loma Vista, and Heritage Grove new builds (93619 and 93611)",
+        heading: "Newer homes in Loma Vista and Harlan Ranch (93619 & 93611)",
         detail:
           "Active earthmoving east of Temperance and along Shepherd and Ashlan sends fine pale silt across Harlan Ranch, Loma Vista, and Heritage Grove streets all summer. Inside newer two-story Clovis tracts, that gypsum and grading dust collects in tall five-inch baseboards, sliding glass tracks, stair stringers, and ceiling return grilles. Our deep and empty-home move-in cleans pair dry HEPA vacuuming with hand-wiped trim passes before damp mopping wide porcelain plank and quartz waterfall counters, clearing builder grit without scratching matte cabinet finishes. Many 93619 buyers schedule an empty-home clean right after builder orientation so boxes unpack into dust-free pantries and bedrooms.",
       },
       {
-        heading: "Quail Lake, Clovis North, and Clovis East gated and family streets",
+        heading: "Family homes around Quail Lake and Clovis North",
         detail:
-          "Homeowners around Quail Lake, Clovis North, and Clovis East typically juggle busy school schedules, multi-bath upstairs wings, stainless five-burner ranges, and indoor-outdoor family rooms opening onto covered patios. Weekly and bi-weekly routes keep kitchen islands, glass backsplashes, primary shower enclosures, and high-traffic tile entries caught up before soap film and mineral spotting harden. Save your Quail Lake guardhouse call-in name, keypad entry code, or pet notes on your booking profile so crews clear the gate smoothly inside your 30-minute window. Sending a two-cleaner team handles both stories steadily without disrupting work-from-home offices.",
+          "Households around Quail Lake, Clovis North, and Clovis East stay busy with school schedules, upstairs bedroom wings, gas cooktops, and patio doors opening to the backyard. Weekly or bi-weekly visits keep kitchen islands, shower glass, and high-traffic tile entries caught up before hard-water spots set in. Save your Quail Lake gate call-in name, keypad code, or pet notes when booking so our crew clears the gate within your scheduled arrival window.",
       },
       {
-        heading: "Old Town Clovis, Pollasky Avenue, and Tarpey Village lots (93612)",
+        heading: "Older ranch homes near Old Town Clovis and Tarpey Village (93612)",
         detail:
-          "Around Pollasky Avenue, Clovis Avenue, and unincorporated Tarpey Village, older cottages, townhomes, and single-story ranch properties sit under mature shade trees with textured ceramic grout, paneled interior doors, and original wood cabinets. Those rooms call for slower detail wiping on trim edges, switch plates, and window sills rather than speed-mopping open hallways. For rental exits or pre-listing turnovers in 93612, our vacant $325+ move-out tier wipes cleared pantry shelves, drawers, vanities, and closets, while inside-oven ($45) and inside-refrigerator ($35) work can be added individually when needed.",
+          "Around Pollasky Avenue, Old Town Clovis, and Tarpey Village, older single-story ranches and townhomes sit under mature trees with textured bath tile, paneled doors, and wood cabinets that need steady hand wiping on trim and window sills. When a 93612 rental or listing is empty, our $325+ move-out clean wipes inside cleared pantry shelves, drawers, vanities, and closets, with inside-oven ($45) and empty fridge ($35) cleaning available as add-ons.",
       },
     ],
     localContent:
-      "Your Clovis flat rate locks in online from actual square footage, bedrooms, bathrooms, and condition before we put a crew on the schedule. Recurring weekly (20% off), bi-weekly (15% off), and monthly (10% off) discounts start on Visit #2 while respecting the $165 visit minimum.",
+      "Your Clovis flat rate is set upfront from your square footage, bedrooms, bathrooms, and home condition before we put a crew on the calendar. Starting on your second recurring visit, weekly plans save 20%, bi-weekly saves 15%, and monthly saves 10% while keeping the $165 visit minimum.",
     localProof:
       "From brand-new builder handoffs in Loma Vista to long-time family homes near Old Town Clovis, hundreds of happy clients book our Fresno house cleaners on daily Clovis routes with our written 45-point checklist, $0 due at booking, and 24-hour make-it-right return on agreed tasks. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
@@ -365,12 +364,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Are recurring Clovis house cleaning schedules tied to a contract?",
         answer:
-          "No. Residential recurring service is cleaning to cleaning with zero long-term contracts. You save 10% monthly, 15% bi-weekly, or 20% weekly starting on Visit #2, and cancellation is free until 24 hours before your arrival window.",
+          "No. Residential recurring service goes cleaning to cleaning with no contracts. Starting on your second visit, you save 20% weekly, 15% every two weeks, or 10% monthly, and canceling or moving a visit is free up to 24 hours ahead.",
       },
       {
         question: "Do you also clean professional suites and clinics in Clovis?",
         answer:
-          "Yes. We provide walkthrough-scoped office, dental, and clinic cleaning along Herndon, Temperance, and Clovis Avenue on month-to-month, no long contracts terms, with liability insurance and COI available on request.",
+          "Yes. We clean offices, dental practices, and clinics along Herndon, Temperance, and Clovis Avenue on month-to-month terms with no long contracts. We are insured with a certificate of insurance (COI) available on request.",
       },
       {
         question: "How do Clovis crews handle vinyl plank floors and quartz kitchen islands?",
@@ -380,7 +379,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Can I add inside oven or interior refrigerator cleaning to a Clovis visit?",
         answer:
-          "Yes. Inside-oven cleaning ($45) and empty refrigerator interior cleaning ($35) can be toggled directly in the price calculator so your updated flat total locks before arrival.",
+          "Yes. You can add inside-oven cleaning ($45 when cool and empty) and empty refrigerator cleaning ($35) upfront when booking so your flat total is set before we arrive.",
       },
     ],
     guideLinks: [
@@ -393,46 +392,46 @@ export const serviceAreas: ServiceArea[] = [
   {
     slug: "madera",
     name: "Madera",
-    county: "Madera County",
+    county: "Madera, Madera Ranchos, Tesoro Viejo & Riverstone",
     areaType: "Corridor route",
     isPrimary: true,
     h1: "House cleaning services in Madera, CA",
     description:
-      "Serving Madera County across 93636 and 93637, New Star Cleaning runs scheduled routes into Tesoro Viejo, Riverstone, Madera Ranchos, Rolling Hills, Parkwood, and Downtown Madera from $165.",
+      "We run regular cleaning routes across Madera and Madera Ranchos along with Tesoro Viejo and Riverstone at our standard Fresno rates. Enter your ZIP and home details below to see your flat price with zero travel fees.",
     servedZips: ["93636", "93637"],
     neighborhoods: [
       "Tesoro Viejo",
       "Riverstone",
       "Madera Ranchos",
-      "Bonadelle Ranchos",
-      "Rolling Hills",
-      "Parkwood",
+      "Avenue 12 Corridor (93636)",
+      "Highway 41 Corridor (93636)",
+      "Central Madera (93637)",
       "Downtown Madera",
-      "West Madera",
+      "Madera 93637",
     ],
     nearbyAreas: ["Fresno", "North Fresno", "Woodward Park", "Clovis"],
-    routeDispatchHeading: "Highway 41 and Avenue 12 corridor batching vs 93637 Madera routes",
+    routeDispatchHeading: "Cleaning new builds off Highway 41 and established Madera homes",
     routeDispatchParagraphs: [
-      "Madera County encompasses three distinct residential environments, and our dispatch desk plans crew hours around each one. Just north of the San Joaquin River off Highway 41 and Avenue 12 in 93636, master-planned villages in Riverstone and Tesoro Viejo feature contemporary two-story layouts with textured LVP flooring, matte-black or brushed-brass plumbing trim, waterfall quartz counters, and plantation shutters exposed to active construction dust.",
-      "East and west along Avenue 12 through Madera Ranchos, Bonadelle Ranchos, and Rolling Hills (93636), single-story ranch homes sit on half-acre to two-acre parcels where orchard dust, indoor-outdoor pets, and mineral-heavy well or district water test shower glass and entry tile. Farther northwest in 93637 around Parkwood, Central Madera, and Downtown Madera, single-family houses and rentals book grouped route windows for recurring care, seasonal deep scrubs, and vacant turnovers.",
+      "Our Madera service covers two connected areas across 93636 and 93637. Just north of the San Joaquin River off Highway 41 and Avenue 12 in 93636, newer homes in Riverstone and Tesoro Viejo pair textured LVP floors, matte-black bath fixtures, quartz islands, and shutters that pick up fine dust from nearby homebuilding.",
+      "Along Avenue 12 in Madera Ranchos (93636), ranch properties deal with orchard dust, indoor-outdoor pets, and hard well or district water on glass showers and tile entries. Over in 93637 across Downtown and Central Madera, homeowners and landlords book scheduled route days for regular upkeep, seasonal deep cleans, and empty-home turnovers.",
     ],
     headings: {
-      neighborhoodsList: "Madera County communities on our calendar",
+      neighborhoodsList: "Madera communities we serve",
       homeProfiles: "Madera property styles we clean regularly",
-      commonJobs: "Typical Madera County service bookings",
-      corridors: "Hwy 41 villages, ranch parcels, and 93637 blocks",
-      tiers: "Madera flat-rate tiers with zero trip fees",
+      commonJobs: "Common Madera cleaning jobs",
+      corridors: "New builds off Highway 41 and ranch homes in Madera",
+      tiers: "Madera cleaning services and starting rates",
       checklistLink: "Review our 45-point checklist",
-      pricing: "Corridor batching and upfront Madera pricing",
+      pricing: "How Madera scheduling and flat pricing work",
       results: "Before and after proof from local jobs",
       workLink: "See full results gallery",
       feedback: "Customer feedback on our deep work",
       guides: "Madera cleaning routes and local guides",
       nearby: "Adjacent Fresno and Clovis coverage",
       faq: "Questions from Madera homeowners",
-      closingKicker: "93636 & 93637 routes | Zero mileage fees",
-      closingHeading: "Lock in your Madera cleaning slot",
-      secondaryCta: "Check Madera calculator",
+      closingKicker: "Scheduled routes across 93636 and 93637",
+      closingHeading: "Schedule your Madera cleaning",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
@@ -441,30 +440,30 @@ export const serviceAreas: ServiceArea[] = [
           "Crossing the San Joaquin River on Highway 41 into Riverstone and Tesoro Viejo brings crews straight into fast-growing villages where neighboring phase grading kicks fine dust across porches and window screens. Newly delivered kitchens hold chalky cabinet grit inside drawer glides, butler pantries, and overhead shelving alongside matte-black or brushed-brass plumbing trim that spots easily under harsh sprays. Booking a $325+ empty move-in clean before movers unload or a $235+ deep clean after move-in resets every baseboard, register, and textured vinyl plank floor cleanly. Because 93636 connects directly onto our North Fresno corridor, multiple weekday and Saturday windows stay open each week.",
       },
       {
-        heading: "Madera Ranchos, Bonadelle Ranchos, and Rolling Hills acreage (93636)",
+        heading: "Ranch homes and acreage in Madera Ranchos (93636)",
         detail:
-          "Along Avenue 12 and Road 36 through Madera Ranchos, Bonadelle Ranchos, and Rolling Hills, half-acre to two-acre ranch homes experience seasonal orchard harvest dust, active outdoor pets, and mineral-rich private well or local district water. Shower glass, fiberglass surrounds, and porcelain tile grout accumulate chalky scale faster than urban tract baths. Our crews bring commercial HEPA vacuums for heavy pet hair along floor edges and dedicate real deep-clean scrubbing time to mineral buildup while being upfront whenever older glass shows permanent etching. Recurring bi-weekly visits keep entry tile, dog hair, and bath fixtures manageable year-round.",
+          "Along Avenue 12 through Madera Ranchos, larger single-story ranch homes pick up seasonal orchard dust, outdoor pet hair, and mineral scale from private well or district water. Shower glass, tub surrounds, and tile grout build up white residue faster than city tract baths. Our crews vacuum pet hair along floor edges and spend focused scrubbing time on removable mineral buildup, while letting you know honestly if older glass has permanent etching. Bi-weekly upkeep keeps entry tile and bathrooms easy to maintain all year.",
       },
       {
-        heading: "Parkwood, Central Madera, and Downtown Madera route days (93637)",
+        heading: "Scheduled route days in Madera (93637)",
         detail:
-          "Northwest in 93637 across Parkwood, West Madera, Central Madera, and Downtown Madera, we group residential maintenance, seasonal deep cleans, and vacant landlord turnovers onto planned Madera dispatch blocks. Batching 93637 appointments eliminates mileage surcharges so homeowners and property managers pay the exact same $165 standard, $235 deep, and $325 vacant move-out rate card used across Fresno and Clovis. For fixed closing dates or end-of-month lease inspections, booking four to seven days ahead locks your preferred morning or afternoon window, with inside-oven ($45) and inside-refrigerator ($35) add-ons priced upfront.",
+          "Across Central and Downtown Madera in 93637, we group recurring visits, seasonal deep cleans, and empty rental turnovers onto scheduled Madera route days. Grouping nearby stops lets us charge the exact same $165 standard, $235 deep, and $325 empty move-out starting rates we use in Fresno and Clovis with zero travel fees. If you have a fixed escrow closing or lease inspection date, booking four to seven days ahead gives you the widest choice of morning or afternoon times, with inside-oven ($45) and empty fridge ($35) add-ons priced upfront.",
       },
     ],
     localContent:
-      "Because Madera crews dispatch from our Fresno base, 93636 Highway 41 stops connect directly onto North Fresno loops multiple days a week, while 93637 appointments confirm against scheduled Madera route days. Every Madera quote uses our published $165 / $235 / $325 floors with zero mileage fees.",
+      "Communities off Highway 41 in 93636 tie into our North Fresno routes several days a week, while 93637 Madera addresses book onto scheduled Madera route days. Every quote uses our standard $165, $235, and $325 starting floors with zero travel fees.",
     localProof:
-      "Homeowners in Riverstone, Tesoro Viejo, Madera Ranchos, and 93637 see their exact price before booking, pay $0 upfront to reserve, and get a 2-to-3-cleaner team of insured Fresno house cleaners who bring commercial HEPA vacuums and supplies. Free cancel or reschedule up to 24 hours before (50% after).",
+      "Homeowners in Madera, Madera Ranchos, Tesoro Viejo, and Riverstone see their flat price upfront, pay $0 today to reserve, and get 1 to 2 cleaners (or 3 on larger deep and move-out jobs) from our insured team of Fresno house cleaners with all vacuums and supplies included. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
       before:
-        "Homeowners in Riverstone, Tesoro Viejo, Madera Ranchos, and 93637 see their exact price before booking, pay $0 upfront to reserve, and get a 2-to-3-cleaner team of insured ",
+        "Homeowners in Madera, Madera Ranchos, Tesoro Viejo, and Riverstone see their flat price upfront, pay $0 today to reserve, and get 1 to 2 cleaners (or 3 on larger deep and move-out jobs) from our insured team of ",
       anchor: "Fresno house cleaners",
       after: " who bring commercial HEPA vacuums and supplies. Free cancel or reschedule up to 24 hours before (50% after).",
     },
     homeProfiles: [
       "Master-planned new builds in Tesoro Viejo and Riverstone (93636) along Hwy 41 and Ave 12",
-      "Half-acre to two-acre ranch houses in Madera Ranchos, Bonadelle Ranchos, and Rolling Hills (93636)",
-      "Established single-family homes, townhomes, and rental turnovers in Parkwood and Downtown Madera (93637)",
+      "Acreage and ranch houses along Avenue 12 in Madera Ranchos (93636)",
+      "Single-family homes, townhomes, and rental turnovers in Central and Downtown Madera (93637)",
     ],
     commonJobs: [
       "Recurring weekly and bi-weekly upkeep along the 93636 Hwy 41 corridor ($165+)",
@@ -472,7 +471,7 @@ export const serviceAreas: ServiceArea[] = [
       "Vacant new-construction move-ins and 93637 rental move-out turnovers ($325+)",
     ],
     bookingNote:
-      "Share your Madera address (93636 or 93637) in the calculator to check instant pricing and planned route days, or text (559) 785-2822 with a fixed escrow handoff date. We confirm the available window before booking.",
+      "Enter 93636 or 93637 above to check your flat price and open route days, or text (559) 785-2822 if you are working around a fixed closing date.",
     ssrTierRows: [
       {
         tier: "Standard cleaning",
@@ -504,7 +503,7 @@ export const serviceAreas: ServiceArea[] = [
       { href: "/deep-cleaning-madera", label: "Deep cleaning in Madera" },
       { href: "/move-out-cleaning-madera", label: "Move-out cleaning in Madera" },
       { href: "/blog/house-cleaning-tesoro-viejo-riverstone-madera", label: "Tesoro Viejo & Riverstone 93636 pricing guide" },
-      { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos & Rolling Hills 93636 guide" },
+      { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos 93636 cleaning guide" },
     ],
     faqs: [
       {
@@ -530,17 +529,17 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How do you clean matte-black fixtures and plantation shutters in Tesoro Viejo?",
         answer:
-          "Crews dry-dust shutter slats with microfiber wands first and wipe matte-black or brushed-brass faucets using gentle neutral sprays rather than harsh descalers that can spot powder-coated hardware.",
+          "Crews dry-dust shutter slats with microfiber dusters first and wipe matte-black or brushed-brass faucets with gentle neutral cleaners that will not spot powder-coated finishes.",
       },
       {
         question: "Can Madera Ranchos homes with multiple pets get regular bi-weekly floor care?",
         answer:
-          "Yes. Commercial HEPA vacuums pull pet hair from baseboards, rugs, and tile grout edges before damp mopping, and bi-weekly plans automatically save 15% starting on Visit #2.",
+          "Yes. We vacuum pet hair from baseboards, rugs, and tile edges before damp mopping, and bi-weekly schedules save 15% starting on your second visit.",
       },
     ],
     guideLinks: [
       { href: "/blog/house-cleaning-tesoro-viejo-riverstone-madera", label: "Tesoro Viejo & Riverstone 93636 pricing guide" },
-      { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos & Rolling Hills 93636 guide" },
+      { href: "/blog/house-cleaning-madera-ranchos-bonadelle-ranchos", label: "Madera Ranchos 93636 cleaning guide" },
       { href: "/blog/same-week-move-out-deep-cleaning-fresno-clovis", label: "Same-week move-out & deep cleaning guide" },
     ],
   },
@@ -550,9 +549,9 @@ export const serviceAreas: ServiceArea[] = [
     county: "Fresno County",
     areaType: "Fresno neighborhood",
     isPrimary: false,
-    h1: "House cleaning services in North Fresno, CA",
+    h1: "House cleaning services in North Fresno",
     description:
-      "North Fresno crews run daily routes across 93720, 93730, and 93711, serving Copper River, Alicante, Fort Washington, Bullard, Palm Bluffs, Van Ness Extension, and River Park from $165.",
+      "We clean in North Fresno six days a week, from multi-bath homes near Copper River and Palm Bluffs to condos around River Park. Enter your ZIP and home size below to see your flat price.",
     servedZips: ["93711", "93720", "93730"],
     neighborhoods: [
       "Copper River & Alicante",
@@ -565,48 +564,48 @@ export const serviceAreas: ServiceArea[] = [
       "River Park",
     ],
     nearbyAreas: ["Fresno", "Woodward Park", "Fig Garden", "Clovis", "Madera"],
-    routeDispatchHeading: "Multi-bath estates, bluff ranch homes, and gated North Fresno entry",
+    routeDispatchHeading: "Cleaning multi-bath North Fresno homes and bluff properties",
     routeDispatchParagraphs: [
       "North Fresno combines the highest concentration of 3,000-plus-square-foot multi-bath residences in the Central Valley with townhomes and condos near River Park and Friant Road. In 93730 and 93720 around Copper River Country Club, Alicante, and Fort Washington, two-story houses pair honed travertine or marble primary baths with tall baseboards, wrought-iron stair railings, and open island kitchens. West into 93711 along Palm Bluffs, Bullard, and the San Joaquin River bluffs off Van Ness Extension, custom estates introduce oiled hardwood, wood shutters, and expansive single-story wings.",
-      "Sending a solo cleaner into a four-bathroom North Fresno house drags a routine visit across an entire day. We assign two-to-three-person insured crews to larger 93730, 93720, and 93711 floor plans so bathrooms, stairs, dusting, and mopping finish inside a predictable arrival window, and we store guardhouse or keypad instructions on your profile for smooth gate entry.",
+      "We send 1 to 2 cleaners on condos and standard visits (or 3 cleaners on larger deep and move-out jobs) across 93730, 93720, and 93711 so multi-bath homes finish in one reasonable window, and we keep your guardhouse or keypad notes on file for gate entry.",
     ],
     headings: {
       neighborhoodsList: "North-side enclaves covered daily",
       homeProfiles: "North Fresno estates and townhomes we clean",
       commonJobs: "Most booked North Fresno visits",
-      corridors: "Gated golf enclaves, river bluffs, and 93720 condos",
-      tiers: "North Fresno service tiers and starting floors",
+      corridors: "Local care from Copper River to Palm Bluffs",
+      tiers: "North Fresno cleaning services and starting rates",
       checklistLink: "Read the 45-point task list",
-      pricing: "Estate sizing and instant North Fresno quoting",
-      results: "Verified before and after cleaning work",
+      pricing: "How North Fresno pricing works",
+      results: "Before and after work from our crews",
       workLink: "View more job photos",
       feedback: "Note from a recurring client",
       guides: "North Fresno route links and neighborhood guides",
-      nearby: "Other Fresno, Clovis, and Madera hubs",
+      nearby: "Other areas we serve",
       faq: "North Fresno house cleaning questions",
-      closingKicker: "93711, 93720 & 93730 | Insured teams",
-      closingHeading: "Book your North Fresno cleaning slot",
-      secondaryCta: "Estimate North Fresno rate",
+      closingKicker: "Monday through Saturday in North Fresno",
+      closingHeading: "Book your North Fresno cleaning",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
-        heading: "Copper River Country Club, Alicante, and Fort Washington estates (93730)",
+        heading: "Gated homes around Copper River and Fort Washington (93730)",
         detail:
-          "Golf-course and gated homes in 93730 routinely combine three to five bathrooms, butler pantries, wrought-iron staircases, double-height foyers, and honed travertine or marble slabs. Because acidic descalers dull natural stone on contact, our North Fresno teams note stone surfaces on your job sheet and switch to neutral cleansers alongside low-moisture microfiber floor pads. Saving your Copper River guardhouse name or vendor gate PIN on file keeps morning arrival windows running smoothly without phone tag. Larger estates over 3,500 square feet receive a quick layout or photo check before deep or vacant visits so multi-cleaner staffing locks in upfront.",
+          "Golf-course and gated homes in 93730 often combine three to five bathrooms, butler pantries, wrought-iron staircases, double-height foyers, and honed travertine or marble slabs. Because acidic descalers dull natural stone on contact, our North Fresno teams note stone surfaces on your job sheet and use neutral cleaners with low-moisture microfiber floor pads. Saving your Copper River guardhouse name or gate PIN on file keeps morning arrival windows running smoothly. Larger homes at 3,500 square feet and above get a quick photo check before deep or empty move-out visits so the right crew size and flat rate are confirmed upfront.",
       },
       {
-        heading: "Palm Bluffs, Van Ness Extension, and Bullard bluff streets (93711)",
+        heading: "Custom ranch homes in Palm Bluffs and Van Ness Extension (93711)",
         detail:
-          "West along the San Joaquin River bluffs through Palm Bluffs, Van Ness Extension, and the Bullard corridor, sprawling custom ranch wings pair oiled or site-finished oak floors with wide wood shutters, formal dining built-ins, and stone-hearth living rooms. Dry river-bluff breezes settle fine dust onto tall window sills and ceiling fan blades between visits. Our multi-cleaner teams divide kitchen, bathroom, and woodwork zones concurrently so large single-story footprints finish cleanly without rushing floor seams. Weekly and bi-weekly recurring schedules keep high-visibility granite islands and glass entry doors maintained between family gatherings.",
+          "West along the San Joaquin River bluffs through Palm Bluffs, Van Ness Extension, and Bullard, wide custom ranch homes pair oiled or site-finished oak floors with wood shutters, dining built-ins, and stone-hearth living rooms. Dry river-bluff breezes settle fine dust onto tall window sills and ceiling fan blades between visits. Sending 1 to 2 cleaners (or 3 on larger deep and move-out jobs) keeps kitchen, bathroom, and woodwork tasks moving together so large single-story homes finish in one scheduled block. Weekly and bi-weekly schedules keep granite islands and glass entry doors caught up between family gatherings.",
       },
       {
-        heading: "River Park, Champlain, Perrin, and Friant Road townhomes (93720)",
+        heading: "Condos and townhomes near River Park and Champlain (93720)",
         detail:
-          "Compact condos, patio homes, and gated townhomes near River Park, Champlain Drive, and Perrin Avenue often need tighter recurring upkeep rather than full-estate staffing. Instant flat-rate pricing scales strictly by bedroom count, bathrooms, and square footage from $165 standard, $235 deep, and $325 empty move-out, with oven interior ($45) and empty refrigerator ($35) extras listed clearly during checkout. Include unit numbers, guest parking stalls, and smart-lock instructions when picking your slot online so your team arrives ready on the first knock.",
+          "Smaller condos, patio homes, and gated townhomes around River Park, Champlain Drive, and Perrin Avenue are priced strictly by bedroom count, bathrooms, and square footage starting at $165 standard, $235 deep, and $325 empty move-out. Inside-oven ($45) and empty fridge ($35) cleaning are optional add-ons when booking. Share your unit number, guest parking spot, and keypad code so our cleaner gets right to the door.",
       },
     ],
     localContent:
-      "Homes up to 3,499 square feet price live with the price estimator on this page from exact bedrooms, bathrooms, and square footage. Custom estates at 3,500 square feet and larger on deep or vacant cleans get a fast photo review so crew size and flat-rate pricing are confirmed upfront.",
+      "Homes up to 3,499 square feet show a flat price online from your bedrooms, bathrooms, and square footage. Homes at 3,500 square feet and larger on deep or empty move-out cleans get a quick photo check first so we confirm crew size and your flat rate upfront.",
     localProof:
       "North Fresno is the densest recurring route zone for our Fresno house cleaners. Hundreds of happy clients rely on our pH-neutral stone care, commercial HEPA vacuums, supplies included, and post-completion card capture.",
     localProofParts: {
@@ -621,7 +620,7 @@ export const serviceAreas: ServiceArea[] = [
       "Condos, patio homes, and townhomes near River Park and Champlain Drive",
     ],
     commonJobs: [
-      "Bi-weekly and weekly 2-to-3-cleaner recurring maintenance ($165+)",
+      "Bi-weekly and weekly recurring home upkeep ($165+)",
       "Frameless glass shower, shutter, vent, and baseboard deep resets ($235+)",
       "Escrow closing and River Park condo move-in or move-out cleans ($325+)",
     ],
@@ -633,31 +632,31 @@ export const serviceAreas: ServiceArea[] = [
         floor: "From $165",
         summary:
           "Steady weekly, bi-weekly, or monthly care for North Fresno kitchens, stone or tile baths, dusting, and floors.",
-        href: "/standard-cleaning-north-fresno",
-        ctaLabel: "Standard cleaning in North Fresno",
+        href: "/standard-cleaning-fresno",
+        ctaLabel: "Standard cleaning in Fresno",
       },
       {
         tier: "Deep cleaning",
         floor: "From $235",
         summary:
           "Detailed scrubbing for walk-in glass showers, double vanities, tall baseboards, AC return vents, and ceiling fans.",
-        href: "/deep-cleaning-north-fresno",
-        ctaLabel: "Deep cleaning in North Fresno",
+        href: "/deep-cleaning-fresno",
+        ctaLabel: "Deep cleaning in Fresno",
       },
       {
         tier: "Move-in / move-out",
         floor: "From $325",
         summary:
           "Vacant North Fresno house and condo turnovers including cleared kitchen cabinetry, butler pantries, drawers, and closets.",
-        href: "/move-out-cleaning-north-fresno",
-        ctaLabel: "Move-out cleaning in North Fresno",
+        href: "/move-out-cleaning-fresno",
+        ctaLabel: "Move-out cleaning in Fresno",
       },
     ],
     contextualBodyLinks: [
-      { href: "/standard-cleaning-north-fresno", label: "Standard cleaning in North Fresno" },
-      { href: "/deep-cleaning-north-fresno", label: "Deep cleaning in North Fresno" },
-      { href: "/move-out-cleaning-north-fresno", label: "Move-out cleaning in North Fresno" },
-      { href: "/cleaning-services-woodward-park", label: "Woodward Park neighborhood hub" },
+      { href: "/cleaning-services-fresno", label: "House cleaning across Fresno" },
+      { href: "/services/standard-cleaning", label: "Standard house cleaning checklist" },
+      { href: "/services/deep-cleaning", label: "Deep cleaning details" },
+      { href: "/cleaning-services-woodward-park", label: "House cleaning in Woodward Park" },
       { href: "/blog/house-cleaning-copper-river-fort-washington-fresno", label: "Copper River & Fort Washington 93730 guide" },
     ],
     faqs: [
@@ -674,17 +673,17 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How are North Fresno homes over 3,500 square feet quoted?",
         answer:
-          "Layouts under 3,500 square feet show an instant flat total online. At 3,500 square feet and above on deep or vacant cleans, share quick room photos or layout specs so we assign a multi-cleaner team and lock your flat price before arrival.",
+          "Homes under 3,500 square feet show a flat price online right away. At 3,500 square feet and above on deep or empty move-out cleans, share a few room photos or layout details so we confirm the right crew size and flat rate before arrival.",
       },
       {
         question: "Can we coordinate guardhouse check-ins at Copper River or bluff gates?",
         answer:
-          "Yes. Enter the entry gate street, guardhouse phone procedure, or vendor keypad code during Step 2 of booking so your crew clears the gate inside your 30-minute arrival window.",
+          "Yes. Share the gate street, guardhouse call-in instructions, or keypad code when booking so our crew clears the gate smoothly within your scheduled arrival window.",
       },
       {
         question: "How many cleaners show up for a four-bath North Fresno house?",
         answer:
-          "We typically assign two to three cleaners to larger multi-bath floor plans across 93730, 93720, and 93711 so bathrooms, stairs, kitchens, and floors wrap up smoothly inside one scheduled block.",
+          "We send 1 to 2 cleaners on standard visits and up to 3 cleaners on larger deep or move-out jobs across 93730, 93720, and 93711 so bathrooms, stairs, kitchens, and floors finish in one scheduled block.",
       },
       {
         question: "Are butler pantries and walk-in closets included in North Fresno move-out cleans?",
@@ -705,38 +704,38 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: false,
     h1: "House cleaning services in Fig Garden, Fresno",
     description:
-      "Careful residential cleaning across Old Fig Garden, Van Ness Boulevard, Fig Garden Loop, and adjacent Bullard and Palm streets, built around custom ranch layouts, hardwood, and vintage tile from $165.",
+      "Old Fig Garden ranch homes have real oak floors and vintage bath tile that need careful hand work without harsh sprays. Enter your ZIP and room count below to see a clear flat price for your home.",
     servedZips: ["93711"],
     neighborhoods: [
       "Old Fig Garden",
       "Van Ness Boulevard (Christmas Tree Lane)",
       "Fig Garden Loop",
-      "Palm & Bullard Corridors",
+      "Palm & Bullard Streets",
       "Maroa & Fruit Streets",
     ],
     nearbyAreas: ["Fresno", "North Fresno", "Woodward Park", "Tower District", "Clovis"],
-    routeDispatchHeading: "Caring for Old Fig Garden hardwood, vintage glaze tile, and tree-canopy dust",
+    routeDispatchHeading: "Caring for Old Fig Garden hardwood floors and vintage bath tile",
     routeDispatchParagraphs: [
       "Old Fig Garden stands apart from newer Fresno tract developments in both materials and layout. Wide tree-lined lots under mature deodar cedars, pines, and sycamores surround sprawling single-story ranch houses, mid-century modern residences, and remodeled traditional estates. Inside, formal living rooms, dens, sunrooms, and long bedroom hallways often run across site-finished white oak, parquet, brick pavers, slate entries, and original colored ceramic bathroom tile.",
       "Canopy pollen in spring and dry needle drop through summer push fine outdoor grit onto porch thresholds, brick hearths, louvered wood shutters, and deep window casings. Our Fig Garden crews dry-vacuum floor seams carefully before using controlled damp microfiber pads that never puddle on wood, and scrub vintage porcelain tubs and stone showers without harsh scouring powders or acid sprays.",
     ],
     headings: {
-      neighborhoodsList: "Old Fig Garden corridors on our route",
+      neighborhoodsList: "Old Fig Garden streets we clean",
       homeProfiles: "Custom ranch and mid-century layouts",
-      commonJobs: "Frequent Fig Garden cleaning scopes",
-      corridors: "Hardwood ranches, remodeled stone baths, and tree-canopy care",
-      tiers: "Fig Garden surface-safe cleaning tiers",
+      commonJobs: "Common Fig Garden cleaning jobs",
+      corridors: "Woodwork and bath care across Old Fig Garden",
+      tiers: "Fig Garden cleaning services and starting rates",
       checklistLink: "See complete 45-point scope",
-      pricing: "Sizing custom Fig Garden ranch footprints",
+      pricing: "How Fig Garden pricing works",
       results: "Real detail work from New Star crews",
       workLink: "See before and after archive",
       feedback: "What clients say on Google",
       guides: "Fig Garden service pages and surface guides",
       nearby: "Neighboring Fresno and Clovis routes",
       faq: "Fig Garden cleaning questions",
-      closingKicker: "Old Fig Garden & Van Ness | Surface-safe care",
-      closingHeading: "Pick your Fig Garden arrival window",
-      secondaryCta: "Calculate Fig Garden quote",
+      closingKicker: "Weekday and Saturday visits in Fig Garden",
+      closingHeading: "Book your Fig Garden cleaning",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
@@ -750,7 +749,7 @@ export const serviceAreas: ServiceArea[] = [
           "Many properties along Van Ness Boulevard and Fig Garden Loop pair original architectural millwork with remodeled chef kitchens, soapstone or marble islands, custom inset cabinetry, and glass-enclosed stone showers. Deep cleaning ($235+) gives crews scheduled hand-wiping time for raised door panels, hallway wainscoting, louvered wood shutters, ceiling vents, and cabinet fronts. Flagging unsealed stone or waxed wood in your booking notes keeps every chemical choice aligned with your home's finishes. Ahead of December hosting along Christmas Tree Lane, booking a November deep clean clears summer canopy dust before decorations go up.",
       },
       {
-        heading: "Maroa, Fruit, Palm, and Bullard vintage tile and vacant estate turns",
+        heading: "Mid-century tile care and empty-home cleans near Maroa and Bullard",
         detail:
           "Mid-century cottages and family houses near Maroa, Fruit, Palm, and Bullard often preserve original colored ceramic wall tile, cast-iron tubs, hallway linen drawers, and cedar-lined closets. Non-abrasive cleaners protect vintage porcelain glaze without scratching aged surfaces. When preparing a vacant Fig Garden home for listing photography, estate settlement, or post-remodel move-in, our $325+ move-out tier wipes cleared cabinetry, drawers, and closets inside, with oven ($45) and empty refrigerator ($35) interiors available whenever appliances stay behind.",
       },
@@ -784,30 +783,30 @@ export const serviceAreas: ServiceArea[] = [
         floor: "From $165",
         summary:
           "Controlled damp-mop hardwood care, stone-safe kitchen and bath cleaning, and canopy-dust upkeep on a recurring schedule.",
-        href: "/standard-cleaning-fig-garden",
-        ctaLabel: "Standard cleaning in Fig Garden",
+        href: "/standard-cleaning-fresno",
+        ctaLabel: "Standard cleaning in Fresno",
       },
       {
         tier: "Deep cleaning",
         floor: "From $235",
         summary:
           "Hand-wiped paneled doors, wainscoting, built-in ledges, shutters, baseboards, vents, and non-abrasive vintage tile scrubbing.",
-        href: "/deep-cleaning-fig-garden",
-        ctaLabel: "Deep cleaning in Fig Garden",
+        href: "/deep-cleaning-fresno",
+        ctaLabel: "Deep cleaning in Fresno",
       },
       {
         tier: "Move-in / move-out",
         floor: "From $325",
         summary:
           "Vacant Fig Garden ranch and cottage turnovers including cleared hallway linen drawers, pantries, cabinets, and cedar closets.",
-        href: "/move-out-cleaning-fig-garden",
-        ctaLabel: "Move-out cleaning in Fig Garden",
+        href: "/move-out-cleaning-fresno",
+        ctaLabel: "Move-out cleaning in Fresno",
       },
     ],
     contextualBodyLinks: [
-      { href: "/standard-cleaning-fig-garden", label: "Standard cleaning in Fig Garden" },
-      { href: "/deep-cleaning-fig-garden", label: "Deep cleaning in Fig Garden" },
-      { href: "/move-out-cleaning-fig-garden", label: "Move-out cleaning in Fig Garden" },
+      { href: "/cleaning-services-fresno", label: "House cleaning across Fresno" },
+      { href: "/services/deep-cleaning", label: "Deep cleaning details" },
+      { href: "/services/move-out-cleaning", label: "Move-in and move-out details" },
       { href: "/cleaning-services-north-fresno", label: "North Fresno & Palm Bluffs cleaning" },
       { href: "/blog/house-cleaning-old-fig-garden-van-ness-extension", label: "Old Fig Garden & Van Ness Extension surface guide" },
     ],
@@ -856,7 +855,7 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: false,
     h1: "House cleaning services in Woodward Park, Fresno",
     description:
-      "Daily 93720 house cleaning around Woodward Park, Woodward Lake, Shepherd Avenue, Audubon Drive, and Friant Road, with instant flat-rate pricing from $165 standard, $235 deep, and $325 move-out.",
+      "Our teams work around Woodward Park and Friant Road six days a week, cleaning two-story family houses and patio homes with all supplies included. Enter your ZIP and home details below to check your flat price.",
     servedZips: ["93720", "93730"],
     neighborhoods: [
       "Woodward Lake",
@@ -867,7 +866,7 @@ export const serviceAreas: ServiceArea[] = [
       "River Park Condos",
     ],
     nearbyAreas: ["Fresno", "North Fresno", "Fig Garden", "Clovis", "Madera"],
-    routeDispatchHeading: "Two-story 93720 floor plans, lakeside trail dust, and walk-in glass showers",
+    routeDispatchHeading: "Cleaning two-story Woodward Park homes and walk-in showers",
     routeDispatchParagraphs: [
       "Neighborhoods bordering Woodward Park and Woodward Lake in 93720 keep our North Fresno crews busy six days a week. Between Shepherd Avenue, Audubon Drive, Champlain, and Perrin, family residences typically span 2,200 to 3,600 square feet across two levels with vaulted entryways, carpeted bedrooms upstairs, travertine or wide porcelain tile downstairs, and multi-head glass shower enclosures. Alongside those larger layouts, gated townhomes and patio communities off Friant Road and River Park book compact recurring visits.",
       "Summer air conditioning and dry bluffs around the park pull fine trail dust onto return registers, plantation shutter louvers, stair balusters, and sliding patio door tracks, while Fresno hard water leaves mineral rings on chrome and frameless glass. Scheduling from exact bathroom count and square footage gives crews the time needed to wipe both stories without rushing.",
@@ -876,39 +875,39 @@ export const serviceAreas: ServiceArea[] = [
       neighborhoodsList: "93720 communities on our Woodward Park loop",
       homeProfiles: "Woodward Park layouts we service weekly",
       commonJobs: "Frequent 93720 cleaning jobs",
-      corridors: "Woodward Lake two-story homes, trail dust, and Friant condos",
-      tiers: "Woodward Park 93720 cleaning tiers",
+      corridors: "How we clean around Woodward Lake and Friant Road",
+      tiers: "Woodward Park cleaning services and starting rates",
       checklistLink: "Open full 45-point checklist",
       pricing: "Instant 93720 flat rates and recurring savings",
       results: "Before and after proof from New Star teams",
       workLink: "Inspect full work gallery",
-      feedback: "Google review from a repeat homeowner",
+      feedback: "Customer feedback on Google",
       guides: "Woodward Park service routes and 93720 guides",
-      nearby: "Connected Fresno, Clovis, and Madera hubs",
+      nearby: "Other areas we serve",
       faq: "Woodward Park 93720 cleaning FAQs",
-      closingKicker: "93720 daily routes | Supplies included",
+      closingKicker: "Six days a week around Woodward Park",
       closingHeading: "Schedule your Woodward Park visit",
-      secondaryCta: "View 93720 instant price",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
-        heading: "Woodward Lake, Audubon Drive, and Shepherd Avenue two-story homes (93720)",
+        heading: "Two-story homes around Woodward Lake and Shepherd Avenue",
         detail:
-          "Cul-de-sacs around Woodward Lake, Audubon Drive, and Shepherd Avenue are anchored by 2,200-to-3,600-square-foot two-story family layouts with upstairs bedroom wings, jack-and-jill baths, open kitchen islands, and wide downstairs tile or travertine floors. Weekly (20% off Visit #2+) and bi-weekly (15% off Visit #2+) visits prevent grease haze on stainless hoods, fingerprints on stair railings, and soap scum in busy upstairs tubs from stacking up between seasons. Because our teams operate in 93720 six days a week, switching from a one-time deep reset into a regular weekday morning slot is straightforward.",
+          "Cul-de-sacs around Woodward Lake, Audubon Drive, and Shepherd Avenue are filled with 2,200-to-3,600-square-foot two-story family homes with upstairs bedroom wings, shared kids' baths, large kitchen islands, and tile or travertine downstairs. Weekly (20% off starting on your second visit) and bi-weekly (15% off) cleanings keep range hoods, stair railings, and upstairs showers from building up grime. Because our crews are in 93720 six days a week, moving from a first deep clean onto a regular weekday slot is simple.",
       },
       {
-        heading: "Champlain, Perrin, and Fort Washington border corridors (93720 and 93730)",
+        heading: "Homes along Champlain and Fort Washington (93720 & 93730)",
         detail:
-          "Dry air blowing off the park trails and river bluffs carries fine valley grit straight onto plantation shutter slats, ceiling return vents, sliding glass door tracks, and tall baseboards. At the same time, Fresno municipal hard water dots frameless walk-in shower doors and rain shower heads with mineral haze. Our $235+ deep clean allocates real scrubbing time for shower glass, grout lines, vents, and detailed trim wiping across both stories before switching over to lighter recurring upkeep. Multi-bath homes finish smoothly when paired with a two-or-three-cleaner insured crew.",
+          "Dry air off the park trails and bluffs pushes fine dust onto wood shutters, ceiling air returns, patio door tracks, and tall baseboards, while Fresno hard water spots frameless shower glass. Our $235+ deep clean sets aside time to scrub shower doors and grout and hand-wipe trim across both floors before lighter recurring upkeep. Sending 1 to 2 cleaners (or 3 on larger deep and move-out jobs) keeps multi-bath visits on schedule.",
       },
       {
-        heading: "Friant Road and River Park gated townhomes, condos, and escrow turns",
+        heading: "Gated townhomes and condos off Friant Road and River Park",
         detail:
           "Gated patio homes, multi-level townhomes, and condos along Friant Road and River Park book compact recurring plans and empty-unit turnovers all year. Our vacant $325+ move-in and move-out tier automatically includes wiping cleared kitchen cabinetry, butler pantries, bathroom drawers, and walk-in closet shelves, while inside-oven ($45) and empty-fridge ($35) interiors stay optional so you only pay for appliances that need work. Add HOA gate codes, unit numbers, and guest parking spots during booking so your team enters on time.",
       },
     ],
     localContent:
-      "Enter 93720 in the instant price calculator to view your flat rate for one-time or recurring service. Weekly plans save 20%, bi-weekly plans save 15%, and monthly plans save 10% starting on Visit #2.",
+      "Your 93720 flat rate scales directly from your bedrooms, bathrooms, and square footage for one-time or recurring visits. Starting on your second recurring clean, weekly visits save 20% and bi-weekly visits save 15% (or 10% monthly, $165 visit minimum).",
     localProof:
       "From Woodward Lake cul-de-sacs to Friant Road townhomes, 93720 households get insured Fresno house cleaners, all supplies brought to the door, $0 charged at booking, and a 24-hour make-it-right promise. Free cancel or reschedule up to 24 hours before (50% after).",
     localProofParts: {
@@ -934,30 +933,30 @@ export const serviceAreas: ServiceArea[] = [
         floor: "From $165",
         summary:
           "Recurring weekly, bi-weekly, or monthly care for 93720 island kitchens, multiple baths, stairs, and tile or LVP floors.",
-        href: "/standard-cleaning-woodward-park",
-        ctaLabel: "Standard cleaning in Woodward Park",
+        href: "/standard-cleaning-fresno",
+        ctaLabel: "Standard cleaning in Fresno",
       },
       {
         tier: "Deep cleaning",
         floor: "From $235",
         summary:
           "Scrubs mineral-spotted shower glass and tubs while hand-wiping 93720 shutters, baseboards, vents, and ceiling fans.",
-        href: "/deep-cleaning-woodward-park",
-        ctaLabel: "Deep cleaning in Woodward Park",
+        href: "/deep-cleaning-fresno",
+        ctaLabel: "Deep cleaning in Fresno",
       },
       {
         tier: "Move-in / move-out",
         floor: "From $325",
         summary:
           "Empty 93720 house and townhome turnovers with cleared kitchen cabinets, butler pantries, drawers, and walk-in closets wiped.",
-        href: "/move-out-cleaning-woodward-park",
-        ctaLabel: "Move-out cleaning in Woodward Park",
+        href: "/move-out-cleaning-fresno",
+        ctaLabel: "Move-out cleaning in Fresno",
       },
     ],
     contextualBodyLinks: [
-      { href: "/standard-cleaning-woodward-park", label: "Standard cleaning in Woodward Park" },
-      { href: "/deep-cleaning-woodward-park", label: "Deep cleaning in Woodward Park" },
-      { href: "/move-out-cleaning-woodward-park", label: "Move-out cleaning in Woodward Park" },
+      { href: "/cleaning-services-fresno", label: "House cleaning across Fresno" },
+      { href: "/services/standard-cleaning", label: "Recurring standard cleaning scope" },
+      { href: "/services/deep-cleaning", label: "Deep cleaning scope" },
       { href: "/cleaning-services-north-fresno", label: "North Fresno cleaning routes" },
       { href: "/blog/house-cleaning-copper-river-fort-washington-fresno", label: "93720 & 93730 estate cleaning guide" },
     ],
@@ -970,7 +969,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does bi-weekly cleaning cost for a two-story 93720 house?",
         answer:
-          "Standard visits start at $165 for condos and smaller patio homes and scale upfront by bedrooms, bathrooms, and square footage on larger two-story houses. Bi-weekly schedules take 15% off starting on Visit #2.",
+          "Standard visits start at $165 for condos and smaller patio homes and scale upfront by bedrooms, bathrooms, and square footage on larger two-story houses. Bi-weekly schedules save 15% starting on your second visit.",
       },
       {
         question: "Can your crew tackle hard-water haze on frameless 93720 shower doors?",
@@ -980,7 +979,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do we need to be home during a Woodward Park cleaning appointment?",
         answer:
-          "No. Many 93720 clients share a garage keypad, smart-lock code, or gate pass for their confirmed 30-minute arrival window and inspect the finished home afterward.",
+          "No. Many 93720 clients leave a garage keypad code, smart-lock PIN, or gate pass for their scheduled arrival window and check the house once we finish.",
       },
       {
         question: "Do Woodward Park visits cover upstairs carpet vacuuming and downstairs tile mopping?",
@@ -1006,7 +1005,7 @@ export const serviceAreas: ServiceArea[] = [
     isPrimary: false,
     h1: "House cleaning services in Tower District, Fresno",
     description:
-      "Flat-rate residential and rental turnover cleaning across Fresno's Tower District (93728), built for 1920s-1940s Craftsman bungalows, Spanish Revival cottages, duplexes, and walk-up apartments from $165.",
+      "We clean older Craftsman bungalows and rental units across the Tower District using gentle products safe for original hardwood and vintage tile. Enter your ZIP and unit size below to see your flat rate upfront.",
     servedZips: ["93728"],
     neighborhoods: [
       "Olive Avenue Corridor",
@@ -1017,42 +1016,42 @@ export const serviceAreas: ServiceArea[] = [
       "Fresno High Area",
     ],
     nearbyAreas: ["Fresno", "Fig Garden", "North Fresno", "Woodward Park", "Clovis"],
-    routeDispatchHeading: "Historic 93728 bungalows, vintage bath tile, and multi-unit rental turnovers",
+    routeDispatchHeading: "Cleaning historic Tower District bungalows and rental units",
     routeDispatchParagraphs: [
       "Properties across 93728 around Olive, Wishon, Echo, Palm, Wilson Island, and Fresno High carry architectural details you never see in modern subdivisions: narrow-plank oak floors, coved plaster ceilings, thick five-panel doors, dining-room built-in buffets, floor heating grates, and original hex or subway tile bathrooms with cast-iron tubs. Lively central streets also push steady urban dust onto front porch entries, deep wood window sills, and screen tracks.",
-      "Tower District is equally active for tenant and landlord turnovers on studios, upstairs walk-up apartments, carriage units, and duplexes. Narrow shared driveways, alley garages, and exterior stairs make clear access notes valuable before arrival, and older porcelain or glazed tile requires non-abrasive scrubbing rather than harsh powders that scratch vintage finishes.",
+      "We also handle plenty of tenant and landlord move-out cleans for studios, upstairs walk-ups, carriage units, and duplexes. Narrow shared driveways and alley parking make quick access notes helpful before we arrive, and we use non-scratch cleaners on older porcelain tubs and vintage tile glaze.",
     ],
     headings: {
       neighborhoodsList: "93728 blocks and historic pockets",
       homeProfiles: "Tower District bungalows and multi-unit homes",
       commonJobs: "Most requested 93728 cleaning visits",
-      corridors: "Craftsman woodwork, vintage porcelain baths, and rental turns",
-      tiers: "Tower District 93728 flat-rate tiers",
+      corridors: "Woodwork care and apartment turnovers in 93728",
+      tiers: "Tower District cleaning services and starting rates",
       checklistLink: "Check our 45-point checklist",
       pricing: "Upfront 93728 pricing for studios to historic homes",
       results: "Completed detail cleans by local teams",
       workLink: "See before and after portfolio",
-      feedback: "Recent 5-star Google review",
+      feedback: "What clients say on Google",
       guides: "Tower District routes and turnover resources",
       nearby: "Other Fresno and Clovis areas",
       faq: "Tower District 93728 questions",
-      closingKicker: "93728 bungalows & rentals | Insured crew",
+      closingKicker: "Monday through Saturday in 93728",
       closingHeading: "Reserve your Tower District clean",
-      secondaryCta: "Check 93728 flat rate",
+      secondaryCta: "Check your price above",
     },
     localCorridorGuides: [
       {
-        heading: "Wishon, Echo, and Fresno High Craftsman bungalows (93728)",
+        heading: "Craftsman bungalows near Wishon and Fresno High",
         detail:
           "Bungalows built in the 1920s through 1940s along Wishon, Echo, and the Fresno High blocks showcase thick painted or stained trim, picture rails, dining-room built-in buffets, floor heating registers, and narrow-plank oak flooring. Street traffic and older double-hung windows pull dark central-city dust onto deep sills and screen ledges. Our $235+ deep clean slows down to hand-wipe woodwork, ledges, and baseboards while mopping oak floors with low-moisture microfiber pads so water never sits inside older wood seams. Many Wishon and Fresno High households start with a one-time deep clean and move onto monthly or bi-weekly upkeep so built-in millwork stays clear.",
       },
       {
-        heading: "Wilson Island, Fulton, and Van Ness historic two-story homes",
+        heading: "Historic two-story homes in Wilson Island and along Van Ness",
         detail:
           "Larger two-story period homes in Wilson Island and along Fulton and Van Ness feature original hex floor tile, vintage glazed subway tile surrounds, pedestal sinks, and heavy cast-iron tubs. Harsh scouring powders dull older enamel and strip grout sealers quickly. Crews bring non-scratch bathroom cleaners, HEPA vacuums for stairs and rugs, and color-coded cloths to keep compact kitchens, butler nooks, and period bathrooms clean on weekly, bi-weekly, or monthly schedules starting at $165. Note vintage brass hardware, original linoleum, or fragile glass cupboard doors in your booking details so the crew brings the gentlest cloths.",
       },
       {
-        heading: "Olive and Palm duplex, fourplex, and walk-up apartment turnovers",
+        heading: "Duplex and apartment turnovers near Olive and Palm",
         detail:
           "Near Olive Avenue and Palm Avenue, outgoing tenants and small-plex landlords regularly book empty-unit move-out cleans ahead of key handoffs and deposit walkthroughs. Our $325+ vacant turnover tier wipes inside cleared vintage cupboards, drawers, medicine cabinets, bathroom vanities, and closets, with oven ($45) and empty fridge ($35) interiors priced upfront whenever kitchen appliances need deep degreasing. Including alley parking directions, shared courtyard gate codes, and exterior stair details helps crews arrive and unload smoothly.",
       },
@@ -1085,30 +1084,30 @@ export const serviceAreas: ServiceArea[] = [
         floor: "From $165",
         summary:
           "Low-moisture oak floor mopping, porcelain-safe bath care, and kitchen upkeep on weekly, bi-weekly, or monthly schedules.",
-        href: "/standard-cleaning-tower-district",
-        ctaLabel: "Standard cleaning in Tower District",
+        href: "/standard-cleaning-fresno",
+        ctaLabel: "Standard cleaning in Fresno",
       },
       {
         tier: "Deep cleaning",
         floor: "From $235",
         summary:
           "Hand detail for thick Craftsman baseboards, picture rails, built-ins, floor registers, and older tiled tub surrounds.",
-        href: "/deep-cleaning-tower-district",
-        ctaLabel: "Deep cleaning in Tower District",
+        href: "/deep-cleaning-fresno",
+        ctaLabel: "Deep cleaning in Fresno",
       },
       {
         tier: "Move-in / move-out",
         floor: "From $325",
         summary:
           "Vacant 93728 apartment, duplex, and bungalow turns including cleared vintage cupboards, drawers, medicine cabinets, and closets.",
-        href: "/move-out-cleaning-tower-district",
-        ctaLabel: "Move-out cleaning in Tower District",
+        href: "/move-out-cleaning-fresno",
+        ctaLabel: "Move-out cleaning in Fresno",
       },
     ],
     contextualBodyLinks: [
-      { href: "/standard-cleaning-tower-district", label: "Standard cleaning in Tower District" },
-      { href: "/deep-cleaning-tower-district", label: "Deep cleaning in Tower District" },
-      { href: "/move-out-cleaning-tower-district", label: "Move-out cleaning in Tower District" },
+      { href: "/cleaning-services-fresno", label: "House cleaning across Fresno" },
+      { href: "/services/move-out-cleaning", label: "Vacant move-out cleaning scope" },
+      { href: "/services/deep-cleaning", label: "Deep cleaning scope" },
       { href: "/blog/apartment-move-out-cleaning-fresno", label: "Fresno apartment & duplex move-out pricing" },
       { href: "/blog/move-out-cleaning-checklist-before-inspection", label: "Rental turnover inspection checklist" },
     ],
@@ -1139,9 +1138,9 @@ export const serviceAreas: ServiceArea[] = [
           "Yes. Let us know about exterior stairs, locked side gates, or narrow shared driveways in Step 2 of booking so the crew plans parking and equipment carry cleanly.",
       },
       {
-        question: "Do you provide receipts and liability insurance documentation for Tower District landlords?",
+        question: "Do you carry liability insurance for Tower District landlords and property managers?",
         answer:
-          "Yes. You receive an itemized digital receipt after payment captures, and New Star Cleaning is liability insured with a certificate of insurance (COI) available on request.",
+          "Yes. Payment captures only after the cleaning is finished, and New Star Cleaning is insured with a certificate of insurance (COI) available on request.",
       },
     ],
     guideLinks: [

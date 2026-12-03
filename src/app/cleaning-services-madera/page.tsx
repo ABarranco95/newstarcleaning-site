@@ -7,7 +7,7 @@ const area = serviceAreas.find((a) => a.slug === "madera")!;
 
 const pageTitle = "House Cleaning Services in Madera, CA | New Star Cleaning";
 const pageDescription =
-  "House cleaning in Madera, CA (93636 and 93637) for Tesoro Viejo, Riverstone, Madera Ranchos, Parkwood, and Downtown Madera. Flat rates from $165.";
+  "House cleaning in Madera, CA (93636 and 93637) for Tesoro Viejo, Riverstone, Madera Ranchos, and Downtown Madera. Flat-rate pricing from $165.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
