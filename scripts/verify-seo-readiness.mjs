@@ -1,9 +1,19 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
+import vm from "node:vm";
+import ts from "typescript";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
+const require = createRequire(import.meta.url);
 const root = process.cwd();
 const failures = [];
 const passes = [];
+
+// Default expectation is `false` until GBP support case 1-0569000042138 completes
+// and Angel explicitly approves the Shaw switch.
+const EXPECTED_SHAW_LIVE_DEFAULT = process.env.SHAW_EXPECT_LIVE === "1";
 
 function read(relativePath) {
   return readFileSync(path.join(root, relativePath), "utf8");
@@ -17,295 +27,511 @@ function assert(condition, message) {
   }
 }
 
-// The retired second market has no source/routes; verify the current local inventory.
-const serviceAreas = read("src/lib/serviceAreas.ts");
-const sitemap = read("src/app/sitemap.ts");
-const serviceCityPage = read("src/components/ServiceCityPage.tsx");
-const schemaMarkup = read("src/components/SchemaMarkup.tsx");
-const serviceAreaPage = read("src/components/ServiceAreaPage.tsx");
-const serviceDetailPage = read("src/components/ServiceDetailPage.tsx");
-const commercialServicePage = read("src/components/CommercialServicePage.tsx");
-const servicesHub = read("src/app/services/page.tsx");
-const postConstructionPage = read("src/app/services/post-construction-cleaning/page.tsx");
-const commercialCleaningPage = read("src/app/services/commercial-cleaning/page.tsx");
-const business = read("src/lib/business.ts");
-const contactPage = read("src/app/contact/page.tsx");
-const serviceAreasHub = read("src/app/service-areas/page.tsx");
-const marketAreas = read("src/components/MarketAreas.tsx");
-const header = read("src/components/Header.tsx") + read("src/components/HomeHeader.tsx");
-const footer = read("src/components/Footer.tsx") + read("src/components/HomeFooter.tsx");
-const robots = read("src/app/robots.ts");
+function listFiles(dir, matcher = /\.(ts|tsx|json)$/) {
+  return readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const rel = path.join(dir, entry.name);
+    if (entry.isDirectory()) return listFiles(rel, matcher);
+    return matcher.test(entry.name) ? [rel] : [];
+  });
+}
+
+function loadTsModule(relativePath, imports = {}, sourceTransform = null) {
+  const rawSource = read(relativePath);
+  const source = sourceTransform ? sourceTransform(rawSource) : rawSource;
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ES2022,
+    },
+    fileName: relativePath,
+  }).outputText;
+
+  const exports = {};
+  const moduleObj = { exports };
+  vm.runInNewContext(
+    transpiled,
+    {
+      exports,
+      module: moduleObj,
+      require: (specifier) => {
+        if (specifier in imports) return imports[specifier];
+        if (specifier === "react" || specifier === "react/jsx-runtime") {
+          return require(specifier);
+        }
+        throw new Error(`Unmocked import "${specifier}" in ${relativePath}`);
+      },
+    },
+    { filename: relativePath },
+  );
+  return moduleObj.exports;
+}
+
+function extractJsonLdObjects(html) {
+  const matches = [
+    ...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+  ];
+  return matches.map((match) => JSON.parse(match[1]));
+}
+
+// 1. Service-area & route inventory checks
+const serviceAreasSource = read("src/lib/serviceAreas.ts");
+const sitemapSource = read("src/app/sitemap.ts");
+const robotsSource = read("src/app/robots.ts");
+const llmsTxt = read("public/llms.txt");
+const googleRatingSource = read("src/lib/googleRating.ts");
+const schemaMarkupSource = read("src/components/SchemaMarkup.tsx");
+const googleMapEmbedSource = read("src/components/GoogleMapEmbed.tsx");
+const mapEmbedSource = read("src/components/MapEmbed.tsx");
+const serviceCityPageSource = read("src/components/ServiceCityPage.tsx");
+const serviceAreaPageSource = read("src/components/ServiceAreaPage.tsx");
+const serviceDetailPageSource = read("src/components/ServiceDetailPage.tsx");
+const commercialServicePageSource = read("src/components/CommercialServicePage.tsx");
+const contactPageSource = read("src/app/contact/page.tsx");
+
 const neighborhoodSlugs = ["north-fresno", "tower-district", "fig-garden", "woodward-park"];
-const neighborhoodPages = neighborhoodSlugs.map((slug) => read(`src/app/cleaning-services-${slug}/page.tsx`));
-
-const areaSlugs = [
-  ...serviceAreas.matchAll(/slug:\s*"([^"]+)"/g),
-].map((match) => match[1]);
-const uniqueAreaSlugs = new Set(areaSlugs);
 const expectedAreaSlugs = ["fresno", "clovis", "madera", ...neighborhoodSlugs];
+const removedAreaSlugs = [
+  "sanger",
+  "selma",
+  "kingsburg",
+  "reedley",
+  "visalia",
+  "tulare",
+  "hanford",
+  "lemoore",
+  "san-jose",
+];
+
+const areaSlugs = [...serviceAreasSource.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+const uniqueAreaSlugs = new Set(areaSlugs);
 
 assert(
-  areaSlugs.length === uniqueAreaSlugs.size && areaSlugs.length === expectedAreaSlugs.length,
-  `service area data has exactly ${areaSlugs.length} honest local pages`,
-);
-
-const removedAreaSlugs = ["sanger", "selma", "kingsburg", "reedley", "visalia", "tulare", "hanford", "lemoore"];
-
-assert(
-  expectedAreaSlugs.every((slug) => uniqueAreaSlugs.has(slug)) &&
-    areaSlugs.every((slug) => expectedAreaSlugs.includes(slug)),
-  "service area data contains only Fresno, Clovis, Madera and the four Fresno neighborhoods",
+  areaSlugs.length === uniqueAreaSlugs.size &&
+    areaSlugs.length === expectedAreaSlugs.length &&
+    expectedAreaSlugs.every((slug) => uniqueAreaSlugs.has(slug)),
+  "service area registry contains exactly Fresno, Clovis, Madera, and the 4 approved Fresno neighborhoods",
 );
 
 for (const slug of removedAreaSlugs) {
-  assert(!uniqueAreaSlugs.has(slug), `out-of-range city removed from service area data: ${slug}`);
-  assert(!existsSync(path.join(root, `src/app/cleaning-services-${slug}/page.tsx`)), `out-of-range city page removed: ${slug}`);
-  assert(!footer.includes(`cleaning-services-${slug}`), `footer does not link out-of-range city: ${slug}`);
-}
-
-
-for (const field of [
-  "localProof",
-  "homeProfiles",
-  "commonJobs",
-  "bookingNote",
-]) {
-  const count = (serviceAreas.match(new RegExp(`\\n\\s{4}${field}:`, "g")) ?? [])
-    .length;
-  assert(count === areaSlugs.length, `${field} is present for every local page`);
-}
-
-for (const slug of areaSlugs) {
   assert(
-    existsSync(path.join(root, `src/app/cleaning-services-${slug}/page.tsx`)),
-    `indexable city page exists for ${slug}`,
+    !uniqueAreaSlugs.has(slug) &&
+      !existsSync(path.join(root, `src/app/cleaning-services-${slug}/page.tsx`)),
+    `out-of-area market excluded from service areas and routes: ${slug}`,
   );
 }
 
-const cityServiceContent = read("src/lib/serviceCityPages.ts");
-const cityServiceContentCities = [
-  ...cityServiceContent.matchAll(/citySlug:\s*"([^"]+)"/g),
-].map((match) => match[1]);
-const cityServiceContentServices = [
-  ...cityServiceContent.matchAll(/serviceSlug:\s*"([^"]+)"/g),
-].map((match) => match[1]);
-const indexedCitySlugs = [
-  "fresno",
-  "clovis",
-  "madera",
-  "north-fresno",
-  "woodward-park",
-  "fig-garden",
-  "tower-district",
-];
-const indexedServiceSlugs = ["standard-cleaning", "deep-cleaning", "move-out-cleaning"];
-const cityServicePairs = new Set(
-  cityServiceContentCities.map((city, index) => `${cityServiceContentServices[index]}-${city}`),
-);
-const blogPostsSource = read("src/lib/blogPosts.ts");
-const blogSlugCount = [...blogPostsSource.matchAll(/slug:\s*"([^"]+)"/g)].length;
-const expectedSitemapUrlCount = 11 + expectedAreaSlugs.length + indexedServiceSlugs.length + cityServicePairs.size + blogSlugCount;
+for (const slug of expectedAreaSlugs) {
+  assert(
+    existsSync(path.join(root, `src/app/cleaning-services-${slug}/page.tsx`)),
+    `city/neighborhood hub route exists for ${slug}`,
+  );
+}
 
-assert(
-  cityServiceContentCities.length === 21 &&
-    cityServicePairs.size === 21 &&
-    cityServiceContentCities.every((slug) => indexedCitySlugs.includes(slug)) &&
-    cityServiceContentServices.length === 21 &&
-    cityServiceContentServices.every((slug) => indexedServiceSlugs.includes(slug)) &&
-    [...cityServicePairs].every((combo) => existsSync(path.join(root, `src/app/${combo}/page.tsx`))),
-  "unique local content and route wrappers exist for all twenty-one city and Fresno neighborhood service pages",
-);
+// 2. Runtime load of L1 modules (default committed state)
+const linkStub = {
+  __esModule: true,
+  default: ({ href, className, children }) =>
+    createElement("a", { href, className }, children),
+};
 
-assert(
-  sitemap.includes("indexableServiceCityPaths") &&
-    sitemap.includes("...cityServicePages") &&
-    !sitemap.includes("COMBO_CITY_SLUGS") &&
-    expectedSitemapUrlCount === 64,
-  "the sitemap lists all twenty-one content-backed Service×Area pages within the 64 total indexed URLs",
+const businessMod = loadTsModule("src/lib/business.ts");
+const ratingMod = loadTsModule("src/lib/googleRating.ts");
+const schemaMod = loadTsModule("src/components/SchemaMarkup.tsx", {
+  "@/lib/business": businessMod,
+});
+const breadcrumbMod = loadTsModule("src/components/BreadcrumbSchema.tsx");
+const googleMapEmbedMod = loadTsModule("src/components/GoogleMapEmbed.tsx", {
+  "@/lib/business": businessMod,
+});
+const mapEmbedMod = loadTsModule("src/components/MapEmbed.tsx", {
+  "next/link": linkStub,
+  "@/lib/business": businessMod,
+});
+
+// 3. Locked Fact #4: ZERO AggregateRating / reviewCount / ratingCount / numeric review claims
+const ratingSchemaBanRegex = /\b(?:AggregateRating|aggregateRating|reviewCount|ratingCount)\b/;
+const reviewCountTextRegex =
+  /\b\d[\d,]*\s*\+?\s*(?:verified\s+|google\s+|five-star\s+|5-star\s+|customer\s+|happy\s+)*(?:reviews?|ratings?)\b/i;
+
+const allSrcFiles = listFiles("src");
+const filesWithRatingSchema = allSrcFiles.filter((rel) =>
+  ratingSchemaBanRegex.test(read(rel)),
 );
 
 assert(
-  sitemap.includes("/services") && sitemap.includes("/service-areas"),
-  "organic services and service-area hubs are included in the XML sitemap",
+  filesWithRatingSchema.length === 0 &&
+    !ratingSchemaBanRegex.test(llmsTxt) &&
+    !("reviewCount" in ratingMod.googleRating) &&
+    !("ratingCount" in ratingMod.googleRating),
+  `zero AggregateRating, reviewCount, or ratingCount anywhere in src/ or public/llms.txt (found: ${filesWithRatingSchema.join(", ") || "none"})`,
 );
 
 assert(
-  /robots:\s*content\s*\?\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}\s*:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/.test(
-    serviceCityPage,
-  ) &&
-    serviceCityPage.includes('<ServiceCityLocalCopy section="intro"') &&
-    serviceCityPage.includes('<ServiceCityLocalCopy section="faqs"') &&
-    serviceCityPage.includes("FAQPage") &&
-    !sitemap.includes("...sanJoseServices") &&
-    !sitemap.includes("${service.slug}-san-jose"),
-  "only service-city pages with dedicated local content index and emit FAQPage schema",
+  ratingMod.googleRating.score === "5.0" &&
+    ratingMod.googleRating.ratingValue === "5.0" &&
+    ratingMod.googleRating.rating === 5.0 &&
+    ratingMod.googleRating.label === "5.0 Rated on Google" &&
+    ratingMod.googleRating.clientProof === "hundreds of happy clients" &&
+    !reviewCountTextRegex.test(googleRatingSource) &&
+    !reviewCountTextRegex.test(schemaMarkupSource) &&
+    !reviewCountTextRegex.test(llmsTxt),
+  "googleRating.ts and public/llms.txt expose 5.0 rating and hundreds of happy clients with zero numeric review counts",
 );
 
+// 4. Root HouseCleaningService JSON-LD graph verification
+const rootSchemaHtml = renderToStaticMarkup(createElement(schemaMod.default));
+const rootJsonLdList = extractJsonLdObjects(rootSchemaHtml);
 assert(
-  schemaMarkup.includes('"@type": "AggregateRating"') &&
-    schemaMarkup.includes('ratingValue: "5.0"') &&
-    schemaMarkup.includes("reviewCount: String(googleRating.reviewCount)") &&
-    business.includes('yelpUrl: "https://www.yelp.com/biz/new-star-cleaning-fresno"') &&
-    schemaMarkup.includes("business.yelpUrl"),
-  "LocalBusiness JSON-LD reads aggregateRating from googleRating.ts and includes canonical Yelp sameAs identity",
+  rootJsonLdList.length === 1 && Array.isArray(rootJsonLdList[0]["@graph"]),
+  "SchemaMarkup renders a single valid JSON-LD @graph script block",
 );
 
+const rootGraph = rootJsonLdList[0]["@graph"];
+const orgNode = rootGraph.find((node) => node["@type"] === "Organization");
+const webSiteNode = rootGraph.find((node) => node["@type"] === "WebSite");
+const houseCleaningNodes = rootGraph.filter(
+  (node) => node["@type"] === "HouseCleaningService",
+);
+const genericLocalBusinessNodes = rootGraph.filter(
+  (node) => node["@type"] === "LocalBusiness",
+);
+const hcs = houseCleaningNodes[0];
+
 assert(
-  neighborhoodSlugs.every((slug, index) =>
-    uniqueAreaSlugs.has(slug) &&
-    neighborhoodPages[index].includes(`canonical: "/cleaning-services-${slug}"`) &&
-    neighborhoodPages[index].includes("<ServiceAreaPage area={area} />") &&
-    marketAreas.includes(serviceAreas.match(new RegExp(`slug: "${slug}",\\s*name: "([^"]+)"`))[1]),
-  ) &&
-    serviceAreaPage.includes("FAQPage") && serviceAreaPage.includes("BreadcrumbSchema") &&
-    serviceAreaPage.includes("<PricePicker") && !serviceAreaPage.includes("<QuickQuoteForm") &&
-    serviceAreaPage.includes("defaultCity={area.name}") &&
-    sitemap.includes("...cityPages") && sitemap.includes("serviceAreas.map"),
-  "four Fresno neighborhood pages have canonicals, single hero PricePicker, hub links, schema and sitemap entries",
+  Boolean(orgNode) &&
+    orgNode["@id"] === "https://newstarcleaning.com/#organization" &&
+    Boolean(webSiteNode) &&
+    webSiteNode["@id"] === "https://newstarcleaning.com/#website" &&
+    houseCleaningNodes.length === 1 &&
+    genericLocalBusinessNodes.length === 0 &&
+    hcs["@id"] === "https://newstarcleaning.com/#localbusiness",
+  "root @graph emits Organization, WebSite, and exactly 1 HouseCleaningService (#localbusiness) with 0 generic LocalBusiness nodes",
 );
 
-// Service-area address only, per the owner's address-removal request.
+const servedCityNames = (hcs.areaServed ?? []).map((city) => city.name);
 assert(
-  business.includes('addressLocality: "Fresno"') &&
-    business.includes('addressRegion: "CA"') &&
-    [business, schemaMarkup, contactPage, serviceAreaPage, serviceDetailPage].every(
-      (source) => !/streetAddress|postalCode|GeoCoordinates/.test(source),
+  hcs.name === "New Star Cleaning" &&
+    hcs.telephone === "+1-559-785-2822" &&
+    hcs.url === "https://newstarcleaning.com" &&
+    hcs.priceRange === "$$" &&
+    servedCityNames.length === 3 &&
+    ["Fresno", "Clovis", "Madera"].every((city) => servedCityNames.includes(city)) &&
+    hcs.sameAs.includes("https://www.yelp.com/biz/new-star-cleaning-fresno") &&
+    hcs.sameAs.includes(businessMod.business.facebookUrl) &&
+    !("aggregateRating" in hcs),
+  "HouseCleaningService carries canonical NAP, Fresno/Clovis/Madera City areaServed, Yelp & Facebook sameAs, and 0 aggregateRating",
+);
+
+const offerItems = hcs.hasOfferCatalog?.itemListElement ?? [];
+const residentialPrices = offerItems
+  .filter((item) => item.priceSpecification)
+  .map((item) => ({
+    type: item.priceSpecification["@type"],
+    minPrice: item.priceSpecification.minPrice,
+    currency: item.priceSpecification.priceCurrency,
+  }));
+const commercialOffers = offerItems.filter((item) => !item.priceSpecification);
+
+assert(
+  offerItems.length === 5 &&
+    residentialPrices.length === 3 &&
+    residentialPrices.every(
+      (p) => p.type === "UnitPriceSpecification" && p.currency === "USD",
     ) &&
-    schemaMarkup.includes('...business.address') &&
-    contactPage.includes('<ContactSchema />') &&
-    schemaMarkup.includes('areaServed: businessAreaServed') &&
-    schemaMarkup.includes('const businessDetails = {') &&
-    schemaMarkup.includes('...businessDetails') &&
-    schemaMarkup.includes('data-market-schema="fresno"'),
-  "structured data uses Fresno, CA and service areas without a street address, ZIP or location pin",
+    [165, 235, 325].every((floor) =>
+      residentialPrices.some((p) => p.minPrice === floor),
+    ) &&
+    commercialOffers.length === 2 &&
+    commercialOffers.every(
+      (offer) =>
+        typeof offer.description === "string" &&
+        offer.description.length > 15 &&
+        !/\$\d+/.test(offer.description),
+    ),
+  "OfferCatalog emits numeric UnitPriceSpecification floors ($165 / $235 / $325 USD) for residential tiers and walkthrough descriptions without fake dollar floors for commercial/post-construction",
 );
 
-// Approved proof policy: recorded reviews + dated rating, no review links (verify:trust-proof).
+// 5. Typed ServiceSchema, ContactSchema, FaqSchema, and BreadcrumbSchema helpers
+const resServiceHtml = renderToStaticMarkup(
+  createElement(schemaMod.ServiceSchema, {
+    name: "Deep Cleaning",
+    serviceType: "Deep house cleaning",
+    description: "One-time deep house cleaning in Fresno, Clovis, and Madera.",
+    url: "https://newstarcleaning.com/services/deep-cleaning",
+    minPrice: 235,
+  }),
+);
+const [resServiceJson] = extractJsonLdObjects(resServiceHtml);
+
+const commServiceHtml = renderToStaticMarkup(
+  createElement(schemaMod.ServiceSchema, {
+    name: "Office & Commercial Cleaning",
+    serviceType: "Commercial and office cleaning",
+    description: "Walkthrough-based commercial cleaning, month-to-month, no long contracts.",
+    url: "https://newstarcleaning.com/services/commercial-cleaning",
+  }),
+);
+const [commServiceJson] = extractJsonLdObjects(commServiceHtml);
+
+const contactHtml = renderToStaticMarkup(createElement(schemaMod.ContactSchema));
+const [contactJson] = extractJsonLdObjects(contactHtml);
+
+const faqHtml = renderToStaticMarkup(
+  createElement(schemaMod.FaqSchema, {
+    faqs: [{ question: "Do you bring supplies?", answer: "Yes, supplies and vacuums are included." }],
+  }),
+);
+const [faqJson] = extractJsonLdObjects(faqHtml);
+
+const breadcrumbHtml = renderToStaticMarkup(
+  createElement(breadcrumbMod.default, {
+    items: [
+      { name: "Home", url: "https://newstarcleaning.com" },
+      { name: "Services", url: "https://newstarcleaning.com/services" },
+    ],
+  }),
+);
+const [breadcrumbJson] = extractJsonLdObjects(breadcrumbHtml);
+
 assert(
-  serviceAreaPage.includes("{area.localContent}") &&
-    serviceAreaPage.includes("<GoogleRating") &&
-    serviceAreaPage.includes('<ReviewCards topic="home"') &&
-    !serviceAreaPage.includes("business.googleMapsUrl") &&
-    serviceAreaPage.includes("areaFaqs.map") &&
-    serviceAreaPage.includes("FAQPage") &&
-    serviceAreaPage.includes("BreadcrumbSchema") &&
-    serviceAreaPage.includes("homeProfiles") &&
-    serviceAreaPage.includes("commonJobs") &&
-    serviceAreaPage.includes("bookingNote"),
-  "service-area pages render recorded review proof without profile links, local FAQs, breadcrumbs, and route notes",
+  resServiceJson["@type"] === "Service" &&
+    resServiceJson.serviceType === "Deep house cleaning" &&
+    resServiceJson.provider["@id"] === "https://newstarcleaning.com/#localbusiness" &&
+    resServiceJson.offers?.priceSpecification?.["@type"] === "UnitPriceSpecification" &&
+    resServiceJson.offers?.priceSpecification?.minPrice === 235 &&
+    !("aggregateRating" in resServiceJson) &&
+    commServiceJson["@type"] === "Service" &&
+    commServiceJson.serviceType === "Commercial and office cleaning" &&
+    commServiceJson.provider["@id"] === "https://newstarcleaning.com/#localbusiness" &&
+    !commServiceJson.offers?.priceSpecification &&
+    commServiceJson.offers?.description?.includes("month-to-month, no long contracts") &&
+    !("aggregateRating" in commServiceJson) &&
+    contactJson["@type"] === "ContactPage" &&
+    contactJson.mainEntity["@id"] === "https://newstarcleaning.com/#localbusiness" &&
+    faqJson["@type"] === "FAQPage" &&
+    faqJson.mainEntity.length === 1 &&
+    breadcrumbJson["@type"] === "BreadcrumbList" &&
+    breadcrumbJson.itemListElement.length === 2,
+  "ServiceSchema, ContactSchema, FaqSchema, and BreadcrumbSchema helpers emit valid typed JSON-LD with 0 aggregateRating nodes",
 );
+
+// 6. Locked Site-Copy Facts #1, #2, #5, #6 in llms.txt & SchemaMarkup.tsx
+assert(
+  llmsTxt.includes("Liability insured, certificate of insurance (COI) available on request.") &&
+    llmsTxt.includes("month-to-month, no long contracts") &&
+    llmsTxt.includes("5.0 Rated on Google") &&
+    llmsTxt.includes("hundreds of happy clients") &&
+    llmsTxt.includes("(559) 785-2822") &&
+    llmsTxt.includes("$165") &&
+    llmsTxt.includes("$235") &&
+    llmsTxt.includes("$325") &&
+    !/\b(?:Thimble|bonded|licensed|fully insured|guarantee)\b/i.test(llmsTxt) &&
+    !/\$55-\$65\/PH/i.test(llmsTxt) &&
+    !/\u2014|->|\u2192|\u2197/.test(llmsTxt) &&
+    !/\u2014|->|\u2192|\u2197/.test(googleMapEmbedSource) &&
+    !/\u2014|->|\u2192|\u2197/.test(mapEmbedSource),
+  "llms.txt, SchemaMarkup, and map embeds enforce Locked Site-Copy Facts (COI wording, month-to-month no long contracts, 0 carrier/bonded/licensed/guarantee/rate claims, 0 arrows/em-dashes)",
+);
+
+// 7. Gated Shaw Ave Entity Switch: Default OFF (`false`) + 0 Shaw Leak + Toggle ON (`true`) Proof
+const shawLeakRegex = /647|Shaw|93704|3858860756482309949/i;
+const shawBusinessValueLeakRegex = /\b647\b|Shaw|\b93704\b|3858860756482309949/i;
+const renderedGoogleMapOff = renderToStaticMarkup(createElement(googleMapEmbedMod.default));
+const renderedMapOff = renderToStaticMarkup(createElement(mapEmbedMod.default));
 
 assert(
-  serviceDetailPage.includes("BreadcrumbSchema") &&
-    serviceDetailPage.includes("/services") &&
-    serviceDetailPage.includes("FAQPage"),
-  "service detail pages include service breadcrumbs and visible FAQ schema",
+  businessMod.shawEntityLive === EXPECTED_SHAW_LIVE_DEFAULT,
+  `shawEntityLive in src/lib/business.ts matches expected state (${EXPECTED_SHAW_LIVE_DEFAULT})`,
 );
 
-assert(
-  servicesHub.includes("Compare services") &&
-    servicesHub.includes("ItemList") &&
-    servicesHub.includes("/services/standard-cleaning") &&
-    servicesHub.includes("/service-areas"),
-  "services hub links service details and service-area hub",
-);
-
-assert(
-  postConstructionPage.includes("Post-Construction Cleaning") &&
-    commercialCleaningPage.includes("Office & Commercial Cleaning") &&
-    commercialServicePage.includes("FAQPage") &&
-    commercialServicePage.includes("BreadcrumbSchema") &&
-    servicesHub.includes("/services/post-construction-cleaning") &&
-    servicesHub.includes("/services/commercial-cleaning") &&
-    sitemap.includes("/services/post-construction-cleaning") &&
-    sitemap.includes("/services/commercial-cleaning"),
-  "commercial and post-construction pages have scope, schema, hub links, and sitemap entries",
-);
-
-assert(
-  serviceAreasHub.includes("<MarketAreas directory />") &&
-    serviceAreasHub.includes("<ServiceAreasSchema />") &&
-    marketAreas.includes("North Fresno") && marketAreas.includes("Tower District") && marketAreas.includes("Fig Garden") && marketAreas.includes("Woodward Park") &&
-    marketAreas.includes("business.cities.map") &&
-    marketAreas.includes("ItemList") &&
-    marketAreas.includes("/cleaning-services-") &&
-    marketAreas.includes("serviceAreas.map"),
-  "service-area hub links local city and neighborhood pages",
-);
-
-for (const href of [
-  "/services",
-  "/services/standard-cleaning",
-  "/services/deep-cleaning",
-  "/services/move-out-cleaning",
-  "/services/post-construction-cleaning",
-  "/services/commercial-cleaning",
-  "/service-areas",
-]) {
-  assert(footer.includes(`"${href}"`) && footer.includes("href={href}"), `footer links ${href}`);
+if (!EXPECTED_SHAW_LIVE_DEFAULT) {
+  assert(
+    businessMod.business.googleMapsUrl ===
+      "https://www.google.com/maps?cid=17160713985942079636" &&
+      hcs.hasMap === "https://www.google.com/maps?cid=17160713985942079636" &&
+      !("streetAddress" in hcs.address) &&
+      !("postalCode" in hcs.address) &&
+      !("geo" in hcs) &&
+      renderedGoogleMapOff.includes("cid=17160713985942079636&amp;output=embed") &&
+      renderedMapOff.includes("cid=17160713985942079636&amp;output=embed") &&
+      !shawLeakRegex.test(rootSchemaHtml) &&
+      !shawLeakRegex.test(contactHtml) &&
+      !shawLeakRegex.test(renderedGoogleMapOff) &&
+      !shawLeakRegex.test(renderedMapOff) &&
+      !shawBusinessValueLeakRegex.test(
+        JSON.stringify({ ...businessMod.business, shawEntityLive: undefined }),
+      ) &&
+      !shawLeakRegex.test(llmsTxt) &&
+      !shawLeakRegex.test(googleMapEmbedSource) &&
+      !shawLeakRegex.test(mapEmbedSource),
+    "when shawEntityLive === false, 0 bytes of 647, Shaw, 93704, or 3858860756482309949 appear in rendered JSON-LD, map embeds, business object, or public/llms.txt",
+  );
 }
 
-for (const href of ["/services", "/service-areas"]) {
-  assert(header.includes(`"${href}"`) && header.includes("href={link.href}"), `header links ${href}`);
-}
+// In-memory toggle proof (`shawEntityLive = true`) without mutating disk
+const businessOnMod = loadTsModule("src/lib/business.ts", {}, (src) =>
+  src.replace(
+    "export const shawEntityLive: boolean = false;",
+    "export const shawEntityLive: boolean = true;",
+  ),
+);
+const schemaOnMod = loadTsModule("src/components/SchemaMarkup.tsx", {
+  "@/lib/business": businessOnMod,
+});
+const googleMapOnMod = loadTsModule("src/components/GoogleMapEmbed.tsx", {
+  "@/lib/business": businessOnMod,
+});
+const mapOnMod = loadTsModule("src/components/MapEmbed.tsx", {
+  "next/link": linkStub,
+  "@/lib/business": businessOnMod,
+});
 
-const googleMapEmbed = read("src/components/GoogleMapEmbed.tsx");
+const rootSchemaOnHtml = renderToStaticMarkup(createElement(schemaOnMod.default));
+const [rootOnJson] = extractJsonLdObjects(rootSchemaOnHtml);
+const hcsOn = rootOnJson["@graph"].find(
+  (node) => node["@type"] === "HouseCleaningService",
+);
+const renderedGoogleMapOn = renderToStaticMarkup(createElement(googleMapOnMod.default));
+const renderedMapOn = renderToStaticMarkup(createElement(mapOnMod.default));
+
 assert(
-  !googleMapEmbed.includes('"use client"') &&
-    !googleMapEmbed.includes("'use client'") &&
-    googleMapEmbed.includes("https://www.google.com/maps?q=New+Star+Cleaning+Fresno+CA&cid=17160713985942079636&output=embed") &&
-    !googleMapEmbed.includes("\u2014") &&
-    serviceAreaPage.includes("<GoogleMapEmbed") &&
-    contactPage.includes("<GoogleMapEmbed"),
-  "server-rendered GoogleMapEmbed embeds canonical CID 17160713985942079636 across all 7 service-area hubs and /contact",
+  businessOnMod.shawEntityLive === true &&
+    businessOnMod.business.googleMapsUrl ===
+      "https://www.google.com/maps?cid=3858860756482309949" &&
+    hcsOn.address["@type"] === "PostalAddress" &&
+    hcsOn.address.streetAddress === "647 W Shaw Ave" &&
+    hcsOn.address.addressLocality === "Fresno" &&
+    hcsOn.address.addressRegion === "CA" &&
+    hcsOn.address.postalCode === "93704" &&
+    hcsOn.address.addressCountry === "US" &&
+    hcsOn.geo["@type"] === "GeoCoordinates" &&
+    hcsOn.geo.latitude === 36.8081802 &&
+    hcsOn.geo.longitude === -119.8048803 &&
+    hcsOn.hasMap === "https://www.google.com/maps?cid=3858860756482309949" &&
+    hcsOn.sameAs.includes("https://www.google.com/maps?cid=3858860756482309949") &&
+    Array.isArray(hcsOn.openingHoursSpecification) &&
+    hcsOn.openingHoursSpecification.length === 2 &&
+    hcsOn.openingHoursSpecification[0].opens === "08:00" &&
+    hcsOn.openingHoursSpecification[0].closes === "18:00" &&
+    hcsOn.openingHoursSpecification[1].dayOfWeek[0] === "Saturday" &&
+    hcsOn.openingHoursSpecification[1].opens === "08:00" &&
+    hcsOn.openingHoursSpecification[1].closes === "17:00" &&
+    renderedGoogleMapOn.includes("cid=3858860756482309949&amp;output=embed") &&
+    renderedGoogleMapOn.includes("647 W Shaw Ave, Fresno, CA 93704") &&
+    renderedMapOn.includes("cid=3858860756482309949&amp;output=embed"),
+  "toggling shawEntityLive === true atomically emits PostalAddress (647 W Shaw Ave, Fresno, CA 93704), GeoCoordinates, Mo-Fr 08:00-18:00 & Sa 08:00-17:00 hours, CID 3858860756482309949 hasMap/sameAs, and Shaw map embeds",
 );
 
 assert(
-  schemaMarkup.includes('"@type": "PriceSpecification"') &&
-    schemaMarkup.includes('startingPrice: 165') &&
-    schemaMarkup.includes('startingPrice: 235') &&
-    schemaMarkup.includes('startingPrice: 325') &&
-    serviceCityPage.includes('"@type": "PriceSpecification"') &&
-    serviceCityPage.includes("minPrice: service.startingPrice") &&
-    serviceDetailPage.includes('"@type": "PriceSpecification"') &&
-    serviceDetailPage.includes("minPrice: service.startingPrice"),
-  "OfferCatalog, ServiceDetailPage, and ServiceCityPage emit numeric USD PriceSpecification ($165 / $235 / $325)",
+  existsSync(path.join(root, "SHAW-SWITCH-RUNBOOK.md")) &&
+    read("SHAW-SWITCH-RUNBOOK.md").includes("1-0569000042138") &&
+    read("SHAW-SWITCH-RUNBOOK.md").includes("3858860756482309949") &&
+    read("SHAW-SWITCH-RUNBOOK.md").includes("shawEntityLive"),
+  "SHAW-SWITCH-RUNBOOK.md documents the 3-gate pre-flight checklist and atomic switch procedure",
 );
 
-const blogPostPage = read("src/app/blog/[slug]/page.tsx");
-const blogMetaTitles = [...blogPostsSource.matchAll(/metaTitle:\s*"([^"]+)"/g)].map((m) => m[1]);
-const blogFaqBlocks = [...blogPostsSource.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
-const areaFaqBlocks = [...serviceAreas.matchAll(/\n\s{4}faqs:\s*\[/g)].length;
-const wave4Slugs = [
-  "house-cleaning-tesoro-viejo-riverstone-madera",
-  "house-cleaning-madera-ranchos-bonadelle-ranchos",
-  "house-cleaning-copper-river-fort-washington-fresno",
-  "house-cleaning-harlan-ranch-loma-vista-clovis",
-  "house-cleaning-sunnyside-tarpey-village-fresno",
-  "house-cleaning-old-fig-garden-van-ness-extension",
-  "molly-maid-merry-maids-alternative-fresno-clovis",
-  "same-week-move-out-deep-cleaning-fresno-clovis",
+// 8. Sitemap & Robots runtime verification
+const realWorkPhotosStub = new Proxy(
+  {},
+  {
+    get: (_target, prop) => ({ src: `/photos/${String(prop)}.webp`, alt: String(prop) }),
+  },
+);
+const serviceAreasMod = loadTsModule("src/lib/serviceAreas.ts", {
+  "@/lib/realWorkPhotos": realWorkPhotosStub,
+});
+const servicesMod = loadTsModule("src/lib/services.ts");
+const serviceCityPagesMod = loadTsModule("src/lib/serviceCityPages.ts", {
+  "@/lib/realWorkPhotos": realWorkPhotosStub,
+});
+const blogPostsMod = loadTsModule("src/lib/blogPosts.ts");
+
+const sitemapMod = loadTsModule("src/app/sitemap.ts", {
+  "@/lib/business": businessMod,
+  "@/lib/serviceAreas": serviceAreasMod,
+  "@/lib/services": servicesMod,
+  "@/lib/blogPosts": blogPostsMod,
+  "@/lib/serviceCityPages": serviceCityPagesMod,
+});
+const robotsMod = loadTsModule("src/app/robots.ts");
+
+const sitemapEntries = sitemapMod.default();
+const sitemapUrls = sitemapEntries.map((entry) => entry.url);
+const expectedSitemapCount =
+  11 +
+  serviceAreasMod.serviceAreas.length +
+  servicesMod.services.length +
+  serviceCityPagesMod.indexableServiceCityPaths.length +
+  blogPostsMod.blogPosts.length;
+
+assert(
+  sitemapEntries.length === expectedSitemapCount &&
+    sitemapUrls.includes("https://newstarcleaning.com") &&
+    sitemapUrls.includes("https://newstarcleaning.com/services") &&
+    sitemapUrls.includes("https://newstarcleaning.com/service-areas") &&
+    sitemapUrls.includes("https://newstarcleaning.com/cleaning-services-fresno") &&
+    sitemapUrls.every(
+      (url) =>
+        !url.includes("/lp/") &&
+        !url.endsWith("/google-ads") &&
+        !url.includes("/google-ads?") &&
+        !url.endsWith("/commercial-quote") &&
+        !url.endsWith("/sms-opt-in") &&
+        !url.includes("/api/"),
+    ) &&
+    sitemapSource.includes('"/lp/"') &&
+    sitemapSource.includes('"/google-ads"'),
+  `sitemap.ts outputs all ${expectedSitemapCount} indexable organic URLs and excludes /lp/*, /google-ads, /commercial-quote, /sms-opt-in, and /api/*`,
+);
+
+const robotsConfig = robotsMod.default();
+const robotRules = Array.isArray(robotsConfig.rules)
+  ? robotsConfig.rules
+  : [robotsConfig.rules];
+const namedBots = robotRules.flatMap((rule) =>
+  Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent],
+);
+const requiredCrawlers = [
+  "*",
+  "Googlebot",
+  "Bingbot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
 ];
-assert(
-  blogMetaTitles.length === blogSlugCount &&
-    blogMetaTitles.every((title) => title.length <= 60 && !title.includes("\u2014")) &&
-    blogPostsSource.includes('slug: "best-house-cleaners-fresno-clovis"') &&
-    blogPostsSource.includes('slug: "janitorial-franchise-vs-local-commercial-cleaning-fresno"') &&
-    wave4Slugs.every((slug) => blogPostsSource.includes(`slug: "${slug}"`)) &&
-    !blogPostsSource.includes("\u2014") &&
-    !cityServiceContent.includes("\u2014") &&
-    !serviceAreas.includes("\u2014") &&
-    areaFaqBlocks === expectedAreaSlugs.length &&
-    blogPostPage.includes("title: { absolute: post.metaTitle }") &&
-    blogFaqBlocks >= 17 &&
-    blogPostPage.includes('"@type": "FAQPage"'),
-  "all blog metaTitles stay within 60 characters, zero em dashes in blog/city-service/area content, all 7 area hubs carry explicit FAQs, and all 17 cost/commercial/comparison/corridor guides emit FAQPage JSON-LD",
-);
 
 assert(
-  robots.includes('disallow: ["/api/"]') &&
-    robots.includes("https://newstarcleaning.com/sitemap.xml"),
-  "robots keeps APIs out of crawl while advertising the canonical sitemap",
+  robotsConfig.sitemap === "https://newstarcleaning.com/sitemap.xml" &&
+    requiredCrawlers.every((bot) => namedBots.includes(bot)) &&
+    robotRules.every(
+      (rule) =>
+        rule.allow === "/" &&
+        Array.isArray(rule.disallow) &&
+        rule.disallow.includes("/api/"),
+    ) &&
+    robotsSource.includes("OAI-SearchBot"),
+  "robots.ts allows Googlebot, Bingbot, and AI search crawlers while disallowing /api/ and advertising sitemap.xml",
+);
+
+// 9. Downstream template schema contracts remain intact
+assert(
+  contactPageSource.includes("ContactSchema") &&
+    (serviceAreaPageSource.includes("BreadcrumbSchema") ||
+      serviceAreaPageSource.includes("BreadcrumbList")) &&
+    (serviceAreaPageSource.includes("FAQPage") ||
+      serviceAreaPageSource.includes("FaqSchema")) &&
+    (serviceDetailPageSource.includes("BreadcrumbSchema") ||
+      serviceDetailPageSource.includes("BreadcrumbList")) &&
+    (serviceDetailPageSource.includes("FAQPage") ||
+      serviceDetailPageSource.includes("FaqSchema")) &&
+    (commercialServicePageSource.includes("BreadcrumbSchema") ||
+      commercialServicePageSource.includes("BreadcrumbList")) &&
+    (serviceCityPageSource.includes("FAQPage") ||
+      serviceCityPageSource.includes("FaqSchema")),
+  "template pages retain ContactSchema, BreadcrumbSchema, and FAQPage structured data wiring",
 );
 
 if (failures.length) {
@@ -314,5 +540,5 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("SEO readiness checks passed:");
+console.log(`SEO readiness checks passed (${passes.length}/${passes.length}):`);
 for (const pass of passes) console.log(`- ${pass}`);

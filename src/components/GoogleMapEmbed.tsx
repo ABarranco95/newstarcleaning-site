@@ -1,8 +1,5 @@
 import { business } from "@/lib/business";
 
-const CANONICAL_GBP_PIN_EMBED_URL =
-  "https://www.google.com/maps?q=New+Star+Cleaning+Fresno+CA&cid=17160713985942079636&output=embed";
-
 export default function GoogleMapEmbed({
   areaName = "Fresno, Clovis & Madera",
   className = "",
@@ -10,11 +7,19 @@ export default function GoogleMapEmbed({
   areaName?: string;
   className?: string;
 }) {
+  const hasPhysicalAddress = Boolean(business.streetAddress);
+  const mapsHref = hasPhysicalAddress
+    ? business.googleMapsDirectionsUrl
+    : business.googleMapsUrl;
+  const mapsLabel = hasPhysicalAddress
+    ? "Get directions on Google Maps"
+    : "View our Google Maps profile";
+
   return (
-    <figure className={`min-w-0 w-full ${className}`.trim()}>
-      <div className="h-[280px] w-full max-w-full overflow-hidden rounded-[var(--radius-card)] border border-line bg-white sm:h-[360px]">
+    <div className={`min-w-0 w-full ${className}`.trim()}>
+      <div className="h-[280px] w-full max-w-full overflow-hidden rounded-[var(--radius-lg,14px)] border border-[var(--color-hairline,#E0E4EA)] bg-[var(--color-paper,#FFFFFF)] sm:h-[360px]">
         <iframe
-          src={CANONICAL_GBP_PIN_EMBED_URL}
+          src={business.googleMapsEmbedUrl}
           title={`New Star Cleaning service coverage in ${areaName}, CA`}
           width={800}
           height={360}
@@ -23,20 +28,21 @@ export default function GoogleMapEmbed({
           className="h-full w-full border-0"
         />
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[1.45] text-[var(--color-slate,#525D6E)]">
         <span>
-          Serving Fresno, Clovis, Madera, North Fresno, Woodward Park, Fig Garden &amp; Tower District.
+          {business.streetAddress
+            ? `${business.streetAddress} (${business.hoursDisplay}). Serving Fresno, Clovis & Madera.`
+            : "Serving Fresno, Clovis, Madera, North Fresno, Woodward Park, Fig Garden & Tower District."}
         </span>
         <a
-          href={business.googleMapsUrl}
+          href={mapsHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="home-text-link"
+          className="home-text-link inline-flex min-h-[44px] items-center"
         >
-          View our Google Maps profile{" "}
-          <span aria-hidden="true">↗</span>
+          {mapsLabel}
         </a>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }

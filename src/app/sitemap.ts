@@ -1,11 +1,27 @@
 import type { MetadataRoute } from "next";
+import { business } from "@/lib/business";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
 import { blogPosts } from "@/lib/blogPosts";
 import { indexableServiceCityPaths } from "@/lib/serviceCityPages";
 
+const DISALLOWED_SITEMAP_PREFIXES = [
+  "/lp/",
+  "/google-ads",
+  "/commercial-quote",
+  "/sms-opt-in",
+  "/api/",
+] as const;
+
+function isIndexableSitemapUrl(url: string, baseUrl: string): boolean {
+  const pathname = url.startsWith(baseUrl) ? url.slice(baseUrl.length) || "/" : url;
+  return !DISALLOWED_SITEMAP_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(prefix),
+  );
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://newstarcleaning.com";
+  const baseUrl = business.siteUrl;
   // No blanket lastModified: a build date is not a content-change date, and
   // unreliable lastmod teaches crawlers to ignore the field. Blog posts keep
   // their real publish dates below.
@@ -80,8 +96,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // All twenty-one city and Fresno neighborhood service pages backed by
-  // dedicated local copy and FAQs in src/lib/serviceCityPages.ts.
+  // Indexable city and Fresno neighborhood service pages backed by dedicated
+  // local copy and FAQs in src/lib/serviceCityPages.ts.
   const cityServicePages: MetadataRoute.Sitemap = indexableServiceCityPaths.map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "monthly",
@@ -101,5 +117,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages,
     ...cityServicePages,
     ...blogIndexPosts,
-  ];
+  ].filter((entry) => isIndexableSitemapUrl(entry.url, baseUrl));
 }
