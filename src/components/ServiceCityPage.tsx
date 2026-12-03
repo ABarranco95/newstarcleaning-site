@@ -1,26 +1,32 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
-import GoogleMapEmbed from "@/components/GoogleMapEmbed";
-import SiteHero from "@/components/SiteHero";
-import HowItWorks from "@/components/HowItWorks";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import PhotoStrip from "@/components/PhotoStrip";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
-import { googleReviews } from "@/lib/googleReviews";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import { Suspense } from "react";
-import GoogleRating from "@/components/GoogleRating";
-import { servicePresentation } from "@/lib/servicePresentation";
-import ServiceProof from "@/components/ServiceProof";
 import ServiceCityLocalCopy from "@/components/ServiceCityLocalCopy";
-
+import SiteHero from "@/components/SiteHero";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import { business } from "@/lib/business";
+import { googleReviews } from "@/lib/googleReviews";
+import {
+  bathroomResultPhotos,
+  emptyHomeResultPhotos,
+  kitchenSurfacesPhoto,
+  vanityDetailPhoto,
+  type RealWorkPhoto,
+} from "@/lib/realWorkPhotos";
 import { getServiceAreaSchema, serviceAreas } from "@/lib/serviceAreas";
-import { services, getFullIncludedList, moveOutConditionNote, type ServiceDefinition } from "@/lib/services";
-import { getServiceCityContent } from "@/lib/serviceCityPages";
+import { compactScopeTables, getServiceCityContent } from "@/lib/serviceCityPages";
+import { servicePresentation } from "@/lib/servicePresentation";
+import { services, type ServiceDefinition } from "@/lib/services";
+import { socialMetadata } from "@/lib/socialMeta";
+
+const SITE_URL = "https://newstarcleaning.com";
 
 const COMBO_CITY_SLUGS = [
   "fresno",
@@ -77,31 +83,55 @@ function parseSlug(slug: string): ParsedSlug | null {
 function quoteFormService(service: ServiceDefinition) {
   return service.slug === "standard-cleaning"
     ? "Standard recurring cleaning"
-    : service.slug === "deep-cleaning" ? "Deep cleaning" : "Move-in / move-out cleaning";
+    : service.slug === "deep-cleaning"
+      ? "Deep cleaning"
+      : "Move-in / move-out cleaning";
 }
 
-export async function generateMetadata({
-  params,
-}: RouteParams): Promise<Metadata> {
+function workPhotosForTier(slug: ServiceDefinition["slug"]): RealWorkPhoto[] {
+  if (slug === "standard-cleaning") {
+    return servicePresentation["standard-cleaning"].proofPhotos;
+  }
+  if (slug === "deep-cleaning") {
+    return [
+      bathroomResultPhotos[1],
+      bathroomResultPhotos[2],
+      vanityDetailPhoto,
+      kitchenSurfacesPhoto,
+    ];
+  }
+  return [
+    emptyHomeResultPhotos[0],
+    emptyHomeResultPhotos[1],
+    emptyHomeResultPhotos[4],
+    emptyHomeResultPhotos[5],
+  ];
+}
+
+export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
   const { serviceCity } = await params;
   const parsed = parseSlug(serviceCity);
   if (!parsed) return {};
 
   const { service, citySlug, cityName } = parsed;
-  // Only service-area combinations backed by dedicated local content in
-  // serviceCityPages.ts index; any unenriched combination stays noindex, follow.
   const content = getServiceCityContent(service.slug, citySlug);
-  const title = content?.title ?? `${service.shortName} in ${cityName}, CA`;
+  const renderedTitle =
+    content?.renderedTitle ?? `${service.shortName} in ${cityName}, CA | New Star Cleaning`;
   const description =
     content?.description ??
-    `Professional ${service.shortName.toLowerCase()} in ${cityName}, CA. Review included work, optional additions, and request pricing online.`;
+    `${service.shortName} in ${cityName}, CA from $${service.startingPrice ?? 165}. Review included scope, optional add-ons, and upfront pricing online.`;
+  const isIndexable = Boolean(content && content.noindex !== true);
 
   return {
-    title,
+    title: { absolute: renderedTitle },
     description,
-    robots: content ? { index: true, follow: true } : { index: false, follow: true },
+    robots: isIndexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: `/${serviceCity}` },
-    ...socialMetadata({ title, description, url: `https://newstarcleaning.com/${serviceCity}` }),
+    ...socialMetadata({
+      title: renderedTitle,
+      description,
+      url: `${SITE_URL}/${serviceCity}`,
+    }),
   };
 }
 
@@ -109,99 +139,241 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const { serviceCity } = await params;
   const parsed = parseSlug(serviceCity);
   if (!parsed) notFound();
+
   const { service, citySlug, cityName } = parsed;
-  const area = serviceAreas.find((item) => item.slug === citySlug);
   const presentation = servicePresentation[service.slug];
   const content = getServiceCityContent(service.slug, citySlug);
   const directBookingUrl = resolveDirectBookingUrl();
-  const quoteHref = `/book-now?${new URLSearchParams({ service: quoteFormService(service), city: cityName })}`;
+  const quoteHref = `/book-now?${new URLSearchParams({
+    service: quoteFormService(service),
+    city: cityName,
+  })}`;
 
-  const isStandard = service.slug === "standard-cleaning";
-  const isMove = service.slug === "move-out-cleaning";
-  const availableAddOns = isMove
-    ? service.availableAddOns.filter((item) => item.title !== "Heavy buildup time")
-    : service.availableAddOns;
-  const reviewIds = isStandard ? ["daumdatta", "daisy-m", "nicholas-m"] : isMove ? ["merle-f", "daumdatta", "joel-s"] : ["daumdatta", "joel-s", "merle-f"];
-  const reviews = reviewIds.map((id) => googleReviews.find((review) => review.id === id)!);
+  const baseScope = compactScopeTables[service.slug];
+  const scopeRows = content?.scopeRows ?? baseScope.rows;
+  const availableAddOns = content?.scopeAddOns ?? baseScope.availableAddOns;
+  const notIncluded = content?.scopeExclusions ?? baseScope.notIncluded;
+  const scopeHeading = content?.scopeHeading ?? `${cityName} ${baseScope.heading.toLowerCase()}`;
+
+  const assignedReview =
+    googleReviews.find((review) => review.id === content?.assignedReviewId) ?? googleReviews[0];
+  const proofPhotos = workPhotosForTier(service.slug);
+
+  const canonicalUrl = `${SITE_URL}/${serviceCity}`;
+  const breadcrumbItems = [
+    { name: "Home", url: SITE_URL },
+    { name: `${cityName} Cleaning Services`, url: `${SITE_URL}/cleaning-services-${citySlug}` },
+    { name: `${service.shortName} in ${cityName}`, url: canonicalUrl },
+  ] as const;
+
   return (
     <div className="site-reference">
-      <SiteHero title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`} description={content?.heroDescription ?? presentation.summary} photo={content?.photo ?? presentation.photo} proof={<ProofRow tone="light" />} breadcrumbs={[{ label: "Home", href: "/" }, { label: service.shortName, href: `/services/${service.slug}?city=${encodeURIComponent(cityName)}` }]}>
-        <PricePicker id="price" service={quoteFormService(service)} source={`organic_${service.slug}_${citySlug}_price`} leadSource={`organic_${service.slug}_${citySlug}`} defaultCity={cityName} quoteHref={quoteHref} />
-        {isMove ? <p className="site-note">{moveOutConditionNote}</p> : null}
+      <SiteHero
+        title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`}
+        description={content?.heroDescription ?? presentation.summary}
+        photo={content?.photo ?? presentation.photo}
+        proof={<ProofRow tone="light" />}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: cityName, href: `/cleaning-services-${citySlug}` },
+          {
+            label: service.shortName,
+            href: `/services/${service.slug}?city=${encodeURIComponent(cityName)}`,
+          },
+        ]}
+      >
+        <PricePicker
+          id="price"
+          service={quoteFormService(service)}
+          source={`organic_${service.slug}_${citySlug}_price`}
+          leadSource={`organic_${service.slug}_${citySlug}`}
+          defaultCity={cityName}
+          directBookingUrl={directBookingUrl}
+          quoteHref={quoteHref}
+        />
       </SiteHero>
+
       {content ? <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} /> : null}
-      <section id="whats-included" className="site-section scroll-mt-24" aria-labelledby="combo-included-title">
-        <div className="ns-section-head"><div><h2 id="combo-included-title">What&apos;s included.</h2></div></div>
-        <p className="site-intro">{presentation.boundary}</p><p className="site-note">Your quote depends on size, condition, and requested work. Laundry, dishes, bed making, organizing, packing, and personal household tasks are not included.</p>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-          <div><h3>Included, room by room:</h3><div className="mt-6 grid gap-6 sm:grid-cols-2">{getFullIncludedList(service.slug).map((group) => <div key={group.title} className="rounded-[var(--radius-card)] border border-line p-6 last:sm:col-span-2"><h4 className="text-lg font-bold text-primary">{group.title}</h4><ul className="site-list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul></div>)}</div></div>
-          <div className="space-y-8"><section><h3>Available add-ons</h3><dl className="mt-4 space-y-4">{availableAddOns.map((item) => <div key={item.title}><dt className="font-semibold">{item.title}</dt><dd className="mt-2 leading-relaxed">{item.description}</dd></div>)}</dl></section><section className="rounded-[var(--radius-card)] bg-cream-2 p-6"><h3>Not included</h3><ul className="site-list">{service.notIncluded.map((item) => <li key={item}>{item}</li>)}</ul></section><Link href="/checklist" className="home-text-link">See the full checklist →</Link></div>
+
+      <section
+        id="whats-included"
+        className="site-section site-rule scroll-mt-24"
+        aria-labelledby="combo-included-title"
+      >
+        <div className="ns-section-head">
+          <div>
+            <p className="ns-kicker tabular-nums">{baseScope.floorPrice}</p>
+            <h2 id="combo-included-title" className="ns-h2">
+              {scopeHeading}
+            </h2>
+          </div>
+          <Link href="/checklist" className="home-text-link">
+            Full {cityName} checklist
+          </Link>
+        </div>
+
+        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-paper)]">
+          <table className="w-full border-collapse text-left text-[16px] leading-[1.55]">
+            <tbody>
+              {scopeRows.map(([areaLabel, taskSummary]) => (
+                <tr key={areaLabel} className="border-b border-[var(--color-hairline)]">
+                  <th
+                    scope="row"
+                    className="w-[30%] min-w-[150px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)]"
+                  >
+                    {areaLabel}
+                  </th>
+                  <td className="px-4 py-3 text-[var(--color-slate)]">{taskSummary}</td>
+                </tr>
+              ))}
+              <tr>
+                <th
+                  scope="row"
+                  className="w-[30%] min-w-[150px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)]"
+                >
+                  {cityName} add-ons &amp; limits
+                </th>
+                <td className="px-4 py-3 text-[var(--color-slate)]">
+                  {availableAddOns} {notIncluded}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
-      <section className="site-muted"><div className="site-section"><div className="ns-section-head"><div><h2>Our {service.shortName.toLowerCase()} work.</h2></div><Link href="/our-work" className="home-text-link">More of our work ↗</Link></div><ServiceProof service={service} />{isMove ? <p className="site-note">Inside the fridge and oven are add-ons. Pick them when you book and they&apos;re in your price.</p> : null}</div></section><div className="bg-white [&_.site-muted]:bg-white"><HowItWorks /></div>
-      <section className="site-muted"><div className="ns-section"><div className="ns-section-head"><h2 className="ns-h2">What customers say.</h2><GoogleRating prominent /></div><ReviewCards reviews={reviews} lead /></div></section>
-      {area ? (
-        <section className="site-section site-split" aria-labelledby="city-service-planning-title">
-          <div className="site-copy">
-            <h2 id="city-service-planning-title">Planning a visit in {cityName}.</h2>
-            <p className="site-intro">{area.bookingNote}</p>
-            <p className="site-note">Areas include {area.neighborhoods.slice(0, 3).join(", ")}. Ask us about your address.</p>
-            <div className="site-links">
-              <Link href={`/services/${service.slug}?city=${encodeURIComponent(cityName)}`}>Full service details</Link>
-              <Link href={`/cleaning-services-${citySlug}?service=${service.slug}`}>All {cityName} services</Link>
-              <Link href="/checklist">Service checklist</Link>
-              {(area.guideLinks ?? []).slice(0, 2).map((guide) => (
-                <Link key={guide.href} href={guide.href}>{guide.label}</Link>
-              ))}
-            </div>
-            <div className="site-actions">
-              {directBookingUrl ? (
-                <Suspense fallback={null}>
-                  <BookingPortalLink
-                    baseUrl={directBookingUrl}
-                    service={quoteFormService(service)}
-                    city={cityName}
-                    sourcePage={`/${serviceCity}`}
-                    ctaLocation="service_city_planning"
-                    label={`See open times & book in ${cityName}`}
-                    className="home-button"
-                  />
-                </Suspense>
-              ) : null}
-              <Suspense fallback={<Link href={quoteHref} className="home-text-link">Request your {cityName} quote ↗</Link>}>
-                <HomeQuoteLink className="home-text-link">Request your {cityName} quote ↗</HomeQuoteLink>
-              </Suspense>
+
+      <section className="site-muted" aria-labelledby="combo-work-title">
+        <div className="site-section">
+          <div className="ns-section-head">
+            <h2 id="combo-work-title" className="ns-h2">
+              {cityName} {service.shortName.toLowerCase()} work
+            </h2>
+            <Link href="/our-work" className="home-text-link">
+              More photos
+            </Link>
+          </div>
+          <PhotoStrip photos={proofPhotos} />
+        </div>
+      </section>
+
+      <section className="site-section" aria-labelledby="combo-review-title">
+        <div className="ns-section-head">
+          <h2 id="combo-review-title" className="ns-h2">
+            {cityName} client note
+          </h2>
+        </div>
+        <ReviewCards reviews={[assignedReview]} />
+      </section>
+
+      {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
+
+      <section className="ns-moon-haze-stage" aria-labelledby="combo-closing-title">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
+            <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+              <div className="site-copy">
+                <p className="ns-kicker tabular-nums">
+                  {baseScope.floorPrice} | Mon-Sat | $0 charged today
+                </p>
+                <h2 id="combo-closing-title" className="ns-h2">
+                  Schedule {service.shortName.toLowerCase()} in {cityName}
+                </h2>
+                <p className="site-intro">
+                  {content?.routePlanningNote ?? presentation.summary}
+                </p>
+              </div>
+              <div className="grid gap-3">
+                {directBookingUrl ? (
+                  <Suspense
+                    fallback={
+                      <a href="#price" className="home-button w-full">
+                        Book online
+                      </a>
+                    }
+                  >
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      service={quoteFormService(service)}
+                      city={cityName}
+                      sourcePage={`/${serviceCity}`}
+                      ctaLocation="service_city_closing"
+                      label="Book online"
+                      showIcon={false}
+                      className="home-button w-full"
+                    />
+                  </Suspense>
+                ) : (
+                  <a href="#price" className="home-button w-full">
+                    Book online
+                  </a>
+                )}
+                <Link href={quoteHref} className="home-button-secondary w-full">
+                  {cityName} custom quote
+                </Link>
+                <a
+                  href={business.phoneHref}
+                  className="home-text-link justify-center tabular-nums"
+                  data-phone-location="service_city_closing"
+                >
+                  {business.phoneDisplay}
+                </a>
+              </div>
             </div>
           </div>
-          <GoogleMapEmbed areaName={cityName} />
-        </section>
-      ) : null}
-      {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Service", name: `${service.name} in ${cityName}, CA`,
-        url: `https://newstarcleaning.com/${serviceCity}`,
-        serviceType: service.schemaServiceType, description: `${service.description} Available across ${cityName}, CA.`,
-        provider: { "@id": "https://newstarcleaning.com/#localbusiness" },
-        areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
-        ...(service.startingPrice
-          ? {
-              offers: {
-                "@type": "Offer",
-                url: `https://newstarcleaning.com/${serviceCity}`,
-                priceCurrency: "USD",
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  minPrice: service.startingPrice,
-                  priceCurrency: "USD",
+        </div>
+      </section>
+
+      <BreadcrumbSchema items={breadcrumbItems} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": `${canonicalUrl}#service`,
+            name: `${service.name} in ${cityName}, CA`,
+            url: canonicalUrl,
+            serviceType: service.schemaServiceType,
+            description:
+              content?.description ?? `${service.description} Available across ${cityName}, CA.`,
+            provider: { "@id": `${SITE_URL}/#localbusiness` },
+            areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
+            ...(typeof service.startingPrice === "number"
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    url: canonicalUrl,
+                    priceCurrency: "USD",
+                    priceSpecification: {
+                      "@type": "UnitPriceSpecification",
+                      minPrice: service.startingPrice,
+                      priceCurrency: "USD",
+                    },
+                  },
+                }
+              : {}),
+          }),
+        }}
+      />
+      {content ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: content.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
                 },
-              },
-            }
-          : {}),
-      }) }} />
-      {content ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "FAQPage",
-        mainEntity: content.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
-      }) }} /> : null}
+              })),
+            }),
+          }}
+        />
+      ) : null}
     </div>
   );
 }

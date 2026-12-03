@@ -1,6 +1,10 @@
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
-import { indexableServiceCityPages, type ServiceCityContent } from "@/lib/serviceCityPages";
+import {
+  indexableServiceCityPages,
+  type ServiceCityContent,
+  type ServiceCityContextualLink,
+} from "@/lib/serviceCityPages";
 
 const serviceLabels: Record<ServiceCityContent["serviceSlug"], string> = {
   "standard-cleaning": "Standard cleaning",
@@ -9,10 +13,9 @@ const serviceLabels: Record<ServiceCityContent["serviceSlug"], string> = {
 };
 
 /**
- * The unique local block for all twenty-one indexable city and Fresno
- * neighborhood service pages: where the work differs locally, what the cleaner
- * spends time on, and the internal links that tie the sibling services and area
- * hub together. Unenriched combinations never render this block.
+ * Local editorial split, route ledger, and field-guide notes for each of the
+ * twenty-one service x area routes. Deduplicates contextual links while keeping
+ * parent hubs, sibling service tiers, service specs, and blog guides connected.
  */
 export function ServiceCityLocalIntro({
   content,
@@ -25,6 +28,35 @@ export function ServiceCityLocalIntro({
     (page) => page.citySlug === content.citySlug && page.serviceSlug !== content.serviceSlug,
   );
 
+  const linkMap = new Map<string, ServiceCityContextualLink>();
+  for (const link of content.contextualLinks) {
+    linkMap.set(link.href, link);
+  }
+  for (const sibling of siblings) {
+    const href = `/${sibling.serviceSlug}-${sibling.citySlug}`;
+    if (!linkMap.has(href)) {
+      linkMap.set(href, {
+        href,
+        label: `${serviceLabels[sibling.serviceSlug]} in ${cityName}`,
+      });
+    }
+  }
+  const parentHubHref = `/cleaning-services-${content.citySlug}`;
+  if (!linkMap.has(parentHubHref)) {
+    linkMap.set(parentHubHref, {
+      href: parentHubHref,
+      label: `All ${cityName} services`,
+    });
+  }
+  if (!linkMap.has("/cleaning-services-fresno")) {
+    linkMap.set("/cleaning-services-fresno", {
+      href: "/cleaning-services-fresno",
+      label: "Fresno house cleaning hub",
+    });
+  }
+
+  const orderedLinks = [...linkMap.values()];
+
   return (
     <section className="site-section site-rule" aria-labelledby="city-service-local-title">
       <div className="site-split">
@@ -36,26 +68,42 @@ export function ServiceCityLocalIntro({
             </p>
           ))}
           <div className="site-links">
-            {siblings.map((sibling) => (
-              <Link
-                key={sibling.serviceSlug}
-                href={`/${sibling.serviceSlug}-${sibling.citySlug}`}
-                className="home-text-link"
-              >
-                {serviceLabels[sibling.serviceSlug]} in {cityName}
+            {orderedLinks.map((item) => (
+              <Link key={item.href} href={item.href} className="home-text-link">
+                {item.label}
               </Link>
             ))}
-            <Link href={`/cleaning-services-${content.citySlug}`} className="home-text-link">
-              All {cityName} services
-            </Link>
           </div>
         </div>
-        <ul className="site-list">
-          {content.homeNotes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
+        <aside
+          className="rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-band)] p-6"
+          aria-labelledby="city-route-notes-title"
+        >
+          <h3 id="city-route-notes-title">Local route ledger for {cityName}</h3>
+          <ul className="site-list">
+            {content.homeNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+          <p className="mt-4 border-t border-[var(--color-hairline)] pt-4 text-[14px] leading-[1.45] text-[var(--color-slate)]">
+            {content.routePlanningNote}
+          </p>
+        </aside>
       </div>
+      {content.localGuideSections && content.localGuideSections.length > 0 ? (
+        <div className="mt-12 grid gap-8 border-t border-[var(--color-hairline)] pt-10 lg:grid-cols-2 lg:gap-12">
+          {content.localGuideSections.map((guide) => (
+            <article key={guide.heading} className="site-copy space-y-4">
+              <h3>{guide.heading}</h3>
+              {guide.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="site-intro !mt-0">
+                  {paragraph}
+                </p>
+              ))}
+            </article>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -69,13 +117,15 @@ export function ServiceCityFaqs({
   cityName: string;
 }) {
   return (
-    <section className="site-section site-split site-rule" aria-labelledby="city-service-faq-title">
-      <div className="site-copy">
-        <h2 id="city-service-faq-title">
-          {serviceLabels[content.serviceSlug]} questions in {cityName}.
-        </h2>
+    <section className="site-muted" aria-labelledby="city-service-faq-title">
+      <div className="site-section site-split">
+        <div className="site-copy">
+          <h2 id="city-service-faq-title">
+            {serviceLabels[content.serviceSlug]} questions in {cityName}
+          </h2>
+        </div>
+        <FaqList faqs={content.faqs} />
       </div>
-      <FaqList faqs={content.faqs} />
     </section>
   );
 }
