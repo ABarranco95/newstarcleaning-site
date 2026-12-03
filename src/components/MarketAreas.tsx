@@ -19,21 +19,71 @@ export function MarketCoverage({ booking = false }: { booking?: boolean }) {
 }
 
 export function MarketBusinessNote() {
-  return <div className="site-disclosures mt-8"><details><summary>Office or construction cleaning in the Fresno area?</summary><p>We look at the property and the task list, then send a written proposal.</p><div className="site-links"><Link href="/services/commercial-cleaning" className="home-text-link">Commercial cleaning services in Fresno →</Link><Link href="/commercial-quote" className="home-text-link">Request a walkthrough →</Link></div></details></div>;
+  return (
+    <div className="site-disclosures mt-8">
+      <details>
+        <summary>Commercial suites and post-construction sites across all three cities</summary>
+        <p>
+          Alongside residential routes, New Star Cleaning scopes professional offices, dental and outpatient suites, group homes, recovery residences, and post-construction final cleans across Fresno, Clovis, and Madera. Every commercial engagement starts with an on-site walkthrough or photo review, runs month-to-month, no long contracts, and comes liability insured with a certificate of insurance (COI) available on request.
+        </p>
+        <div className="site-links">
+          <Link href="/services/commercial-cleaning" className="home-text-link">
+            Month-to-month commercial cleaning
+          </Link>
+          <Link href="/commercial-quote" className="home-text-link">
+            Request a workplace walkthrough
+          </Link>
+        </div>
+      </details>
+    </div>
+  );
 }
 
 export default function MarketAreas({ home = false, directory = false }: { home?: boolean; directory?: boolean }) {
   const headingId = home ? "home-local-title" : "market-areas-title";
   return (
     <section id={home ? "areas" : directory ? "cities" : undefined} className="ns-section scroll-mt-24" aria-labelledby={headingId}>
-      <div className="ns-section-head"><div><h2 id={headingId} className="ns-h2">{home ? "Where our local house cleaners work." : `${business.serviceAreaName}.`}</h2><p className="ns-lead">{home ? "Choose your city or Fresno neighborhood for local cleaning services and pricing. We confirm coverage for your address before you book." : <MarketCoverage />}</p></div></div>
+      <div className="ns-section-head">
+        <div>
+          <h2 id={headingId} className="ns-h2">
+            {home ? "Where our local house cleaners work" : business.serviceAreaName}
+          </h2>
+          <p className="ns-lead">
+            {home
+              ? "Choose your city or Fresno neighborhood for local cleaning routes, ZIP coverage, and upfront flat-rate pricing."
+              : <MarketCoverage />}
+          </p>
+        </div>
+      </div>
       <div className="mb-8">
         <nav className="ns-city-links" aria-label={`${business.serviceAreaName} cleaning areas`}>
-          {business.cities.map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>{city} house cleaning services<span aria-hidden="true">↗</span></Link>)}
-          {(home || directory) ? ["North Fresno", "Woodward Park", "Fig Garden", "Tower District"].map((city) => <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>House cleaning in {city}<span aria-hidden="true">↗</span></Link>) : null}
+          {business.cities.map((city) => (
+            <Link
+              key={city}
+              href={`/cleaning-services-${citySlug(city)}`}
+              className="inline-flex min-h-[44px] items-center"
+            >
+              {city} house cleaning services
+            </Link>
+          ))}
+          {(home || directory)
+            ? ["North Fresno", "Woodward Park", "Fig Garden", "Tower District"].map((city) => (
+                <Link
+                  key={city}
+                  href={`/cleaning-services-${citySlug(city)}`}
+                  className="inline-flex min-h-[44px] items-center"
+                >
+                  House cleaning in {city}
+                </Link>
+              ))
+            : null}
         </nav>
       </div>
-      {!directory ? <Link href="/service-areas" className="home-text-link">All Fresno &amp; Clovis service areas →</Link> : null}
+      {!directory ? (
+        <Link href="/service-areas" className="home-text-link">
+          All Fresno, Clovis &amp; Madera service areas
+        </Link>
+      ) : null}
       <MarketBusinessNote />
     </section>
   );

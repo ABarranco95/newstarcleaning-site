@@ -5,17 +5,19 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "woodward-park")!;
 
+const pageTitle = "House Cleaning in Woodward Park, Fresno | New Star Cleaning";
+const pageDescription =
+  "Recurring, deep, and move-out house cleaning in Woodward Park, Fresno (93720), serving Woodward Lake, Friant Road, and Copper River from $165.";
+
 export const metadata: Metadata = {
-  title: "House Cleaning in Woodward Park, Fresno",
-  description:
-    "Recurring, deep, and move-in/move-out house cleaning in Woodward Park and nearby north Fresno neighborhoods. Request pricing online.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/cleaning-services-woodward-park",
   },
   ...socialMetadata({
-    title: "House Cleaning in Woodward Park, Fresno | New Star Cleaning",
-    description:
-      "House cleaning for Woodward Park and nearby north Fresno neighborhoods. Request pricing and current availability.",
+    title: pageTitle,
+    description: pageDescription,
     url: "https://newstarcleaning.com/cleaning-services-woodward-park",
   }),
 };

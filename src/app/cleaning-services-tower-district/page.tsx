@@ -5,17 +5,19 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "tower-district")!;
 
+const pageTitle = "House Cleaning in Tower District, Fresno | New Star Cleaning";
+const pageDescription =
+  "Recurring, deep, and move-out cleaning for Fresno Tower District (93728) Craftsman bungalows, duplexes, and apartments. Upfront flat rates from $165.";
+
 export const metadata: Metadata = {
-  title: "House Cleaning in Fresno's Tower District",
-  description:
-    "Recurring, deep, and move-in/move-out house cleaning for Tower District homes, apartments, and duplexes. Request pricing online.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/cleaning-services-tower-district",
   },
   ...socialMetadata({
-    title: "House Cleaning in Fresno's Tower District | New Star Cleaning",
-    description:
-      "House cleaning for Fresno's Tower District, including recurring care, deep cleaning, and empty-home moves.",
+    title: pageTitle,
+    description: pageDescription,
     url: "https://newstarcleaning.com/cleaning-services-tower-district",
   }),
 };

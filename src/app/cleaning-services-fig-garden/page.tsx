@@ -5,17 +5,19 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "fig-garden")!;
 
+const pageTitle = "House Cleaning in Fig Garden, Fresno | New Star Cleaning";
+const pageDescription =
+  "Recurring, deep, and empty-home house cleaning in Old Fig Garden and Van Ness Boulevard, Fresno. Surface-safe hardwood and stone care from $165.";
+
 export const metadata: Metadata = {
-  title: "House Cleaning in Fig Garden, Fresno",
-  description:
-    "Recurring, deep, and move-in/move-out house cleaning in Fig Garden, Fresno. Review services and request current availability.",
+  title: { absolute: pageTitle },
+  description: pageDescription,
   alternates: {
     canonical: "/cleaning-services-fig-garden",
   },
   ...socialMetadata({
-    title: "House Cleaning in Fig Garden, Fresno | New Star Cleaning",
-    description:
-      "House cleaning in Old Fig Garden and nearby Fresno neighborhoods. Request pricing and current availability.",
+    title: pageTitle,
+    description: pageDescription,
     url: "https://newstarcleaning.com/cleaning-services-fig-garden",
   }),
 };
