@@ -6,12 +6,14 @@ interface GoogleRatingProps {
   prominent?: boolean;
   rated?: boolean;
   srOnly?: boolean;
+  showClientProof?: boolean;
 }
 
 export default function GoogleRating({
   onDark = false,
   prominent = false,
   srOnly = false,
+  showClientProof = false,
 }: GoogleRatingProps) {
   return (
     <span
@@ -23,14 +25,19 @@ export default function GoogleRating({
       }
     >
       <span className="ns-sr">
-        Rated {googleRating.score} out of {googleRating.scale} on Google.{" "}
+        Rated {googleRating.score} out of {googleRating.scale} on Google
+        {showClientProof ? `, ${googleRating.clientProof}` : ""}.{" "}
       </span>
       {!srOnly ? (
         <span className="ns-rating-badge" aria-hidden="true">
-          <GoogleGMark className="ns-rating-g" />
-          <strong className="ns-rating-score">{googleRating.score}</strong>
-          <StarRow className="ns-stars ns-rating-stars" />
-          <span className="ns-rating-label">Rated on Google</span>
+          <span className="ns-rating-head">
+            <GoogleGMark className="ns-rating-g" />
+            <strong className="ns-rating-score">{googleRating.score}</strong>
+            <StarRow className="ns-stars ns-rating-stars" />
+          </span>
+          <span className="ns-rating-label">
+            {showClientProof ? `Rated on Google, ${googleRating.clientProof}` : "Rated on Google"}
+          </span>
         </span>
       ) : null}
     </span>

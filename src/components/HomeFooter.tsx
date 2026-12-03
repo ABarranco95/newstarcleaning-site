@@ -104,7 +104,7 @@ export default function HomeFooter() {
             />
             <p>{business.serviceAreaDescription}</p>
             <p className="home-footer-proof">
-              Insured. Hundreds of happy clients across Fresno, Clovis, and Madera.
+              Insured local crews trusted by hundreds of happy clients in Fresno, Clovis, and Madera. COI available on request.
             </p>
             <address>
               {shawStreetLine ? (

@@ -17,7 +17,7 @@ export default function MobileContactActions() {
 
   useEffect(() => {
     const targets = document.querySelectorAll(
-      "#quote, #quote-form, main form, [data-price-picker], [data-testid='fresno-instant-calculator'], .site-hero-action, .site-links, .ns-moon-haze-stage, footer",
+      "#quote-form, [data-quote-next], .qf-submit, .fresno-calc-cta, .site-links, .ns-moon-haze-stage, footer",
     );
     const visible = new Set<Element>();
     const syncInitial = () => {
@@ -64,8 +64,15 @@ export default function MobileContactActions() {
     };
   }, []);
 
-  // Paid pages own their submit bar. Do not layer two fixed bars together.
-  if (pathname.startsWith("/google-ads") || pathname.startsWith("/lp")) return null;
+  // Paid pages own their submit bar; legal text pages keep the top header CTA only.
+  if (
+    pathname.startsWith("/google-ads") ||
+    pathname.startsWith("/lp") ||
+    pathname === "/privacy" ||
+    pathname === "/terms"
+  ) {
+    return null;
+  }
 
   return (
     <>

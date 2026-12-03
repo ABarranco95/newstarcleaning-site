@@ -78,7 +78,7 @@ const catalogServices: readonly CatalogServiceItem[] = [
     description:
       "Walkthrough-based cleaning for offices, clinics, and commercial spaces in Fresno, Clovis, and Madera, month-to-month, no long contracts.",
     offerDescription:
-      "Written walkthrough proposal on month-to-month, no long contracts terms.",
+      "Written walkthrough proposal, month-to-month, no long contracts.",
   },
 ];
 
@@ -144,7 +144,7 @@ export function buildRootSchemaGraph(options?: { shawLive?: boolean }) {
     name: business.name,
     legalName: business.legalName,
     description:
-      "Residential house cleaning, deep cleaning, empty-home move-out cleaning, post-construction cleaning, and month-to-month, no long contracts commercial cleaning in Fresno, Clovis, and Madera. Liability insured, certificate of insurance (COI) available on request.",
+      "Residential house cleaning, deep cleaning, empty-home move-out cleaning, post-construction cleaning, and commercial cleaning (month-to-month, no long contracts) in Fresno, Clovis, and Madera. Liability insured, certificate of insurance (COI) available on request.",
     url: business.siteUrl,
     logo: `${business.siteUrl}/logo.png`,
     image: [
@@ -263,7 +263,7 @@ export function buildServiceSchema({
             url,
             description:
               offerDescription ??
-              "Written walkthrough proposal on month-to-month, no long contracts terms.",
+              "Written walkthrough proposal, month-to-month, no long contracts.",
           },
   };
 }

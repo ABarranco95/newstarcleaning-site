@@ -9,6 +9,10 @@ interface PricePickerProps {
   /** the page's lead source, posted from both placements */
   leadSource?: string;
   service?: "Standard recurring cleaning" | "Deep cleaning" | "Move-in / move-out cleaning";
+  /** hide the 3-service selector bar when mounted on a single-service page */
+  lockService?: boolean;
+  /** expand bedroom/bathroom/size controls on mobile (<768px) by default */
+  expanded?: boolean;
   /** page default city, posted as `city` when the visitor never types one */
   defaultCity?: string;
   /** kept for callers; the price-first form no longer links out for a quote */
@@ -21,7 +25,16 @@ interface PricePickerProps {
  * Hero placement of the price-first lead form. Keeps the picker's id
  * (`price`), data-price-picker and data-has-zip contract.
  */
-export default function PricePicker({ id, source, leadSource, service, defaultCity, directBookingUrl }: PricePickerProps) {
+export default function PricePicker({
+  id,
+  source,
+  leadSource,
+  service,
+  lockService,
+  expanded = false,
+  defaultCity,
+  directBookingUrl,
+}: PricePickerProps) {
   return (
     <PriceLeadForm
       placement="hero"
@@ -29,9 +42,10 @@ export default function PricePicker({ id, source, leadSource, service, defaultCi
       source={leadSource || source}
       priceSource={source}
       service={service}
+      lockService={lockService}
       defaultCity={defaultCity}
       directBookingUrl={directBookingUrl}
-      expanded
+      expanded={expanded}
     />
   );
 }

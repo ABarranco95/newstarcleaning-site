@@ -47,24 +47,15 @@ export const COMPARISON_COLUMNS: ReadonlyArray<ComparisonColumnMeta> = [
   {
     key: "solo",
     title: "Random Solo Apps / Listings",
-    subtitle: "Unvetted gig apps & classified ads",
+    subtitle: "Independent gig apps & classified ads",
   },
-];
-
-export const COMPARISON_LENS_OPTIONS: ReadonlyArray<{
-  key: ComparisonLens;
-  label: string;
-}> = [
-  { key: "all", label: "Compare All 3" },
-  { key: "franchises", label: "vs. National Franchises" },
-  { key: "solo", label: "vs. Solo Apps / Listings" },
 ];
 
 export const COMPARISON_PRIORITY_TABS: ReadonlyArray<{
   key: ComparisonPriorityKey;
   label: string;
 }> = [
-  { key: "all", label: "All 4 Priorities" },
+  { key: "all", label: "All priorities" },
   { key: "pricing", label: "Pricing" },
   { key: "payment", label: "Payment Risk" },
   { key: "crew", label: "Who Shows Up" },
@@ -107,32 +98,32 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
     label: "Who Shows Up",
     shortLabel: "Who Shows Up",
     localTakeaway:
-      "Every New Star crew brings all supplies and equipment, carries general liability insurance, and appears on your pre-arrival crew card with a real backup team behind them.",
-    newStarLead: "Vetted 1-2 person local crews + pre-arrival crew card",
+      "Every New Star crew brings all supplies and equipment, is liability insured (COI available on request), and has local Fresno, Clovis, and Madera backup dispatch behind them.",
+    newStarLead: "Vetted 1-2 person local crews (3 on larger deep or move-out jobs)",
     newStarDetail:
-      "All supplies & equipment included, backed by general liability insurance, pre-arrival crew names, and local Fresno, Clovis, and Madera dispatch backup.",
-    franchisesLead: "Rotating high-turnover teams",
+      "All supplies & equipment included. Liability insured, COI available on request, with pre-arrival crew names and local Fresno, Clovis, and Madera backup.",
+    franchisesLead: "Rotating multi-person crews",
     franchisesDetail:
-      "High staff churn means a different unfamiliar 3-4 person crew rushing through your home almost every visit.",
-    soloLead: "1-hour-before call-outs with zero backup crew",
+      "Often a different crew on each visit, with limited notice of who is assigned to your home.",
+    soloLead: "Limited backup if a cleaner cancels",
     soloDetail:
-      "If one solo cleaner has car trouble, gets sick, or double-books, your move-out or weekend reset simply does not happen.",
+      "If a solo cleaner gets sick, has car trouble, or runs behind, rescheduling often has no backup team.",
   },
   {
     key: "flexibility",
     label: "Flexibility & 24-Hr Re-Clean",
     shortLabel: "Flexibility & 24-Hr Re-Clean",
     localTakeaway:
-      "Pause, skip, or add extras in 1 tap from your passwordless Customer Hub with zero long-term contracts, backed by our 24-hour make-it-right re-clean on agreed scope.",
+      "Pause, skip, or add extras from your Customer Hub with zero long-term contracts, backed by our 24-hour make-it-right re-clean on agreed scope.",
     newStarLead: "Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean",
     newStarDetail:
-      "Skip or pause recurring visits anytime in 1 tap. If anything in your agreed scope is missed, tell us within 24 hours and we return to make it right at no charge.",
+      "Skip or pause recurring visits anytime without penalty. If anything in your agreed scope is missed, tell us within 24 hours and we return to make it right at no charge.",
     franchisesLead: "6-12 month penalty contracts",
     franchisesDetail:
-      "Early-termination fees if you cancel recurring service, plus phone-tree hold times just to move a date.",
-    soloLead: "Ghosting if a spot is missed",
+      "Recurring plans often come with cancellation fees and call-center hold times to move a date.",
+    soloLead: "No formal re-clean policy",
     soloDetail:
-      "No Customer Hub, no written scope receipt, and texts that go unanswered once payment clears.",
+      "No written scope receipt or formal 24-hour follow-up policy once the visit ends.",
   },
 ];
 
@@ -178,7 +169,6 @@ export default function WhyNewStarComparison({
 }: WhyNewStarComparisonProps) {
   const uid = useId();
   const resolvedHeadingId = headingId ?? `${uid}-heading`;
-  const [lens, setLens] = useState<ComparisonLens>("all");
   const [activePriority, setActivePriority] = useState<ComparisonPriorityKey>("all");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -208,52 +198,18 @@ export default function WhyNewStarComparison({
       ? null
       : COMPARISON_ROWS.find((row) => row.key === activePriority) ?? null;
 
-  const showFranchises = lens === "all" || lens === "franchises";
-  const showSolo = lens === "all" || lens === "solo";
-
   const desktopGridCols =
-    lens === "all"
-      ? "lg:grid-cols-[190px_minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,1fr)]"
-      : "lg:grid-cols-[200px_minmax(0,1.15fr)_minmax(0,1fr)]";
+    "lg:grid-cols-[190px_minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,1fr)]";
 
   return (
     <div id={id} data-testid="why-new-star-comparison">
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="ns-kicker">Homeowner decision guide</p>
-          <h2 id={resolvedHeadingId} className="mt-2">
-            New Star vs. national franchises vs. solo listings
-          </h2>
-          <p className="site-intro">
-            Compare what Fresno, Clovis, and Madera homeowners actually run into when booking a clean: upfront flat pricing, zero prepayment risk, insured local crews, and zero lock-in contracts.
-          </p>
-        </div>
-
-        {/* Competitor Lens Switcher */}
-        <div
-          role="group"
-          aria-label="Comparison view"
-          className="grid grid-cols-1 gap-2 rounded-[10px] border border-hairline bg-band p-1.5 sm:grid-cols-3 lg:shrink-0"
-        >
-          {COMPARISON_LENS_OPTIONS.map((option) => {
-            const selected = lens === option.key;
-            return (
-              <button
-                key={option.key}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setLens(option.key)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[6px] px-3 py-2 text-sm whitespace-nowrap transition-colors ${
-                  selected
-                    ? "bg-navy font-bold text-paper"
-                    : "bg-transparent font-normal text-slate hover:text-ink"
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
+      <div className="mb-6 max-w-2xl">
+        <h2 id={resolvedHeadingId}>
+          New Star vs. national franchises vs. solo listings
+        </h2>
+        <p className="site-intro">
+          Compare what Fresno, Clovis, and Madera homeowners actually run into when booking a clean: upfront flat pricing, zero prepayment risk, insured local crews, and zero lock-in contracts.
+        </p>
       </div>
 
       <div
@@ -261,43 +217,38 @@ export default function WhyNewStarComparison({
           compact ? "pt-4 sm:pt-5" : "pt-4 sm:pt-6"
         }`}
       >
-        {/* Interactive Priority Filter Tablist */}
-        <div className="flex flex-col gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div
-            role="tablist"
-            aria-label="Filter homeowner decision factors"
-            className="flex flex-wrap gap-2"
-          >
-            {COMPARISON_PRIORITY_TABS.map((tab, index) => {
-              const selected = activePriority === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  id={`${uid}-tab-${tab.key}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`${uid}-panel-${activePriority}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActivePriority(tab.key)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[10px] border px-3.5 py-2 text-sm font-bold transition-colors ${
-                    selected
-                      ? "border-navy bg-navy text-paper"
-                      : "border-hairline bg-band text-ink hover:border-navy"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="text-sm font-normal text-slate">
-            Select any priority to focus
-          </p>
+        {/* Interactive Priority Tablist */}
+        <div
+          role="tablist"
+          aria-label="Filter homeowner decision factors"
+          className="flex flex-wrap gap-x-4 gap-y-1 border-b border-hairline"
+        >
+          {COMPARISON_PRIORITY_TABS.map((tab, index) => {
+            const selected = activePriority === tab.key;
+            return (
+              <button
+                key={tab.key}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                id={`${uid}-tab-${tab.key}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${uid}-panel-${activePriority}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActivePriority(tab.key)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center border-b-2 px-1 py-2 text-sm transition-colors ${
+                  selected
+                    ? "border-navy font-bold text-navy"
+                    : "border-transparent font-normal text-slate hover:text-ink"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Focused Takeaway Banner when a single priority is selected */}
@@ -305,7 +256,7 @@ export default function WhyNewStarComparison({
           <div
             aria-live="polite"
             data-testid="comparison-priority-takeaway"
-            className="mt-4 border-t border-hairline pt-3 text-base leading-relaxed text-ink lg:text-lg"
+            className="mt-4 pt-2 text-base leading-relaxed text-ink lg:text-lg"
           >
             <span className="font-bold text-navy">
               Why {focusedRow.label.toLowerCase()} matters locally:{" "}
@@ -336,26 +287,22 @@ export default function WhyNewStarComparison({
                 {COMPARISON_COLUMNS[0].subtitle}
               </p>
             </div>
-            {showFranchises ? (
-              <div className="px-3 py-2">
-                <p className="text-sm font-bold text-ink">
-                  {COMPARISON_COLUMNS[1].title}
-                </p>
-                <p className="mt-1 text-sm font-normal text-slate">
-                  {COMPARISON_COLUMNS[1].subtitle}
-                </p>
-              </div>
-            ) : null}
-            {showSolo ? (
-              <div className="px-3 py-2">
-                <p className="text-sm font-bold text-ink">
-                  {COMPARISON_COLUMNS[2].title}
-                </p>
-                <p className="mt-1 text-sm font-normal text-slate">
-                  {COMPARISON_COLUMNS[2].subtitle}
-                </p>
-              </div>
-            ) : null}
+            <div className="px-3 py-2">
+              <p className="text-sm font-bold text-ink">
+                {COMPARISON_COLUMNS[1].title}
+              </p>
+              <p className="mt-1 text-sm font-normal text-slate">
+                {COMPARISON_COLUMNS[1].subtitle}
+              </p>
+            </div>
+            <div className="px-3 py-2">
+              <p className="text-sm font-bold text-ink">
+                {COMPARISON_COLUMNS[2].title}
+              </p>
+              <p className="mt-1 text-sm font-normal text-slate">
+                {COMPARISON_COLUMNS[2].subtitle}
+              </p>
+            </div>
           </div>
 
           {/* Comparison Rows */}
@@ -371,15 +318,6 @@ export default function WhyNewStarComparison({
                   <h3 className="text-base font-bold text-ink lg:text-lg">
                     {row.label}
                   </h3>
-                  {activePriority === "all" ? (
-                    <button
-                      type="button"
-                      onClick={() => setActivePriority(row.key)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-bold text-navy underline underline-offset-4 lg:hidden"
-                    >
-                      Details
-                    </button>
-                  ) : null}
                 </div>
 
                 {/* Column 1: New Star Cleaning */}
@@ -401,44 +339,40 @@ export default function WhyNewStarComparison({
                 </div>
 
                 {/* Column 2: National Franchises */}
-                {showFranchises ? (
-                  <div className="px-3 py-3">
-                    <p className="mb-1 text-sm font-bold text-slate lg:hidden">
-                      National Franchises
-                    </p>
-                    <div className="flex items-start gap-2.5">
-                      <TradeoffCrossIcon />
-                      <div className="min-w-0">
-                        <p className="text-base font-bold leading-snug text-ink lg:text-lg">
-                          {row.franchisesLead}
-                        </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate">
-                          {row.franchisesDetail}
-                        </p>
-                      </div>
+                <div className="px-3 py-3">
+                  <p className="mb-1 text-sm font-bold text-slate lg:hidden">
+                    National Franchises
+                  </p>
+                  <div className="flex items-start gap-2.5">
+                    <TradeoffCrossIcon />
+                    <div className="min-w-0">
+                      <p className="text-base font-bold leading-snug text-ink lg:text-lg">
+                        {row.franchisesLead}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate">
+                        {row.franchisesDetail}
+                      </p>
                     </div>
                   </div>
-                ) : null}
+                </div>
 
                 {/* Column 3: Random Solo Apps / Listings */}
-                {showSolo ? (
-                  <div className="px-3 py-3">
-                    <p className="mb-1 text-sm font-bold text-slate lg:hidden">
-                      Random Solo Apps / Listings
-                    </p>
-                    <div className="flex items-start gap-2.5">
-                      <TradeoffCrossIcon />
-                      <div className="min-w-0">
-                        <p className="text-base font-bold leading-snug text-ink lg:text-lg">
-                          {row.soloLead}
-                        </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate">
-                          {row.soloDetail}
-                        </p>
-                      </div>
+                <div className="px-3 py-3">
+                  <p className="mb-1 text-sm font-bold text-slate lg:hidden">
+                    Random Solo Apps / Listings
+                  </p>
+                  <div className="flex items-start gap-2.5">
+                    <TradeoffCrossIcon />
+                    <div className="min-w-0">
+                      <p className="text-base font-bold leading-snug text-ink lg:text-lg">
+                        {row.soloLead}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate">
+                        {row.soloDetail}
+                      </p>
                     </div>
                   </div>
-                ) : null}
+                </div>
               </article>
             ))}
           </div>
@@ -446,8 +380,8 @@ export default function WhyNewStarComparison({
 
         {/* Grounded Footer Reassurance Bar */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 text-sm leading-relaxed text-slate">
-          <span className="tabular-nums">
-            Serving <strong className="font-bold text-ink">Fresno, Clovis, and Madera</strong> only | Standard from ${FRESNO_RATE_CARD.STANDARD.floor} | Deep from ${FRESNO_RATE_CARD.DEEP.floor} | Move-Out from ${FRESNO_RATE_CARD.MOVE_OUT.floor}.
+          <span>
+            Serving <strong className="font-bold text-ink">Fresno, Clovis, and Madera</strong> with local insured crews.
           </span>
           {activePriority !== "all" ? (
             <button

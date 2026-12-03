@@ -11,7 +11,7 @@
   .site-hero { max-width: var(--container-max); margin-inline: auto; display: grid; grid-template-areas: "copy" "action"; gap: var(--space-6); padding: var(--space-8) 20px var(--space-16); }
   .site-hero-visual { grid-template-areas: "copy" "action" "photo"; }
   .site-hero-copy { grid-area: copy; min-width: 0; }
-  .site-hero h1 { max-width: 18ch; color: var(--color-ink); }
+  .site-hero h1 { max-width: 24ch; color: var(--color-ink); }
   .ns-on-dark .site-hero h1 { color: var(--color-paper); }
   .site-hero-action { grid-area: action; min-width: 0; }
   .site-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: var(--space-2); font-size: 14px; color: var(--color-slate); }
@@ -26,7 +26,7 @@
   .ns-on-dark .site-hero-description { color: var(--color-on-dark-soft); }
   .site-note { margin-top: var(--space-4); font-size: 14px; line-height: 1.45; color: var(--color-slate); }
   .site-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: var(--space-6); font-size: 16px; color: var(--color-slate); }
-  .site-price strong { font-size: 36px; line-height: 1.1; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .site-price strong { font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
   .site-price-help { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--color-slate); }
   .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--space-6); }
   .site-booking-actions { display: grid; justify-items: start; gap: 8px; margin-top: var(--space-6); }
@@ -136,8 +136,12 @@
   .site-form-review figcaption { margin-top: 12px; font-size: 14px; color: var(--color-slate); }
   .site-reference #quote, .site-reference #quote-form, .site-reference [id="whats-included"] { scroll-margin-top: 88px; }
 
-  .site-document { max-width: 760px; margin-inline: auto; padding: var(--space-16) 20px; }
+  .site-document { max-width: var(--container-max); margin-inline: auto; padding: var(--space-16) 20px; }
+  .site-document > * { max-width: 72ch; }
   .site-document h2 { margin-top: var(--space-8); }
+  .site-document .bg-band > h2:first-child,
+  .site-document .bg-band h2:first-child,
+  .bg-band > h2:first-child { margin-top: 0; }
   .site-document h3 { margin-top: var(--space-6); }
   .site-document p, .site-document li { font-size: 16px; line-height: 1.55; }
   .site-document p { margin-top: var(--space-4); }
@@ -154,7 +158,7 @@
   .site-support-photo img { width: 100%; height: auto; border-radius: var(--radius-lg); }
   .site-cta-card { margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-hairline); }
 
-  .site-comparison { width: 100%; min-width: 620px; text-align: left; font-size: 16px; border-collapse: collapse; }
+  .site-comparison { width: 100%; min-width: 0; text-align: left; font-size: 16px; border-collapse: collapse; }
   .site-comparison th, .site-comparison td { padding: 12px; border-bottom: 1px solid var(--color-hairline); }
   .site-comparison caption { text-align: left; padding: 12px; font-weight: 700; }
   .site-comparison th { font-weight: 700; }
@@ -241,13 +245,13 @@
     .site-price-band-copy > p,
     .site-local-plan p,
     .site-room-card > h3 { font-size: 18px; line-height: 1.6; }
-    .site-price strong { font-size: 52px; line-height: 1.08; }
+    .site-price strong { font-size: 32px; line-height: 1.15; }
     .site-hero-visual { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); grid-template-rows: auto 1fr; grid-template-areas: "copy photo" "action photo"; gap: var(--space-8) 48px; align-items: start; }
     .site-hero-photo { width: 100%; max-width: 540px; margin: 0; justify-self: end; }
-    .site-hero-photo-frame { aspect-ratio: 4 / 5; }
-    .site-hero-photo img { object-position: 50% 50%; }
+    .site-hero-photo-frame { aspect-ratio: 4 / 3; }
     .site-hero-photo img[src*="primary-bathroom"] { object-position: 50% 58%; }
     .site-section { padding: var(--space-24) 40px; }
+    .site-document { padding-inline: 40px; }
     .site-disclosures summary { font-size: 18px; }
     .site-disclosures summary::after { font-size: 18px; }
     .site-disclosures details p,

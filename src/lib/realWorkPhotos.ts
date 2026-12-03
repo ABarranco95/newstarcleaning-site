@@ -264,6 +264,31 @@ export const legacyShowerPair: RealWorkPair = {
   label: "Shower stall from a New Star cleaning appointment.",
 };
 
+// Hero-safe architectural frames: excludes open toilet bowl, cartoon fridge drawing,
+// saturated teal-wall living room, and cluttered countertop/mop shots from hero slots.
+export const EXCLUDED_HERO_PHOTO_SRCS: ReadonlySet<string> = new Set([
+  "/photos/real-work/bathroom-turnover-new-star.webp",
+  "/photos/real-work/stairs-landing-kitchen-new-star.webp",
+  "/photos/real-work/living-room-clean-new-star.webp",
+  "/photos/real-work/kitchen-surfaces-new-star.webp",
+  "/photos/real-work/kitchen-turnover-new-star.webp",
+  "/photos/real-work/dining-kitchen-turnover-new-star.webp",
+]);
+
+export const heroSafeRealWorkPhotos: RealWorkPhoto[] = [
+  homeResultPhotos[0],
+  bathroomResultPhotos[0],
+  bathroomResultPhotos[1],
+  vanityDetailPhoto,
+  homeResultPhotos[2],
+  bathroomResultPhotos[2],
+  emptyHomeResultPhotos[5],
+];
+
+export function isHeroSafePhoto(photo: RealWorkPhoto): boolean {
+  return !EXCLUDED_HERO_PHOTO_SRCS.has(photo.src);
+}
+
 // The glass-shower photo and cleanBathroomPhoto are the same frame of the same bathroom,
 // so a page that shows one never shows the other.
 const frameOf = (photo: RealWorkPhoto) => (photo.src === cleanBathroomPhoto.src ? bathroomResultPhotos[0].src : photo.src);
@@ -274,4 +299,14 @@ export function pickUnusedPhoto(candidates: RealWorkPhoto[], used: RealWorkPhoto
   const photo = candidates.find((candidate) => !taken.has(frameOf(candidate)));
   if (!photo) throw new Error("No unused real-work photo is left for this slot.");
   return photo;
+}
+
+/** First hero-safe architectural frame whose scene is not already used on the page. */
+export function pickHeroSafePhoto(
+  candidates: RealWorkPhoto[] = heroSafeRealWorkPhotos,
+  used: RealWorkPhoto[] = [],
+): RealWorkPhoto {
+  const filtered = candidates.filter(isHeroSafePhoto);
+  const pool = filtered.length > 0 ? filtered : heroSafeRealWorkPhotos;
+  return pickUnusedPhoto(pool, used);
 }

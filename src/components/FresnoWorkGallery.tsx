@@ -176,9 +176,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
               <h2 id="work-ba-title">Before and after surface comparisons</h2>
             </div>
             <p className="work-ba-note">
-              Compare six documented cleaning pairs across glass showers, tub surrounds,
-              inside-oven and refrigerator add-ons, and HVAC return vents. Permanent etching
-              or wear on aged surfaces can remain after cleaning.
+              Six real surface results across glass showers, tub surrounds, oven and
+              refrigerator add-ons, and HVAC return vents. Permanent etching or wear on
+              aged surfaces can remain after cleaning.
             </p>
           </div>
 
@@ -205,7 +205,11 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
           </div>
 
           <div className="work-stage-grid">
-            <div className="work-slider-frame">
+            <div className="min-w-0">
+              <div className="mb-2 flex items-center justify-between text-[14px] font-bold text-slate">
+                <span>Before</span>
+                <span>After</span>
+              </div>
               <div
                 ref={stageRef}
                 role="slider"
@@ -244,9 +248,6 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   />
                 </div>
 
-                <span className="work-slider-label work-slider-label-before">Before</span>
-                <span className="work-slider-label work-slider-label-after">After</span>
-
                 <div
                   className="work-slider-divider"
                   style={{ left: `${sliderPercent}%` }}
@@ -268,41 +269,10 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   </span>
                 </div>
               </div>
-
-              <div className="work-slider-controls">
-                <button
-                  type="button"
-                  onClick={() => setSliderPercent(88)}
-                  className="work-snap-btn"
-                >
-                  Before
-                </button>
-                <input
-                  type="range"
-                  min={4}
-                  max={96}
-                  step={1}
-                  value={Math.round(sliderPercent)}
-                  onChange={(e) => setSliderPercent(Number(e.target.value))}
-                  aria-label={`Adjust before and after divider for ${activePair.title}`}
-                  className="work-range-input"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSliderPercent(12)}
-                  className="work-snap-btn"
-                >
-                  After
-                </button>
-              </div>
             </div>
 
             <div className="work-stage-panel">
-              <span
-                className={`work-scope-tag${activePair.isAddOn ? " is-addon" : " is-included"}`}
-              >
-                {activePair.scopeNote}
-              </span>
+              <p className="text-[14px] font-bold text-navy">{activePair.scopeNote}</p>
               <h3>{activePair.title}</h3>
               <p>{activePair.detail}</p>
 
@@ -314,7 +284,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   Price this scope online
                 </Link>
                 <Link href="/checklist" className="work-stage-link">
-                  Read the 45-point checklist
+                  Read the full cleaning checklist
                 </Link>
               </div>
             </div>
@@ -360,10 +330,10 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
           <div className="work-gallery-head">
             <h2 id="work-gallery-heading">Finished rooms and vacant home turnovers</h2>
             <p>
-              Filter real completed rooms across kitchens, living areas, bathrooms, and
-              empty-home move-out turnovers. Standard visits start at $165, deep cleans
-              start at $235, and empty-home move-outs start at $325 with cleared cabinet,
-              drawer, and closet interiors included.
+              Completed rooms across Fresno, Clovis, and Madera homes, including kitchens,
+              living areas, bathrooms, and vacant move-out turnovers. Standard visits start
+              at $165, deep cleans start at $235, and empty-home move-outs start at $325
+              with cleared cabinet, drawer, and closet interiors included.
             </p>
           </div>
 

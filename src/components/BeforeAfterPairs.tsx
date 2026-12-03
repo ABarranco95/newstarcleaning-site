@@ -41,16 +41,18 @@ export default function BeforeAfterPairs({
             </Title>
             <div className="home-ba-pair-images">
               {(["before", "after"] as const).map((stage) => (
-                <div className="home-comparison-image" key={stage}>
-                  <Image
-                    src={pair[stage].src}
-                    alt={pair[stage].alt}
-                    fill
-                    sizes="(min-width: 1024px) 220px, 46vw"
-                  />
-                  <span className="home-ba-tag">
+                <div key={stage} className="min-w-0">
+                  <p className="mb-1 text-[14px] font-normal text-slate">
                     {stage === "before" ? "Before" : "After"}
-                  </span>
+                  </p>
+                  <div className="home-comparison-image">
+                    <Image
+                      src={pair[stage].src}
+                      alt={pair[stage].alt}
+                      fill
+                      sizes="(min-width: 1024px) 220px, 46vw"
+                    />
+                  </div>
                 </div>
               ))}
             </div>

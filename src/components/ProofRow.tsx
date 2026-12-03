@@ -14,10 +14,10 @@ export default function ProofRow({ tone }: ProofRowProps) {
       data-vector-trust-strip
     >
       <div className="ns-trust-strip">
-        <GoogleRating onDark={isDark} />
+        <GoogleRating onDark={isDark} showClientProof />
         <span className="ns-trust-pill">
           <Icon name="shield" className="ns-trust-icon" />
-          <span>Liability insured</span>
+          <span>Liability insured, COI available on request</span>
         </span>
         <span className="ns-trust-pill">
           <Icon name="check" className="ns-trust-icon" />

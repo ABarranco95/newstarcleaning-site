@@ -73,7 +73,7 @@
     border: 1px solid var(--color-hairline);
     border-radius: var(--radius-lg);
     background: var(--color-paper);
-    box-shadow: var(--shadow-sheet);
+    box-shadow: none;
   }
 
   /* Right-Side Real Fresno Work Showcase inside Hero */
@@ -191,6 +191,10 @@
     padding-block: var(--space-16);
     background: var(--color-band);
     border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .home-reference :is(.fresno-band, .fresno-band-soft) > .ns-section {
+    padding-block: 0;
   }
 
   .home-reference .fresno-section-head {
