@@ -1523,15 +1523,15 @@ function PriceLeadFormContent({
                   <label className="qf-label" htmlFor={field("timeline")}>When do you need it?<span className="qf-optional">Optional</span></label>
                   {paidSearch && draft.service === "Move-in / move-out cleaning" ? (
                     <select className="qf-input" id={field("timeline")} name="timeline" value={contact.timeline} onChange={(event) => setContactField("timeline", event.target.value)}>
-                      <option value="">Choose timing…</option>
+                      <option value="">Choose timing</option>
                       {paidMoveTimingChoices.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
                     </select>
                   ) : (
                     <select className="qf-input" id={field("timeline")} name="timeline" value={contact.timeline} onChange={(event) => setContactField("timeline", event.target.value)}>
-                      <option value="">Select timing…</option>
+                      <option value="">Select timing</option>
                       <option value="this-week">This week</option>
                       <option value="next-week">Next week</option>
-                      <option value="specific-deadline">Specific deadline (walkthrough or lease date)</option>
+                      <option value="specific-deadline">Specific deadline</option>
                       <option value="flexible">Flexible</option>
                     </select>
                   )}
@@ -1547,7 +1547,7 @@ function PriceLeadFormContent({
                 <div>
                   <label className="qf-label" htmlFor={field("condition")}>What&apos;s the home like right now?<span className="qf-optional">Optional</span></label>
                   <select className="qf-input" id={field("condition")} name="condition" value={contact.condition} onChange={(event) => setContactField("condition", event.target.value)}>
-                    <option value="">Choose one…</option>
+                    <option value="">Choose one</option>
                     <option value="mostly-maintained">Regular upkeep, no major buildup</option>
                     <option value="some-buildup-needs-detail">Some areas need extra detail</option>
                     <option value="heavy-buildup-pet-hair-neglected">Heavy buildup or a lot of pet hair</option>
@@ -1577,7 +1577,7 @@ function PriceLeadFormContent({
                   <div>
                     <label className="qf-label" htmlFor={field("frequency")}>How often would you like cleaning?<span className="qf-optional">Optional</span></label>
                     <select className="qf-input" id={field("frequency")} name="frequency" value={contact.frequency || prefillFrequency} onChange={(event) => setContactField("frequency", event.target.value)}>
-                      <option value="">Choose a frequency…</option>
+                      <option value="">Choose a frequency</option>
                       <option value="one-time">One-Time</option>
                       <option value="weekly">Weekly</option>
                       <option value="bi-weekly">Biweekly</option>

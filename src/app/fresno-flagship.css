@@ -76,46 +76,6 @@
     box-shadow: var(--shadow-sheet);
   }
 
-  .fresno-starter-select {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
-    padding: 10px 36px 10px 12px;
-    border: 1px solid var(--color-slate);
-    border-radius: var(--radius-md);
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.45;
-    -webkit-appearance: none;
-    appearance: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A4D' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 16px;
-    cursor: pointer;
-    transition: border-color var(--motion-press), background-color var(--motion-press);
-  }
-
-  .fresno-starter-select:hover {
-    border-color: var(--color-navy);
-  }
-
-  .fresno-starter-select:focus {
-    border-color: var(--color-navy);
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
-  }
-
-  .fresno-starter-select::picker-icon {
-    display: none;
-  }
-
   /* Right-Side Real Fresno Work Showcase inside Hero */
   .home-reference .fresno-hero-showcase {
     grid-area: showcase;
@@ -262,16 +222,6 @@
     color: var(--color-slate);
   }
 
-  @media (min-width: 540px) {
-    .fresno-starter-fields {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
-    }
-
-    .fresno-starter-sqft {
-      grid-column: auto;
-    }
-  }
-
   @media (min-width: 768px) {
     .home-reference .fresno-container {
       padding-inline: 32px;
@@ -309,7 +259,6 @@
       line-height: 1.6;
     }
 
-    .fresno-starter-select,
     .home-reference .fresno-hero-phone {
       font-size: 18px;
     }

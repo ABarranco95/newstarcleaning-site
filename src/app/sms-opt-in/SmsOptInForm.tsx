@@ -22,8 +22,7 @@ const initialFormState: FormState = {
   company: "",
 };
 
-const fieldClass =
-  "block w-full min-h-[48px] rounded-[10px] border border-slate bg-paper px-4 py-3 text-base text-ink placeholder:text-slate outline-none transition-colors focus:border-navy lg:text-lg";
+const fieldClass = "qf-input";
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
@@ -199,7 +198,6 @@ export default function SmsOptInForm() {
             required
             checked={formData.smsConsent}
             onChange={(event) => updateField("smsConsent", event.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 rounded-[6px] border-slate accent-navy"
           />
           <span className="text-sm leading-relaxed text-slate">
             I agree to receive automated SMS/text messages from{" "}

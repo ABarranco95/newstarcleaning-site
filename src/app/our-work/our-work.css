@@ -212,9 +212,6 @@
 
   .work-range-input {
     flex: 1;
-    min-height: 44px;
-    accent-color: var(--color-navy);
-    cursor: pointer;
   }
 
   .work-stage-panel {

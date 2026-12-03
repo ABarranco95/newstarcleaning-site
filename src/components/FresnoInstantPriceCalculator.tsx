@@ -345,7 +345,7 @@ export default function FresnoInstantPriceCalculator({
     <div
       id={id}
       data-testid="fresno-instant-calculator"
-      className={`fresno-starter-card w-full scroll-mt-24 rounded-[14px] border border-hairline bg-paper text-ink ${compact ? "p-4 sm:p-6" : "p-6"}`}
+      className={`fresno-starter-card w-full scroll-mt-24 rounded-[14px] border border-hairline bg-paper text-ink ${compact ? "p-4 sm:p-6" : "p-4 sm:p-6"}`}
     >
       {neighborBadgeText ? (
         <div
@@ -428,7 +428,7 @@ export default function FresnoInstantPriceCalculator({
           >
             {BEDROOM_OPTIONS.map((count) => (
               <option key={count} value={count}>
-                {count} {count === 1 ? "Bedroom" : "Bedrooms"}
+                {count}
               </option>
             ))}
           </select>
@@ -449,7 +449,7 @@ export default function FresnoInstantPriceCalculator({
           >
             {BATHROOM_OPTIONS.map((count) => (
               <option key={count} value={count}>
-                {count} {count === 1 ? "Bathroom" : "Bathrooms"}
+                {count}
               </option>
             ))}
           </select>

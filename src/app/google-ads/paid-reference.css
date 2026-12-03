@@ -4,11 +4,6 @@
     height: auto;
   }
 
-  .paid-reference select,
-  .paid-reference input:not([type="checkbox"]):not([type="radio"]) {
-    min-height: 44px;
-  }
-
   /* Focused Conversion Split top bar */
   .paid-topbar {
     background: var(--color-navy);
@@ -387,38 +382,6 @@
     color: var(--color-ink);
   }
 
-  .paid-flow-form .ns-price-fields input,
-  .paid-flow-form .ns-price-fields select,
-  .paid-reference .qf-input {
-    min-height: 48px;
-    padding: 10px 12px;
-    border: 1px solid var(--color-slate);
-    border-radius: var(--radius-md);
-    font-size: 16px;
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    transition: border-color var(--motion-press), background-color var(--motion-press);
-  }
-
-  .paid-flow-form .ns-price-fields select,
-  .paid-reference select.qf-input {
-    padding-right: 2.5rem;
-  }
-
-  .paid-flow-form .ns-price-fields input:hover,
-  .paid-flow-form .ns-price-fields select:hover,
-  .paid-reference .qf-input:hover {
-    border-color: var(--color-navy);
-  }
-
-  .paid-flow-form .ns-price-fields input:focus,
-  .paid-flow-form .ns-price-fields select:focus,
-  .paid-reference .qf-input:focus {
-    border-color: var(--color-navy);
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
-  }
-
   .paid-flow-form .nq-form[data-has-zip] .ns-price-output,
   .paid-flow-form .ns-price-output[data-instant-preview] {
     margin-top: 12px;
@@ -788,15 +751,6 @@
       margin-bottom: 4px;
     }
 
-    .paid-reference .qf-input {
-      min-height: 44px;
-      padding: 8px 12px;
-    }
-
-    .paid-reference select.qf-input {
-      padding-right: 2.5rem;
-    }
-
     .paid-reference .qf-actions {
       margin-top: 12px;
     }
@@ -869,9 +823,6 @@
     }
 
     .paid-offer-title,
-    .paid-flow-form .ns-price-fields input,
-    .paid-flow-form .ns-price-fields select,
-    .paid-reference .qf-input,
     .paid-scope-row-title,
     .paid-faq-toggle,
     .paid-closing-primary,

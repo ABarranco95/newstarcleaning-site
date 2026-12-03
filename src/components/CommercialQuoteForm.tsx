@@ -106,7 +106,7 @@ const PROJECT_SCOPE_CHIPS = [
   "Finished floors",
 ];
 
-const fieldClass = "qf-input min-h-[48px] text-[16px] lg:text-[18px]";
+const fieldClass = "qf-input";
 
 function normalizeServiceParam(value: string | null): string {
   if (!value) return "";
@@ -684,64 +684,62 @@ export default function CommercialQuoteForm({
           ) : null}
 
           <div className="qf-stack">
-            <div className="qf-row qf-row-2">
-              <div>
-                <FieldLabel htmlFor={fieldId("service")} required>
-                  Type of work
-                </FieldLabel>
-                <select
-                  id={fieldId("service")}
-                  name="service"
-                  required
-                  value={formData.service}
-                  onChange={(event) => updateField("service", event.target.value)}
-                  aria-invalid={Boolean(fieldErrors.service)}
-                  aria-describedby={fieldErrors.service ? fieldId("service-error") : undefined}
-                  className={fieldClass}
-                >
-                  <option value="">Select service</option>
-                  {services.map((service) => (
-                    <option key={service} value={service}>
-                      {service}
-                    </option>
-                  ))}
-                </select>
-                {fieldErrors.service ? (
-                  <p id={fieldId("service-error")} className="nq-field-error text-[#AD1A2D]">
-                    {fieldErrors.service}
-                  </p>
-                ) : null}
-              </div>
+            <div>
+              <FieldLabel htmlFor={fieldId("service")} required>
+                Type of work
+              </FieldLabel>
+              <select
+                id={fieldId("service")}
+                name="service"
+                required
+                value={formData.service}
+                onChange={(event) => updateField("service", event.target.value)}
+                aria-invalid={Boolean(fieldErrors.service)}
+                aria-describedby={fieldErrors.service ? fieldId("service-error") : undefined}
+                className={fieldClass}
+              >
+                <option value="">Select service</option>
+                {services.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.service ? (
+                <p id={fieldId("service-error")} className="nq-field-error text-[#AD1A2D]">
+                  {fieldErrors.service}
+                </p>
+              ) : null}
+            </div>
 
-              <div>
-                <FieldLabel htmlFor={fieldId("propertyType")} required>
-                  Property type
-                </FieldLabel>
-                <select
-                  id={fieldId("propertyType")}
-                  name="propertyType"
-                  required
-                  value={formData.propertyType}
-                  onChange={(event) => updateField("propertyType", event.target.value)}
-                  aria-invalid={Boolean(fieldErrors.propertyType)}
-                  aria-describedby={
-                    fieldErrors.propertyType ? fieldId("propertyType-error") : undefined
-                  }
-                  className={fieldClass}
-                >
-                  <option value="">Select property type</option>
-                  {propertyTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-                {fieldErrors.propertyType ? (
-                  <p id={fieldId("propertyType-error")} className="nq-field-error text-[#AD1A2D]">
-                    {fieldErrors.propertyType}
-                  </p>
-                ) : null}
-              </div>
+            <div>
+              <FieldLabel htmlFor={fieldId("propertyType")} required>
+                Property type
+              </FieldLabel>
+              <select
+                id={fieldId("propertyType")}
+                name="propertyType"
+                required
+                value={formData.propertyType}
+                onChange={(event) => updateField("propertyType", event.target.value)}
+                aria-invalid={Boolean(fieldErrors.propertyType)}
+                aria-describedby={
+                  fieldErrors.propertyType ? fieldId("propertyType-error") : undefined
+                }
+                className={fieldClass}
+              >
+                <option value="">Select property type</option>
+                {propertyTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+              {fieldErrors.propertyType ? (
+                <p id={fieldId("propertyType-error")} className="nq-field-error text-[#AD1A2D]">
+                  {fieldErrors.propertyType}
+                </p>
+              ) : null}
             </div>
 
             <div className="qf-row qf-row-2">
@@ -1166,7 +1164,6 @@ export default function CommercialQuoteForm({
                     formData.contactPreference === "email"
                   }
                   onChange={(event) => setSmsOptIn(event.target.checked)}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
                 />
                 <span>{QUOTE_SMS_DISCLOSURE}</span>
               </label>
