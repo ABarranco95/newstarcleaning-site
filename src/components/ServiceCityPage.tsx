@@ -12,13 +12,13 @@ import ServiceCityLocalCopy from "@/components/ServiceCityLocalCopy";
 import SiteHero from "@/components/SiteHero";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
+import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
 import {
   bathroomResultPhotos,
   cleanBathroomPhoto,
   emptyHomeResultPhotos,
   homeResultPhotos,
-  kitchenSurfacesPhoto,
+  isHeroSafePhoto,
   vanityDetailPhoto,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
@@ -90,44 +90,64 @@ function quoteFormService(service: ServiceDefinition) {
       : "Move-in / move-out cleaning";
 }
 
+function formatLocality(citySlug: string, cityName: string): string {
+  if (["fig-garden", "woodward-park", "tower-district"].includes(citySlug)) {
+    return `${cityName}, Fresno, CA`;
+  }
+  if (citySlug === "north-fresno") {
+    return "North Fresno";
+  }
+  return `${cityName}, CA`;
+}
+
 function photoFrameKey(photo: RealWorkPhoto): string {
   return photo.src === cleanBathroomPhoto.src ? bathroomResultPhotos[0].src : photo.src;
 }
 
-function workPhotosForTier(
+function workPhotosForRoute(
   slug: ServiceDefinition["slug"],
+  citySlug: string,
   heroPhoto?: RealWorkPhoto,
 ): RealWorkPhoto[] {
-  const candidates: RealWorkPhoto[] =
+  const basePool: RealWorkPhoto[] =
     slug === "standard-cleaning"
       ? [
-          ...servicePresentation["standard-cleaning"].proofPhotos,
-          homeResultPhotos[1],
+          homeResultPhotos[0],
+          bathroomResultPhotos[0],
+          bathroomResultPhotos[1],
           homeResultPhotos[2],
+          vanityDetailPhoto,
+          emptyHomeResultPhotos[5],
         ]
       : slug === "deep-cleaning"
         ? [
-            bathroomResultPhotos[1],
-            bathroomResultPhotos[2],
-            vanityDetailPhoto,
-            kitchenSurfacesPhoto,
             bathroomResultPhotos[0],
-            emptyHomeResultPhotos[3],
+            bathroomResultPhotos[1],
+            vanityDetailPhoto,
+            homeResultPhotos[0],
+            homeResultPhotos[2],
+            emptyHomeResultPhotos[2],
           ]
         : [
-            emptyHomeResultPhotos[0],
-            emptyHomeResultPhotos[1],
-            emptyHomeResultPhotos[4],
             emptyHomeResultPhotos[5],
-            emptyHomeResultPhotos[3],
             emptyHomeResultPhotos[2],
+            homeResultPhotos[0],
+            bathroomResultPhotos[0],
+            bathroomResultPhotos[1],
+            homeResultPhotos[2],
+            vanityDetailPhoto,
           ];
+
+  const safePool = basePool.filter(isHeroSafePhoto);
+  const cityIndex = Math.max(0, (COMBO_CITY_SLUGS as readonly string[]).indexOf(citySlug));
+  const offset = safePool.length > 0 ? cityIndex % safePool.length : 0;
+  const rotated = [...safePool.slice(offset), ...safePool.slice(0, offset)];
 
   const excludedFrame = heroPhoto ? photoFrameKey(heroPhoto) : null;
   const seen = new Set<string>(excludedFrame ? [excludedFrame] : []);
   const selected: RealWorkPhoto[] = [];
 
-  for (const candidate of candidates) {
+  for (const candidate of rotated) {
     const key = photoFrameKey(candidate);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -138,18 +158,37 @@ function workPhotosForTier(
   return selected;
 }
 
+function reviewsForRoute(
+  slug: ServiceDefinition["slug"],
+  citySlug: string,
+  assignedReviewId?: string,
+): GoogleReview[] {
+  const lead =
+    googleReviews.find((review) => review.id === assignedReviewId) ?? googleReviews[0];
+  const concisePool = googleReviews.filter(
+    (review) => review.id !== "merle-f" && review.id !== "daumdatta" && review.id !== lead.id,
+  );
+  const serviceIndex =
+    slug === "standard-cleaning" ? 0 : slug === "deep-cleaning" ? 1 : 2;
+  const cityIndex = Math.max(0, (COMBO_CITY_SLUGS as readonly string[]).indexOf(citySlug));
+  const offset = concisePool.length > 0 ? (serviceIndex + cityIndex) % concisePool.length : 0;
+  const rotated = [...concisePool.slice(offset), ...concisePool.slice(0, offset)];
+  return [lead, ...rotated.slice(0, 2)];
+}
+
 export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
   const { serviceCity } = await params;
   const parsed = parseSlug(serviceCity);
   if (!parsed) return {};
 
   const { service, citySlug, cityName } = parsed;
+  const locality = formatLocality(citySlug, cityName);
   const content = getServiceCityContent(service.slug, citySlug);
   const renderedTitle =
-    content?.renderedTitle ?? `${service.shortName} in ${cityName}, CA | New Star Cleaning`;
+    content?.renderedTitle ?? `${service.shortName} in ${locality} | New Star Cleaning`;
   const description =
     content?.description ??
-    `${service.shortName} in ${cityName}, CA from $${service.startingPrice ?? 165}. Review included scope, optional add-ons, and upfront pricing online.`;
+    `${service.shortName} in ${locality} from $${service.startingPrice ?? 165}. Review included scope, optional add-ons, and upfront pricing online.`;
   const isIndexable = Boolean(content && content.noindex !== true);
 
   return {
@@ -171,6 +210,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   if (!parsed) notFound();
 
   const { service, citySlug, cityName } = parsed;
+  const locality = formatLocality(citySlug, cityName);
   const presentation = servicePresentation[service.slug];
   const content = getServiceCityContent(service.slug, citySlug);
   const directBookingUrl = resolveDirectBookingUrl();
@@ -183,12 +223,11 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const scopeRows = content?.scopeRows ?? baseScope.rows;
   const availableAddOns = content?.scopeAddOns ?? baseScope.availableAddOns;
   const notIncluded = content?.scopeExclusions ?? baseScope.notIncluded;
-  const scopeHeading = content?.scopeHeading ?? `${cityName} ${baseScope.heading.toLowerCase()}`;
+  const scopeHeading = content?.scopeHeading ?? (service.slug === "standard-cleaning" ? `What's included in a ${cityName} standard clean` : service.slug === "deep-cleaning" ? `What's included in a ${cityName} deep clean` : `What's included in a ${cityName} move-out clean`);
 
-  const assignedReview =
-    googleReviews.find((review) => review.id === content?.assignedReviewId) ?? googleReviews[0];
+  const routeReviews = reviewsForRoute(service.slug, citySlug, content?.assignedReviewId);
   const heroPhoto = content?.photo ?? presentation.photo;
-  const proofPhotos = workPhotosForTier(service.slug, heroPhoto);
+  const proofPhotos = workPhotosForRoute(service.slug, citySlug, heroPhoto);
 
   const canonicalUrl = `${SITE_URL}/${serviceCity}`;
   const breadcrumbItems = [
@@ -201,12 +240,13 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   return (
     <div className="site-reference">
       <SiteHero
-        title={content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`}
+        title={content?.heroTitle ?? `${service.shortName} in ${locality}`}
         description={content?.heroDescription ?? presentation.summary}
+        descriptionBeforeProof
         photo={heroPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
-          { label: "New Star", href: "/" },
+          { label: "Home", href: "/" },
           { label: cityName, href: `/cleaning-services-${citySlug}` },
           {
             label: service.shortName,
@@ -217,6 +257,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         <PricePicker
           id="price"
           service={quoteFormService(service)}
+          lockService
           source={`organic_${service.slug}_${citySlug}_price`}
           leadSource={`organic_${service.slug}_${citySlug}`}
           defaultCity={cityName}
@@ -229,18 +270,13 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         className="border-b border-[var(--color-hairline)] bg-[var(--color-paper)]"
         aria-labelledby="combo-review-title"
       >
-        <div className="mx-auto max-w-[var(--container-max)] px-5 py-12 md:px-8 lg:px-10 lg:py-16">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:items-start lg:gap-12">
-            <div className="min-w-0">
-              <p className="type-meta text-[var(--color-slate)]">Verbatim Google review</p>
-              <h2 id="combo-review-title" className="ns-h2 mt-2">
-                {cityName} client note
-              </h2>
-            </div>
-            <div className="min-w-0 max-w-[66ch] [&_.ns-reviews]:grid-cols-1 [&_.ns-review]:border-t-0 [&_.ns-review]:pt-0">
-              <ReviewCards reviews={[assignedReview]} />
-            </div>
+        <div className="site-section">
+          <div className="ns-section-head">
+            <h2 id="combo-review-title" className="ns-h2">
+              What clients say on Google
+            </h2>
           </div>
+          <ReviewCards reviews={routeReviews} />
         </div>
       </section>
 
@@ -252,14 +288,11 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         aria-labelledby="combo-included-title"
       >
         <div className="ns-section-head">
-          <div>
-            <p className="ns-kicker tabular-nums">{baseScope.floorPrice}</p>
-            <h2 id="combo-included-title" className="ns-h2">
-              {scopeHeading}
-            </h2>
-          </div>
+          <h2 id="combo-included-title" className="ns-h2">
+            {scopeHeading}
+          </h2>
           <Link href="/checklist" className="home-text-link lg:text-lg">
-            Full {cityName} checklist
+            Read the full 45-point checklist
           </Link>
         </div>
 
@@ -272,24 +305,26 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           <table className="w-full border-collapse text-left text-base leading-[1.55] lg:text-lg lg:leading-[1.6]">
             <tbody>
               {scopeRows.map(([areaLabel, taskSummary]) => (
-                <tr key={areaLabel} className="border-b border-[var(--color-hairline)]">
+                <tr key={areaLabel} className="block border-b border-[var(--color-hairline)] sm:table-row">
                   <th
                     scope="row"
-                    className="w-[30%] min-w-[120px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)] sm:min-w-[150px]"
+                    className="block w-full bg-[var(--color-band)] px-4 pt-3 pb-1 text-left font-bold text-[var(--color-ink)] sm:table-cell sm:w-[28%] sm:min-w-[180px] sm:py-3 sm:align-top"
                   >
                     {areaLabel}
                   </th>
-                  <td className="px-4 py-3 text-[var(--color-slate)]">{taskSummary}</td>
+                  <td className="block w-full px-4 pt-1 pb-3 text-[var(--color-slate)] sm:table-cell sm:py-3 sm:align-top">
+                    {taskSummary}
+                  </td>
                 </tr>
               ))}
-              <tr>
+              <tr className="block sm:table-row">
                 <th
                   scope="row"
-                  className="w-[30%] min-w-[120px] bg-[var(--color-band)] px-4 py-3 font-bold text-[var(--color-ink)] sm:min-w-[150px]"
+                  className="block w-full bg-[var(--color-band)] px-4 pt-3 pb-1 text-left font-bold text-[var(--color-ink)] sm:table-cell sm:w-[28%] sm:min-w-[180px] sm:py-3 sm:align-top"
                 >
-                  {cityName} add-ons &amp; limits
+                  Optional add-ons &amp; limits
                 </th>
-                <td className="px-4 py-3 text-[var(--color-slate)]">
+                <td className="block w-full px-4 pt-1 pb-3 text-[var(--color-slate)] sm:table-cell sm:py-3 sm:align-top">
                   {availableAddOns} {notIncluded}
                 </td>
               </tr>
@@ -302,7 +337,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         <div className="site-section">
           <div className="ns-section-head">
             <h2 id="combo-work-title" className="ns-h2">
-              {cityName} {service.shortName.toLowerCase()} work
+              Real work from our crews
             </h2>
             <Link href="/our-work" className="home-text-link lg:text-lg">
               More photos
@@ -315,18 +350,15 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
 
       <section id="quote" className="ns-moon-haze-stage" aria-labelledby="combo-closing-title">
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
-          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
+        <div className="ns-moon-haze-inner">
+          <div className="ns-moon-haze-sheet">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
               <div className="site-copy">
-                <p className="ns-kicker tabular-nums">
-                  {baseScope.floorPrice} | Mon-Sat | $0 charged today
-                </p>
-                <h2 id="combo-closing-title" className="ns-h2">
-                  Schedule {service.shortName.toLowerCase()} in {cityName}
+                <h2 id="combo-closing-title" className="ns-h2 !mt-0">
+                  Book {service.shortName.toLowerCase()} in {cityName}
                 </h2>
                 <p className="site-intro">
-                  Free cancel or reschedule up to 24 hours before (50% after). Call or text {business.phoneDisplay} for {cityName} timing.
+                  Monday through Saturday, pay only after we finish. You pay nothing today to hold your spot, and you can cancel or reschedule free up to 24 hours before your visit (50% inside 24 hours).
                 </p>
               </div>
               <div className="grid gap-3">
@@ -355,14 +387,14 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                   </a>
                 )}
                 <Link href={quoteHref} className="home-button-secondary w-full">
-                  {cityName} custom quote
+                  Request a custom quote
                 </Link>
                 <a
                   href={business.phoneHref}
                   className="home-text-link justify-center tabular-nums lg:text-lg"
                   data-phone-location="service_city_closing"
                 >
-                  {business.phoneDisplay}
+                  Call or text {business.phoneDisplay}
                 </a>
               </div>
             </div>
@@ -378,11 +410,11 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             "@context": "https://schema.org",
             "@type": "Service",
             "@id": `${canonicalUrl}#service`,
-            name: `${service.name} in ${cityName}, CA`,
+            name: `${service.name} in ${locality}`,
             url: canonicalUrl,
             serviceType: service.schemaServiceType,
             description:
-              content?.description ?? `${service.description} Available across ${cityName}, CA.`,
+              content?.description ?? `${service.description} Available across ${locality}.`,
             provider: { "@id": `${SITE_URL}/#localbusiness` },
             areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
             ...(typeof service.startingPrice === "number"
