@@ -73,11 +73,11 @@ const scopeRows: ReadonlyArray<{
     area: "Cabinets & add-ons",
     values: {
       "standard-cleaning":
-        "Inside oven (+$45), empty fridge (+$35), interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
+        "Inside oven, empty fridge, interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
       "deep-cleaning":
-        "Inside oven (+$45), empty fridge (+$35), interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
+        "Inside oven, empty fridge, interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
       "move-out-cleaning":
-        "Empty cabinet, drawer, and closet interiors included. Inside oven (+$45), empty fridge (+$35), interior windows, and carpet shampooing optional.",
+        "Empty cabinet, drawer, and closet interiors included. Inside oven, empty fridge, interior windows, and carpet shampooing optional.",
     },
   },
 ];
@@ -201,9 +201,8 @@ export default function HomeServices({
                     key={choice.slug}
                     className="block border-t border-hairline py-3 text-[14px] leading-[1.5] text-slate first-of-type:border-t-0 md:table-cell md:border-t-0 md:border-l md:border-hairline md:px-5 md:py-4 md:align-top"
                   >
-                    <span className="mb-1 flex items-baseline justify-between gap-2 text-[14px] font-bold text-ink md:hidden">
-                      <span>{choice.label}</span>
-                      <span className="text-navy tabular-nums">from ${choice.floor}</span>
+                    <span className="mb-1 block text-[14px] font-bold text-ink md:hidden">
+                      {choice.label}
                     </span>
                     <span className="block">{row.values[choice.slug]}</span>
                   </td>
@@ -253,11 +252,8 @@ export default function HomeServices({
                     data-service={choice.slug}
                     className="block border-t border-hairline py-4 first-of-type:border-t-0 first-of-type:pt-0 last-of-type:pb-0 md:table-cell md:border-t-0 md:border-l md:border-hairline md:px-5 md:py-5 md:align-top"
                   >
-                    <div className="mb-3 flex items-baseline justify-between gap-2 md:hidden">
+                    <div className="mb-3 md:hidden">
                       <span className="text-base font-bold text-ink lg:text-lg">{choice.label}</span>
-                      <span className="text-[14px] font-bold text-navy tabular-nums">
-                        from ${choice.floor}
-                      </span>
                     </div>
                     <div className="flex flex-col gap-2">
                       {directBookingUrl ? (

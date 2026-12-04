@@ -155,9 +155,9 @@ export const serviceAreas: ServiceArea[] = [
       "Historic 1920s-1940s bungalows, courtyard apartments, and duplexes in Tower District (93728) and Sunnyside (93727)",
     ],
     commonJobs: [
-      "Recurring weekly or bi-weekly house cleaning from $165 (monthly available too)",
-      "First-visit and seasonal deep cleaning resets from $235",
-      "Vacant escrow and apartment move-in or move-out turnovers from $325",
+      "Recurring weekly or bi-weekly house cleaning (monthly available too)",
+      "First-visit and seasonal deep cleaning resets",
+      "Vacant escrow and apartment move-in or move-out turnovers",
     ],
     bookingNote:
       "Open Monday-Saturday arrival windows start two days out across Fresno. Free cancel or reschedule up to 24 hours before (50% after).",
@@ -203,7 +203,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How are Fresno house cleaning quotes calculated before booking?",
         answer:
-          "Rates calculate from bedroom count, full and half bathrooms, square footage, and interior buildup starting at $165 for standard upkeep, $235 for deep cleaning, and $325 for vacant move-outs. Inside-oven (+$45) and inside-refrigerator (+$35) add-ons are itemized before you confirm.",
+          "Rates calculate from bedroom count, full and half bathrooms, square footage, and interior buildup. Use the calculator on this page to see your flat rate. Optional inside-oven and inside-refrigerator add-ons are itemized before you confirm.",
       },
       {
         question: "When does New Star Cleaning charge my card on file?",

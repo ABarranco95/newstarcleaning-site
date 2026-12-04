@@ -211,22 +211,22 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "House cleaning in Fresno, priced upfront before booking",
         subhead:
-          "Our local crews bring all supplies and clean on a room-by-room checklist. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
+          "Our local crews bring all supplies and clean on a room-by-room checklist. Enter your ZIP and home size to see your flat rate before you book.",
       },
       clovis: {
         h1: "House cleaning in Clovis, priced upfront before booking",
         subhead:
-          "Local crews serving 93611, 93612, and 93619 with all supplies included. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
+          "Local crews serving 93611, 93612, and 93619 with all supplies included. Enter your ZIP and home size to see your flat rate before you book.",
       },
       madera: {
         h1: "House cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "Local crews serving Madera, 93636, and 93637 with no travel fees. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
+          "Local crews serving Madera, 93636, and 93637 with no travel fees. Enter your ZIP and home size to see your flat rate before you book.",
       },
       default: {
         h1: "House cleaning in Fresno, Clovis & Madera, priced upfront",
         subhead:
-          "Our local crews bring all supplies for one-time or recurring visits. Standard starts at $165, deep cleaning at $235, and empty move-outs at $325.",
+          "Our local crews bring all supplies for one-time or recurring visits. Enter your ZIP and home size to see your flat rate before you book.",
       },
     },
     h1Fallback: (cityLabel) => `House cleaning in ${cityLabel}, priced upfront before booking`,
@@ -252,7 +252,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       {
         question: "Should I pick standard cleaning or deep cleaning?",
         answer:
-          "Pick standard cleaning ($165+) if your kitchens, bathrooms, and floors are already kept up. Choose deep cleaning ($235+) if you want extra time on shower buildup, baseboards, door frames, and vents.",
+          "Pick standard cleaning if your kitchens, bathrooms, and floors are already kept up. Choose deep cleaning if you want extra time on shower buildup, baseboards, door frames, and vents.",
       },
     ],
   },
@@ -262,22 +262,22 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Empty-home move-out cleaning in Fresno, priced upfront",
         subhead:
-          "Vacant-home cleaning in Fresno starting at $325. Includes kitchens, bathrooms, baseboards, floors, and wiping inside cleared cabinets, drawers, and closets.",
+          "Vacant-home cleaning in Fresno, priced upfront. Includes kitchens, bathrooms, baseboards, floors, and wiping inside cleared cabinets, drawers, and closets.",
       },
       clovis: {
         h1: "Empty-home move-out cleaning in Clovis, priced upfront",
         subhead:
-          "Vacant-home cleaning across Clovis, Harlan Ranch, and Loma Vista from $325. Includes kitchens, baths, baseboards, floors, and cleared cabinets and drawers.",
+          "Vacant-home cleaning across Clovis, Harlan Ranch, and Loma Vista, priced upfront. Includes kitchens, baths, baseboards, floors, and cleared cabinets and drawers.",
       },
       madera: {
         h1: "Move-in and move-out cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "Vacant-home cleaning in Madera, Tesoro Viejo, Riverstone, and Madera Ranchos from $325, including cleared cabinets, drawers, baseboards, baths, and floors.",
+          "Vacant-home cleaning in Madera, Tesoro Viejo, Riverstone, and Madera Ranchos, including cleared cabinets, drawers, baseboards, baths, and floors.",
       },
       default: {
         h1: "Empty-home move-out cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Vacant-home cleaning for houses, apartments, and escrow closings starting at $325. We wipe inside cleared cabinets, drawers, and closets as part of the base job.",
+          "Vacant-home cleaning for houses, apartments, and escrow closings. We wipe inside cleared cabinets, drawers, and closets as part of the base job.",
       },
     },
     h1Fallback: (cityLabel) => `Empty-home move-out cleaning in ${cityLabel}, priced upfront`,
@@ -298,7 +298,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       {
         question: "Are empty cabinets, drawers, oven, and fridge included?",
         answer:
-          "Cleared kitchen cabinets, bathroom vanities, drawers, closet shelves, and rods are included in the $325+ base move-out price. Inside the oven (+$45, cool and empty) and inside an empty refrigerator (+$35) are optional add-ons.",
+          "Cleared kitchen cabinets, bathroom vanities, drawers, closet shelves, and rods are included in our empty-home move-out visit. Inside the oven (+$45, cool and empty) and inside an empty refrigerator (+$35) are optional add-ons, itemized before you confirm.",
       },
       {
         question: "When is my card charged and what is the cancellation rule?",
@@ -318,22 +318,22 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Deep house cleaning in Fresno, priced upfront",
         subhead:
-          "Detailed house cleaning in Fresno from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
+          "Detailed house cleaning in Fresno, priced upfront. Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
       },
       clovis: {
         h1: "Deep house cleaning in Clovis, priced upfront",
         subhead:
-          "Detailed house cleaning in Clovis from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers hard-water shower glass, tile, baseboards, vents, fans, kitchens, and floors.",
+          "Detailed house cleaning in Clovis, priced upfront. Covers hard-water shower glass, tile, baseboards, vents, fans, kitchens, and floors.",
       },
       madera: {
         h1: "Deep house cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "Detailed house cleaning across 93636 and 93637 from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Clears settled dust, shower buildup, baseboards, and vents.",
+          "Detailed house cleaning across 93636 and 93637, priced upfront. Clears settled dust, shower buildup, baseboards, and vents.",
       },
       default: {
         h1: "Deep house cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Detailed house cleaning from $235 ($380 for a 3 bed, 2 bath, 1,500 sq ft home). Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
+          "Detailed house cleaning, priced upfront. Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
       },
     },
     h1Fallback: (cityLabel) => `Deep house cleaning in ${cityLabel}, priced upfront`,
@@ -354,7 +354,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       {
         question: "What does a deep clean cover beyond standard cleaning?",
         answer:
-          "Deep cleaning ($235+) adds extended shower glass, tub, and grout scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, window sills, cabinet fronts, and reachable ceiling fan blades.",
+          "Deep cleaning adds extended shower glass, tub, and grout scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, window sills, cabinet fronts, and reachable ceiling fan blades.",
       },
       {
         question: "When is my card billed when I book online?",
@@ -432,22 +432,22 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       fresno: {
         h1: "Weekly and bi-weekly house cleaning in Fresno",
         subhead:
-          "Regular kitchen, bathroom, dusting, and floor care in Fresno from $165. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
+          "Regular kitchen, bathroom, dusting, and floor care in Fresno. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
       },
       clovis: {
         h1: "Weekly and bi-weekly house cleaning in Clovis",
         subhead:
-          "Regular upkeep across Old Town Clovis, Harlan Ranch, and Loma Vista from $165. Save 10% to 20% after your first clean, with no contracts.",
+          "Regular upkeep across Old Town Clovis, Harlan Ranch, and Loma Vista. Save 10% to 20% after your first clean, with no contracts.",
       },
       madera: {
         h1: "Recurring house cleaning in Madera, Tesoro Viejo & Riverstone",
         subhead:
-          "Weekly, bi-weekly, and monthly upkeep across Madera, Tesoro Viejo, and Riverstone from $165, saving 10% to 20% after your first clean.",
+          "Weekly, bi-weekly, and monthly upkeep across Madera, Tesoro Viejo, and Riverstone, saving 10% to 20% after your first clean.",
       },
       default: {
         h1: "Recurring house cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Weekly, bi-weekly, and monthly house cleaning from $165. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
+          "Weekly, bi-weekly, and monthly house cleaning. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
       },
     },
     h1Fallback: (cityLabel) => `Weekly and bi-weekly house cleaning in ${cityLabel}`,
@@ -473,7 +473,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       {
         question: "How does first-visit vs ongoing pricing work?",
         answer:
-          "Your first clean runs at our standard one-time rate so the crew has full time to get every room caught up. Your 10% to 20% recurring savings apply automatically starting on your second visit ($165 floor).",
+          "Your first clean runs at our standard one-time rate so the crew has full time to get every room caught up. Your 10% to 20% recurring savings apply automatically starting on your second visit.",
       },
     ],
   },
@@ -483,7 +483,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       default: {
         h1: "New Star Cleaning in Fresno, Clovis & Madera",
         subhead:
-          "Local crews for Fresno, Clovis, and Madera homes. Standard upkeep starts at $165, deep cleaning at $235, and empty-home move-outs at $325, with open Monday through Saturday spots.",
+          "Local crews for Fresno, Clovis, and Madera homes, with open Monday through Saturday spots. Enter your ZIP and home size to see your flat rate before you book.",
       },
     },
     serviceDefault: "Standard recurring cleaning",

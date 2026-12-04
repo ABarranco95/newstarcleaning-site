@@ -17,9 +17,9 @@ const directBookingUrl = resolveDirectBookingUrl();
 type NavLink = { label: string; href: string; sub?: string; price?: string };
 
 const residentialLinks: NavLink[] = [
-  { label: "Standard cleaning", href: "/services/standard-cleaning", price: "From $165", sub: "Weekly, bi-weekly, monthly or one-time" },
-  { label: "Deep cleaning", href: "/services/deep-cleaning", price: "From $235", sub: "Shower buildup, baseboards & fixtures" },
-  { label: "Move-in / move-out", href: "/services/move-out-cleaning", price: "From $325", sub: "Empty home + inside cabinets" },
+  { label: "Standard cleaning", href: "/services/standard-cleaning", sub: "Weekly, bi-weekly, monthly or one-time" },
+  { label: "Deep cleaning", href: "/services/deep-cleaning", sub: "Shower buildup, baseboards & fixtures" },
+  { label: "Move-in / move-out", href: "/services/move-out-cleaning", sub: "Empty home + inside cabinets" },
 ];
 
 const businessLinks: NavLink[] = [

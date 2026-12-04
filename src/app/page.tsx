@@ -120,8 +120,8 @@ export default function Home() {
 
             <p className="fresno-hero-lead mt-2.5 lg:mt-4">
               We bring our own supplies and clean on a clear room-by-room checklist across Fresno,
-              Clovis, and Madera. Standard cleaning starts at $165, deep cleaning at $235, and
-              empty-home move-outs at $325.
+              Clovis, and Madera. Enter your home details in the calculator to see your flat rate
+              before you book.
             </p>
           </div>
 
@@ -236,8 +236,8 @@ export default function Home() {
                 Cleaning options for your home
               </h2>
               <p className="fresno-sublead">
-                Pick regular upkeep starting at $165, a deep clean from $235, or an empty-home
-                move-out clean from $325.
+                Pick regular upkeep, a deep clean, or an empty-home move-out clean, then see your
+                flat rate in the calculator above.
               </p>
             </div>
             <Link href="/checklist" className="home-text-link lg:text-lg">

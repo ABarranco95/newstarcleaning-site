@@ -25,7 +25,7 @@ const bookNowReviews = ["merle-f", "daumdatta", "joel-s"].map(
 
 const renderedTitle = "Book House Cleaning in Fresno & Clovis | New Star Cleaning";
 const metaDescription =
-  "Check your instant flat-rate price for standard ($165+), deep ($235+), or move-out ($325+) cleaning in Fresno, Clovis, and Madera, then book online.";
+  "Check your instant flat-rate price for standard, deep, or move-out cleaning in Fresno, Clovis, and Madera, then book online.";
 
 export const metadata: Metadata = {
   title: { absolute: renderedTitle },
@@ -41,19 +41,19 @@ export const metadata: Metadata = {
 const tierFloors = [
   {
     name: "Standard recurring & upkeep",
-    price: "From $165",
+    fit: "Upkeep & recurring",
     summary:
       "Kitchens, bathrooms, accessible dusting, and all floors on a weekly, bi-weekly, monthly, or one-time visit.",
   },
   {
     name: "Deep house cleaning",
-    price: "From $235",
+    fit: "First-visit reset",
     summary:
       "Kitchens, bathrooms, and floors plus hand-wiped baseboards, door frames, switch plates, vents, ceiling fans, and shower scrubbing.",
   },
   {
     name: "Empty-home Move-In / Move-Out",
-    price: "From $325",
+    fit: "Empty-home turnover",
     summary:
       "Vacant-home cleaning across kitchens, bathrooms, baseboards, and floors, plus inside cleared cabinets, drawers, and closets.",
   },
@@ -62,7 +62,7 @@ const tierFloors = [
 const bookNowFaqs = [
   {
     q: "How do I see my exact flat-rate price?",
-    a: "Choose Standard ($165+), Deep ($235+), or Move-Out ($325+) above, then enter your ZIP code, bedrooms, bathrooms, and square footage. Homes in Fresno, Clovis, and Madera see a flat price right away.",
+    a: "Choose Standard, Deep, or Move-Out above, then enter your ZIP code, bedrooms, bathrooms, and square footage. Homes in Fresno, Clovis, and Madera see a flat price right away.",
   },
   {
     q: "When is my card charged?",
@@ -95,8 +95,7 @@ export default function BookNow() {
             <h1 id="book-now-heading">Book house cleaning in Fresno, Clovis &amp; Madera</h1>
             <p className="cost-guide-lead mt-2 lg:mt-4">
               Enter your ZIP code and home details to see your flat rate, then pick an open Monday
-              through Saturday spot with $0 charged today. Standard starts at $165, deep cleaning
-              at $235, and empty move-outs at $325.
+              through Saturday spot with $0 charged today.
             </p>
             <div className="mt-3 lg:mt-4">
               <ProofRow tone="light" />
@@ -116,7 +115,7 @@ export default function BookNow() {
           <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
             <dl
               className="mt-2 divide-y divide-hairline border-y border-hairline lg:mt-0"
-              aria-label="Starting cleaning rates"
+              aria-label="Cleaning service tiers"
             >
               {tierFloors.map((tier) => (
                 <div
@@ -124,8 +123,8 @@ export default function BookNow() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 py-3.5"
                 >
                   <dt className="text-base font-bold text-ink lg:text-lg">{tier.name}</dt>
-                  <dd className="shrink-0 text-sm font-bold text-navy tabular-nums">
-                    {tier.price}
+                  <dd className="shrink-0 text-sm font-bold text-navy">
+                    {tier.fit}
                   </dd>
                   <dd className="col-span-2 text-sm leading-relaxed text-slate">{tier.summary}</dd>
                 </div>

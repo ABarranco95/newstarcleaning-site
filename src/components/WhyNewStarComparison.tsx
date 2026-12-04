@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { FRESNO_RATE_CARD } from "@/lib/fresnoPricingEngine";
 
 export type ComparisonLens = "all" | "franchises" | "solo";
 export type ComparisonPriorityKey = "all" | "pricing" | "payment" | "crew" | "flexibility";
@@ -70,9 +69,9 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
     key: "pricing",
     label: "Pricing",
     shortLabel: "Pricing",
-    localTakeaway: `Fresno, Clovis, and Madera homeowners see a clear flat rate online (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) before scheduling a visit.`,
+    localTakeaway: "Fresno, Clovis, and Madera homeowners see a clear flat rate online before scheduling a visit.",
     newStarLead: "Instant online flat rate in 60 seconds",
-    newStarDetail: `Clear flat pricing (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) shown before you enter a phone number or card.`,
+    newStarDetail: "Clear flat pricing shown before you enter a phone number or card.",
     franchisesLead: "In-home estimate before pricing",
     franchisesDetail:
       "Many franchise offices schedule a callback or weekday walkthrough before quoting a price.",

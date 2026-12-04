@@ -135,7 +135,7 @@ export default function ServicesPage() {
       <SiteHero
         eyebrow="Residential & commercial cleaning"
         title="House and commercial cleaning services in Fresno, Clovis & Madera"
-        description="Upfront flat rates for homes starting at $165 standard, $235 deep, and $325 empty move-out, plus written quotes for offices and post-construction cleanups."
+        description="Upfront flat rates for homes, plus written quotes for offices and post-construction cleanups. Enter your ZIP and home size to see your exact total."
         visual={
           <figure className="site-hero-photo" data-work-photo="hero">
             <div className="site-hero-photo-frame">
@@ -371,7 +371,7 @@ export default function ServicesPage() {
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
             <div className="site-split items-center">
               <div>
-                <p className="ns-kicker">Standard $165, Deep $235, Move-Out $325</p>
+                <p className="ns-kicker">Fresno, Clovis, Tesoro Viejo &amp; Riverstone</p>
                 <h2 id="services-closing-title" className="mt-2">
                   Check your price and book online
                 </h2>
