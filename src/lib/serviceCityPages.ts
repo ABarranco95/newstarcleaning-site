@@ -31,6 +31,12 @@ export interface CompactScopeTable {
   checklistLabel: string;
 }
 
+/**
+ * Standalone per-tier room summaries. Copy mirrors ROOM_TIER_SUMMARIES and
+ * OPTIONAL_ADDONS in lib/cleaningScope.ts word for word (this module stays
+ * import-light for the verify harnesses, so the text is kept in sync, not
+ * imported). Every cell names the actual work; none points at another tier.
+ */
 export const compactScopeTables: Record<ServiceDefinition["slug"], CompactScopeTable> = {
   "standard-cleaning": {
     serviceSlug: "standard-cleaning",
@@ -38,23 +44,27 @@ export const compactScopeTables: Record<ServiceDefinition["slug"], CompactScopeT
     heading: "What's included in a standard clean",
     rows: [
       [
-        "Kitchen",
-        "Cleared counters, backsplash, sink, stovetop, range hood, empty microwave interior, cabinet faces spot-wiped, floors mopped",
+        "Kitchen & Dining",
+        "Counters, sink, stovetop, range hood, microwave, and appliance fronts cleaned; cabinet fronts spot-cleaned.",
       ],
       [
-        "Bathrooms",
-        "Toilets, tubs, showers, sinks, mirrors, chrome fixtures, cabinet fronts spot-cleaned, floors sanitized",
+        "Bathrooms & Tile",
+        "Toilets, tubs, showers, tile, mirrors, vanities, and fixtures cleaned; vanity fronts spot-cleaned.",
       ],
       [
-        "Living & bedrooms",
-        "Reachable horizontal dusting, fans and fixtures within reach, mirrors, cobwebs cleared, carpets and hard floors",
+        "Bedrooms & Living",
+        "Furniture, shelves, decor, and mirrors dusted; ceiling fans and fixtures dusted within reach; cobwebs cleared.",
+      ],
+      [
+        "Entryways, Closets & Floors",
+        "Entry and hallways wiped; carpets vacuumed, hard floors mopped, and trash emptied.",
       ],
     ],
     availableAddOns:
-      "Optional: Oven +$45, Fridge +$35, Interior glass +$6-$9, Carpet +$60/rm.",
+      "Optional: oven +$45, fridge +$35, interior windows +$6 to +$9, blinds +$5/set, carpet +$60/room.",
     notIncluded: "Excludes dishes, laundry, beds, clutter, heavy moving.",
-    checklistHref: "/checklist",
-    checklistLabel: "Compare all 45 tasks on the full checklist",
+    checklistHref: "/checklist?service=standard-cleaning",
+    checklistLabel: "See all 22 standard tasks on the 40-point checklist",
   },
   "deep-cleaning": {
     serviceSlug: "deep-cleaning",
@@ -62,23 +72,27 @@ export const compactScopeTables: Record<ServiceDefinition["slug"], CompactScopeT
     heading: "What's included in a deep clean",
     rows: [
       [
-        "Kitchen",
-        "All Standard tasks plus cabinet-front and handle degreasing, appliance exteriors, floor edges",
+        "Kitchen & Dining",
+        "Counters, sink, stovetop, hood, microwave, and appliance fronts cleaned; full cabinet faces, backsplash grout, small appliances, and baseboards hand-detailed.",
       ],
       [
-        "Bathrooms",
-        "All Standard tasks plus extended shower glass, tile buildup, grout, and toilet-base scrubbing",
+        "Bathrooms & Tile",
+        "Toilets, tubs, showers, mirrors, vanities, and fixtures cleaned; mineral spots, grout, behind the toilet, baseboards, and vent cover detailed.",
       ],
       [
-        "Whole-home detail",
-        "Hand-wiped baseboards, door frames, switch plates, vents, sills, and reachable fan blades",
+        "Bedrooms & Living",
+        "Furniture, decor, and mirrors dusted; fans and fixtures hand-wiped; baseboards, doors, switch plates, vents, and window sills wiped.",
+      ],
+      [
+        "Entryways, Closets & Floors",
+        "Entry and hallways wiped; floors vacuumed and mopped with edges, corners, and under furniture detailed.",
       ],
     ],
     availableAddOns:
-      "Optional: Oven +$45, Fridge +$35, Cabinets, Windows +$6-$9, Carpet +$60/rm.",
+      "Optional: oven +$45, fridge +$35, interior windows +$6 to +$9, blinds +$5/set, carpet +$60/room, empty cabinets quoted.",
     notIncluded: "Excludes clutter, dishes, laundry, bed making, restoration.",
-    checklistHref: "/checklist",
-    checklistLabel: "Compare all 45 tasks on the full checklist",
+    checklistHref: "/checklist?service=deep-cleaning",
+    checklistLabel: "See all 34 deep tasks on the 40-point checklist",
   },
   "move-out-cleaning": {
     serviceSlug: "move-out-cleaning",
@@ -86,23 +100,27 @@ export const compactScopeTables: Record<ServiceDefinition["slug"], CompactScopeT
     heading: "What's included in a move-out clean",
     rows: [
       [
-        "Vacant kitchen",
-        "All Deep tasks plus wiped empty cabinets and drawers, hood filter, accessible dishwasher",
+        "Kitchen & Dining",
+        "Counters, sink, stovetop, hood, and appliance fronts cleaned; cabinet faces, backsplash, and baseboards detailed; inside empty cabinets, dishwasher, and hood filter wiped.",
       ],
       [
-        "Vacant bathrooms",
-        "All Deep tasks plus wiped empty vanity and medicine cabinets, drawers, full floor scrub",
+        "Bathrooms & Tile",
+        "Toilets, tubs, showers, mirrors, and fixtures cleaned; grout, baseboards, and vent cover detailed; inside empty vanities, drawers, and medicine cabinets wiped.",
       ],
       [
-        "Empty rooms & closets",
-        "All Deep trim, baseboards, vents, fans, and sills plus blind dusting and empty closet shelves",
+        "Bedrooms & Living",
+        "Surfaces dusted; fans and fixtures hand-wiped; baseboards, doors, switch plates, vents, and sills wiped; accessible blinds dusted on both sides.",
+      ],
+      [
+        "Entryways, Closets & Floors",
+        "Entry and hallways wiped; vacant floors cleaned wall to wall; inside empty closets and the laundry area wiped.",
       ],
     ],
     availableAddOns:
-      "Optional: Oven +$45, Fridge +$35, Windows +$6-$9, Carpet +$60/rm.",
+      "Optional: oven +$45, fridge +$35, interior windows +$6 to +$9, carpet +$60/room.",
     notIncluded: "Vacant home with utilities on; excludes hauling or repairs.",
-    checklistHref: "/checklist",
-    checklistLabel: "Compare all 45 tasks on the full checklist",
+    checklistHref: "/checklist?service=move-out-cleaning",
+    checklistLabel: "See all 40 move-out tasks on the checklist",
   },
 };
 
@@ -440,7 +458,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     local: [
       "Central Valley summers and hard Fresno tap water leave two kinds of buildup inside a house. Months of nonstop air conditioning pull fine valley dust onto return vents, ceiling fan blades, window sills, and door frames, while mineral-heavy water leaves white spots on glass shower doors, faucets, and tile.",
       "In older Fresno neighborhoods like the Tower District, Sunnyside, and Old Fig Garden, that extra detail time goes into tall wood baseboards, paneled doors, bath tile grout, and cabinet fronts around the stove. In larger two-story homes in North Fresno and Woodward Park, sending 1 to 2 cleaners (or 3 on big deep cleans) lets us tackle multiple bathrooms, stair railings, and downstairs floors in a single visit.",
-      "Deep cleaning includes every room task from our standard clean plus hand-wiped baseboards, door frames, switch plates, air vents, window sills, reachable ceiling fans, cabinet-front degreasing, accessible floor edges, and extended bathroom scrubbing.",
+      "A Fresno deep clean covers 34 checklist tasks room by room: counters, sinks, stovetops, toilets, tubs, and floors, along with hand-wiped baseboards, door frames, switch plates, air vents, window sills, reachable ceiling fans, full cabinet faces, floor edges, and extended bathroom scrubbing.",
     ],
     homeNotes: [
       "Glass shower doors, tub surrounds, and reachable tile grout get dedicated hand scrubbing for soap scum and mineral spots.",
@@ -456,11 +474,11 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     scopeRows: [
       [
         "Kitchen detail",
-        "Standard kitchen work plus hand-degreased cabinet fronts, pulls, small appliance exteriors, hood grease removal, and corner floor edging",
+        "Counters, sink, stovetop, and microwave cleaned; cabinet fronts and pulls hand-degreased; small appliance exteriors, hood grease, and corner floor edging detailed",
       ],
       [
         "Bathrooms",
-        "Standard bath sanitizing plus extended scrub time on glass doors, mineral-spotted tile, reachable grout seams, and behind toilet bases",
+        "Toilets, tubs, vanities, and mirrors sanitized; extended scrub time on glass doors, mineral-spotted tile, reachable grout seams, and behind toilet bases",
       ],
       [
         "Baseboards & trim",
@@ -552,11 +570,11 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     scopeRows: [
       [
         "Kitchen detail",
-        "Standard kitchen care plus degreased shaker cabinet fronts, pulls, stainless appliance outsides, hood baffles, and island toe-kick edges",
+        "Island counters, sink, and cooktop cleaned; shaker cabinet fronts, pulls, stainless appliance outsides, hood baffles, and island toe-kick edges degreased",
       ],
       [
         "Bathrooms",
-        "Standard bath care plus focused scrub time on frameless shower panels, tub surrounds, reachable tile grout, and toilet-base hardware",
+        "Toilets, vanities, and mirrors cleaned; focused scrub time on frameless shower panels, tub surrounds, reachable tile grout, and toilet-base hardware",
       ],
       [
         "Baseboards & trim",
@@ -648,11 +666,11 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     scopeRows: [
       [
         "Kitchen detail",
-        "Standard kitchen cleaning plus degreased cabinet doors and pulls, exterior appliances, hood film removal, and mopped perimeter corners",
+        "Counters, sink, and stovetop cleaned; cabinet doors and pulls degreased; exterior appliances, hood film, and mopped perimeter corners detailed",
       ],
       [
         "Bathrooms",
-        "Standard bathroom cleaning plus non-scratch scrubbing on well-water shower glass, tub walls, tile grout lines, and toilet bases",
+        "Toilets, vanities, and mirrors cleaned; non-scratch scrubbing on well-water shower glass, tub walls, tile grout lines, and toilet bases",
       ],
       [
         "Baseboards & trim",
@@ -747,11 +765,11 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     scopeRows: [
       [
         "Empty kitchens",
-        "Full deep kitchen detail plus wiped cleared cabinets, pantry shelves, drawer boxes, range-hood filters, and accessible dishwasher interiors",
+        "Counters, stovetop, cabinet faces, and baseboards detailed; inside cleared cabinets, pantry shelves, drawer boxes, range-hood filters, and dishwasher interiors wiped",
       ],
       [
         "Empty bathrooms",
-        "Full deep bath scrubbing plus wiped empty vanity cabinets, medicine boxes, drawers, shower glass descaling, and edge-to-edge floor washes",
+        "Toilets, tubs, and grout scrubbed; shower glass descaled; inside empty vanity cabinets, medicine boxes, and drawers wiped; floors washed edge to edge",
       ],
       [
         "Rooms & closets",
@@ -843,11 +861,11 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     scopeRows: [
       [
         "Empty kitchens",
-        "Deep kitchen reset plus wiped cleared island drawers, walk-in pantries, upper cabinets, hood grease screens, and accessible dishwasher edges",
+        "Counters, cooktop, cabinet faces, and baseboards detailed; inside cleared island drawers, walk-in pantries, and upper cabinets wiped; hood screens and dishwasher degreased",
       ],
       [
         "Empty bathrooms",
-        "Deep bath reset plus wiped empty double-vanity boxes, linen cabinets, drawers, glass shower doors, and corner-to-corner tile floors",
+        "Toilets, glass shower doors, and grout scrubbed; inside empty double vanities, linen cabinets, and drawers wiped; tile floors washed corner to corner",
       ],
       [
         "Rooms & closets",
@@ -1025,7 +1043,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Residences across North Fresno split into two main floor-plan families. East toward Champlain, Perrin, Fort Washington, and Copper River (93720 and 93730), two-story stucco homes pair wide porcelain or LVP downstairs rooms with three to five bathrooms and stone-topped islands. West across Bullard, Palm Bluffs, and Van Ness Extension (93711), custom bluff properties mix engineered or solid oak floors, travertine showers, and formal dining wings.",
       "Sending 1 to 2 cleaners on standard visits (or 3 on larger deep and move-out jobs) lets routine kitchen, bathroom, dusting, and floor care finish cleanly in one scheduled block. Smaller condos and patio homes near Alluvial Avenue and Friant Road price right near our $165 starting floor.",
       "Starting on your second recurring visit, weekly schedules save 20%, bi-weekly saves 15%, and monthly saves 10%, with no contracts and your gate-code notes saved on your profile.",
-      "From morning commuter departures along Friant Road and Herndon Avenue to quiet cul-de-sacs above the San Joaquin River bluffs, you pick the arrival window that fits your household routine, and the same 45-point room checklist guides every visit.",
+      "From morning commuter departures along Friant Road and Herndon Avenue to quiet cul-de-sacs above the San Joaquin River bluffs, you pick the arrival window that fits your household routine, and the same 40-point room checklist guides every visit.",
     ],
     homeNotes: [
       "Honed travertine, marble vanities, and sealed hardwood in 93730 and 93711 are cleaned with pH-appropriate neutral sprays.",

@@ -162,12 +162,12 @@ export default function FresnoBeforeAfterSlider({
     pos >= 90 ? "before" : pos <= 10 ? "after" : Math.abs(pos - 50) <= 6 ? "split" : null;
 
   return (
-    <div className="space-y-6" data-testid="fresno-before-after-slider">
+    <div className="min-w-0 max-w-full space-y-6" data-testid="fresno-before-after-slider">
       {/* Architectural underline room tabs */}
       <div
         role="tablist"
         aria-label="Select cleaned surface to inspect"
-        className="flex items-center gap-4 overflow-x-auto border-b border-hairline [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline sm:flex-nowrap sm:overflow-x-auto sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {SURFACE_TABS.map((surface) => {
           const selected = surface.id === activeSurface.id;

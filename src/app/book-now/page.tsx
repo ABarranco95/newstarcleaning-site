@@ -6,11 +6,11 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
-import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import { MarketCoverage } from "@/components/MarketAreas";
-import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
@@ -62,7 +62,7 @@ const tierFloors = [
 const bookNowFaqs = [
   {
     q: "How do I see my exact flat-rate price?",
-    a: "Choose Standard, Deep, or Move-Out above, then enter your ZIP code, bedrooms, bathrooms, and square footage. Homes in Fresno, Clovis, and Madera see a flat price right away.",
+    a: "Choose Standard, Deep, or Move-Out above, then set bedrooms, bathrooms, and square footage. Homes in Fresno, Clovis, and Madera see a flat price instantly, with no phone number needed.",
   },
   {
     q: "When is my card charged?",
@@ -94,7 +94,7 @@ export default function BookNow() {
             </nav>
             <h1 id="book-now-heading">Book house cleaning in Fresno, Clovis &amp; Madera</h1>
             <p className="cost-guide-lead mt-2 lg:mt-4">
-              Enter your ZIP code and home details to see your flat rate, then pick an open Monday
+              Set your home details to see your flat rate, then pick an open Monday
               through Saturday spot with $0 charged today.
             </p>
             <div className="mt-3 lg:mt-4">
@@ -103,12 +103,10 @@ export default function BookNow() {
           </div>
 
           <div className="cost-guide-picker order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-            <PricePicker
+            <UnifiedPriceEstimator
               id="price"
-              source="organic_book_now_price"
-              leadSource="organic_quote_page"
               directBookingUrl={directBookingUrl}
-              quoteHref="#price"
+              source="organic_quote_page"
             />
           </div>
 
@@ -198,7 +196,7 @@ export default function BookNow() {
               cleaning supplies and vacuums to every visit.
             </p>
           </div>
-          <InteractiveScopeExplorer />
+          <UnifiedCleaningChecklist variant="preview" directBookingUrl={directBookingUrl} />
         </div>
       </section>
 
@@ -221,7 +219,7 @@ export default function BookNow() {
             <MarketCoverage booking />
           </p>
           <div className="site-links">
-            <Link href="/checklist">Read the full 45-point checklist</Link>
+            <Link href="/checklist">Read the full 40-point checklist</Link>
             <Link href="/our-work">Inspect real before-and-after photos</Link>
           </div>
         </div>
@@ -264,6 +262,7 @@ export default function BookNow() {
                         baseUrl={directBookingUrl}
                         sourcePage="/book-now"
                         ctaLocation="book_now_closing"
+                        sessionHome
                         label="Book online at your price"
                         showIcon={false}
                         className="home-button"

@@ -5,11 +5,12 @@ import { Suspense } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import PhotoStrip from "@/components/PhotoStrip";
-import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import ServiceCityLocalCopy from "@/components/ServiceCityLocalCopy";
 import SiteHero from "@/components/SiteHero";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
@@ -209,6 +210,12 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const presentation = servicePresentation[service.slug];
   const content = getServiceCityContent(service.slug, citySlug);
   const directBookingUrl = resolveDirectBookingUrl();
+  const calcService: "STANDARD" | "DEEP" | "MOVE_OUT" =
+    service.slug === "deep-cleaning"
+      ? "DEEP"
+      : service.slug === "move-out-cleaning"
+        ? "MOVE_OUT"
+        : "STANDARD";
   const quoteHref = `/book-now?${new URLSearchParams({
     service: quoteFormService(service),
     city: cityName,
@@ -249,15 +256,12 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           },
         ]}
       >
-        <PricePicker
+        <UnifiedPriceEstimator
           id="price"
-          service={quoteFormService(service)}
-          lockService
-          source={`organic_${service.slug}_${citySlug}_price`}
-          leadSource={`organic_${service.slug}_${citySlug}`}
-          defaultCity={cityName}
+          defaultService={calcService}
+          city={cityName}
           directBookingUrl={directBookingUrl}
-          quoteHref={quoteHref}
+          source={`organic_${service.slug}_${citySlug}_price`}
         />
       </SiteHero>
 
@@ -287,7 +291,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             {scopeHeading}
           </h2>
           <Link href="/checklist" className="home-text-link lg:text-lg">
-            Read the full 45-point checklist
+            Read the full 40-point checklist
           </Link>
         </div>
 
@@ -325,6 +329,14 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div className="mt-8">
+          <UnifiedCleaningChecklist
+            variant="preview"
+            initialTier={calcService}
+            city={cityName}
+            directBookingUrl={directBookingUrl}
+          />
         </div>
       </section>
 
@@ -371,6 +383,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                       city={cityName}
                       sourcePage={`/${serviceCity}`}
                       ctaLocation="service_city_closing"
+                      sessionHome
                       label="Book online"
                       showIcon={false}
                       className="home-button w-full"

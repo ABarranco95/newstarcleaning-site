@@ -3252,14 +3252,14 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "href": "/checklist",
-        "label": "45-point room-by-room cleaning checklist"
+        "label": "40-point room-by-room cleaning checklist"
       }
     ],
     "body": [
       {
         "paragraphs": [
           "When comparing quotes from local cleaners in Fresno, Clovis, and Madera, your first decision is choosing between standard house cleaning and deep cleaning. Picking the right tier upfront protects both your budget and the finished result: booking standard upkeep when bathrooms and trim hold months of buildup leaves too little scheduled time for detail scrubbing, while booking a deep clean on an already maintained house pays for extra crew hours your rooms do not need.",
-          "At New Star Cleaning, both tiers follow our written 45-point checklist with all supplies and HEPA vacuums brought by our insured crew. Standard cleaning starts at $165 for maintained homes, and deep cleaning starts at $235 when rooms need extra buildup and trim work."
+          "At New Star Cleaning, both tiers follow our written 40-point checklist with all supplies and HEPA vacuums brought by our insured crew. Standard cleaning starts at $165 for maintained homes, and deep cleaning starts at $235 when rooms need extra buildup and trim work."
         ],
         "table": {
           "caption": "Standard house cleaning vs. deep cleaning task comparison",
@@ -3304,7 +3304,7 @@ export const blogPosts: BlogPost[] = [
         "links": [
           {
             "href": "/checklist",
-            "label": "Compare all three residential tiers on our 45-point checklist"
+            "label": "Compare all three residential tiers on our 40-point checklist"
           },
           {
             "href": "/cleaning-services-fresno",
@@ -3584,7 +3584,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         "href": "/checklist",
-        "label": "See our 45-point cleaning checklist"
+        "label": "See our 40-point cleaning checklist"
       }
     ],
     "body": [
@@ -3631,7 +3631,7 @@ export const blogPosts: BlogPost[] = [
         "links": [
           {
             "href": "/checklist",
-            "label": "Review our full client prep & 45-point scope table"
+            "label": "Review our full client prep & 40-point scope table"
           },
           {
             "href": "/cleaning-services-fresno",

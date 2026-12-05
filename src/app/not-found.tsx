@@ -6,14 +6,14 @@ import SiteHero from "@/components/SiteHero";
 export const metadata: Metadata = {
   title: { absolute: "Page Not Found | New Star Cleaning" },
   description:
-    "That page could not be found. Check flat-rate house cleaning prices in Fresno, Clovis, and Madera, browse our 45-point checklist, or call (559) 785-2822.",
+    "That page could not be found. Check flat-rate house cleaning prices in Fresno, Clovis, and Madera, browse our 40-point checklist, or call (559) 785-2822.",
   robots: { index: false, follow: true },
 };
 
 const recoveryLinks = [
   { href: "/services", label: "Cleaning services" },
   { href: "/service-areas", label: "Fresno, Clovis & Madera areas" },
-  { href: "/checklist", label: "45-point checklist" },
+  { href: "/checklist", label: "40-point checklist" },
   { href: "/our-work", label: "Before & after photos" },
   { href: "/about", label: "About New Star Cleaning" },
   { href: "/contact", label: "Contact us" },

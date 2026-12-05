@@ -6,81 +6,48 @@ import { usePathname } from "next/navigation";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import { bookingServiceName, homeQuoteParams } from "@/lib/homeQuoteContext";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import {
+  CHECKLIST_POINT_TOTAL,
+  CLEANING_ROOMS,
+  ROOM_TIER_SUMMARIES,
+  SCOPE_TIER_META,
+  TIER_TASK_COUNTS,
+  type ScopeTier,
+} from "@/lib/cleaningScope";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
 const choices = [
   {
+    tier: "STANDARD",
     slug: "standard-cleaning",
     label: "Standard",
-    floor: 165,
+    floor: SCOPE_TIER_META.STANDARD.floor,
     fit: "Weekly, bi-weekly, monthly, or one-time upkeep",
   },
   {
+    tier: "DEEP",
     slug: "deep-cleaning",
     label: "Deep",
-    floor: 235,
+    floor: SCOPE_TIER_META.DEEP.floor,
     fit: "First visits, seasonal resets, and built-up rooms",
   },
   {
+    tier: "MOVE_OUT",
     slug: "move-out-cleaning",
     label: "Move-In / Move-Out",
-    floor: 325,
+    floor: SCOPE_TIER_META.MOVE_OUT.floor,
     fit: "Empty homes before keys change hands",
   },
-] as const;
+] as const satisfies ReadonlyArray<{
+  tier: ScopeTier;
+  slug: string;
+  label: string;
+  floor: number;
+  fit: string;
+}>;
 
 export type ServiceSlug = (typeof choices)[number]["slug"];
-
-const scopeRows: ReadonlyArray<{
-  area: string;
-  values: Record<ServiceSlug, string>;
-}> = [
-  {
-    area: "Kitchen",
-    values: {
-      "standard-cleaning":
-        "Counters and cleared backsplashes wiped, stovetop, knobs, range hood, sink, exterior appliances, microwave interior, floors.",
-      "deep-cleaning":
-        "Everything in Standard, plus hand-scrubbed backsplash, cabinet fronts and handles, and detailed floor edges.",
-      "move-out-cleaning":
-        "Everything in Deep, plus empty cabinet and drawer interiors wiped inside and out, dishwasher interior and filter cleaned.",
-    },
-  },
-  {
-    area: "Bathrooms",
-    values: {
-      "standard-cleaning":
-        "Toilets, tubs, showers, sinks, mirrors, fixtures, cabinet fronts spot-cleaned, and floors vacuumed and mopped.",
-      "deep-cleaning":
-        "Everything in Standard, plus detailed shower glass and tile buildup, reachable grout, and behind toilet bases.",
-      "move-out-cleaning":
-        "Everything in Deep, plus empty vanity cabinet and drawer interiors wiped clean.",
-    },
-  },
-  {
-    area: "Bedrooms, living & trim",
-    values: {
-      "standard-cleaning":
-        "Accessible surfaces dusted, reachable ceiling fans and light fixtures dusted, mirrors, cobwebs removed, floors cleaned.",
-      "deep-cleaning":
-        "Everything in Standard, plus hand-wiped baseboards, door frames, switch plates, return vents, window sills, and trim.",
-      "move-out-cleaning":
-        "Everything in Deep, plus empty closet shelves and rods wiped, accessible blinds dusted, and edge-to-edge floors.",
-    },
-  },
-  {
-    area: "Cabinets & add-ons",
-    values: {
-      "standard-cleaning":
-        "Inside oven, empty fridge, interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
-      "deep-cleaning":
-        "Inside oven, empty fridge, interior windows, empty cabinets, and carpet shampooing quoted before arrival.",
-      "move-out-cleaning":
-        "Empty cabinet, drawer, and closet interiors included. Inside oven, empty fridge, interior windows, and carpet shampooing optional.",
-    },
-  },
-];
 
 const subscribeEmpty = () => () => {};
 const getClientSearch = () =>
@@ -131,6 +98,29 @@ function buildSsrPortalHref(args: {
   }
 }
 
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-[3px] h-[18px] w-[18px] shrink-0 text-navy"
+    >
+      <path d="M4.5 10.5 8 14l7.5-8" />
+    </svg>
+  );
+}
+
+/**
+ * Service comparison for the homepage and area hubs. Every cell is a
+ * standalone description of that tier's work from the canonical scope in
+ * lib/cleaningScope.ts. Desktop (>= 1024px) shows the comparison table; below
+ * that each tier collapses to a single compact block with its own CTA.
+ */
 export default function HomeServices({
   defaultCity,
   photos: _photos,
@@ -156,11 +146,11 @@ export default function HomeServices({
             Comparison of Standard, Deep, and Move-In / Move-Out house cleaning scope and starting
             prices
           </caption>
-          <thead className="hidden border-b border-hairline bg-band md:table-header-group">
+          <thead className="hidden border-b border-hairline bg-band lg:table-header-group">
             <tr>
               <th
                 scope="col"
-                className="w-[22%] px-5 py-5 align-bottom text-[14px] font-bold text-slate"
+                className="w-[22%] px-5 py-5 align-bottom text-[14px] font-[560] text-slate"
               >
                 Room &amp; scope
               </th>
@@ -170,13 +160,14 @@ export default function HomeServices({
                   scope="col"
                   className="w-[26%] border-l border-hairline px-5 py-5 align-top"
                 >
-                  <span className="block text-base font-bold leading-[1.35] text-ink lg:text-lg">
+                  <span className="block text-lg font-[600] leading-[1.35] text-ink">
                     {choice.label}
                   </span>
-                  <span className="mt-1 block text-base font-bold text-navy tabular-nums lg:text-lg">
+                  <span className="mt-1 block text-lg font-[650] text-navy tabular-nums">
                     from ${choice.floor}
                   </span>
-                  <span className="mt-1 block text-[14px] font-normal leading-[1.45] text-slate">
+                  <span className="mt-1 block text-[14px] font-[420] leading-[1.45] text-slate">
+                    {TIER_TASK_COUNTS[choice.tier]} of {CHECKLIST_POINT_TOTAL} checklist tasks.{" "}
                     {choice.fit}
                   </span>
                 </th>
@@ -184,38 +175,35 @@ export default function HomeServices({
             </tr>
           </thead>
 
-          <tbody className="block md:table-row-group">
-            {scopeRows.map((row) => (
-              <tr
-                key={row.area}
-                className="block border-b border-hairline px-5 py-5 md:table-row md:p-0"
-              >
+          <tbody className="hidden lg:table-row-group">
+            {CLEANING_ROOMS.map((room) => (
+              <tr key={room.id} className="border-b border-hairline">
                 <th
                   scope="row"
-                  className="block pb-3 text-base font-bold leading-[1.35] text-ink md:table-cell md:px-5 md:py-4 md:align-top lg:text-lg"
+                  className="px-5 py-4 align-top text-lg font-[600] leading-[1.35] text-ink"
                 >
-                  {row.area}
+                  {room.name}
                 </th>
                 {choices.map((choice) => (
                   <td
                     key={choice.slug}
-                    className="block border-t border-hairline py-3 text-[14px] leading-[1.5] text-slate first-of-type:border-t-0 md:table-cell md:border-t-0 md:border-l md:border-hairline md:px-5 md:py-4 md:align-top"
+                    className="border-l border-hairline px-5 py-4 align-top text-[15px] leading-[1.55] text-slate"
                   >
-                    <span className="mb-1 block text-[14px] font-bold text-ink md:hidden">
-                      {choice.label}
+                    <span className="flex gap-2.5">
+                      <CheckIcon />
+                      <span>{ROOM_TIER_SUMMARIES[room.id][choice.tier]}</span>
                     </span>
-                    <span className="block">{row.values[choice.slug]}</span>
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
 
-          <tfoot className="block bg-band md:table-footer-group">
-            <tr className="block px-5 py-5 md:table-row md:p-0">
+          <tfoot className="block bg-paper lg:table-footer-group lg:bg-band">
+            <tr className="block lg:table-row">
               <th
                 scope="row"
-                className="hidden px-5 py-5 align-middle text-[14px] font-bold text-slate md:table-cell"
+                className="hidden px-5 py-5 align-middle text-[14px] font-[560] text-slate lg:table-cell"
               >
                 Select tier
               </th>
@@ -227,8 +215,8 @@ export default function HomeServices({
                 const utmSourceValue = query.get("utm_source") || undefined;
                 const isPrimary = choice.slug === "deep-cleaning";
                 const buttonClassName = isPrimary
-                  ? "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-gold bg-gold px-4 py-2.5 text-center text-base font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985] lg:text-lg"
-                  : "inline-flex min-h-[44px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2.5 text-center text-base font-bold text-navy transition-colors hover:bg-band active:scale-[0.985] lg:text-lg";
+                  ? "inline-flex min-h-[48px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-gold bg-gold px-4 py-2.5 text-center text-base font-[600] text-navy-900 transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
+                  : "inline-flex min-h-[48px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2.5 text-center text-base font-[600] text-navy transition-colors hover:bg-band active:scale-[0.985]";
 
                 const ssrPortalAnchor = directBookingUrl ? (
                   <a
@@ -250,12 +238,19 @@ export default function HomeServices({
                   <td
                     key={choice.slug}
                     data-service={choice.slug}
-                    className="block border-t border-hairline py-4 first-of-type:border-t-0 first-of-type:pt-0 last-of-type:pb-0 md:table-cell md:border-t-0 md:border-l md:border-hairline md:px-5 md:py-5 md:align-top"
+                    className="block border-t border-hairline px-5 py-5 first-of-type:border-t-0 lg:table-cell lg:border-t-0 lg:border-l lg:border-hairline lg:align-top"
                   >
-                    <div className="mb-3 md:hidden">
-                      <span className="text-base font-bold text-ink lg:text-lg">{choice.label}</span>
+                    <div className="mb-4 flex items-baseline justify-between gap-3 lg:hidden">
+                      <span className="text-[17px] font-[600] text-ink">{choice.label}</span>
+                      <span className="text-[17px] font-[650] text-navy tabular-nums">
+                        from ${choice.floor}
+                      </span>
                     </div>
-                    <div className="flex flex-col gap-2">
+                    <p className="-mt-2 mb-4 text-[15px] leading-[1.5] text-slate lg:hidden">
+                      {TIER_TASK_COUNTS[choice.tier]} of {CHECKLIST_POINT_TOTAL} checklist tasks.{" "}
+                      {choice.fit}
+                    </p>
+                    <div className="flex flex-col gap-1">
                       {directBookingUrl ? (
                         hydrated ? (
                           <Suspense fallback={ssrPortalAnchor}>
@@ -281,7 +276,7 @@ export default function HomeServices({
                       )}
                       <Link
                         href={`/services/${choice.slug}#whats-included`}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[14px] font-bold text-navy underline underline-offset-4 hover:text-ink"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[15px] font-[600] text-navy underline decoration-hairline decoration-2 underline-offset-[6px] hover:decoration-current"
                       >
                         What&apos;s included
                       </Link>

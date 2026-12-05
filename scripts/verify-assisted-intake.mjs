@@ -791,21 +791,25 @@ const areas = loadTs(site, "src/lib/serviceAreas.ts").serviceAreas;
 const comboMounts = [];
 for (const params of comboPage.generateStaticParams()) {
   const tree = flattenElements(await comboPage.default({ params: Promise.resolve(params) }));
-  const picker = tree.find((node) => node.type === "PricePicker");
+  const picker = tree.find((node) => node.type === "UnifiedPriceEstimator" || node.type === "PricePicker");
   assert(picker, `${params.serviceCity} has its hero form`);
   const area = [...areas].sort((a, b) => b.slug.length - a.slug.length).find((candidate) => params.serviceCity.endsWith(`-${candidate.slug}`));
   assert(area, "combo area exists");
   const serviceSlug = params.serviceCity.slice(0, -(area.slug.length + 1));
   const expectedService = serviceSlug === "standard-cleaning" ? "Standard recurring cleaning" : serviceSlug === "deep-cleaning" ? "Deep cleaning" : "Move-in / move-out cleaning";
-  assert.equal(picker.props.leadSource, `organic_${serviceSlug}_${area.slug}`);
-  assert.equal(picker.props.defaultCity, area.name);
-  assert.equal(picker.props.service, expectedService);
+  const expectedCalcService = serviceSlug === "standard-cleaning" ? "STANDARD" : serviceSlug === "deep-cleaning" ? "DEEP" : "MOVE_OUT";
+  const isUnified = picker.type === "UnifiedPriceEstimator";
+  const resolvedSource = isUnified ? picker.props.source : picker.props.leadSource;
+  const resolvedCity = isUnified ? picker.props.city : picker.props.defaultCity;
+  assert.equal(resolvedSource, isUnified ? `organic_${serviceSlug}_${area.slug}_price` : `organic_${serviceSlug}_${area.slug}`);
+  assert.equal(resolvedCity, area.name);
+  assert.equal(isUnified ? picker.props.defaultService : picker.props.service, isUnified ? expectedCalcService : expectedService);
   for (const pageForm of tree.filter((node) => node.type === "QuickQuoteForm")) {
-    assert.equal(pageForm.props.source, picker.props.leadSource);
+    assert.equal(pageForm.props.source, resolvedSource);
     assert.equal(pageForm.props.defaultCity, area.name);
     assert.equal(pageForm.props.defaultService, expectedService);
   }
-  comboMounts.push({ path: `/${params.serviceCity}`, ...picker.props });
+  comboMounts.push({ path: `/${params.serviceCity}`, leadSource: `organic_${serviceSlug}_${area.slug}`, defaultCity: resolvedCity, service: expectedService });
 }
 const clovis = comboMounts.find((mount) => mount.path === "/deep-cleaning-clovis");
 assert(clovis, "requested Fresno-market combo case exists");

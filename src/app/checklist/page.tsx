@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import FresnoInteractiveChecklist from "@/components/FresnoInteractiveChecklist";
+import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import HomeBookingLink from "@/components/HomeBookingLink";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
 import MarketPhone from "@/components/MarketPhone";
-import ProofRow from "@/components/ProofRow";
 import SiteHero from "@/components/SiteHero";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
 import { business } from "@/lib/business";
+import { CHECKLIST_POINT_TOTAL } from "@/lib/cleaningScope";
 import { homeResultPhotos } from "@/lib/realWorkPhotos";
 import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
 import { socialMetadata } from "@/lib/socialMeta";
 import "./../fresno-checklist.css";
 
-const renderedTitle = "45-Point Cleaning Checklist in Fresno | New Star Cleaning";
-const metaDescription =
-  "Compare all 45 room-by-room tasks across standard ($165+), deep ($235+), and move-out ($325+) house cleaning in Fresno, Clovis, and Madera, plus add-ons.";
+const renderedTitle = `${CHECKLIST_POINT_TOTAL}-Point Cleaning Checklist in Fresno | New Star Cleaning`;
+const metaDescription = `See all ${CHECKLIST_POINT_TOTAL} room-by-room tasks in standard ($165+), deep ($235+), and move-out ($325+) house cleaning in Fresno, Clovis, and Madera, plus optional add-ons.`;
 
 export const metadata: Metadata = {
   title: { absolute: renderedTitle },
@@ -35,27 +32,27 @@ const faqs = [
   {
     question: "Do you do laundry, wash dishes, make beds, or organize clutter?",
     answer:
-      "No. New Star Cleaning focuses strictly on surface, fixture, and floor cleaning. Dishes, laundry, changing sheets, bed making, organizing belongings, and packing are excluded so 100% of your visit goes toward scrubbing your home.",
+      "No. We clean surfaces, fixtures, and floors. Dishes, laundry, changing sheets, bed making, organizing, and packing are left out so your whole visit goes toward cleaning.",
   },
   {
-    question: "Are inside the oven and refrigerator included in deep or move-out cleaning?",
+    question: "Are the inside of the oven and fridge part of the 40 points?",
     answer:
-      "Empty microwave interiors are included when accessible. Inside-oven cleaning (+$45, cool and empty) and inside-refrigerator cleaning (+$35, cleared of food) are optional add-ons on every tier so you only pay for them when needed.",
+      "No. They are optional add-ons on every service: inside oven +$45 (cool and empty) and inside fridge +$35 (cleared of food). The microwave interior is included when it is empty.",
   },
   {
-    question: "When are cabinet and drawer interiors included automatically?",
+    question: "When are cabinet and closet interiors included?",
     answer:
-      "Wiping inside cleared kitchen cabinets, bathroom vanities, drawers, and closets is included automatically on our $325+ empty-home Move-In / Move-Out clean, and available as an optional add-on on furnished homes when shelves are emptied beforehand.",
+      "Every Move-Out clean wipes the inside of empty cabinets, drawers, vanities, closets, and the laundry area at no extra cost. On furnished Standard or Deep visits, cabinet interiors are quoted on request once they are emptied.",
   },
   {
     question: "Does move-out cleaning promise a security deposit return?",
     answer:
-      "No cleaning service controls a landlord or property manager's deposit decision, because paint scuffs, carpet wear, repairs, and lease clauses sit outside cleaning scope. If any item on your agreed checklist is missed, report it within 24 hours and we return to fix it at no charge.",
+      "No cleaning service controls a landlord or property manager's deposit decision, because paint scuffs, carpet wear, repairs, and lease clauses sit outside cleaning scope. If any item on your agreed checklist is missed, tell us within 24 hours and we return to fix it at no charge.",
   },
   {
     question: "Will deep cleaning remove permanent hard-water etching or damaged grout?",
     answer:
-      "Deep cleaning lifts removable soap scum, mineral buildup, and surface grime, while permanent glass etching, failing caulk, rust bleeds, or stained grout require repair or restoration trades.",
+      "Deep cleaning lifts removable soap scum, mineral buildup, and surface grime. Permanent glass etching, failing caulk, rust stains, or stained grout need repair or restoration trades.",
   },
 ] as const;
 
@@ -64,77 +61,64 @@ export default function ChecklistPage() {
     <div className="site-reference">
       <SiteHero
         eyebrow="Fresno, Clovis & Madera"
-        title="45-point room-by-room cleaning checklist"
-        description="Every home we clean in Fresno, Clovis, and Madera follows this written room-by-room checklist so you know what is included before we arrive. Compare Standard ($165+), Deep ($235+), and empty-home Move-In / Move-Out ($325+) tasks room by room."
+        title={`${CHECKLIST_POINT_TOTAL}-point room\u2011by\u2011room cleaning checklist`}
+        description="Every visit follows this written checklist. Pick a service to see each task it includes, room by room."
         photo={homeResultPhotos[0]}
-        proof={<ProofRow tone="light" />}
-        breadcrumbs={[{ label: "New Star", href: "/" }]}
+        compactPhoto
+        breadcrumbs={[
+          { label: "New Star", href: "/" },
+          { label: "Checklist", href: "/checklist" },
+        ]}
       >
         <div className="site-actions">
           <HomeBookingLink />
-          <Suspense fallback={null}>
-            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
-          </Suspense>
         </div>
       </SiteHero>
 
-      <section id="interactive-checklist" className="site-section scroll-mt-24">
-        <FresnoInteractiveChecklist />
+      <section
+        id="interactive-checklist"
+        className="ucc-page-section scroll-mt-24"
+        aria-label={`${CHECKLIST_POINT_TOTAL}-point cleaning checklist`}
+      >
+        <UnifiedCleaningChecklist variant="full" showBoundaries={false} />
       </section>
 
-      <section className="site-muted">
+      <section className="site-muted" aria-labelledby="checklist-faq-title">
         <div className="site-section site-split">
           <div>
-            <h2>Before our crew arrives</h2>
-            <p className="site-intro">
-              Quick prep keeps counters and floors clear so your team spends the entire
-              appointment scrubbing rooms instead of moving belongings.
-            </p>
-            <ul className="site-list">
-              {clientPrepChecklist.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2>Scope boundaries</h2>
+            <h2 id="checklist-faq-title">Scope questions</h2>
             <p className="site-intro">
               We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration sit outside our scope.
             </p>
-            <div className="site-disclosures mt-6">
-              <details open>
-                <summary>Not included</summary>
-                <ul className="site-list">
-                  {serviceLimitations.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
+            <div className="site-links">
+              <Link href="/services">Compare cleaning services</Link>
+              <Link href="/our-work">See local before-and-after photos</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="site-section site-split">
-        <div>
-          <h2>Scope questions</h2>
-          <p className="site-intro">
-            Straight answers on optional add-ons, cabinet interiors, and our 24-hour
-            make-it-right promise across Fresno, Clovis, and Madera.
-          </p>
-          <div className="site-links">
-            <Link href="/services">Compare all cleaning services</Link>
-            <Link href="/our-work">See local before-and-after photos</Link>
-          </div>
-        </div>
-        <div className="site-disclosures">
-          {faqs.map((faq) => (
-            <details key={faq.question}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
+          <div className="site-disclosures">
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+            <details>
+              <summary>Not included</summary>
+              <ul className="site-list">
+                {serviceLimitations.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </details>
-          ))}
+            <details>
+              <summary>Before our crew arrives</summary>
+              <ul className="site-list">
+                {clientPrepChecklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -142,19 +126,14 @@ export default function ChecklistPage() {
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
           <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
             <div>
-              <h2 id="checklist-closing-title">See your flat-rate price online</h2>
+              <h2 id="checklist-closing-title">See your flat&#8209;rate price online</h2>
               <p className="site-intro">
-                Choose Standard ($165+), Deep ($235+), or empty-home Move-Out ($325+), enter
-                your Fresno, Clovis, or Madera ZIP code, and reserve online with $0 charged
-                today. Free cancel or reschedule up to 24 hours before (50% after).
+                Enter your home size, pick a time, and reserve with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).
               </p>
             </div>
             <div>
               <div className="site-actions mt-0">
                 <HomeBookingLink />
-                <Suspense fallback={null}>
-                  <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
-                </Suspense>
               </div>
               <MarketPhone className="site-hero-phone mt-4" location="checklist_closing" />
             </div>
@@ -165,7 +144,7 @@ export default function ChecklistPage() {
       <BreadcrumbSchema
         items={[
           { name: "Home", url: business.siteUrl },
-          { name: "45-Point Checklist", url: `${business.siteUrl}/checklist` },
+          { name: `${CHECKLIST_POINT_TOTAL}-Point Checklist`, url: `${business.siteUrl}/checklist` },
         ]}
       />
       <script

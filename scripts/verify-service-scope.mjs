@@ -68,11 +68,11 @@ assert(
 );
 
 assert(
-  serviceDetailPage.includes("<InteractiveScopeExplorer") &&
+  serviceDetailPage.includes("<UnifiedCleaningChecklist") &&
     serviceDetailPage.includes("scopeNotes") &&
     serviceDetailPage.includes("clientPrepChecklist") &&
     serviceDetailPage.includes("/checklist"),
-  "service detail pages render InteractiveScopeExplorer, scope notes, prep checklist, and checklist link",
+  "service detail pages render UnifiedCleaningChecklist, scope notes, prep checklist, and checklist link",
 );
 
 assert(

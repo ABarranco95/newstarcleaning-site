@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HomeBookingLink from "@/components/HomeBookingLink";
@@ -10,48 +10,91 @@ import { business } from "@/lib/business";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
+// Anything that already carries a primary action (heroes, inline CTAs, quote forms) or the
+// page end (closing stage, footer). While any of these intersect the viewport the fixed
+// thumb bar stays hidden, so it never paints over the hero photo at scrollY=0.
+const CONFLICT_SELECTOR = [
+  "[data-site-hero]",
+  ".fresno-hero",
+  ".site-actions",
+  "#quote-form",
+  "[data-quote-next]",
+  ".qf-submit",
+  ".fresno-calc-cta",
+  ".site-links",
+  ".ns-moon-haze-stage",
+  "footer",
+].join(", ");
+
+// Fields that raise the on-screen keyboard. Checkboxes, radios and sliders do not.
+const EDITING_SELECTOR =
+  "input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']), textarea, select, [contenteditable='true']";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export default function MobileContactActions() {
   const pathname = usePathname();
   const [editing, setEditing] = useState(false);
-  const [quoteInView, setQuoteInView] = useState<string | null>(null);
+  // Starts as "in view" so the bar is hidden on the server render and first paint;
+  // the observer below reveals it only once every conflicting surface has scrolled away.
+  const [quoteInView, setQuoteInView] = useState<string | null>(pathname);
 
-  useEffect(() => {
-    const targets = document.querySelectorAll(
-      "#quote-form, [data-quote-next], .qf-submit, .fresno-calc-cta, .site-links, .ns-moon-haze-stage, footer",
-    );
+  useIsomorphicLayoutEffect(() => {
     const visible = new Set<Element>();
-    const syncInitial = () => {
-      const vh = window.innerHeight || 0;
-      const isShortPage = document.documentElement.scrollHeight <= vh + 160;
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.height > 0 && rect.top < vh && rect.bottom > 0) visible.add(el);
-      });
-      setQuoteInView(isShortPage || visible.size ? pathname : null);
-    };
-    syncInitial();
+    const observed = new WeakSet<Element>();
+    const isShortPage = () =>
+      document.documentElement.scrollHeight <= (window.innerHeight || 0) + 160;
+    const publish = () => setQuoteInView(isShortPage() || visible.size ? pathname : null);
+
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) visible.add(entry.target);
         else visible.delete(entry.target);
       }
-      const vh = window.innerHeight || 0;
-      const isShortPage = document.documentElement.scrollHeight <= vh + 160;
-      setQuoteInView(isShortPage || visible.size ? pathname : null);
+      publish();
     });
-    targets.forEach((quote) => observer.observe(quote));
-    return () => observer.disconnect();
+
+    const scan = () => {
+      const vh = window.innerHeight || 0;
+      document.querySelectorAll(CONFLICT_SELECTOR).forEach((el) => {
+        if (observed.has(el)) return;
+        observed.add(el);
+        const rect = el.getBoundingClientRect();
+        if (rect.height > 0 && rect.top < vh && rect.bottom > 0) visible.add(el);
+        observer.observe(el);
+      });
+      for (const el of visible) {
+        if (!el.isConnected) visible.delete(el);
+      }
+      publish();
+    };
+    scan();
+
+    // Late-mounting CTAs (estimators, Suspense boundaries) get observed too.
+    let frame = 0;
+    const mutations = new MutationObserver(() => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        scan();
+      });
+    });
+    const main = document.querySelector("main") ?? document.body;
+    mutations.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
   useEffect(() => {
     const viewport = window.visualViewport;
     const update = () =>
       setEditing(
-        Boolean(
-          document.activeElement?.matches(
-            "input, textarea, select, [contenteditable='true']",
-          ),
-        ) || Boolean(viewport && window.innerHeight - viewport.height > 150),
+        Boolean(document.activeElement?.matches(EDITING_SELECTOR)) ||
+          Boolean(viewport && window.innerHeight - viewport.height > 150),
       );
     update();
     document.addEventListener("focusin", update);

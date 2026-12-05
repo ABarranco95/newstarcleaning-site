@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLockup } from "@/components/HomeHeader";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import { business } from "@/lib/business";
@@ -96,12 +96,7 @@ export default function HomeFooter() {
       <div className="home-footer-inner">
         <div className="home-footer-navigation">
           <div className="home-footer-brand">
-            <Image
-              src="/brand/nsc-lockup-horizontal-reverse.svg"
-              alt="New Star Cleaning"
-              width={176}
-              height={41}
-            />
+            <BrandLockup reverse />
             <p>{business.serviceAreaDescription}</p>
             <p className="home-footer-proof">
               Insured local crews trusted by hundreds of happy clients in Fresno, Clovis, and Madera. COI available on request.

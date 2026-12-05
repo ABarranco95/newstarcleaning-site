@@ -61,15 +61,15 @@ const companyFactRows: readonly [string, string][] = [
   ],
   [
     "Written scope & return policy",
-    "45-point checklist, all supplies included, no residential contracts, 24-hr make-it-right return",
+    "40-point checklist, all supplies included, no residential contracts, 24-hr make-it-right return",
   ],
 ];
 
 const standardsSteps = [
   {
-    title: "Written 45-point room checklist",
+    title: "Written 40-point room checklist",
     body: "Kitchens, bathrooms, bedrooms, and floors follow a published tier list so you know what is included and what is an optional add-on before we arrive.",
-    link: { href: "/checklist", label: "Read the 45-point checklist" },
+    link: { href: "/checklist", label: "Read the 40-point checklist" },
   },
   {
     title: "Supplies and HEPA vacuums included",

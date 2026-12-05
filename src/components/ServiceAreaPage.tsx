@@ -6,11 +6,12 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import Icon from "@/components/Icon";
-import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import { FaqSchema } from "@/components/SchemaMarkup";
 import SiteHero from "@/components/SiteHero";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import WorkPhoto from "@/components/WorkPhoto";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, shawEntity, shawEntityLive } from "@/lib/business";
@@ -157,13 +158,11 @@ export default function ServiceAreaPage({
         proof={<ProofRow tone="light" />}
         breadcrumbs={breadcrumbs}
       >
-        <PricePicker
+        <UnifiedPriceEstimator
           id="price"
-          source={`organic_${area.slug}_price`}
-          leadSource={`organic_${area.slug}_service_area`}
-          defaultCity={area.name}
+          city={area.name}
           directBookingUrl={directBookingUrl}
-          quoteHref="#price"
+          source={`organic_${area.slug}_price`}
         />
       </SiteHero>
 
@@ -319,6 +318,14 @@ export default function ServiceAreaPage({
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-8">
+          <UnifiedCleaningChecklist
+            variant="preview"
+            city={area.name}
+            directBookingUrl={directBookingUrl}
+          />
         </div>
 
         <div className="site-local-plan mt-8">
@@ -484,6 +491,7 @@ export default function ServiceAreaPage({
                       city={area.name}
                       sourcePage={`/cleaning-services-${area.slug}`}
                       ctaLocation="area_closing_band"
+                      sessionHome
                       label="Book online"
                       showIcon={false}
                       className="home-button w-full"

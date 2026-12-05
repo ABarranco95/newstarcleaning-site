@@ -218,12 +218,12 @@ export default function OurWorkPage() {
           <p>
             You pay $0 when reserving online, and your card on file is captured only after
             your visit finishes. New Star Cleaning is insured, with a certificate
-            of insurance (COI) available on request. If an item on your written 45-point
+            of insurance (COI) available on request. If an item on your written 40-point
             checklist is overlooked, call or text (559) 785-2822 within 24 hours and we
             return to make it right at no charge.
           </p>
           <div className="site-links">
-            <Link href="/checklist">Compare all 45 checklist tasks</Link>
+            <Link href="/checklist">Compare all 40 checklist tasks</Link>
             <Link href="/service-areas">Check Fresno, Clovis &amp; Madera routes</Link>
           </div>
         </div>

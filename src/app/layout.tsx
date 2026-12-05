@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "./nsc-tokens.css";
 import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
@@ -15,20 +16,15 @@ import PaidAttributionTracker from "@/components/PaidAttributionTracker";
 import MobileContactActions from "@/components/MobileContactActions";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
 
-const newsreader = localFont({
-  src: "./fonts/newsreader-latin-700-normal.woff2",
-  weight: "700",
+// Mona Sans variable (SIL OFL 1.1): wght 200-900, wdth 75-125 from one self-hosted file.
+// The font-stretch range descriptor lets headings use the width axis (112.5% display).
+const monaSans = localFont({
+  src: "./fonts/MonaSansVF.woff2",
+  weight: "200 900",
   style: "normal",
-  variable: "--font-newsreader",
+  variable: "--font-nsc",
   display: "swap",
-});
-
-const sourceSans = localFont({
-  src: "./fonts/source-sans-3-latin-wght-normal.woff2",
-  weight: "400 700",
-  style: "normal",
-  variable: "--font-source-sans-3",
-  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 export const metadata: Metadata = {
@@ -89,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={monaSans.variable}>
       <body className="font-sans antialiased text-ink bg-paper">
         <AnalyticsTags />
         <PageViewTracker />
@@ -97,7 +93,7 @@ export default function RootLayout({
         <WebsiteCallTracker />
         <SchemaMarkup />
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main className="nsc-main min-h-dvh">{children}</main>
         <Footer />
         <MobileContactActions />
       </body>

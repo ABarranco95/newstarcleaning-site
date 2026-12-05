@@ -8,10 +8,9 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
 import Icon from "@/components/Icon";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
-import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
-import PhotoStrip from "@/components/PhotoStrip";
 import HowItWorks from "@/components/HowItWorks";
-import PricePicker from "@/components/PricePicker";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import WorkPhoto from "@/components/WorkPhoto";
@@ -134,6 +133,11 @@ export default function ServiceDetailPage({
           [heroPhoto, ...proofUsed],
         );
   const floorLabel = service.startingPrice ? `From $${service.startingPrice}` : null;
+  const calcService: "STANDARD" | "DEEP" | "MOVE_OUT" = isDeep
+    ? "DEEP"
+    : isMoveOut
+      ? "MOVE_OUT"
+      : "STANDARD";
 
   return (
     <div className="site-reference se-detail-page">
@@ -160,14 +164,11 @@ export default function ServiceDetailPage({
           { label: "Services", href: "/services" },
         ]}
       >
-        <PricePicker
+        <UnifiedPriceEstimator
           id="price"
-          source={`organic_${service.slug}_service_price`}
-          leadSource={`organic_${service.slug}_service`}
-          service={quoteFormService(service)}
-          lockService
+          defaultService={calcService}
           directBookingUrl={directBookingUrl}
-          quoteHref="#price"
+          source={`organic_${service.slug}_service_price`}
         />
       </SiteHero>
 
@@ -190,39 +191,33 @@ export default function ServiceDetailPage({
           <div>
             <h2>
               {isStandard
-                ? "Rooms we have cleaned"
+                ? "Rooms we have cleaned, before and after"
                 : isMoveOut
-                  ? "Homes we have cleaned"
+                  ? "Move-out results, before and after"
                   : "Deep cleaning, before and after"}
             </h2>
           </div>
         </div>
-        {isDeep ? (
-          <FresnoBeforeAfterSlider
-            leadBeforeImage={
-              <Image
-                src={showerDetailPair.before.src}
-                alt={showerDetailPair.before.alt}
-                fill
-                sizes="(min-width: 1024px) 780px, 94vw"
-                className="object-cover"
-              />
-            }
-            leadAfterImage={
-              <Image
-                src={showerDetailPair.after.src}
-                alt={showerDetailPair.after.alt}
-                fill
-                sizes="(min-width: 1024px) 780px, 94vw"
-                className="object-cover"
-              />
-            }
-          />
-        ) : isMoveOut ? (
-          <PhotoStrip photos={moveOutProofPhotos} />
-        ) : (
-          <PhotoStrip photos={standardProofPhotos} />
-        )}
+        <FresnoBeforeAfterSlider
+          leadBeforeImage={
+            <Image
+              src={showerDetailPair.before.src}
+              alt={showerDetailPair.before.alt}
+              fill
+              sizes="(min-width: 1024px) 780px, 94vw"
+              className="object-cover"
+            />
+          }
+          leadAfterImage={
+            <Image
+              src={showerDetailPair.after.src}
+              alt={showerDetailPair.after.alt}
+              fill
+              sizes="(min-width: 1024px) 780px, 94vw"
+              className="object-cover"
+            />
+          }
+        />
       </section>
 
       <div className="service-editorial site-muted">
@@ -321,14 +316,17 @@ export default function ServiceDetailPage({
             </p>
             <div className="site-links">
               <Link href="/checklist" className="home-text-link">
-                Compare all 45 checklist points side by side
+                Compare all 40 checklist points side by side
               </Link>
             </div>
           </div>
 
-          <InteractiveScopeExplorer
-            defaultTier={isDeep ? "DEEP" : isMoveOut ? "MOVE_OUT" : "STANDARD"}
-            lockTier
+          <UnifiedCleaningChecklist
+            variant="service"
+            initialTier={calcService}
+            showAddOnBuilder
+            showBoundaries
+            directBookingUrl={directBookingUrl}
           />
 
           <div className="service-editorial mt-8">
@@ -504,6 +502,7 @@ export default function ServiceDetailPage({
                       service={quoteFormService(service)}
                       sourcePage={`/services/${service.slug}`}
                       ctaLocation="service_closing_band"
+                      sessionHome
                       label="Book online"
                       showIcon={false}
                       className="home-button w-full"

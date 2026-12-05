@@ -175,7 +175,7 @@ export default function BlogIndexPage() {
                   <Link href="/cleaning-services-madera">
                     Madera house cleaning
                   </Link>
-                  <Link href="/checklist">45-point cleaning checklist</Link>
+                  <Link href="/checklist">40-point cleaning checklist</Link>
                 </div>
               </div>
 

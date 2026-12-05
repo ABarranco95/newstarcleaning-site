@@ -8,12 +8,12 @@ import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import GoogleRating from "@/components/GoogleRating";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HowItWorks from "@/components/HowItWorks";
 import MarketPhone from "@/components/MarketPhone";
 import PhotoStrip from "@/components/PhotoStrip";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import {
   bathroomResultPhotos,
   cleanBathroomPhoto,
@@ -135,7 +135,7 @@ export default function ServicesPage() {
       <SiteHero
         eyebrow="Residential & commercial cleaning"
         title="House and commercial cleaning services in Fresno, Clovis & Madera"
-        description="Upfront flat rates for homes, plus written quotes for offices and post-construction cleanups. Enter your ZIP and home size to see your exact total."
+        description="Upfront flat rates for homes, plus written quotes for offices and post-construction cleanups. Set your home size to see your exact total."
         visual={
           <figure className="site-hero-photo" data-work-photo="hero">
             <div className="site-hero-photo-frame">
@@ -156,22 +156,26 @@ export default function ServicesPage() {
           { label: "Services", href: "/services" },
         ]}
       >
-        <div className="site-actions">
-          <HomeBookingLink />
-          <Suspense
-            fallback={
-              <Link href="/book-now" className="home-button-secondary">
-                Get a quote
-              </Link>
-            }
-          >
-            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
-          </Suspense>
-        </div>
+        <UnifiedPriceEstimator
+          id="price"
+          directBookingUrl={directBookingUrl}
+          source="organic_services_hub_price"
+        />
         <div className="site-actions">
           <a href="#compare" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
             Compare all 5 services
           </a>
+          <Suspense
+            fallback={
+              <Link href="/book-now" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
+                Get a quote
+              </Link>
+            }
+          >
+            <HomeQuoteLink className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
+              Get a quote
+            </HomeQuoteLink>
+          </Suspense>
           <MarketPhone className="site-hero-phone" location="services_hero" />
         </div>
       </SiteHero>
@@ -203,7 +207,7 @@ export default function ServicesPage() {
             </h2>
           </div>
           <Link href="/checklist" className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center">
-            View 45-point checklist
+            View 40-point checklist
           </Link>
         </div>
 
@@ -376,13 +380,35 @@ export default function ServicesPage() {
                   Check your price and book online
                 </h2>
                 <p className="site-intro">
-                  Enter your ZIP code and home size to see your flat rate online, or request a
+                  Set your home size to see your flat rate online, or request a
                   written commercial quote in Fresno, Clovis, and Madera. $0 charged today, with
                   free cancellation up to 24 hours before your visit (50% after).
                 </p>
               </div>
               <div className="site-actions">
-                <HomeBookingLink placement="hero" />
+                {directBookingUrl ? (
+                  <Suspense
+                    fallback={
+                      <a href="#price" className="home-button">
+                        See your price
+                      </a>
+                    }
+                  >
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      sourcePage="/services"
+                      ctaLocation="services_closing_band"
+                      sessionHome
+                      label="Book online at your price"
+                      showIcon={false}
+                      className="home-button"
+                    />
+                  </Suspense>
+                ) : (
+                  <a href="#price" className="home-button">
+                    See your price
+                  </a>
+                )}
                 <Suspense
                   fallback={
                     <Link href="/book-now" className="home-button-secondary">

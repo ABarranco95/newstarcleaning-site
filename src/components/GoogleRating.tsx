@@ -1,5 +1,27 @@
+import type { ReactNode } from "react";
 import { GoogleGMark, StarRow } from "@/components/Icon";
 import { googleRating } from "@/lib/googleRating";
+
+export function HeroProofChip({ children }: { children?: ReactNode }) {
+  return (
+    <span className="nsc-hero-badge">
+      <svg
+        className="nsc-hero-badge-star"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M10 1.3l2.62 5.31 5.86.85-4.24 4.13 1 5.84L10 14.67l-5.24 2.76 1-5.84L1.52 7.46l5.86-.85L10 1.3z" />
+      </svg>
+      {children ?? (
+        <span>
+          {googleRating.score} on Google <span className="nsc-hero-badge-sep">·</span> Liability insured
+        </span>
+      )}
+    </span>
+  );
+}
 
 interface GoogleRatingProps {
   onDark?: boolean;

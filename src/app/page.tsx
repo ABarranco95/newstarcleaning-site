@@ -4,18 +4,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import FaqList from "@/components/FaqList";
-import GoogleRating from "@/components/GoogleRating";
+import GoogleRating, { HeroProofChip } from "@/components/GoogleRating";
 import HomeServices from "@/components/HomeServices";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
 import ReviewCards from "@/components/ReviewCards";
+import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
+import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
 import { FaqSchema } from "@/components/SchemaMarkup";
-import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
 import { bathroomResultPhotos, pickHeroSafePhoto, showerDetailPair } from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
-import { googleRating } from "@/lib/googleRating";
 import { googleReviews } from "@/lib/googleReviews";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { socialMetadata } from "@/lib/socialMeta";
@@ -39,12 +39,12 @@ const faqs = [
   {
     question: "How do I get a price?",
     answer:
-      "Choose your cleaning type, bedrooms, bathrooms, and home size in the calculator above for an instant Fresno, Clovis, or Madera estimate, or enter your ZIP when booking online. You always see your confirmed total before you book.",
+      "Choose your cleaning type, bedrooms, bathrooms, and home size in the estimator above for an instant Fresno, Clovis, or Madera flat rate. You always see your confirmed total before you book.",
   },
   {
     question: "What is included in move-out vs regular cleaning?",
     answer:
-      "Every visit follows our room-by-room checklist. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, and carpet shampooing are optional add-ons. We do not haul trash, repair damage, or guarantee a deposit return.",
+      "Every visit follows our room-by-room checklist. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, and carpet shampooing are optional add-ons. We do not haul trash, repair damage, or promise a deposit return.",
   },
   {
     question: "What is not included?",
@@ -96,46 +96,53 @@ const hero = pickHeroSafePhoto(bathroomResultPhotos);
 export default function Home() {
   return (
     <div className="home-reference">
-      <section className="fresno-hero" aria-labelledby="home-title">
+      <section className="fresno-hero" aria-labelledby="home-title" data-site-hero="">
         <div className="fresno-container fresno-hero-grid py-4 gap-4 lg:py-10 lg:gap-y-5">
           <div className="fresno-hero-copy min-w-0">
             <h1 id="home-title">Fresno, Clovis &amp; Madera house cleaning</h1>
 
-            <div className="ns-proof-row mt-2 lg:mt-3" data-vector-trust-strip>
+            <p className="fresno-hero-lead mt-2.5 lg:mt-4">
+              We bring our own supplies and clean on a clear room-by-room checklist across Fresno,
+              Clovis, and Madera. Set your home details to see your flat rate before you book.
+            </p>
+
+            <div className="ns-proof-row mt-3 lg:mt-4" data-vector-trust-strip>
               <div className="ns-trust-strip">
-                <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <GoogleRating />
-                  <span className="text-[14px] text-slate">Trusted by {googleRating.clientProof}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[14px] leading-[1.45] text-ink">
-                  <Icon name="shield" className="ns-trust-icon" />
-                  <span>Liability insured, COI available on request</span>
-                </span>
                 <span className="inline-flex items-center gap-1.5 text-[14px] leading-[1.45] text-ink">
                   <Icon name="check" className="ns-trust-icon" />
                   <span>24-hour make-it-right promise</span>
                 </span>
+                <span className="inline-flex items-center gap-1.5 text-[14px] leading-[1.45] text-ink">
+                  <Icon name="shield" className="ns-trust-icon" />
+                  <span>COI available on request</span>
+                </span>
               </div>
             </div>
 
-            <p className="fresno-hero-lead mt-2.5 lg:mt-4">
-              We bring our own supplies and clean on a clear room-by-room checklist across Fresno,
-              Clovis, and Madera. Enter your home details in the calculator to see your flat rate
-              before you book.
-            </p>
+            <div className="fresno-hero-contact mt-3 lg:mt-4">
+              <a
+                href={business.phoneHref}
+                className="fresno-hero-phone lg:text-lg"
+                data-phone-location="home_hero"
+              >
+                <Icon name="phone" />
+                <span>Call or text {business.phoneDisplay}</span>
+              </a>
+              <span className="fresno-hero-hours">{business.hoursDisplay}</span>
+            </div>
           </div>
 
           <div className="fresno-hero-calc min-w-0">
-            <FresnoInstantPriceCalculator
+            <UnifiedPriceEstimator
               id="price"
               directBookingUrl={directBookingUrl}
-              source="home_hero_calc"
+              source="home_hero_estimator"
             />
           </div>
 
           <div className="fresno-hero-showcase min-w-0">
             <figure className="hx-photo" data-work-photo="hero">
-              <div className="hx-photo-frame aspect-[4/5]">
+              <div className="hx-photo-frame aspect-[16/10] lg:aspect-[4/5]">
                 <Image
                   src={hero.src}
                   alt={hero.alt}
@@ -145,27 +152,29 @@ export default function Home() {
                   sizes="(min-width: 1024px) 520px, (min-width: 640px) 90vw, 100vw"
                   className="h-full w-full object-cover object-center"
                 />
+                <HeroProofChip />
               </div>
             </figure>
-
-            <div className="fresno-hero-bar">
-              <div className="fresno-hero-contact">
-                <a
-                  href={business.phoneHref}
-                  className="fresno-hero-phone lg:text-lg"
-                  data-phone-location="home_hero"
-                >
-                  <Icon name="phone" />
-                  <span>{business.phoneDisplay}</span>
-                </a>
-                <span className="fresno-hero-hours">{business.hoursDisplay}</span>
-              </div>
-
-              <Link href="/checklist" className="home-text-link lg:text-lg">
-                45-point checklist
-              </Link>
-            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="checklist" className="fresno-band" aria-labelledby="home-checklist-title">
+        <div className="fresno-container">
+          <div className="fresno-section-head">
+            <div>
+              <h2 id="home-checklist-title" className="fresno-h2">
+                What every clean covers
+              </h2>
+              <p className="fresno-sublead">
+                Compare Standard, Deep, and Move-Out room by room, then add anything extra.
+              </p>
+            </div>
+            <Link href="/checklist" className="home-text-link lg:text-lg">
+              See the full checklist
+            </Link>
+          </div>
+          <UnifiedCleaningChecklist variant="preview" directBookingUrl={directBookingUrl} />
         </div>
       </section>
 
@@ -177,12 +186,11 @@ export default function Home() {
                 What Fresno, Clovis &amp; Madera homeowners say
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <GoogleRating prominent />
-              <span className="text-[14px] text-slate">Trusted by {googleRating.clientProof}</span>
-            </div>
+            <GoogleRating prominent />
           </div>
-          <ReviewCards reviews={reviews} lead />
+          <div className="ue-swipe">
+            <ReviewCards reviews={reviews} lead />
+          </div>
         </div>
       </section>
 
@@ -237,12 +245,9 @@ export default function Home() {
               </h2>
               <p className="fresno-sublead">
                 Pick regular upkeep, a deep clean, or an empty-home move-out clean, then see your
-                flat rate in the calculator above.
+                flat rate in the estimator above.
               </p>
             </div>
-            <Link href="/checklist" className="home-text-link lg:text-lg">
-              Compare 45-point checklist
-            </Link>
           </div>
 
           <HomeServices>
@@ -250,7 +255,7 @@ export default function Home() {
               Empty cabinet, drawer, and closet interiors are included in move-in / move-out
               cleaning. Oven and refrigerator interiors, interior window glass, carpet shampooing,
               and cabinet interiors on standard or deep cleans are optional add-ons. We do not
-              guarantee a deposit return.
+              promise a deposit return.
             </p>
           </HomeServices>
 
@@ -390,6 +395,7 @@ export default function Home() {
                       baseUrl={directBookingUrl}
                       sourcePage="/"
                       ctaLocation="home_closing_band"
+                      sessionHome
                       label="Book online at your price"
                       showIcon={false}
                       className="home-button w-full"
@@ -410,7 +416,7 @@ export default function Home() {
                     data-phone-location="home_quote"
                   >
                     <Icon name="message" />
-                    <span>Text {business.phoneDisplay}</span>
+                    <span>Text us</span>
                   </a>
                   <a
                     href={business.phoneHref}
@@ -418,7 +424,7 @@ export default function Home() {
                     data-phone-location="home_quote_call"
                   >
                     <Icon name="phone" />
-                    <span>Call {business.phoneDisplay}</span>
+                    <span>Call us</span>
                   </a>
                 </div>
               </div>

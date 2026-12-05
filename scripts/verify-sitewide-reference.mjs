@@ -99,9 +99,11 @@ for (const component of ["Header", "Footer"]) {
 }
 
 const layoutSource = read("src/app/layout.tsx");
+assert(layoutSource.includes('import "./nsc-tokens.css"'));
 assert(layoutSource.includes('import "./site-reference.css"'));
-assert(layoutSource.includes("newsreader-latin-700-normal.woff2"));
-assert(layoutSource.includes("source-sans-3-latin-wght-normal.woff2"));
+assert(layoutSource.includes("MonaSansVF.woff2"));
+assert(!layoutSource.includes("newsreader-latin-700-normal.woff2"), "layout removes retired Newsreader");
+assert(!layoutSource.includes("source-sans-3-latin-wght-normal.woff2"), "layout removes retired Source Sans 3");
 assert(!layoutSource.includes("Plus_Jakarta_Sans"), "layout removes Plus_Jakarta_Sans");
 
 const bookingLinkSource = read("src/components/HomeBookingContextLink.tsx");
@@ -143,7 +145,7 @@ for (const route of routes) {
 const quote = read("src/app/book-now/page.tsx");
 assert(!quote.includes("By submitting this form, you consent to receive"));
 assert(
-  quote.includes("<PricePicker") &&
+  quote.includes("<UnifiedPriceEstimator") &&
     quote.includes("organic_quote_page") &&
     !quote.includes("<QuickQuoteForm"),
 );

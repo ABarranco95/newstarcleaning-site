@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HeroProofChip } from "@/components/GoogleRating";
 import type { RealWorkPhoto } from "@/lib/realWorkPhotos";
 
 interface SiteHeroProps {
@@ -15,6 +16,14 @@ interface SiteHeroProps {
   aside?: ReactNode;
   proof?: ReactNode;
   tone?: "light" | "dark";
+  /** Below 1024px render the hero photo as a compact 16:9 strip (e.g. /checklist). */
+  compactPhoto?: boolean;
+  /** Frosted proof chip over the photo. Defaults to the approved standing line; pass false to hide. */
+  photoBadge?: ReactNode | false;
+}
+
+export function HeroPhotoBadge({ children }: { children?: ReactNode }) {
+  return <HeroProofChip>{children}</HeroProofChip>;
 }
 
 export default function SiteHero({
@@ -29,14 +38,22 @@ export default function SiteHero({
   aside,
   proof,
   tone = "light",
+  compactPhoto = false,
+  photoBadge,
 }: SiteHeroProps) {
   const hasRightVisual = Boolean(photo || visual);
   const isDark = tone === "dark";
+  const showPhotoFirst = Boolean(photo && !visual);
   return (
     <section
+      data-site-hero=""
       className={`site-hero-band${isDark ? " site-hero-band-dark ns-on-dark" : ""}`}
     >
-      <div className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}>
+      <div
+        className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}
+        data-hero-photo={showPhotoFirst ? "" : undefined}
+        data-compact-photo={compactPhoto ? "" : undefined}
+      >
         <div className="site-hero-copy">
           {breadcrumbs && (
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
@@ -70,6 +87,7 @@ export default function SiteHero({
                   fetchPriority="high"
                   sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
                 />
+                {photoBadge === false ? null : <HeroPhotoBadge>{photoBadge}</HeroPhotoBadge>}
               </div>
             </figure>
           ) : null)}

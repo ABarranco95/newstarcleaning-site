@@ -108,14 +108,14 @@ for (const file of [
 const detail = read("src/components/ServiceDetailPage.tsx");
 const area = read("src/components/ServiceAreaPage.tsx");
 const combo = read("src/components/ServiceCityPage.tsx");
-assert(detail.includes("getFullIncludedList(service.slug)") && detail.includes("<InteractiveScopeExplorer"));
 assert(
-  detail.includes("service={quoteFormService(service)}") &&
-    detail.includes("sourcePage={`/services/${service.slug}`}"),
+  detail.includes("getFullIncludedList(service.slug)") &&
+    detail.includes("<UnifiedCleaningChecklist"),
 );
+assert(detail.includes("defaultService={calcService}"));
 assert(
-  area.includes("area.ssrTierRows") && area.includes("defaultCity={area.name}"),
-  "service choices preserve the known city through PricePicker and localized SSR tier rows",
+  area.includes("area.ssrTierRows") && area.includes("city={area.name}"),
+  "service choices preserve the known city through UnifiedPriceEstimator and localized SSR tier rows",
 );
 assert(
   area.includes("routeDispatchParagraphs") && area.includes("localCorridorGuides"),
@@ -165,7 +165,9 @@ assert(
   "only service-city pages with dedicated local content and noindex !== true index; others stay noindex, follow",
 );
 
-const { default: SiteHero } = load("src/components/SiteHero.tsx");
+const { default: SiteHero } = load("src/components/SiteHero.tsx", {
+  "@/components/GoogleRating": { HeroProofChip: () => null },
+});
 const hero = renderToStaticMarkup(
   createElement(SiteHero, { title: "Cleaning", photo: photos.bathroomResultPhotos[0] }),
 );

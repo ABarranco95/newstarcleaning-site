@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { siteQuoteParams } from "@/lib/siteQuoteContext";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
@@ -14,12 +13,12 @@ import { captureReferralUrlHints } from "@/lib/bookingUrlHints";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
-type NavLink = { label: string; href: string; sub?: string; price?: string };
+type NavLink = { label: string; href: string; sub?: string };
 
 const residentialLinks: NavLink[] = [
   { label: "Standard cleaning", href: "/services/standard-cleaning", sub: "Weekly, bi-weekly, monthly or one-time" },
-  { label: "Deep cleaning", href: "/services/deep-cleaning", sub: "Shower buildup, baseboards & fixtures" },
-  { label: "Move-in / move-out", href: "/services/move-out-cleaning", sub: "Empty home + inside cabinets" },
+  { label: "Deep cleaning", href: "/services/deep-cleaning", sub: "Shower buildup, baseboards and fixtures" },
+  { label: "Move-in / move-out", href: "/services/move-out-cleaning", sub: "Empty home plus inside cabinets" },
 ];
 
 const businessLinks: NavLink[] = [
@@ -45,6 +44,24 @@ const fresnoNeighborhoodLinks: NavLink[] = [
   { label: "Fig Garden", href: "/cleaning-services-fig-garden" },
   { label: "Tower District", href: "/cleaning-services-tower-district" },
 ];
+
+/**
+ * Unified New Star lockup: gold 4-point star in a 30x30 rounded navy tile
+ * (28x28 below 1024px) plus the Mona Sans wordmark at 680 / 112.5% width.
+ * Identical markup and geometry ship on book.newstarcleaning.com.
+ */
+export function BrandLockup({ reverse = false }: { reverse?: boolean }) {
+  return (
+    <span className={`nsc-lockup${reverse ? " nsc-lockup-reverse" : ""}`}>
+      <span className="nsc-lockup-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+        </svg>
+      </span>
+      <span className="nsc-lockup-word">New Star Cleaning</span>
+    </span>
+  );
+}
 
 export default function HomeHeader() {
   const serviceLinks = residentialLinks;
@@ -114,6 +131,41 @@ export default function HomeHeader() {
     return () => desktop.removeEventListener("change", reset);
   }, []);
 
+  // Scroll-direction chrome: below 1024px the header slides away while reading down and
+  // returns on any upward scroll. Written straight to data attributes (no re-render), and
+  // mirrored on <html data-nsc-header> so in-page sticky bars dock at --nsc-sticky-top.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const root = document.documentElement;
+    let lastY = window.scrollY;
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+      const menuOpen = el.dataset.open === "true";
+      el.dataset.scrolled = y > 4 ? "true" : "false";
+      let hidden = el.dataset.hidden === "true";
+      if (menuOpen || y < el.offsetHeight * 2) hidden = false;
+      else if (delta > 8) hidden = true;
+      else if (delta < -4) hidden = false;
+      if (Math.abs(delta) > 4 || hidden === false) lastY = y;
+      el.dataset.hidden = hidden ? "true" : "false";
+      root.dataset.nscHeader = hidden ? "hidden" : "shown";
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      delete root.dataset.nscHeader;
+    };
+  }, []);
+
   useEffect(() => {
     if (!open && !servicesOpen && !areasOpen) return;
     const close = (event: KeyboardEvent) => {
@@ -159,16 +211,8 @@ export default function HomeHeader() {
       }}
     >
       <div className="home-header-inner">
-        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark shrink-0">
-          <Image
-            src="/brand/nsc-lockup-horizontal.svg"
-            alt="New Star Cleaning"
-            width={174}
-            height={41}
-            loading="eager"
-            priority
-            sizes="(min-width: 1024px) 174px, 144px"
-          />
+        <Link href="/" aria-label="New Star Cleaning home" className="home-wordmark">
+          <BrandLockup />
         </Link>
 
         <nav className="home-desktop-nav" aria-label="Main navigation">
@@ -201,14 +245,9 @@ export default function HomeHeader() {
                     key={link.href}
                     href={link.href}
                     aria-current={currentLocation(link.href)}
-                    className="home-services-panel-link justify-between gap-2"
+                    className="home-services-panel-link"
                   >
-                    <span>{link.label}</span>
-                    {link.price ? (
-                      <span className="text-[14px] font-bold text-slate tabular-nums">
-                        {link.price}
-                      </span>
-                    ) : null}
+                    {link.label}
                   </Link>
                 ))}
               </div>
@@ -228,7 +267,7 @@ export default function HomeHeader() {
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Before you book</p>
                 <Link href="/checklist" className="home-services-panel-more">
-                  45-point checklist
+                  40-point checklist
                 </Link>
                 <Link href="/our-work" className="home-services-panel-more">
                   Before and after gallery
@@ -272,7 +311,7 @@ export default function HomeHeader() {
                 setServicesOpen(false);
               }}
             >
-              Areas <span aria-hidden="true">▾</span>
+              Areas <span aria-hidden="true" className="home-nav-caret">▾</span>
             </button>
             <div id="home-areas-panel" className="home-services-panel home-areas-panel">
               <div className="home-services-panel-group">
@@ -319,11 +358,14 @@ export default function HomeHeader() {
             <span className="home-header-phone-number">{business.phoneDisplay}</span>
           </a>
 
-          {directBookingUrl ? (
-            <HomeBookingLink placement="header" />
-          ) : (
-            <HomeQuoteLink className="home-header-booking">Get a quote</HomeQuoteLink>
-          )}
+          {/* Desktop only: below 1024px the gold CTA lives in the thumb bar. */}
+          <div className="home-header-book">
+            {directBookingUrl ? (
+              <HomeBookingLink placement="header" />
+            ) : (
+              <HomeQuoteLink className="home-header-booking">Get a quote</HomeQuoteLink>
+            )}
+          </div>
 
           <button
             type="button"
@@ -334,17 +376,17 @@ export default function HomeHeader() {
             aria-controls="home-mobile-menu"
             onClick={() => setOpen(!open)}
           >
-            <span className="home-menu-label">{open ? "Close" : "Menu"}</span>
             <svg
-              width="18"
-              height="18"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.75"
+              strokeLinecap="round"
               aria-hidden="true"
             >
-              {open ? <path d="m5 5 14 14M5 19 19 5" /> : <path d="M3 8h18M3 16h18" />}
+              {open ? <path d="M6 6l12 12M6 18 18 6" /> : <path d="M4 8.5h16M4 15.5h16" />}
             </svg>
           </button>
         </div>
@@ -382,9 +424,9 @@ export default function HomeHeader() {
                     aria-current={currentLocation(link.href)}
                     onClick={() => setOpen(false)}
                   >
-                    <span className="font-bold text-ink">{link.label}</span>
-                    <span className="text-[14px] font-bold text-slate tabular-nums">
-                      {link.price}
+                    <span className="grid gap-0.5">
+                      <span className="home-mobile-link-title">{link.label}</span>
+                      {link.sub ? <span className="home-mobile-link-sub">{link.sub}</span> : null}
                     </span>
                   </Link>
                 ))}
@@ -393,14 +435,14 @@ export default function HomeHeader() {
                   aria-current={currentLocation("/checklist")}
                   onClick={() => setOpen(false)}
                 >
-                  <span className="font-bold text-navy">What&apos;s Included (45-Point Checklist)</span>
+                  <span className="home-mobile-link-title">What&apos;s Included (40-point checklist)</span>
                 </Link>
                 <Link
                   href="/our-work"
                   aria-current={currentLocation("/our-work")}
                   onClick={() => setOpen(false)}
                 >
-                  <span className="font-bold text-navy">Before and after work photos</span>
+                  <span className="home-mobile-link-title">Before and after work photos</span>
                 </Link>
               </div>
             </div>

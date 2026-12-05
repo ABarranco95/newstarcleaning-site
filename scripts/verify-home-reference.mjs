@@ -43,6 +43,11 @@ vm.runInNewContext(
   { exports: markets, URL, process: { env: {} } },
 );
 const context = load("src/lib/homeQuoteContext.ts");
+const homeSession = load("src/lib/homeSessionContext.ts");
+const pricingEngine = load("src/lib/fresnoPricingEngine.ts");
+const cleaningScope = load("src/lib/cleaningScope.ts", {
+  "@/lib/fresnoPricingEngine": pricingEngine,
+});
 const urlHints = load("src/lib/bookingUrlHints.ts", { "@/lib/markets": markets });
 const prefill = load("src/lib/bookingPrefill.ts", { "@/lib/bookingUrlHints": urlHints });
 const siteContext = load("src/lib/siteQuoteContext.ts", {
@@ -58,6 +63,8 @@ const navImports = (pathname, search) => {
   return {
     "next/navigation": navigation,
     "@/lib/homeQuoteContext": context,
+    "@/lib/homeSessionContext": homeSession,
+    "@/lib/cleaningScope": cleaningScope,
     "@/lib/siteQuoteContext": siteContext,
     "@/lib/markets": markets,
     "@/lib/bookingUrlHints": urlHints,
@@ -252,7 +259,8 @@ const services = read("src/components/HomeServices.tsx");
 assert(
   home.includes("<GoogleRating") &&
     home.includes("<HomeServices") &&
-    home.includes("<FresnoInstantPriceCalculator") &&
+    home.includes("<UnifiedPriceEstimator") &&
+    home.includes("<UnifiedCleaningChecklist") &&
     home.includes("<FaqSchema") &&
     home.includes('data-work-photo="hero"') &&
     home.includes("aspect-[4/5]") &&
@@ -260,7 +268,7 @@ assert(
     !home.includes("preload") &&
     home.includes("width={1536}") &&
     home.includes("height={2048}"),
-  "homepage renders v2 4:5 hero photo with explicit dimensions without mobile-LCP-blocking preload, calculator, reviews, services table, and FaqSchema",
+  "homepage renders v3 photo-first hero with explicit dimensions, UnifiedPriceEstimator, UnifiedCleaningChecklist, reviews, services table, and FaqSchema",
 );
 assert(
   !home.includes("<figcaption") && !home.includes("<TrustStrip") && !home.includes("/illustrations/cleaning-"),
@@ -310,7 +318,7 @@ assert(
   "Madera hub route and serviceAreas registry entry exist",
 );
 assert(home.includes("Empty cabinet, drawer, and closet interiors are included"));
-assert(home.includes("are optional") && home.includes("guarantee a deposit return"));
+assert(home.includes("are optional") && home.includes("promise a deposit return"));
 for (const path of ["src/app/page.tsx", "src/components/HomeHeader.tsx", "src/components/HomeFooter.tsx"]) {
   assert(read(path).includes("<HomeQuoteLink"), `${path} preserves known quote context`);
 }
