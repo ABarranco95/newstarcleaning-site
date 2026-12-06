@@ -6,16 +6,16 @@ import { serviceAreas } from "@/lib/serviceAreas";
 const area = serviceAreas.find((a) => a.slug === "tower-district")!;
 
 export const metadata: Metadata = {
-  title: "House Cleaning in Fresno's Tower District",
+  title: { absolute: "House Cleaning in Tower District, Fresno | New Star" },
   description:
-    "Recurring, deep, and move-in/move-out house cleaning for Tower District homes, apartments, and duplexes. Request pricing online.",
+    "House cleaning in Fresno's Tower District (93728) from $165. Recurring, deep & move-out cleaning for Craftsman bungalows, duplexes & apartments.",
   alternates: {
     canonical: "/cleaning-services-tower-district",
   },
   ...socialMetadata({
-    title: "House Cleaning in Fresno's Tower District | New Star Cleaning",
+    title: "House Cleaning in Tower District, Fresno | New Star",
     description:
-      "House cleaning for Fresno's Tower District, including recurring care, deep cleaning, and empty-home moves.",
+      "House cleaning in Fresno's Tower District (93728) from $165. Recurring, deep & move-out cleaning for Craftsman bungalows, duplexes & apartments.",
     url: "https://newstarcleaning.com/cleaning-services-tower-district",
   }),
 };

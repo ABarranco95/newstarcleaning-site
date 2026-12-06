@@ -15,7 +15,10 @@ import { business } from "@/lib/business";
 
 const directBookingUrl = resolveDirectBookingUrl();
 
-function blogCalcService(slug: string, defaultService?: string): "STANDARD" | "DEEP" | "MOVE_OUT" {
+function blogCalcService(
+  slug: string,
+  defaultService?: string,
+): "STANDARD" | "DEEP" | "MOVE_OUT" {
   const signal = `${defaultService ?? ""} ${slug}`.toLowerCase();
   if (signal.includes("move-out") || signal.includes("move-in")) return "MOVE_OUT";
   if (signal.includes("deep")) return "DEEP";
@@ -63,15 +66,22 @@ export default async function BlogPostPage({ params }: RouteParams) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  const isTurnoverGuide = post.slug === "move-out-cleaning-checklist-before-inspection";
+  const isTurnoverGuide =
+    post.slug === "move-out-cleaning-checklist-before-inspection";
   const defaultScopeLinks = post.slug.includes("deep")
     ? [{ href: "/services/deep-cleaning", label: "See the deep-cleaning scope" }]
     : post.slug.includes("move-out")
       ? [{ href: "/services/move-out-cleaning", label: "See the move-out scope" }]
       : [{ href: "/services/standard-cleaning", label: "Review the scope" }];
-  const scopeLinks = post.relatedLinks?.length ? post.relatedLinks : defaultScopeLinks;
-  const quoteHref = post.ctaQuoteHref ?? (isTurnoverGuide ? "/book-now?service=move-out-cleaning" : "/book-now");
-  const ctaHeadline = post.ctaHeadline ?? (isTurnoverGuide ? "Planning a move?" : "Ready for a cleaning quote?");
+  const scopeLinks = post.relatedLinks?.length
+    ? post.relatedLinks
+    : defaultScopeLinks;
+  const quoteHref =
+    post.ctaQuoteHref ??
+    (isTurnoverGuide ? "/book-now?service=move-out-cleaning" : "/book-now");
+  const ctaHeadline =
+    post.ctaHeadline ??
+    (isTurnoverGuide ? "Planning a move?" : "Ready for a cleaning quote?");
   const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -80,9 +90,14 @@ export default async function BlogPostPage({ params }: RouteParams) {
   });
   const costGuide = post.costGuide;
   const isCommercialGuide = quoteHref.startsWith("/commercial-quote");
-  const defaultCalcService = blogCalcService(post.slug, costGuide?.defaultService);
+  const defaultCalcService = blogCalcService(
+    post.slug,
+    costGuide?.defaultService,
+  );
   const defaultCalcCity = blogCalcCity(post.ctaQuoteHref);
-  const useInlineInstantCalculator = Boolean(costGuide && post.category !== "Pricing guides");
+  const useInlineInstantCalculator = Boolean(
+    costGuide && post.category !== "Pricing guides",
+  );
 
   return (
     <div className="site-reference">
@@ -93,18 +108,25 @@ export default async function BlogPostPage({ params }: RouteParams) {
               <div className="cost-guide-copy">
                 <nav className="site-breadcrumbs" aria-label="Breadcrumb">
                   <Link href="/">Home</Link>
-                  <Link href="/blog">Cleaning notes</Link>
+                  <Link href="/blog">Cleaning guides</Link>
                 </nav>
-                <p className="site-eyebrow">{post.category} · Fresno, Clovis &amp; Madera</p>
+                <p className="text-sm text-[#525D6E]">
+                  {post.category} for Fresno, Clovis and Madera
+                </p>
                 <h1>{post.title}</h1>
                 <ProofRow tone="light" />
                 <p className="cost-guide-lead">{costGuide.leadLine}</p>
-                <div className="cost-guide-tiers">
+                <div className="cost-guide-tiers tabular-nums">
                   {costGuide.snapshotCards.map((card) => (
-                    <div key={card.label} className="cost-guide-tier">
+                    <div
+                      key={card.label}
+                      className="cost-guide-tier rounded-[10px] border border-[#E0E4EA] bg-white"
+                    >
                       <div className="cost-guide-tier-head">
                         <strong>{card.label}</strong>
-                        <span className="cost-guide-tier-price">{card.price}</span>
+                        <span className="cost-guide-tier-price">
+                          {card.price}
+                        </span>
                       </div>
                       <p>{card.detail}</p>
                     </div>
@@ -137,16 +159,17 @@ export default async function BlogPostPage({ params }: RouteParams) {
             </div>
           </section>
           <article className="site-document cost-guide-article">
-            <p className="site-note">
-              <time dateTime={post.publishedAt}>{formattedDate}</time> · {post.readMinutes} min read
+            <p className="site-note tabular-nums">
+              <time dateTime={post.publishedAt}>{formattedDate}</time> ·{" "}
+              {post.readMinutes} min read
             </p>
             <div
-              className="cost-guide-table-wrap"
+              className="cost-guide-table-wrap rounded-[14px] border border-[#E0E4EA] bg-white"
               tabIndex={0}
               role="region"
               aria-label={costGuide.comparisonTable.caption}
             >
-              <table className="site-comparison">
+              <table className="site-comparison tabular-nums">
                 <caption>{costGuide.comparisonTable.caption}</caption>
                 <thead>
                   <tr>
@@ -196,8 +219,12 @@ export default async function BlogPostPage({ params }: RouteParams) {
                 {section.links && section.links.length > 0 ? (
                   <div className="site-links">
                     {section.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="home-text-link">
-                        {link.label} <span aria-hidden="true">→</span>
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="home-text-link"
+                      >
+                        {link.label}
                       </Link>
                     ))}
                   </div>
@@ -221,19 +248,32 @@ export default async function BlogPostPage({ params }: RouteParams) {
               <GoogleRating />
               <h2>{ctaHeadline}</h2>
               <p>
-                Send your home details and preferred date. We&apos;ll confirm the scope and price before anything is booked. Serving Fresno, Clovis, and Madera.
+                Send your home details and preferred date. We&apos;ll confirm
+                the scope and price before anything is booked. Serving Fresno,
+                Clovis, and Madera.
               </p>
               <div className="site-actions">
-                <a href="#price" className="home-button">
-                  Check your ZIP price ↑
+                <a
+                  href="#price"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold !text-[#111927] !no-underline transition-transform duration-150 active:scale-[0.985]"
+                >
+                  Check your ZIP price
                 </a>
-                <a href={business.phoneHref} className="home-text-link" data-phone-location="blog_cta">
+                <a
+                  href={business.phoneHref}
+                  className="home-text-link tabular-nums"
+                  data-phone-location="blog_cta"
+                >
                   <Icon name="phone" /> {business.phoneDisplay}
                 </a>
               </div>
               <div className="site-links">
                 {scopeLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className="home-text-link">
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="home-text-link"
+                  >
                     {link.label}
                   </Link>
                 ))}
@@ -245,12 +285,13 @@ export default async function BlogPostPage({ params }: RouteParams) {
         <article className="site-document">
           <nav className="site-breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <Link href="/blog">Cleaning notes</Link>
+            <Link href="/blog">Cleaning guides</Link>
           </nav>
-          <p className="home-kicker">{post.category}</p>
+          <p className="text-sm text-[#525D6E]">{post.category}</p>
           <h1>{post.title}</h1>
-          <p className="site-note">
-            <time dateTime={post.publishedAt}>{formattedDate}</time> · {post.readMinutes} min read
+          <p className="site-note tabular-nums">
+            <time dateTime={post.publishedAt}>{formattedDate}</time> ·{" "}
+            {post.readMinutes} min read
           </p>
           <nav className="site-disclosures" aria-label="In this guide">
             <details>
@@ -279,12 +320,12 @@ export default async function BlogPostPage({ params }: RouteParams) {
               ))}
               {section.table ? (
                 <div
-                  className="cost-guide-table-wrap"
+                  className="cost-guide-table-wrap rounded-[14px] border border-[#E0E4EA] bg-white"
                   tabIndex={0}
                   role="region"
                   aria-label={section.table.caption}
                 >
-                  <table className="site-comparison">
+                  <table className="site-comparison tabular-nums">
                     <caption>{section.table.caption}</caption>
                     <thead>
                       <tr>
@@ -310,8 +351,12 @@ export default async function BlogPostPage({ params }: RouteParams) {
               {section.links && section.links.length > 0 ? (
                 <div className="site-links">
                   {section.links.map((link) => (
-                    <Link key={link.href} href={link.href} className="home-text-link">
-                      {link.label} <span aria-hidden="true">→</span>
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="home-text-link"
+                    >
+                      {link.label}
                     </Link>
                   ))}
                 </div>
@@ -332,9 +377,17 @@ export default async function BlogPostPage({ params }: RouteParams) {
             </section>
           ) : null}
           {!isCommercialGuide ? (
-            <section id="instant-estimate" className="my-8" aria-labelledby="blog-calc-title">
-              <p className="ns-kicker">Instant estimate · Fresno, Clovis &amp; Madera</p>
-              <h2 id="blog-calc-title" className="mt-1.5 mb-4">Check your flat-rate price in 60 seconds.</h2>
+            <section
+              id="instant-estimate"
+              className="my-8"
+              aria-labelledby="blog-calc-title"
+            >
+              <p className="text-sm text-[#525D6E]">
+                Instant estimate for Fresno, Clovis and Madera
+              </p>
+              <h2 id="blog-calc-title" className="mt-1.5 mb-4">
+                Check your flat-rate price in 60 seconds
+              </h2>
               <Suspense fallback={null}>
                 <FresnoInstantPriceCalculator
                   id="price"
@@ -352,21 +405,33 @@ export default async function BlogPostPage({ params }: RouteParams) {
             <h2>{ctaHeadline}</h2>
             <p>
               {quoteHref.startsWith("/commercial-quote")
-                ? "Share your facility or project details and preferred timing. We review the scope on a walkthrough or photo check and put your proposal in writing. Serving Fresno, Clovis, and Madera."
+                ? "Share your facility or project details and preferred timing. We review the scope on a walkthrough or photo check and put your month-to-month proposal in writing. Certificate of insurance (COI) available on request. Serving Fresno, Clovis, and Madera."
                 : "Send your home details and preferred date. We'll confirm the scope and price before anything is booked. Serving Fresno, Clovis, and Madera."}
             </p>
             <div className="site-actions">
-              <Link href={quoteHref} className="home-button">
-                {quoteHref.startsWith("/commercial-quote") ? "Request a walkthrough" : "Get a quote"}{" "}
-                <span aria-hidden="true">→</span>
+              <Link
+                href={quoteHref}
+                className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold !text-[#111927] !no-underline transition-transform duration-150 active:scale-[0.985]"
+              >
+                {quoteHref.startsWith("/commercial-quote")
+                  ? "Request a walkthrough"
+                  : "Check your price"}
               </Link>
-              <a href={business.phoneHref} className="home-text-link" data-phone-location="blog_cta">
+              <a
+                href={business.phoneHref}
+                className="home-text-link tabular-nums"
+                data-phone-location="blog_cta"
+              >
                 <Icon name="phone" /> {business.phoneDisplay}
               </a>
             </div>
             <div className="site-links">
               {scopeLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="home-text-link">
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="home-text-link"
+                >
                   {link.label}
                 </Link>
               ))}

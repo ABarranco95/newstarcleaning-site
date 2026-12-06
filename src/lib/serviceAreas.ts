@@ -96,7 +96,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "When is my card charged and do your Fresno cleaners bring supplies?",
         answer:
-          "Yes, our cleaners bring their own supplies and we carry general liability insurance. Nothing is charged at booking: a temporary hold is placed within 24 hours of arrival and captured only after your cleaning is completed.",
+          "Yes. Our cleaners bring all professional supplies, color-coded microfiber cloths, and HEPA vacuums, and dry dusting of reachable blinds and sills is included. We carry general liability insurance with a COI available on request. Nothing is charged at booking: a temporary hold is placed within 24 hours of arrival and captured only after completion.",
       },
     ],
     guideLinks: [
@@ -165,7 +165,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do your Clovis house cleaners bring their own supplies?",
         answer:
-          "Yes. We bring our own cleaning supplies and carry general liability insurance for every Clovis visit. Let us know ahead of time if your stone counters or hardwood floors need a specific product.",
+          "Yes. We bring professional supplies, separate color-coded microfiber cloths for kitchens and bathrooms, and HEPA vacuums, with dry dusting of reachable blinds and sills included. We carry general liability insurance (COI available on request). Let us know ahead of time if your stone counters or hardwood floors need a specific product.",
       },
     ],
     guideLinks: [
@@ -228,7 +228,7 @@ export const serviceAreas: ServiceArea[] = [
       standard:
         "Weekly, bi-weekly, and monthly recurring house cleaning across Tesoro Viejo, Riverstone, Madera Ranchos (93636), Parkwood, and Downtown Madera (93637) keeps kitchens, bathrooms, dusting, and hard floors caught up from $165.",
       deep: "From post-builder dust in Tesoro Viejo and Riverstone to hard-water shower buildup in Madera Ranchos and Downtown Madera, deep cleaning starts at $235 and resets baseboards, vents, door frames, and bathrooms.",
-      move: "Tell us when the Madera home will be empty and your closing or lease deadline. Move-in and move-out cleaning starts at $325 and includes cleared cabinet, drawer, and closet interiors. We confirm the cleaning window before booking.",
+      move: "Tell us when the Madera home will be empty and your closing or lease deadline. Essentials move-in and move-out cleaning starts at $325 and includes cleared cabinet, drawer, and closet interiors, with Complete Out-the-Door available to bundle inside fridge, inside oven, and interior windows and tracks. We confirm the cleaning window before booking.",
     },
     faqs: [
       {
