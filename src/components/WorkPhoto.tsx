@@ -9,30 +9,43 @@ interface WorkPhotoProps {
   onDark?: boolean;
 }
 
-export default function WorkPhoto({ photo, caption, hero = false, variant = "detail", onDark = false }: WorkPhotoProps) {
+export default function WorkPhoto({
+  photo,
+  caption,
+  hero = false,
+  variant = "detail",
+  onDark = false,
+}: WorkPhotoProps) {
+  const frameClasses = hero
+    ? "relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-[var(--radius-lg,14px)] border"
+    : "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg,14px)] border";
+
   return (
-    <figure className="min-w-0" data-work-photo={hero ? "hero" : "detail"}>
-      <div className={hero
-        ? "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] lg:aspect-[4/5]"
-        : variant === "choice"
-          ? "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]"
-          : "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]"}>
+    <figure className="m-0 min-w-0" data-work-photo={hero ? "hero" : "detail"}>
+      <div
+        className={`${frameClasses} ${
+          onDark ? "border-white/15 bg-[#0E2A4D]" : "border-[#E0E4EA] bg-[#F1F3F5]"
+        }`}
+      >
         <Image
           src={photo.src}
           alt={photo.alt}
           fill
           preload={hero}
-          sizes={hero
-            ? "(min-width: 1024px) 530px, (min-width: 640px) 90vw, 100vw"
-            : variant === "choice"
-              ? "(min-width: 1152px) 350px, (min-width: 768px) 33vw, 100vw"
-              : "(min-width: 1024px) 530px, (min-width: 768px) 50vw, 100vw"}
+          fetchPriority={hero ? "high" : undefined}
+          loading={hero ? undefined : "lazy"}
+          decoding="async"
+          sizes={
+            hero
+              ? "(min-width: 1024px) 530px, (min-width: 640px) 90vw, 100vw"
+              : variant === "choice"
+                ? "(min-width: 1152px) 350px, (min-width: 768px) 33vw, 100vw"
+                : "(min-width: 1024px) 530px, (min-width: 768px) 50vw, 100vw"
+          }
           className="object-cover"
         />
       </div>
-      <figcaption className={`mt-2 text-[13px] leading-5 ${onDark ? "text-white/70" : "text-mute"}`}>
-        {caption ?? photo.caption}
-      </figcaption>
+      <figcaption className="ns-sr">{caption ?? photo.caption}</figcaption>
     </figure>
   );
 }
