@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "rea
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
+import ProofRow from "@/components/ProofRow";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import ReviewCards from "@/components/ReviewCards";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
@@ -309,7 +310,7 @@ export default function PaidOfferLandingTemplate({
       }
     >
       <header className="paid-topbar">
-        <div className="home-wrap flex min-h-[64px] items-center justify-between gap-3 py-2">
+        <div className="home-wrap flex min-h-[60px] items-center justify-between gap-3 py-2">
           <div aria-label="New Star Cleaning" className="flex items-center gap-3">
             <Image
               src="/brand/nsc-lockup-horizontal-reverse.svg"
@@ -341,78 +342,102 @@ export default function PaidOfferLandingTemplate({
       </header>
 
       <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-3 sm:py-6 lg:py-8">
-          <div className="paid-hero-grid">
-            <div className="paid-hero-story">
+        <div className="home-wrap py-4 sm:py-5 lg:py-6">
+          <div className="paid-hero-grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,516px)] lg:items-start lg:gap-10">
+            <div className="paid-hero-story lg:gap-4">
               <div className="paid-hero-copy min-w-0">
-                <p className="paid-eyebrow">{eyebrow}</p>
-                <h1 id="paid-title" className="paid-h1">
+                <div className="flex flex-wrap items-center gap-2">
+                  {offerKey === "first_deep_20" ? (
+                    <span className="inline-flex items-center rounded-sm bg-navy px-2.5 py-0.5 text-sm font-bold leading-5 text-white">
+                      20% off first clean
+                    </span>
+                  ) : null}
+                  <p className="paid-eyebrow mb-0">{eyebrow}</p>
+                </div>
+                <h1 id="paid-title" className="paid-h1 mt-2">
                   {h1}
                 </h1>
-                <p className="paid-subhead">{subhead}</p>
-                <div className="paid-trust-inline">
-                  <GoogleRating />
-                  <span className="paid-trust-facts">
-                    {isCommercial
-                      ? "Hundreds of happy clients, insured, COI available on request, month-to-month, no long contracts"
-                      : "Hundreds of happy clients, liability insured, COI available on request"}
-                  </span>
+                <div className="mt-3 [&_.ns-proof-row]:mt-0">
+                  <ProofRow tone="light" />
                 </div>
-                <ul className="paid-hero-proof-list hidden lg:grid">
+                <p className="paid-subhead mt-2.5 text-base leading-6 text-slate">{subhead}</p>
+                <ul className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-bold text-ink lg:flex">
                   {proofRow.map((point) => (
-                    <li key={point}>
-                      <Icon name="check" />
+                    <li key={point} className="inline-flex items-center gap-1.5">
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-navy" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {!isCommercial && heroPhoto ? (
-                <div className="paid-hero-media">
+              <div className="paid-hero-media gap-3">
+                {!isCommercial && heroPhoto ? (
                   <div className="paid-job-photo">
-                    <div className="paid-job-photo-frame">
+                    <div className="relative aspect-video max-h-[260px] w-full overflow-hidden rounded-lg border border-hairline bg-band-subtle">
                       <Image
                         src={heroPhoto.src}
                         alt={heroPhoto.alt}
                         fill
                         priority
                         fetchPriority="high"
-                        sizes="(min-width: 1024px) 480px, 348px"
+                        sizes="(min-width: 1024px) 560px, 350px"
                         className="object-cover"
                       />
                     </div>
                   </div>
-                </div>
-              ) : null}
+                ) : null}
 
-              {isCommercial && ((scopeRows && scopeRows.length > 0) || heroPhoto) ? (
-                <div className="paid-hero-media">
-                  {scopeRows && scopeRows.length > 0 ? (
-                    <div className="paid-scope-rows" aria-label="Post-construction final-clean scope">
-                      {scopeRows.map(([title, detail]) => (
-                        <div key={title} className="paid-scope-row">
-                          <span className="paid-scope-row-title">{title}</span>
-                          <span className="paid-scope-row-desc">{detail}</span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                  {heroPhoto ? (
-                    <div className="paid-job-photo">
-                      <div className="paid-job-photo-frame">
-                        <Image
-                          src={heroPhoto.src}
-                          alt={heroPhoto.alt}
-                          fill
-                          sizes="(min-width: 1024px) 480px, 348px"
-                          className="object-cover"
-                        />
+                {isCommercial && scopeRows && scopeRows.length > 0 ? (
+                  <div
+                    className="divide-y divide-hairline border-y border-hairline"
+                    aria-label="Post-construction final-clean scope"
+                  >
+                    {scopeRows.map(([title, detail]) => (
+                      <div key={title} className="grid gap-0.5 py-2.5">
+                        <span className="text-base font-bold text-ink">{title}</span>
+                        <span className="text-sm leading-5 text-slate">{detail}</span>
                       </div>
+                    ))}
+                  </div>
+                ) : null}
+
+                {isCommercial && heroPhoto ? (
+                  <div className="paid-job-photo">
+                    <div className="relative aspect-video max-h-[260px] w-full overflow-hidden rounded-lg border border-hairline bg-band-subtle">
+                      <Image
+                        src={heroPhoto.src}
+                        alt={heroPhoto.alt}
+                        fill
+                        sizes="(min-width: 1024px) 560px, 350px"
+                        className="object-cover"
+                      />
                     </div>
-                  ) : null}
+                  </div>
+                ) : null}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-hairline bg-paper px-3.5 py-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={business.phoneHref}
+                      data-phone-location="paid_hero_call_bar"
+                      className="inline-flex min-h-[44px] items-center gap-2 text-base font-bold text-navy tabular-nums underline-offset-4 hover:underline"
+                    >
+                      <Icon name="phone" className="h-4 w-4 shrink-0" />
+                      <span>Call {business.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={business.phoneHref.replace("tel:", "sms:")}
+                      data-phone-location="paid_hero_text_bar"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-navy underline underline-offset-4 hover:text-ink"
+                    >
+                      <Icon name="message" className="h-4 w-4 shrink-0" />
+                      <span>Text us</span>
+                    </a>
+                  </div>
+                  <span className="text-sm text-slate tabular-nums">{business.hoursDisplay}</span>
                 </div>
-              ) : null}
+              </div>
             </div>
 
             <div id="lp-conversion-card" ref={conversionCardRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
@@ -427,7 +452,6 @@ export default function PaidOfferLandingTemplate({
                 </div>
               ) : (
                 <div
-                  className="paid-calc-sheet [&_.fresno-starter-card]:border-0 [&_.fresno-starter-card]:bg-transparent [&_.fresno-starter-card]:p-0 [&_.fresno-starter-card]:rounded-none [&_.fresno-starter-card]:shadow-none"
                   data-has-booking-url={resolvedBookingUrl ? "true" : undefined}
                   data-offer={offerKey}
                   data-quote-next=""
@@ -443,23 +467,20 @@ export default function PaidOfferLandingTemplate({
                 </div>
               )}
 
-              {isCommercial ? (
-                <div className="paid-under-form">
-                  <div className="paid-under-row">
-                    <a
-                      href={business.phoneHref.replace("tel:", "sms:")}
-                      data-phone-location="paid_under_form"
-                      className="paid-under-chip"
-                    >
-                      <Icon name="message" className="h-4 w-4" />
-                      <span>{`Text ${business.phoneDisplay}`}</span>
-                    </a>
-                    <span className="paid-under-meta">{business.hoursDisplay}</span>
-                  </div>
-                  <p className="text-[14px] leading-5 text-slate">{lateCancelDisclosure}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm text-slate">
+                <div className="inline-flex flex-wrap items-center gap-2">
+                  <GoogleRating />
+                  <span className="font-bold text-ink">Hundreds of happy clients</span>
                 </div>
+                <span>
+                  {isCommercial ? "Insured, COI available on request" : "$0 charged today"}
+                </span>
+              </div>
+
+              {isCommercial ? (
+                <p className="mt-2 text-sm leading-5 text-slate">{lateCancelDisclosure}</p>
               ) : regularFloorsReference ? (
-                <p className="mt-3 text-[14px] leading-5 text-slate">{regularFloorsReference}</p>
+                <p className="mt-2 text-sm leading-5 text-slate">{regularFloorsReference}</p>
               ) : null}
             </div>
           </div>
@@ -474,26 +495,26 @@ export default function PaidOfferLandingTemplate({
                 ? FOCUSED_SCOPE_BY_TIER[defaultCalculatorTier].heading
                 : "What each cleaning service covers"}
             </h2>
-            <div className="paid-scope-rows mt-6">
+            <div className="mt-6 divide-y divide-hairline border-y border-hairline">
               {(lockService
                 ? FOCUSED_SCOPE_BY_TIER[defaultCalculatorTier].rows
                 : FLAT_TIER_SCOPE_ROWS
               ).map((row) => (
-                <div key={row.tier} className="paid-scope-row">
-                  <div className="paid-scope-row-head">
-                    <span className="paid-scope-row-title">{row.tier}</span>
-                    <span className="paid-scope-row-floor">{row.floor}</span>
+                <div key={row.tier} className="grid gap-1.5 py-4 sm:grid-cols-[240px_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                  <div className="flex items-baseline justify-between gap-3 sm:block">
+                    <span className="block text-base font-bold text-ink lg:text-lg">{row.tier}</span>
+                    <span className="text-sm font-bold text-navy tabular-nums">{row.floor}</span>
                   </div>
-                  <p className="paid-scope-row-desc">{row.summary}</p>
+                  <p className="text-base leading-6 text-slate">{row.summary}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[14px] leading-6 text-slate">{ADD_ON_SUMMARY_LINE}</p>
+            <p className="mt-4 text-sm leading-6 text-slate">{ADD_ON_SUMMARY_LINE}</p>
           </div>
         </section>
       ) : null}
 
-      <section className="border-b border-hairline bg-band" aria-labelledby="paid-reviews-title">
+      <section className="border-b border-hairline bg-band-subtle" aria-labelledby="paid-reviews-title">
         <div className="site-section">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -501,14 +522,14 @@ export default function PaidOfferLandingTemplate({
                 What customers say on Google
               </h2>
               {isCommercial ? (
-                <p className="mt-1 text-[14px] text-slate">
+                <p className="mt-1 text-sm text-slate">
                   Verified Google reviews from Fresno, Clovis, and Madera clients.
                 </p>
               ) : null}
             </div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <GoogleRating prominent />
-              <span className="text-[14px] text-slate">Trusted by hundreds of happy clients</span>
+              <span className="text-sm text-slate">Trusted by hundreds of happy clients</span>
             </div>
           </div>
           <div className="mt-6 md:mt-8">
@@ -602,7 +623,7 @@ export default function PaidOfferLandingTemplate({
       </section>
 
       <footer className="paid-legal-footer">
-        <div className="home-wrap flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
+        <div className="home-wrap flex flex-col gap-2 text-sm text-white/85 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>
               <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA

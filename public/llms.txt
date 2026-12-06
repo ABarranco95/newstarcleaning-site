@@ -40,6 +40,10 @@
 
 - [New Star Cleaning homepage](https://newstarcleaning.com): upfront flat-rate house, commercial, and post-construction cleaning in Fresno, Clovis, and Madera
 - [Direct online booking](https://book.newstarcleaning.com/book): instant flat-rate calculator and online scheduling for Fresno, Clovis, and Madera
+- [House cleaning pricing in Fresno, Clovis, and Madera](https://newstarcleaning.com/pricing): interactive flat-rate pricing table and instant calculator with Standard from $165, Deep from $235, Move-In / Move-Out from $325, recurring savings (-20% weekly, -15% bi-weekly, -10% monthly starting on Visit #2), and Move-Out Essentials vs. Complete Out-the-Door with empirical interior window sizing
+- [Maid service in Fresno, Clovis, and Madera](https://newstarcleaning.com/maid-service-fresno): weekly, bi-weekly, and monthly recurring maid service across Fresno, Clovis, and Madera with zero long-term contracts and all professional supplies, HEPA vacuums, and dry dusting of reachable blinds included
+- [Apartment and condo cleaning in Fresno and Clovis](https://newstarcleaning.com/apartment-cleaning-fresno): apartment, loft, and condo cleaning and empty move-outs across Downtown Fresno, Woodward Park, River Park, Campus Pointe, and Clovis
+- [Airbnb and short-term rental turnover cleaning in Fresno and Clovis](https://newstarcleaning.com/airbnb-cleaning-fresno): short-term Airbnb and furnished medical or executive rental turnovers across Tower District, Fig Garden, Woodward Park, and Old Town Clovis
 - [All cleaning services](https://newstarcleaning.com/services): overview of residential, commercial, and post-construction cleaning
 - [Recurring and standard house cleaning](https://newstarcleaning.com/services/standard-cleaning): weekly, bi-weekly, monthly, or one-time upkeep for maintained homes (from $165)
 - [Deep house cleaning](https://newstarcleaning.com/services/deep-cleaning): detailed reset for kitchens, bathrooms, floors, baseboards, vents, trim, and fixtures (from $235)
@@ -88,7 +92,7 @@
 - [Deep cleaning in Tower District](https://newstarcleaning.com/deep-cleaning-tower-district): historic trim, baseboard, vent, and bathroom resets in Tower District (from $235)
 - [Move-out cleaning in Tower District](https://newstarcleaning.com/move-out-cleaning-tower-district): empty cottage, duplex, and rental turnovers in Tower District, Fresno (from $325)
 
-## Local corridor, pricing, buyer-comparison, and preparation guides (22 indexed guides across 64 total sitemap URLs)
+## Local corridor, pricing, buyer-comparison, and preparation guides (22 indexed guides across 68 total sitemap URLs)
 
 - [House cleaning in Tesoro Viejo and Riverstone, CA (93636)](https://newstarcleaning.com/blog/house-cleaning-tesoro-viejo-riverstone-madera): Hwy 41 and Ave 12 master-planned communities, post-builder dust on LVP, quartz, and shutters, recurring routes, deep cleans ($235+), and empty move-ins ($325+)
 - [House cleaning in Madera Ranchos, Bonadelle Ranchos, and Rolling Hills (93636)](https://newstarcleaning.com/blog/house-cleaning-madera-ranchos-bonadelle-ranchos): ranch-style and acreage homes along Ave 12, hard-water shower mineral scale, valley dust, pet hair, and flat-rate pricing ($165 / $235 / $325+)
