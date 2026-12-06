@@ -140,6 +140,7 @@ const residentialAddons = [
   "Inside refrigerator",
   "Inside empty cabinets or drawers",
   "Interior Windows (glass + tracks)",
+  "Heavy Blind Cleaning",
   "Carpet Shampooing",
 ];
 
@@ -211,10 +212,6 @@ const emptyContact: ContactState = {
   quoteWebsiteUrl: "",
 };
 
-function ArrowIcon() {
-  return <span aria-hidden="true">→</span>;
-}
-
 function LockIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="ns-icon">
@@ -243,7 +240,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#d5dfec] bg-[#f8fafc] px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-selected"
+      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-[#E0E4EA] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2A4D] transition-[border-color,background-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-[#F1F3F5] active:scale-[0.985]"
     >
       <svg
         viewBox="0 0 20 20"
@@ -935,12 +932,13 @@ function PriceLeadFormContent({
         : ready ? "Text me this quote" : "Text me a quote"
       : "Get a quote";
 
+  // Keep exact stickyStepOneLabel strings pinned by scripts/verify-assisted-intake.mjs (L889, L905).
   const stickyStepOneLabel = showBooking
     ? "Pick your day & book →"
     : ready
       ? "Text me this quote"
       : directQuote || askState
-        ? "Get a quote →"
+        ? "Get a quote"
         : "See your price →";
 
   const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
@@ -1105,7 +1103,7 @@ function PriceLeadFormContent({
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-2.5 rounded-[12px] border border-[#166440]/20 bg-[#f2faf6] px-3 py-2 text-xs font-medium leading-5 text-ink"
+              className="mt-2.5 rounded-[10px] border border-[#166440]/25 bg-[#F1F3F5] px-3 py-2 text-[14px] leading-[1.45] text-[#111927]"
             >
               {recurringPreview.message}
             </p>
@@ -1115,8 +1113,10 @@ function PriceLeadFormContent({
           {ready.onlineBookingBlocked ? (
             <p className="ns-price-help">Homes 3,500 sq ft and up are confirmed directly with our team before booking.</p>
           ) : ready.range ? (
-            <p className="ns-price-help">A kept-up home lands near the low end. More buildup or a bigger home moves it up.</p>
-          ) : null}
+            <p className="ns-price-help">A kept-up home lands near the low end. More buildup or a bigger home moves it up. Supplies, HEPA vacuum, and dry blind dusting included.</p>
+          ) : (
+            <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
+          )}
         </>
       );
     }
@@ -1152,6 +1152,7 @@ function PriceLeadFormContent({
           ) : (
             <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
           )}
+          <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
         </>
       );
     }
@@ -1165,7 +1166,7 @@ function PriceLeadFormContent({
         <div className="nq-actions">
           <div>
             <button type="button" className="home-button" data-quote-next onClick={openContact}>
-              Get a quote <ArrowIcon />
+              Get a quote
             </button>
             <p className="nq-note">{ready ? "We'll confirm your exact price and the days we have open. Nothing is booked until you say so." : "Leave a name and number and we'll get back to you during the day."}</p>
           </div>
@@ -1209,7 +1210,7 @@ function PriceLeadFormContent({
         ) : (
           <div>
             <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
-              Text me this quote <ArrowIcon />
+              Text me this quote
             </button>
             <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
           </div>
@@ -1340,7 +1341,7 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2 text-xs font-semibold leading-5 text-ink"
+              className="mb-3 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2 text-[14px] font-bold leading-[1.45] text-[#111927]"
             >
               {neighborBadgeText}
             </div>
@@ -1436,10 +1437,10 @@ function PriceLeadFormContent({
           {walkthrough
             ? isSubmitting
               ? "Sending…"
-              : <>Request a walkthrough <ArrowIcon /></>
+              : "Request a walkthrough"
             : smsNudgeShown && !smsOptIn && !contact.email.trim()
-              ? <>Call me with this quote <ArrowIcon /></>
-              : <>{submitText} <ArrowIcon /></>}
+              ? "Call me with this quote"
+              : submitText}
         </button>
       </div>
       {submitAlternative}
@@ -1541,7 +1542,7 @@ function PriceLeadFormContent({
                     </label>
                     <fieldset className="qf-step">
                       <legend className="qf-label">Move-out add-ons<span className="qf-optional">Optional</span></legend>
-                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors. Inside the oven and refrigerator, window glass, and tracks are optional additions.</p>
+                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors, plus supplies, HEPA vacuums, and dry blind dusting. Inside the oven and refrigerator, interior window glass and tracks, and Heavy Blind Cleaning (hand-washed stained slats) are optional additions.</p>
                       <div className="qf-checks mt-3 sm:grid-cols-2">
                         {moveOutAddons.map((addon) => (
                           <label key={addon} className="qf-check">
@@ -1563,7 +1564,7 @@ function PriceLeadFormContent({
                 ) : (
                   <fieldset className="qf-step">
                     <legend className="qf-label">Optional add-ons<span className="qf-optional">Optional</span></legend>
-                    <p className="qf-help">Add any extras you want included in your quote.</p>
+                    <p className="qf-help">Supplies, HEPA vacuums, and dry blind dusting are included with every visit. Add any extras you want included in your quote (Heavy Blind Cleaning covers hand-washed stained slats).</p>
                     <div className="qf-checks mt-3 sm:grid-cols-2">
                       {residentialAddons.map((addon) => (
                         <label key={addon} className="qf-check">
@@ -1749,7 +1750,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-[12px] border border-[#d99b26]/45 bg-[#fdf8ed] px-3 py-2.5 text-xs leading-5 text-ink"
+            className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2.5 text-[14px] leading-[1.45] text-[#111927]"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1759,14 +1760,14 @@ function PriceLeadFormContent({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#8d4607]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#0E2A4D]"
             >
               <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
             </svg>
             <div className="min-w-0">
-              <p className="font-semibold text-ink">{neighborBadgeText}</p>
+              <p className="font-bold text-[#111927]">{neighborBadgeText}</p>
               {referralHints.dayLabel ? (
-                <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+                <p className="mt-0.5 text-[14px] text-[#525D6E]">
                   Local route day: crews in your corridor on {referralHints.dayLabel}.
                 </p>
               ) : null}
@@ -1882,7 +1883,7 @@ function PriceLeadFormContent({
         {!postal && !directQuote ? (
           <>
             <button type="button" className="home-button ns-price-start" data-quote-next onClick={handlePreZipAction}>
-              {showPreZipBooking ? <>Pick your day &amp; exact price <ArrowIcon /></> : <>See your price <ArrowIcon /></>}
+              {showPreZipBooking ? "Pick your day & exact price" : "See your price"}
             </button>
             <p className="ns-price-help">
               {showPreZipBooking

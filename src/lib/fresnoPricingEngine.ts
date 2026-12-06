@@ -1103,6 +1103,176 @@ export function normalizeFresnoServiceParam(
   return fallback;
 }
 
+export type FresnoPropertyType = "house" | "townhouse" | "condo" | "apartment";
+
+export const PROPERTY_WINDOW_EXPOSURE_FACTOR: Record<FresnoPropertyType, number> = {
+  house: 1.0,
+  townhouse: 0.85,
+  condo: 0.75,
+  apartment: 0.72,
+};
+
+export interface FresnoWindowEstimateInput {
+  beds: number;
+  baths: number;
+  halfBaths?: number;
+  sqft?: number;
+  propertyType?: FresnoPropertyType;
+}
+
+export interface FresnoWindowEstimate {
+  count: number;
+  low: number;
+  high: number;
+  propertyType: FresnoPropertyType;
+}
+
+/**
+ * Empirical Central Valley interior window estimator locked 1:1 with Apex CRM Booking v3.
+ * Example: 3 bd / 2 ba / 1,500 sq ft house -> { count: 11, low: 10, high: 12 }.
+ */
+export function estimateFresnoHomeWindows(
+  input: FresnoWindowEstimateInput,
+): FresnoWindowEstimate {
+  const safeBeds = Math.max(0, Number.isFinite(input.beds) ? input.beds : 3);
+  const { fullBaths, halfBaths } = splitBathrooms(input.baths, input.halfBaths);
+  const safeSqft =
+    Number.isFinite(input.sqft) && (input.sqft ?? 0) > 0 ? Math.max(300, input.sqft!) : 1500;
+  const propertyType: FresnoPropertyType =
+    input.propertyType && input.propertyType in PROPERTY_WINDOW_EXPOSURE_FACTOR
+      ? input.propertyType
+      : "house";
+  const factor = PROPERTY_WINDOW_EXPOSURE_FACTOR[propertyType];
+  const detachedRaw =
+    1.2 + 0.7 * safeBeds + 0.4 * fullBaths + 0.2 * halfBaths + 0.0049 * safeSqft;
+  const count = Math.min(40, Math.max(3, Math.round(detachedRaw * factor)));
+  const spread = Math.max(1, Math.round(count * 0.1));
+  const low = Math.max(2, count - spread);
+  const high = count + spread;
+
+  return {
+    count,
+    low,
+    high,
+    propertyType,
+  };
+}
+
+export interface FresnoMoveOutBundleInput {
+  beds: number;
+  baths: number;
+  halfBaths?: number;
+  sqft: number;
+  condition?: FresnoConditionTier;
+  propertyType?: FresnoPropertyType;
+  windowCount?: number;
+}
+
+export interface FresnoMoveOutBundle {
+  essentialsDollars: number;
+  completeDollars: number;
+  completeAddonDeltaDollars: number;
+  fridgeDollars: number;
+  ovenDollars: number;
+  windowsDollars: number;
+  windowCount: number;
+  windowEstimate: FresnoWindowEstimate;
+  essentialsHoursRange: string;
+  completeHoursRange: string;
+  essentialsHighlights: readonly string[];
+  completeExtraHighlights: readonly string[];
+}
+
+export const MOVE_OUT_ESSENTIALS_HIGHLIGHTS: readonly string[] = [
+  "Empty kitchen & bath cabinets, drawers, and closets",
+  "Baseboards, doors, trim, and dry blind dusting",
+  "Full kitchen, bathrooms, and vacuumed/mopped floors",
+];
+
+/**
+ * Computes both Move-Out tiers (Essentials Turnover vs Complete Out-the-Door)
+ * directly from the Fresno pricing engine and $325 hard floor.
+ */
+export function calculateFresnoMoveOutBundle(
+  input: FresnoMoveOutBundleInput,
+): FresnoMoveOutBundle {
+  const condition = input.condition ?? "lived_in";
+  const propertyType = input.propertyType ?? "house";
+  const windowEstimate = estimateFresnoHomeWindows({
+    beds: input.beds,
+    baths: input.baths,
+    halfBaths: input.halfBaths,
+    sqft: input.sqft,
+    propertyType,
+  });
+  const requestedWindows =
+    input.windowCount !== undefined && Number.isFinite(input.windowCount)
+      ? Math.round(input.windowCount)
+      : windowEstimate.count;
+  const windowCount = Math.min(
+    FRESNO_ADDON_CATALOG.interior_windows_full.maxQuantity,
+    Math.max(1, requestedWindows),
+  );
+
+  const essentials = calculateFresnoPrice({
+    serviceType: "MOVE_OUT",
+    beds: input.beds,
+    baths: input.baths,
+    halfBaths: input.halfBaths,
+    sqft: input.sqft,
+    frequency: "ONE_TIME",
+    condition,
+    propertyType,
+    addons: [],
+    addonQuantities: {},
+    hasPets: false,
+  });
+
+  const complete = calculateFresnoPrice({
+    serviceType: "MOVE_OUT",
+    beds: input.beds,
+    baths: input.baths,
+    halfBaths: input.halfBaths,
+    sqft: input.sqft,
+    frequency: "ONE_TIME",
+    condition,
+    propertyType,
+    addons: ["inside_fridge", "inside_oven", "interior_windows_full"],
+    addonQuantities: {
+      inside_fridge: 1,
+      inside_oven: 1,
+      interior_windows_full: windowCount,
+    },
+    hasPets: false,
+  });
+
+  const fridgeDollars = FRESNO_ADDON_CATALOG.inside_fridge.dollars;
+  const ovenDollars = FRESNO_ADDON_CATALOG.inside_oven.dollars;
+  const windowsDollars = FRESNO_ADDON_CATALOG.interior_windows_full.dollars * windowCount;
+  const essentialsDollars = Math.round(essentials.totalPrice / 100);
+  const completeDollars = Math.round(complete.totalPrice / 100);
+  const completeAddonDeltaDollars = Math.max(0, completeDollars - essentialsDollars);
+
+  return {
+    essentialsDollars,
+    completeDollars,
+    completeAddonDeltaDollars,
+    fridgeDollars,
+    ovenDollars,
+    windowsDollars,
+    windowCount,
+    windowEstimate,
+    essentialsHoursRange: formatCrewHoursRange(essentials.estimatedMinutes),
+    completeHoursRange: formatCrewHoursRange(complete.estimatedMinutes),
+    essentialsHighlights: MOVE_OUT_ESSENTIALS_HIGHLIGHTS,
+    completeExtraHighlights: [
+      `Inside Refrigerator ($${fridgeDollars})`,
+      `Inside Oven ($${ovenDollars})`,
+      `${windowCount} Interior Windows & Tracks ($${windowsDollars})`,
+    ],
+  };
+}
+
 export interface RecurringUpkeepPreview {
   biweeklyDollars: number;
   monthlyDollars: number;
