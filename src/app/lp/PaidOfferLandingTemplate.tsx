@@ -310,8 +310,8 @@ export default function PaidOfferLandingTemplate({
       }
     >
       <header className="paid-topbar">
-        <div className="home-wrap flex min-h-[60px] items-center justify-between gap-3 py-2">
-          <div aria-label="New Star Cleaning" className="flex items-center gap-3">
+        <div className="home-wrap flex min-h-15 items-center justify-between gap-2 py-2 sm:gap-3">
+          <div aria-label="New Star Cleaning" className="flex min-w-0 items-center gap-3">
             <Image
               src="/brand/nsc-lockup-horizontal-reverse.svg"
               alt="New Star Cleaning"
@@ -319,15 +319,15 @@ export default function PaidOfferLandingTemplate({
               height={150}
               className="paid-wordmark"
             />
-            <span className="paid-topbar-area">{business.serviceAreaName}</span>
+            <span className="paid-topbar-area hidden text-sm text-white/80 whitespace-nowrap md:inline">{business.serviceAreaName}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={business.phoneHref.replace("tel:", "sms:")}
               aria-label={`Text ${business.phoneDisplay}`}
               title={`Text ${business.phoneDisplay}`}
               data-phone-location="paid_header_text"
-              className="paid-header-icon-btn inline-flex items-center gap-1.5 sm:!w-auto sm:!px-3.5"
+              className="paid-header-icon-btn"
             >
               <Icon name="message" />
               <span className="hidden sm:inline">Text</span>
@@ -342,25 +342,18 @@ export default function PaidOfferLandingTemplate({
       </header>
 
       <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-4 sm:py-5 lg:py-6">
+        <div className="home-wrap py-2.5 sm:py-5 lg:py-6">
           <div className="paid-hero-grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,516px)] lg:items-start lg:gap-10">
             <div className="paid-hero-story lg:gap-4">
               <div className="paid-hero-copy min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  {offerKey === "first_deep_20" ? (
-                    <span className="inline-flex items-center rounded-sm bg-navy px-2.5 py-0.5 text-sm font-bold leading-5 text-white">
-                      20% off first clean
-                    </span>
-                  ) : null}
-                  <p className="paid-eyebrow mb-0">{eyebrow}</p>
-                </div>
-                <h1 id="paid-title" className="paid-h1 mt-2">
+                <p className="paid-eyebrow mb-0">{eyebrow}</p>
+                <h1 id="paid-title" className="paid-h1 mt-1 sm:mt-2">
                   {h1}
                 </h1>
-                <div className="mt-3 [&_.ns-proof-row]:mt-0">
+                <div className="mt-2 sm:mt-3 [&_.ns-proof-row]:mt-0">
                   <ProofRow tone="light" />
                 </div>
-                <p className="paid-subhead mt-2.5 text-base leading-6 text-slate">{subhead}</p>
+                <p className="paid-subhead mt-1.5 text-base leading-snug text-slate sm:mt-2.5 sm:leading-6">{subhead}</p>
                 <ul className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-bold text-ink lg:flex">
                   {proofRow.map((point) => (
                     <li key={point} className="inline-flex items-center gap-1.5">
@@ -421,7 +414,7 @@ export default function PaidOfferLandingTemplate({
                     <a
                       href={business.phoneHref}
                       data-phone-location="paid_hero_call_bar"
-                      className="inline-flex min-h-[44px] items-center gap-2 text-base font-bold text-navy tabular-nums underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 text-base font-bold text-navy tabular-nums underline-offset-4 hover:underline"
                     >
                       <Icon name="phone" className="h-4 w-4 shrink-0" />
                       <span>Call {business.phoneDisplay}</span>
@@ -429,7 +422,7 @@ export default function PaidOfferLandingTemplate({
                     <a
                       href={business.phoneHref.replace("tel:", "sms:")}
                       data-phone-location="paid_hero_text_bar"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-navy underline underline-offset-4 hover:text-ink"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-navy underline underline-offset-4 hover:text-ink"
                     >
                       <Icon name="message" className="h-4 w-4 shrink-0" />
                       <span>Text us</span>
@@ -630,7 +623,7 @@ export default function PaidOfferLandingTemplate({
             </span>
             <a
               href={business.phoneHref}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
             >
               {business.phoneDisplay}
             </a>
@@ -638,13 +631,13 @@ export default function PaidOfferLandingTemplate({
           <div className="flex items-center gap-2">
             <a
               href="/privacy"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline underline-offset-4 hover:text-white"
             >
               Privacy
             </a>
             <a
               href="/terms"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 underline underline-offset-4 hover:text-white"
             >
               Terms
             </a>

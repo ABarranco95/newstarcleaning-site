@@ -18,12 +18,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
     width: 44px;
     height: 44px;
+    padding-inline: 0;
+    gap: 6px;
     border-radius: 10px;
     border: 1px solid rgb(255 255 255 / 26%);
     background: rgb(255 255 255 / 8%);
     color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
     transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
   .paid-header-icon-btn:hover {
@@ -63,7 +68,7 @@
     border-bottom: 1px solid #E0E4EA;
     color: #111927;
   }
-  .paid-hero-grid { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .paid-hero-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .paid-hero-story { display: contents; }
   .paid-hero-copy { order: 1; }
   .paid-hero-form { order: 2; }
@@ -709,7 +714,34 @@
 
   .paid-sticky-cta { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
 
+  /* Shared FresnoInstantPriceCalculator chevron & details caret on /lp/* routes */
+  .fresno-calc-details[open] .fresno-calc-details-caret {
+    transform: rotate(180deg);
+  }
+  .fresno-starter-select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A4D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 14px;
+  }
+  .fresno-starter-select::picker-icon {
+    display: none;
+  }
+
+  @media (max-width: 420px) {
+    .paid-reference .paid-wordmark { width: 132px; }
+    .paid-reference .home-header-quote { padding: 8px 10px; gap: 6px; font-size: 14px; }
+  }
+
   @media (min-width: 640px) {
+    .paid-header-icon-btn { width: auto; padding-inline: 12px; }
+    .paid-hero-grid { gap: 20px; }
+    .fresno-starter-select {
+      background-position: right 10px center;
+      background-size: 16px;
+    }
     .paid-flow .paid-flow-form,
     .paid-reference .qf { padding: 24px; }
     .paid-flow-form .qf-head { margin-bottom: 14px; padding-bottom: 12px; }

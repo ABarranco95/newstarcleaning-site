@@ -59,6 +59,8 @@ type BookingPortalLinkProps = {
   offer?: string;
   sourcePage?: string;
   ctaLocation?: string;
+  priceLowCents?: number;
+  priceHighCents?: number;
   label?: ReactNode;
   className?: string;
   showIcon?: boolean;
@@ -82,6 +84,48 @@ const PORTAL_ADDON_ALIASES: Record<string, string> = {
   "Inside refrigerator": "inside_fridge",
   inside_fridge: "inside_fridge",
 };
+
+const FUNNEL_SERVICE_CODES: Record<string, string> = {
+  "Deep cleaning": "DEEP",
+  "Standard recurring cleaning": "STANDARD",
+  "Move-in / move-out cleaning": "MOVE_OUT",
+};
+
+function buildPortalFunnelHome(input: {
+  service?: string;
+  bedrooms?: string;
+  bathrooms?: string;
+  sqft?: string;
+  zip?: string;
+  priceLowCents?: number;
+  priceHighCents?: number;
+}) {
+  const parseCount = (value: string | undefined, max: number) =>
+    typeof value === "string" && /^\d+(?:\.5)?$/.test(value.trim()) && Number(value.trim()) <= max
+      ? Number(value.trim())
+      : undefined;
+  const normalizedSqft = normalizePortalSqft(input.sqft);
+  const parsedSqft =
+    normalizedSqft && Number(normalizedSqft) >= 100 && Number(normalizedSqft) <= 20000
+      ? Number(normalizedSqft)
+      : undefined;
+  const parsedZip = normalizedZip(input.zip);
+  const effectiveZip = parsedZip && /^\d{5}$/.test(parsedZip) ? parsedZip : undefined;
+  const normalizedService = normalizePortalService(input.service);
+  const serviceCode = normalizedService ? FUNNEL_SERVICE_CODES[normalizedService] : undefined;
+  const validCents = (value: number | undefined) =>
+    typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.round(value) : undefined;
+  const homePayload = {
+    beds: parseCount(input.bedrooms, 10),
+    baths: parseCount(input.bathrooms, 15),
+    sqft: parsedSqft,
+    zip: effectiveZip,
+    service: serviceCode,
+    priceLowCents: validCents(input.priceLowCents),
+    priceHighCents: validCents(input.priceHighCents),
+  };
+  return Object.values(homePayload).some((value) => value !== undefined) ? homePayload : undefined;
+}
 
 function normalizePortalService(value: string | undefined): string | undefined {
   if (!value) return undefined;
@@ -137,6 +181,8 @@ export default function BookingPortalLink({
   offer,
   sourcePage,
   ctaLocation,
+  priceLowCents,
+  priceHighCents,
   label = "Start my booking",
   className =
     "home-button",
@@ -278,6 +324,15 @@ export default function BookingPortalLink({
           internal,
           attribution,
         });
+        const funnelHome = buildPortalFunnelHome({
+          service: resolvedService,
+          bedrooms: knownHome.bedrooms,
+          bathrooms: knownHome.bathrooms,
+          sqft: knownHome.squareFeet,
+          zip: resolvedZip,
+          priceLowCents,
+          priceHighCents,
+        });
         if (shouldNavigateSameTabOnMobile(window)) {
           const handoffId = navigatePaidBookingSameTab(window, targetUrl);
           trackFunnelEvent("booking_cta_click", {
@@ -286,6 +341,7 @@ export default function BookingPortalLink({
             city,
             page: window.location.pathname,
             ctaLocation,
+            ...(funnelHome ? { home: funnelHome } : {}),
           });
           trackFunnelEvent("booking_handoff_started", {
             source: "booking_portal_link",
@@ -293,6 +349,7 @@ export default function BookingPortalLink({
             city,
             page: window.location.pathname,
             handoffId: handoffId || undefined,
+            ...(funnelHome ? { home: funnelHome } : {}),
           });
           return;
         }
@@ -309,12 +366,14 @@ export default function BookingPortalLink({
           city,
           page: window.location.pathname,
           ctaLocation,
+          ...(funnelHome ? { home: funnelHome } : {}),
         });
         return;
       }
     }
     const handoffId = createSubmissionId();
     const sessionId = typeof paidSessionId === "function" ? paidSessionId() : "";
+    let stampedZip = normalizedZip(zip || searchParams.get("zip") || searchParams.get("nsc_zip")) || undefined;
     try {
       const url = new URL(event.currentTarget.href);
       if (!url.searchParams.get("ref")) {
@@ -336,6 +395,7 @@ export default function BookingPortalLink({
           }
         }
       }
+      stampedZip = normalizedZip(url.searchParams.get("zip") || url.searchParams.get("nsc_zip")) || stampedZip;
       const activeOffer = offer || searchParams.get("offer");
       if (activeOffer === "first_deep_20") {
         url.searchParams.set("offer", "first_deep_20");
@@ -346,12 +406,22 @@ export default function BookingPortalLink({
     } catch {
       // The handoff still proceeds on the unstamped URL.
     }
+    const fallbackFunnelHome = buildPortalFunnelHome({
+      service: service || searchParams.get("nsc_service") || undefined,
+      bedrooms: bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined,
+      bathrooms: bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined,
+      sqft: sqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined,
+      zip: stampedZip,
+      priceLowCents,
+      priceHighCents,
+    });
     trackFunnelEvent("booking_cta_click", {
       source: "booking_portal_link",
       service,
       city,
       page: typeof window !== "undefined" ? window.location.pathname : sourcePage,
       ctaLocation,
+      ...(fallbackFunnelHome ? { home: fallbackFunnelHome } : {}),
     });
     trackFunnelEvent("booking_handoff_started", {
       source: "booking_portal_link",
@@ -359,6 +429,7 @@ export default function BookingPortalLink({
       city,
       page: typeof window !== "undefined" ? window.location.pathname : sourcePage,
       handoffId,
+      ...(fallbackFunnelHome ? { home: fallbackFunnelHome } : {}),
     });
   };
 

@@ -29,7 +29,7 @@ export default function FirstDeep20LandingPage() {
       mode="residential"
       eyebrow="Fresno, Clovis & Madera house cleaning"
       h1="20% off your first clean in Fresno, Clovis & Madera"
-      subhead="Our local crews scrub showers, baseboards, vents, kitchens, and floors, and we bring all supplies. $304 first deep clean, normally $380 for a 3 bed, 2 bath, 1,500 sq ft home."
+      subhead="Showers, baseboards, vents, kitchens, and floors scrubbed by our insured local crews with all supplies and HEPA vacuums included."
       proofRow={[
         "Open Mon-Sat starting 2 days out",
         "$0 charged today; card billed after cleaning",

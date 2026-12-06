@@ -29,7 +29,7 @@ export default function DeepCleanLandingPage() {
       mode="residential"
       eyebrow="Fresno, Clovis & Madera"
       h1="Deep house cleaning in Fresno, Clovis & Madera"
-      subhead="We scrub shower glass and tile, wipe baseboards, door frames, vents, and ceiling fans by hand, and clean your kitchens and floors. Deep cleans start at $235, or $380 for a 3 bed, 2 bath, 1,500 sq ft home."
+      subhead="Mineral-spotted shower glass, baseboards, door frames, vents, kitchens, and floors detailed by hand with all supplies included."
       proofRow={[
         "All cleaning supplies and vacuums included",
         "Open Mon-Sat starting 2 days out",

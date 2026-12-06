@@ -29,7 +29,7 @@ export default function MoveOutLandingPage() {
       mode="residential"
       eyebrow="Fresno, Clovis & Madera"
       h1="Empty-home move-out cleaning in Fresno, Clovis & Madera"
-      subhead="Vacant-home cleaning for houses, apartments, and escrow closings starting at $325. We clean kitchens, bathrooms, baseboards, and floors, and wipe inside all cleared cabinets, drawers, and closets."
+      subhead="Vacant-home cleaning for houses, apartments, and escrow closings with kitchens, bathrooms, baseboards, floors, and cleared cabinets wiped inside."
       proofRow={[
         "Cleared cabinets, drawers, and closets included",
         "Open Mon-Sat starting 2 days out",
