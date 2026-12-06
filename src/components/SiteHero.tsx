@@ -37,8 +37,8 @@ export default function SiteHero({
     <section
       className={`site-hero-band${
         isDark
-          ? " site-hero-band-dark ns-on-dark !bg-[#0E2A4D] !border-white/15"
-          : " !bg-[#FFFFFF] !bg-none !border-[#E0E4EA]"
+          ? " site-hero-band-dark ns-on-dark !bg-navy !border-white/15"
+          : " !bg-paper !bg-none !border-hairline"
       }`}
     >
       <div className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}>
@@ -54,8 +54,8 @@ export default function SiteHero({
           ) : null}
           {eyebrow ? (
             <p
-              className={`site-eyebrow !text-[14px] !font-normal !normal-case !tracking-normal ${
-                isDark ? "!text-white/80" : "!text-[#525D6E]"
+              className={`site-eyebrow !text-sm !font-normal !normal-case !tracking-normal ${
+                isDark ? "!text-white/80" : "!text-slate"
               }`}
             >
               {eyebrow}
@@ -75,10 +75,10 @@ export default function SiteHero({
           (photo ? (
             <figure className="site-hero-photo" data-work-photo="hero">
               <div
-                className={`site-hero-photo-frame !rounded-[var(--radius-lg,14px)] overflow-hidden ${
+                className={`site-hero-photo-frame !rounded-lg overflow-hidden ${
                   isDark
-                    ? "!border-white/15 !bg-[#0E2A4D]"
-                    : "!border-[#E0E4EA] !bg-[#F1F3F5]"
+                    ? "!border-white/15 !bg-navy"
+                    : "!border-hairline !bg-band-subtle"
                 }`}
               >
                 <Image

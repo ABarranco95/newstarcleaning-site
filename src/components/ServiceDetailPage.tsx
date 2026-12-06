@@ -294,7 +294,7 @@ export default function ServiceDetailPage({
               {fullIncluded.map((group) => (
                 <div
                   key={group.title}
-                  className="se-room rounded-[14px] border border-[#E0E4EA] bg-white p-6"
+                  className="se-room rounded-lg border border-hairline bg-white p-6"
                 >
                   <h3>{group.title}</h3>
                   <ul>
@@ -307,17 +307,17 @@ export default function ServiceDetailPage({
             </div>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6">
-              <h3 className="text-base font-bold text-[#111927]">Before your appointment</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525D6E]">
+            <div className="rounded-lg border border-hairline bg-white p-6">
+              <h3 className="text-base font-bold text-ink">Before your appointment</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate">
                 {service.scopeNotes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6">
-              <h3 className="text-base font-bold text-[#111927]">Prepare your home</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525D6E]">
+            <div className="rounded-lg border border-hairline bg-white p-6">
+              <h3 className="text-base font-bold text-ink">Prepare your home</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate">
                 {clientPrepChecklist.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

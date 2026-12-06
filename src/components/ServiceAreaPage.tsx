@@ -211,7 +211,7 @@ export default function ServiceAreaPage({
       </section>
 
       <section
-        className="border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="border-y border-hairline bg-band-subtle"
         aria-labelledby="area-results-title"
       >
         <div className="ns-section">
@@ -241,7 +241,7 @@ export default function ServiceAreaPage({
             <h2 id="area-services-title" className="ns-h2">
               Which cleaning fits your {area.name} home?
             </h2>
-            <p className="mt-2 max-w-[66ch] text-base leading-relaxed text-[#525D6E]">
+            <p className="mt-2 max-w-[66ch] text-base leading-relaxed text-slate">
               Every visit includes professional cleaning supplies, color-coded
               microfiber cloths, HEPA-grade vacuums, and dry dusting of
               reachable blinds and window sills.
@@ -266,50 +266,50 @@ export default function ServiceAreaPage({
 
         {isIndexableCity(area.slug) && (
           <div
-            className="mt-8 grid gap-4 border-t border-[#E0E4EA] pt-8 sm:grid-cols-3"
+            className="mt-8 grid gap-4 border-t border-hairline pt-8 sm:grid-cols-3"
             aria-label={`${area.name} cleaning service guides`}
           >
             <Link
               href={`/standard-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-[10px] border border-[#E0E4EA] bg-white p-5 transition-colors hover:border-[#0E2A4D]"
+              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
             >
-              <span className="text-sm text-[#525D6E] tabular-nums">
+              <span className="text-sm text-slate tabular-nums">
                 From $165 flat rate
               </span>
-              <span className="mt-1 text-base font-bold text-[#0E2A4D] underline underline-offset-4">
+              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
                 Standard house cleaning in {area.name}
               </span>
-              <span className="mt-2 text-sm leading-relaxed text-[#525D6E]">
+              <span className="mt-2 text-sm leading-relaxed text-slate">
                 Weekly, bi-weekly, monthly, or one-time upkeep for kitchens,
                 baths, reachable blinds, and floors.
               </span>
             </Link>
             <Link
               href={`/deep-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-[10px] border border-[#E0E4EA] bg-white p-5 transition-colors hover:border-[#0E2A4D]"
+              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
             >
-              <span className="text-sm text-[#525D6E] tabular-nums">
+              <span className="text-sm text-slate tabular-nums">
                 From $235 flat rate
               </span>
-              <span className="mt-1 text-base font-bold text-[#0E2A4D] underline underline-offset-4">
+              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
                 Deep cleaning in {area.name}
               </span>
-              <span className="mt-2 text-sm leading-relaxed text-[#525D6E]">
+              <span className="mt-2 text-sm leading-relaxed text-slate">
                 Hard-water shower glass, hand-wiped baseboards, door frames,
                 vents, switch plates, and ceiling fans.
               </span>
             </Link>
             <Link
               href={`/move-out-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-[10px] border border-[#E0E4EA] bg-white p-5 transition-colors hover:border-[#0E2A4D]"
+              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
             >
-              <span className="text-sm text-[#525D6E] tabular-nums">
+              <span className="text-sm text-slate tabular-nums">
                 From $325 flat rate
               </span>
-              <span className="mt-1 text-base font-bold text-[#0E2A4D] underline underline-offset-4">
+              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
                 Move-out cleaning in {area.name}
               </span>
-              <span className="mt-2 text-sm leading-relaxed text-[#525D6E]">
+              <span className="mt-2 text-sm leading-relaxed text-slate">
                 Empty cabinets, drawers, and closets included, plus optional
                 Complete fridge, oven, and windows bundle.
               </span>
@@ -323,7 +323,7 @@ export default function ServiceAreaPage({
       {comparison ? (
         <section
           id="why-new-star"
-          className="border-t border-[#E0E4EA] bg-white"
+          className="border-t border-hairline bg-white"
           aria-labelledby="area-compare-title"
         >
           <div className="site-section">{comparison}</div>
@@ -331,7 +331,7 @@ export default function ServiceAreaPage({
       ) : null}
 
       <section
-        className="border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="border-y border-hairline bg-band-subtle"
         aria-labelledby="area-local-title"
       >
         <div className="site-section">
@@ -368,12 +368,12 @@ export default function ServiceAreaPage({
                   How we clean {area.name} homes
                 </h2>
                 <p className="site-intro">{area.localProof}</p>
-                <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-[#525D6E]">
+                <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-slate">
                   {area.localContent}
                 </p>
-                <div className="mt-6 grid gap-6 border-t border-[#E0E4EA] pt-6 sm:grid-cols-2">
+                <div className="mt-6 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-2">
                   <div>
-                    <h3 className="text-base font-bold text-[#111927]">
+                    <h3 className="text-base font-bold text-ink">
                       Homes we clean in {area.name}
                     </h3>
                     <ul className="site-list">
@@ -383,7 +383,7 @@ export default function ServiceAreaPage({
                     </ul>
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#111927]">
+                    <h3 className="text-base font-bold text-ink">
                       Common local requests
                     </h3>
                     <ul className="site-list">
@@ -409,7 +409,7 @@ export default function ServiceAreaPage({
       <section className="site-section" aria-labelledby="area-nearby-title">
         <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
           <div className="site-copy">
-            <p className="text-sm text-[#525D6E]">
+            <p className="text-sm text-slate">
               Local route coverage in {area.county}
             </p>
             <h2 id="area-nearby-title" className="ns-h2 mt-2">
@@ -430,8 +430,8 @@ export default function ServiceAreaPage({
                 </Link>
               ))}
             </div>
-            <div className="mt-6 border-t border-[#E0E4EA] pt-5">
-              <p className="text-sm font-bold text-[#111927]">
+            <div className="mt-6 border-t border-hairline pt-5">
+              <p className="text-sm font-bold text-ink">
                 Local pricing and neighborhood guides
               </p>
               <div className="site-links mt-2">
@@ -477,14 +477,14 @@ export default function ServiceAreaPage({
               </div>
             </div>
           </div>
-          <div className="overflow-hidden rounded-[14px] border border-[#E0E4EA] bg-white">
+          <div className="overflow-hidden rounded-lg border border-hairline bg-white">
             <GoogleMapEmbed areaName={area.name} />
           </div>
         </div>
       </section>
 
       <section
-        className="border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="border-y border-hairline bg-band-subtle"
         aria-labelledby="area-faq-title"
       >
         <div className="site-section site-split">
@@ -639,10 +639,10 @@ export default function ServiceAreaPage({
 
       <section id="quote" aria-labelledby="area-closing-title">
         <div className="site-section">
-          <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6 sm:p-10">
+          <div className="rounded-lg border border-hairline bg-white p-6 sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-center">
               <div className="site-copy">
-                <p className="text-sm text-[#525D6E] tabular-nums">
+                <p className="text-sm text-slate tabular-nums">
                   Upfront flat rate, $0 charged today, Mon-Sat 8am-6pm
                 </p>
                 <h2 id="area-closing-title" className="mt-2">
@@ -663,7 +663,7 @@ export default function ServiceAreaPage({
                     fallback={
                       <a
                         href="#price"
-                        className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold text-[#111927]"
+                        className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink"
                       >
                         Check your instant price
                       </a>
@@ -676,20 +676,20 @@ export default function ServiceAreaPage({
                       ctaLocation="area_closing_band"
                       label="Book online at your price"
                       showIcon={false}
-                      className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold text-[#111927] transition-transform duration-150 active:scale-[0.985]"
+                      className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
                     />
                   </Suspense>
                 ) : (
                   <Link
                     href={`/book-now?city=${encodeURIComponent(area.name)}`}
-                    className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold text-[#111927] transition-transform duration-150 active:scale-[0.985]"
+                    className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
                   >
                     Book online at your price
                   </Link>
                 )}
                 <a
                   href="#price"
-                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[10px] border border-[#0E2A4D] bg-white px-5 text-base font-bold text-[#0E2A4D]"
+                  className="inline-flex min-h-13 w-full items-center justify-center rounded-md border border-navy bg-white px-5 text-base font-bold text-navy"
                 >
                   Check your instant price above
                 </a>

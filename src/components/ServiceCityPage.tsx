@@ -248,34 +248,34 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           </Link>
         </div>
 
-        <div className="mt-6 rounded-[14px] border border-[#E0E4EA] bg-[#F1F3F5] p-5 sm:p-6">
+        <div className="mt-6 rounded-lg border border-hairline bg-band-subtle p-5 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <p className="text-sm font-bold text-[#111927]">
+              <p className="text-sm font-bold text-ink">
                 Supplies and equipment included
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#525D6E]">
+              <p className="mt-1 text-sm leading-relaxed text-slate">
                 Our crew brings professional cleaning products, color-coded
                 microfiber cloths, and HEPA-grade vacuums on every visit.
               </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-[#111927]">
+              <p className="text-sm font-bold text-ink">
                 Dry blind and sill dusting included
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#525D6E]">
+              <p className="mt-1 text-sm leading-relaxed text-slate">
                 Reachable window sills and dry blind dusting are part of the
                 visit. Slat-by-slat wet blind washing is strictly optional
                 (+$15/set).
               </p>
             </div>
             <div>
-              <p className="text-sm font-bold text-[#111927] tabular-nums">
+              <p className="text-sm font-bold text-ink tabular-nums">
                 {isMove
                   ? "Essentials vs. Complete Out-the-Door"
                   : `Upfront flat-rate floor from $${service.startingPrice ?? 165}`}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#525D6E]">
+              <p className="mt-1 text-sm leading-relaxed text-slate">
                 {isMove
                   ? "Essentials includes empty cabinets, drawers, and closets from $325. Complete adds inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window)."
                   : "Confirmed before arrival from square footage, bathrooms, and condition. Card is charged only after completion."}
@@ -297,9 +297,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               {getFullIncludedList(service.slug).map((group) => (
                 <div
                   key={group.title}
-                  className="rounded-[14px] border border-[#E0E4EA] bg-white p-6 last:sm:col-span-2"
+                  className="rounded-lg border border-hairline bg-white p-6 last:sm:col-span-2"
                 >
-                  <h4 className="text-lg font-bold text-[#0E2A4D]">
+                  <h4 className="text-lg font-bold text-navy">
                     {group.title}
                   </h4>
                   <ul className="site-list">
@@ -318,17 +318,17 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                 {availableAddOns.map((item) => (
                   <div
                     key={item.title}
-                    className="border-b border-[#E0E4EA] pb-4 last:border-b-0"
+                    className="border-b border-hairline pb-4 last:border-b-0"
                   >
-                    <dt className="font-bold text-[#111927]">{item.title}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-[#525D6E]">
+                    <dt className="font-bold text-ink">{item.title}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-slate">
                       {item.description}
                     </dd>
                   </div>
                 ))}
               </dl>
             </section>
-            <section className="border-t border-[#E0E4EA] pt-6">
+            <section className="border-t border-hairline pt-6">
               <h3>Not included</h3>
               <ul className="site-list">
                 {service.notIncluded.map((item) => (
@@ -360,7 +360,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         />
       </section>
 
-      <section className="border-y border-[#E0E4EA] bg-[#F1F3F5]">
+      <section className="border-y border-hairline bg-band-subtle">
         <div className="site-section">
           <div className="ns-section-head">
             <div>
@@ -450,7 +450,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                       ctaLocation="service_city_planning"
                       label={`See open times and book in ${cityName}`}
                       showIcon={false}
-                      className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold text-[#111927] transition-transform duration-150 active:scale-[0.985]"
+                      className="inline-flex min-h-13 items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
                     />
                   </Suspense>
                 ) : null}
@@ -467,7 +467,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                 </Suspense>
               </div>
             </div>
-            <div className="overflow-hidden rounded-[14px] border border-[#E0E4EA] bg-white">
+            <div className="overflow-hidden rounded-lg border border-hairline bg-white">
               <GoogleMapEmbed areaName={cityName} />
             </div>
           </div>
