@@ -5,19 +5,17 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const area = serviceAreas.find((a) => a.slug === "north-fresno")!;
 
-const pageTitle = "House Cleaning in North Fresno | New Star Cleaning";
-const pageDescription =
-  "Recurring, deep, and move-out house cleaning in North Fresno (93720, 93711, 93730), covering Woodward Park, Bullard, Palm Bluffs, and Copper River.";
-
 export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
+  title: "House Cleaning in North Fresno, CA",
+  description:
+    "House cleaning in North Fresno (93720, 93711, 93730) from $165. Serving Woodward Park, Copper River, Bullard, and Fig Garden with upfront pricing.",
   alternates: {
     canonical: "/cleaning-services-north-fresno",
   },
   ...socialMetadata({
-    title: pageTitle,
-    description: pageDescription,
+    title: "House Cleaning in North Fresno, CA | New Star Cleaning",
+    description:
+      "House cleaning in North Fresno (93720, 93711, 93730) from $165. Serving Woodward Park, Copper River, Bullard, and Fig Garden with upfront pricing.",
     url: "https://newstarcleaning.com/cleaning-services-north-fresno",
   }),
 };

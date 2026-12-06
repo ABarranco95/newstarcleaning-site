@@ -170,7 +170,6 @@ export function buildPaidBookingTargetUrl(
     ref?: string;
     hood?: string;
     day?: string;
-    offer?: string;
     internal?: boolean;
     attribution?: Readonly<BookingAttribution>;
   },
@@ -188,7 +187,6 @@ export function buildPaidBookingTargetUrl(
     "nsc_frequency",
     "nsc_addons",
     "nsinternal",
-    "offer",
     "ref",
     "nsc_ref",
     "hood",
@@ -234,9 +232,6 @@ export function buildPaidBookingTargetUrl(
       const value = input.attribution[key];
       if (value) url.searchParams.set(key, value);
     }
-  }
-  if (input.offer?.trim() === "first_deep_20") {
-    url.searchParams.set("offer", "first_deep_20");
   }
   if (input.internal || input.attribution?.nsinternal === "1") {
     url.searchParams.set("nsinternal", "1");

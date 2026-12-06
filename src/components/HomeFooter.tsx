@@ -1,23 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { siteQuoteHref } from "@/lib/siteQuoteContext";
+import Image from "next/image";
 import Link from "next/link";
-import { BrandLockup } from "@/components/HomeHeader";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
+import { Suspense } from "react";
 import { business } from "@/lib/business";
-
-type ShawEntityRecord = {
-  streetAddress?: string;
-  addressLocality?: string;
-  addressRegion?: string;
-  postalCode?: string;
-  googleMapsUrl?: string;
-};
-
-type BusinessWithShawGate = typeof business & {
-  shawEntityLive?: boolean;
-  shawEntity?: ShawEntityRecord;
-};
 
 const groups = [
   {
@@ -74,69 +64,37 @@ const groups = [
 ] as const;
 
 export default function HomeFooter() {
-  const biz = business as BusinessWithShawGate;
-  const shawLive =
-    "shawEntityLive" in business &&
-    Boolean((business as { shawEntityLive?: boolean }).shawEntityLive);
-  const activeMapsUrl =
-    shawLive && biz.shawEntity?.googleMapsUrl
-      ? biz.shawEntity.googleMapsUrl
-      : business.googleMapsUrl;
-  const shawStreetLine =
-    shawLive &&
-    biz.shawEntity?.streetAddress &&
-    biz.shawEntity?.addressLocality &&
-    biz.shawEntity?.addressRegion &&
-    biz.shawEntity?.postalCode
-      ? `${biz.shawEntity.streetAddress}, ${biz.shawEntity.addressLocality}, ${biz.shawEntity.addressRegion} ${biz.shawEntity.postalCode}`
-      : null;
+  const pathname = usePathname();
+  const quoteHref = siteQuoteHref(pathname, "");
 
   return (
     <footer className="home-footer">
       <div className="home-footer-inner">
         <div className="home-footer-navigation">
           <div className="home-footer-brand">
-            <BrandLockup reverse />
+            <Image
+              src="/brand/nsc-lockup-horizontal-reverse.svg"
+              alt="New Star Cleaning"
+              width={640}
+              height={150}
+            />
             <p>{business.serviceAreaDescription}</p>
             <p className="home-footer-proof">
-              Insured local crews trusted by hundreds of happy clients in Fresno, Clovis, and Madera. COI available on request.
+              Cleaning homes since 2020. Insured, with a certificate of insurance available on request.
             </p>
             <address>
-              {shawStreetLine ? (
-                <>
-                  <span>{shawStreetLine}</span>
-                  <br />
-                </>
-              ) : null}
-              <a
-                href={business.phoneHref}
-                data-phone-location="footer_address"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center"
-              >
+              <a href={business.phoneHref} data-phone-location="footer_address">
                 {business.phoneDisplay}
               </a>
               <br />
-              {business.hoursDisplay}
+              Mon-Sat 8am-6pm
             </address>
             <div className="home-footer-contact">
-              <a
-                href={business.phoneHref.replace("tel:", "sms:")}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center"
-              >
-                Text us
-              </a>
+              <a href={business.phoneHref.replace("tel:", "sms:")}>Text us</a>
               <HomeBookingLink placement="footer" onDark />
-              <HomeQuoteLink className="home-text-link home-text-link-light inline-flex min-h-[44px] min-w-[44px] items-center">
-                Get a quote
-              </HomeQuoteLink>
-              <a
-                href={activeMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="home-text-link home-text-link-light inline-flex min-h-[44px] min-w-[44px] items-center"
-              >
-                Google Business Profile
-              </a>
+              <Suspense fallback={<Link href={quoteHref}>Get a quote</Link>}>
+                <HomeQuoteLink className="home-text-link home-text-link-light">Get a quote</HomeQuoteLink>
+              </Suspense>
             </div>
           </div>
 
@@ -147,9 +105,7 @@ export default function HomeFooter() {
                 <ul>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="inline-flex min-h-[44px] min-w-[44px] items-center">
-                        {label}
-                      </Link>
+                      <Link href={href}>{label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -167,9 +123,7 @@ export default function HomeFooter() {
                 <ul>
                   {group.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="inline-flex min-h-[44px] min-w-[44px] items-center">
-                        {label}
-                      </Link>
+                      <Link href={href}>{label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -179,14 +133,10 @@ export default function HomeFooter() {
         </div>
 
         <div className="home-footer-legal">
-          <span>© New Star Cleaning LLC</span>
+          <span>&copy; New Star Cleaning LLC</span>
           <div>
-            <Link href="/privacy" className="inline-flex min-h-[44px] min-w-[44px] items-center">
-              Privacy
-            </Link>
-            <Link href="/terms" className="inline-flex min-h-[44px] min-w-[44px] items-center">
-              Terms
-            </Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
         </div>
       </div>

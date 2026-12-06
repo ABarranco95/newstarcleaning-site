@@ -1,78 +1,72 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import { business } from "@/lib/business";
 import { socialMetadata } from "@/lib/socialMeta";
+import Link from "next/link";
 import SmsOptInForm from "./SmsOptInForm";
 
-const renderedTitle = "SMS Text Message Opt-In & Preferences | New Star Cleaning";
-const metaDescription =
-  "Opt in to receive appointment confirmations, arrival reminders, and quote text messages from New Star Cleaning at (559) 785-2822. Reply STOP anytime.";
-
 export const metadata: Metadata = {
-  title: { absolute: renderedTitle },
-  description: metaDescription,
+  title: { absolute: "SMS Opt-In | New Star Cleaning" },
+  description:
+    "Opt in to receive text messages from New Star Cleaning about your cleaning service, appointments, and follow-ups.",
   alternates: { canonical: "/sms-opt-in" },
-  robots: { index: false, follow: false },
+  // Compliance utility page reached from SMS disclosures, not a search target.
+  robots: { index: false, follow: true },
   ...socialMetadata({
-    title: renderedTitle,
-    description: metaDescription,
-    url: `${business.siteUrl}/sms-opt-in`,
+    title: "SMS Opt-In | New Star Cleaning",
+    description: "Opt in to receive text messages from New Star Cleaning.",
+    url: "https://newstarcleaning.com/sms-opt-in",
   }),
 };
 
 export default function SmsOptIn() {
   return (
     <div className="site-reference">
-      <div className="mx-auto max-w-[1200px] px-5 pt-4 md:px-8 lg:px-10 lg:pt-8">
-        <nav className="site-breadcrumbs mb-0" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-current="page">SMS Opt-In</span>
-        </nav>
-      </div>
-      <section className="site-form-layout !pt-2 !gap-5 lg:!pt-6 lg:!gap-x-16 lg:!gap-y-6">
+      <section className="site-form-layout">
         <div className="site-form-heading">
-          <h1>Appointment and quote text updates</h1>
+          <nav className="site-breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+          </nav>
+          <h1>Text updates, if you want them</h1>
           <p>
-            Sign up for appointment confirmations, arrival reminders, and quote texts from
-            our team across Fresno, Clovis, and Madera. Reply STOP anytime to opt out.
+            Opt in for appointment confirmations, reminders, and service updates. You can stop
+            messages at any time.
           </p>
         </div>
-
         <div className="site-form-panel">
-          <h2>Get text updates on your phone</h2>
-          <div className="mt-4">
-            <SmsOptInForm />
+          <h2>Opt in to SMS notifications</h2>
+          <SmsOptInForm />
+          <div className="site-rule mt-6 border-t border-[#E0E4EA] pt-6">
+            <p className="text-[14px] leading-[1.55] text-[#525D6E]">
+              By submitting this form, you expressly consent to receive recurring automated text
+              messages from New Star Cleaning at the phone number you provide. Message frequency
+              varies (typically 1 to 4 messages per service interaction). Message and data rates may
+              apply. Consent is not required to purchase goods or services. You can opt out at any
+              time by replying STOP. For help, reply HELP or contact us at{" "}
+              <a
+                href="mailto:support@newstarcleaning.com"
+                className="font-bold text-[#0E2A4D] underline"
+              >
+                support@newstarcleaning.com
+              </a>{" "}
+              or call{" "}
+              <a
+                href="tel:+15597852822"
+                className="font-bold text-[#0E2A4D] underline tabular-nums"
+              >
+                (559) 785-2822
+              </a>
+              . See our{" "}
+              <Link href="/privacy" className="font-bold text-[#0E2A4D] underline">
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" className="font-bold text-[#0E2A4D] underline">
+                Terms of Service
+              </Link>{" "}
+              for more details.
+            </p>
           </div>
         </div>
-
-        <div className="site-form-aside">
-          <p className="border-t border-hairline pt-4 text-sm leading-relaxed text-slate">
-            For help with text messages, reply <strong className="text-ink">HELP</strong> or
-            reach our Fresno team at{" "}
-            <a
-              href={business.phoneHref}
-              className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 tabular-nums"
-            >
-              {business.phoneDisplay}
-            </a>{" "}
-            or{" "}
-            <a
-              href={`mailto:${business.email}`}
-              className="inline-flex min-h-[44px] items-center font-bold text-navy underline underline-offset-4 break-all"
-            >
-              {business.email}
-            </a>
-            .
-          </p>
-        </div>
       </section>
-      <BreadcrumbSchema
-        items={[
-          { name: "Home", url: business.siteUrl },
-          { name: "SMS Opt-In", url: `${business.siteUrl}/sms-opt-in` },
-        ]}
-      />
     </div>
   );
 }

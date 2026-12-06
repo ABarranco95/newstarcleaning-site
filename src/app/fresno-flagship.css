@@ -1,60 +1,68 @@
 @layer components {
-  /* Daylight Residential Layout for New Star Cleaning Homepage */
+  /* Daylight Editorial v2 Layout for New Star Cleaning Homepage */
   .home-reference .fresno-container {
-    max-width: var(--container-max);
+    max-width: 1200px;
     margin-inline: auto;
     padding-inline: 20px;
   }
 
-  /* Pure paper opening hero. Below 1024px the real-work photo renders FIRST. */
+  /* Band 1: Pure Daylight Hero */
   .home-reference .fresno-hero {
-    background: var(--nsc-paper);
-    color: var(--nsc-ink);
-    border-bottom: 1px solid var(--nsc-line);
+    background: #FFFFFF;
+    color: #111927;
+    border-bottom: 1px solid #E0E4EA;
   }
 
   .home-reference .fresno-hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "showcase"
       "copy"
-      "calc";
-    gap: var(--space-6);
-    padding-block: 12px var(--space-12);
+      "calc"
+      "showcase";
+    gap: 24px;
+    padding-block: 32px 48px;
     align-items: start;
   }
 
-  .home-reference .fresno-hero-copy { grid-area: copy; }
-  .home-reference .fresno-hero-calc { grid-area: calc; }
+  .home-reference .fresno-hero-copy {
+    grid-area: copy;
+  }
+
+  .home-reference .fresno-hero-calc {
+    grid-area: calc;
+  }
 
   .home-reference .fresno-eyebrow {
-    font-size: var(--nsc-small-size);
-    line-height: var(--nsc-small-lh);
-    font-weight: var(--nsc-w-label);
-    color: var(--nsc-slate);
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: #525D6E;
   }
 
   .home-reference .fresno-hero h1 {
-    margin-top: 0;
+    margin-top: 8px;
     max-width: 18ch;
-    color: var(--nsc-ink);
-    font-size: var(--nsc-display-size);
-    line-height: var(--nsc-display-lh);
-    font-weight: var(--nsc-w-display);
-    font-stretch: var(--nsc-display-stretch);
-    letter-spacing: var(--nsc-display-track);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-variation-settings: "opsz" 60;
+    color: #111927;
+    text-wrap: balance;
   }
 
   .home-reference .fresno-hero-lead {
-    margin-top: var(--space-3);
-    max-width: 56ch;
-    font-size: var(--nsc-lead-size);
-    line-height: var(--nsc-lead-lh);
-    color: var(--nsc-slate);
+    margin-top: 16px;
+    max-width: 58ch;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 400;
+    color: #525D6E;
   }
 
-  /* Compact Starter Select Row */
+  /* Starter Calculator Controls (iOS >= 16px focus-zoom safe) */
   .fresno-starter-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,33 +77,70 @@
     display: block;
     margin-bottom: 6px;
     font-size: 14px;
-    font-weight: var(--nsc-w-label);
-    line-height: var(--nsc-small-lh);
-    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #111927;
   }
 
   .fresno-starter-card {
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    background: var(--color-paper);
-    box-shadow: none;
+    border-radius: 14px;
+    border: 1px solid #E0E4EA;
+    background: #FFFFFF;
+    box-shadow: 0 16px 36px -16px rgb(17 25 39 / 0.14);
   }
 
-  /* Right-Side Real Fresno Work Showcase inside Hero */
+  .fresno-starter-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 36px 10px 12px;
+    border: 1px solid #525D6E;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #111927;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    -webkit-appearance: none;
+    appearance: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A4D' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    cursor: pointer;
+    transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .fresno-starter-select:hover {
+    border-color: #0E2A4D;
+    background-color: #FFFFFF;
+  }
+
+  .fresno-starter-select:focus {
+    border-color: #0E2A4D;
+    background-color: #FFFFFF;
+    outline: 2px solid #0E2A4D;
+    outline-offset: 2px;
+  }
+
+  .fresno-starter-select::picker-icon {
+    display: none;
+  }
+
+  /* Right-Side Uncaptioned Architectural Hero Showcase */
   .home-reference .fresno-hero-showcase {
     grid-area: showcase;
     display: grid;
-    gap: var(--space-4);
+    gap: 16px;
   }
 
-  .home-reference .fresno-hero-photos {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .home-reference .fresno-hero .hx-photo,
-  .home-reference .fresno-hero-secondary {
+  .home-reference .fresno-hero .hx-photo {
     grid-area: auto;
     width: 100%;
     max-width: none;
@@ -104,25 +149,22 @@
     min-width: 0;
   }
 
-  .home-reference .fresno-hero .hx-photo-frame,
-  .home-reference .fresno-hero-secondary-frame {
+  .home-reference .fresno-hero .hx-photo-frame {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: var(--nsc-radius-media);
-    border: 0;
-    background: var(--nsc-mist);
+    border-radius: 14px;
+    background: #F1F3F5;
   }
 
-  .home-reference .fresno-hero .hx-photo img,
-  .home-reference .fresno-hero-secondary img {
+  .home-reference .fresno-hero .hx-photo img {
     object-fit: cover;
     object-position: center;
   }
 
   .home-reference .fresno-hero-bar {
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-hairline);
+    padding-top: 16px;
+    border-top: 1px solid #E0E4EA;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -137,105 +179,234 @@
     gap: 8px 16px;
   }
 
+  .home-reference .fresno-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+
   .home-reference .fresno-hero-phone {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 8px 0;
-    border-radius: var(--nsc-radius-control);
-    color: var(--nsc-navy);
-    font-size: var(--nsc-body-size);
-    font-weight: var(--nsc-w-label);
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #E0E4EA;
+    background: #FFFFFF;
+    color: #0E2A4D;
+    font-size: 16px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    text-decoration: underline;
-    text-decoration-color: var(--nsc-line-strong);
-    text-underline-offset: 5px;
-    transition: text-decoration-color var(--motion-press), color var(--motion-press);
+    transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1),
+      background-color 120ms cubic-bezier(0.2, 0, 0, 1);
   }
 
-  @media (hover: hover) {
-    .home-reference .fresno-hero-phone:hover {
-      color: var(--nsc-ink);
-      text-decoration-color: var(--nsc-navy);
-    }
+  .home-reference .fresno-hero-phone:hover {
+    border-color: #0E2A4D;
+    background: #F1F3F5;
   }
 
   .home-reference .fresno-hero-phone .ns-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--nsc-navy);
+    width: 16px;
+    height: 16px;
+    color: #0E2A4D;
   }
 
   .home-reference .fresno-hero-hours {
-    font-size: var(--nsc-small-size);
-    line-height: var(--nsc-small-lh);
-    font-weight: var(--nsc-w-body);
-    color: var(--nsc-slate);
+    font-size: 14px;
+    font-weight: 400;
+    color: #525D6E;
+    font-variant-numeric: tabular-nums;
   }
 
   .home-reference .fresno-calc-skeleton {
     min-height: 250px;
     display: grid;
     place-items: center;
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-paper);
-    color: var(--color-slate);
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #E0E4EA;
+    background: #FFFFFF;
+    color: #525D6E;
     font-size: 14px;
-    font-weight: var(--nsc-w-label);
+    font-weight: 700;
   }
 
-  /* Shared Daylight Section Bands */
+  /* Daylight Editorial Section Bands (64px mobile / 96px desktop) */
   .home-reference .fresno-band {
     scroll-margin-top: 84px;
-    padding-block: var(--nsc-section-y);
-    background: var(--nsc-paper);
-    border-bottom: 1px solid var(--nsc-line);
+    padding-block: 64px;
+    background: #FFFFFF;
   }
 
   .home-reference .fresno-band-soft {
     scroll-margin-top: 84px;
-    padding-block: var(--nsc-section-y);
-    background: var(--nsc-mist);
-    border-bottom: 1px solid var(--nsc-line);
-  }
-
-  .home-reference :is(.fresno-band, .fresno-band-soft) > .ns-section {
-    padding-block: 0;
+    padding-block: 64px;
+    background: #F1F3F5;
   }
 
   .home-reference .fresno-section-head {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
-  }
-
-  .home-reference .fresno-kicker {
-    display: block;
-    font-size: var(--nsc-small-size);
-    line-height: var(--nsc-small-lh);
-    font-weight: var(--nsc-w-label);
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--nsc-slate);
+    gap: 12px;
+    margin-bottom: 32px;
   }
 
   .home-reference .fresno-h2 {
-    margin-top: 4px;
-    max-width: 24ch;
-    color: var(--nsc-ink);
+    max-width: 26ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 36;
+    color: #111927;
+    text-wrap: balance;
   }
 
   .home-reference .fresno-sublead {
-    margin-top: var(--space-2);
-    max-width: 60ch;
-    font-size: var(--nsc-body-size);
-    line-height: var(--nsc-body-lh);
-    color: var(--nsc-slate);
+    margin-top: 12px;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #525D6E;
+  }
+
+  /* Stacked Architectural Service Tier Rows (Zero 3-Card SaaS Triplets) */
+  .home-reference .home-service-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid #E0E4EA;
+  }
+
+  .home-reference .home-service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+    border: 0;
+    border-bottom: 1px solid #E0E4EA;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .home-reference .home-service-row[data-service="deep-cleaning"] {
+    border: 0;
+    border-bottom: 1px solid #E0E4EA;
+    box-shadow: none;
+  }
+
+  .home-reference .home-service-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 0;
+    background: #F1F3F5;
+  }
+
+  .home-reference .home-service-content {
+    padding: 0;
+    min-width: 0;
+  }
+
+  .home-reference .home-service-row h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #111927;
+  }
+
+  .home-reference .home-service-row p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #525D6E;
+  }
+
+  .home-reference .home-service-row .home-service-start {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0E2A4D;
+  }
+
+  .home-reference .home-scope-includes {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #E0E4EA;
+    display: grid;
+    gap: 8px;
+  }
+
+  .home-reference .home-scope-includes li {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #111927;
+  }
+
+  .home-reference .home-service-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px 20px;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .home-reference .home-service-book {
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid #0E2A4D;
+    background: #FFFFFF;
+    color: #0E2A4D;
+    font-size: 16px;
+    font-weight: 700;
+    flex: 0 1 auto;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+      color 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .home-reference .home-service-book:hover {
+    background: #F1F3F5;
+  }
+
+  .home-reference .home-service-row[data-service="deep-cleaning"] .home-service-book {
+    border-color: #E5A524;
+    background: #E5A524;
+    color: #111927;
+  }
+
+  .home-reference .home-service-row[data-service="deep-cleaning"] .home-service-book:hover {
+    background: color-mix(in oklab, #E5A524 88%, #111927);
+    border-color: color-mix(in oklab, #E5A524 88%, #111927);
+  }
+
+  .home-reference .home-commercial-band {
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid #E0E4EA;
+    border-radius: 14px;
+    background: #F1F3F5;
+  }
+
+  @media (min-width: 540px) {
+    .fresno-starter-fields {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+    }
+
+    .fresno-starter-sqft {
+      grid-column: auto;
+    }
   }
 
   @media (min-width: 768px) {
@@ -243,12 +414,27 @@
       padding-inline: 32px;
     }
 
+    .home-reference .fresno-hero-grid {
+      padding-block: 40px 56px;
+      gap: 28px;
+    }
+
     .home-reference .fresno-section-head {
       flex-direction: row;
       align-items: flex-end;
       justify-content: space-between;
-      gap: var(--space-6);
-      margin-bottom: var(--space-8);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .home-reference .home-service-row {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px 32px;
+      align-items: start;
+    }
+
+    .home-reference .home-service-row-actions {
+      grid-column: 2;
     }
   }
 
@@ -258,24 +444,56 @@
     }
 
     .home-reference .fresno-hero-grid {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       grid-template-areas:
         "copy showcase"
         "calc showcase";
       grid-template-rows: auto 1fr;
-      column-gap: 44px;
-      row-gap: 16px;
-      padding-block: 24px 48px;
+      column-gap: 48px;
+      row-gap: 24px;
+      padding-block: 56px 72px;
       align-items: start;
     }
 
-    .home-reference .fresno-hero-copy h1 {
-      font-size: clamp(46px, 3.85vw, 56px);
-      line-height: 1.05;
+    .home-reference .fresno-hero-lead {
+      font-size: 18px;
+      line-height: 1.6;
     }
 
     .home-reference .fresno-hero .hx-photo-frame {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
+    }
+
+    .home-reference .fresno-band,
+    .home-reference .fresno-band-soft {
+      padding-block: 96px;
+    }
+
+    .home-reference .fresno-sublead {
+      font-size: 18px;
+    }
+
+    .home-reference .home-service-row {
+      grid-template-columns: 260px minmax(0, 1fr) 210px;
+      gap: 32px;
+      padding-block: 32px;
+      align-items: start;
+    }
+
+    .home-reference .home-service-row-actions {
+      grid-column: auto;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .home-reference .home-service-row-actions .home-service-book {
+      width: 100%;
+    }
+
+    .home-reference .home-service-row-actions .home-text-link {
+      justify-content: center;
     }
   }
 }

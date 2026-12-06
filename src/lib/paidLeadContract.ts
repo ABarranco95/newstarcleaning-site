@@ -18,7 +18,6 @@ export type PaidLeadForwardPayload = {
   firstName: string;
   phone: string;
   source: string;
-  offer?: string;
 };
 
 function optionalText(value: unknown): string | undefined {
@@ -116,7 +115,6 @@ export function buildPaidLeadForward(body: Record<string, unknown>): PaidLeadFor
     gbraid: optionalText(body.gbraid),
     wbraid: optionalText(body.wbraid),
     fbclid: optionalText(body.fbclid),
-    ...(optionalText(body.offer) === "first_deep_20" ? { offer: "first_deep_20" } : {}),
     submittedAt: optionalText(body.submittedAt),
     websiteApiVersion: PAID_LEAD_WEBSITE_API_VERSION,
   };

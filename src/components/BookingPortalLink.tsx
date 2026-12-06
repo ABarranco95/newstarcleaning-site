@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { captureFirstPaidTouch, readFirstPaidTouch, type FirstPaidTouchRecord } from "@/lib/attribution";
 import { paidSessionId, trackFunnelEvent } from "@/lib/conversionTracking";
@@ -29,22 +29,6 @@ import {
   resolveZipWithNeighborhoodHint,
   zipForNeighborhoodHood,
 } from "@/lib/bookingUrlHints";
-import {
-  HOME_FREQUENCY_SLUG,
-  HOME_SERVICE_PORTAL_NAME,
-  HOME_SESSION_KEY,
-  sanitizeHomeSession,
-  subscribeHomeSession,
-} from "@/lib/homeSessionContext";
-
-function readHomeSessionRaw(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    return window.sessionStorage.getItem(HOME_SESSION_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
 
 const TRACKING_PARAMS = [
   "utm_source",
@@ -68,9 +52,6 @@ type BookingPortalLinkProps = {
   sqft?: string;
   bedrooms?: string;
   bathrooms?: string;
-  // Short aliases for bedrooms/bathrooms (apex-crm nsc_beds / nsc_baths).
-  beds?: string;
-  baths?: string;
   addons?: readonly string[] | string;
   refCode?: string;
   hood?: string;
@@ -83,8 +64,6 @@ type BookingPortalLinkProps = {
   showIcon?: boolean;
   snapshot?: BookingPrefillPayload | null;
   transferHomeDetails?: boolean;
-  // Opt in to the shared nsc-home-v1 session record (organic pages only).
-  sessionHome?: boolean;
 };
 
 const PORTAL_SERVICE_ALIASES: Record<string, string> = {
@@ -95,76 +74,14 @@ const PORTAL_SERVICE_ALIASES: Record<string, string> = {
   deep: "Deep cleaning",
   "move-out-cleaning": "Move-in / move-out cleaning",
   "move-out": "Move-in / move-out cleaning",
-  move_out: "Move-in / move-out cleaning",
-  "Move-out cleaning": "Move-in / move-out cleaning",
-  "Deep Clean": "Deep cleaning",
-  DEEP: "Deep cleaning",
-  STANDARD: "Standard recurring cleaning",
-  MOVE_OUT: "Move-in / move-out cleaning",
 };
-
-// Canonical add-on slugs accepted by apex-crm lib/booking-prefill.ts URL_ADDON_SLUGS.
-const PORTAL_ADDON_SLUGS = [
-  "inside_oven",
-  "inside_fridge",
-  "interior_windows_glass",
-  "interior_windows_full",
-  "window_tracks",
-  "whole_home_windows",
-  "blind_dusting",
-  "blinds",
-  "carpet_shampoo_room",
-  "carpet_shampoo_stairs",
-  "carpet_shampoo_hall",
-] as const;
 
 const PORTAL_ADDON_ALIASES: Record<string, string> = {
-  ...Object.fromEntries(PORTAL_ADDON_SLUGS.map((slug) => [slug, slug])),
-  // Friendly labels and short aliases.
   "Inside oven": "inside_oven",
-  oven: "inside_oven",
-  "inside oven": "inside_oven",
+  inside_oven: "inside_oven",
   "Inside refrigerator": "inside_fridge",
-  "inside refrigerator": "inside_fridge",
-  fridge: "inside_fridge",
-  refrigerator: "inside_fridge",
-  "inside fridge": "inside_fridge",
-  windows: "interior_windows_glass",
-  "interior windows": "interior_windows_glass",
-  "interior window glass": "interior_windows_glass",
-  window_glass: "interior_windows_glass",
-  full_windows: "interior_windows_full",
-  tracks: "window_tracks",
-  "window tracks": "window_tracks",
-  "whole home windows": "whole_home_windows",
-  "blind dusting": "blind_dusting",
-  carpet: "carpet_shampoo_room",
-  "carpet shampoo": "carpet_shampoo_room",
-  carpet_room: "carpet_shampoo_room",
-  carpet_stairs: "carpet_shampoo_stairs",
-  carpet_hall: "carpet_shampoo_hall",
+  inside_fridge: "inside_fridge",
 };
-
-const PORTAL_FREQUENCY_ALIASES: Record<string, string> = {
-  one_time: "one-time",
-  "one-time": "one-time",
-  onetime: "one-time",
-  once: "one-time",
-  weekly: "weekly",
-  biweekly: "bi-weekly",
-  "bi-weekly": "bi-weekly",
-  bi_weekly: "bi-weekly",
-  monthly: "monthly",
-};
-
-function normalizePortalFrequency(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  const key = value.trim().toLowerCase();
-  if (!key) return undefined;
-  return Object.prototype.hasOwnProperty.call(PORTAL_FREQUENCY_ALIASES, key)
-    ? PORTAL_FREQUENCY_ALIASES[key]
-    : undefined;
-}
 
 function normalizePortalService(value: string | undefined): string | undefined {
   if (!value) return undefined;
@@ -192,10 +109,7 @@ function normalizePortalAddons(value: readonly string[] | string | undefined): s
   const mapped = Array.from(
     new Set(
       items.flatMap((entry: string) => {
-        const raw = typeof entry === "string" ? entry.trim() : "";
-        const key = Object.prototype.hasOwnProperty.call(PORTAL_ADDON_ALIASES, raw)
-          ? raw
-          : raw.toLowerCase();
+        const key = typeof entry === "string" ? entry.trim() : "";
         return Object.prototype.hasOwnProperty.call(PORTAL_ADDON_ALIASES, key)
           ? [PORTAL_ADDON_ALIASES[key]]
           : [];
@@ -209,16 +123,14 @@ function normalizePortalAddons(value: readonly string[] | string | undefined): s
 // Only the receiving booking application can verify booking completion.
 export default function BookingPortalLink({
   baseUrl,
-  service: serviceProp,
+  service,
   city,
-  frequency: frequencyProp,
-  zip: zipProp,
-  sqft: sqftProp,
-  bedrooms: bedroomsProp,
-  bathrooms: bathroomsProp,
-  beds,
-  baths,
-  addons: addonsProp,
+  frequency,
+  zip,
+  sqft,
+  bedrooms,
+  bathrooms,
+  addons,
   refCode,
   hood,
   day,
@@ -231,32 +143,7 @@ export default function BookingPortalLink({
   showIcon = true,
   snapshot,
   transferHomeDetails = true,
-  sessionHome = false,
 }: BookingPortalLinkProps) {
-  // Organic closing bands opt in to the shared nsc-home-v1 record so the visitor's
-  // estimator choices (service, home size, recurring, add-ons, ZIP) survive the click.
-  const sessionRaw = useSyncExternalStore(subscribeHomeSession, readHomeSessionRaw, () => "");
-  const sess = useMemo(() => {
-    if (!sessionHome || !sessionRaw) return null;
-    try {
-      return sanitizeHomeSession(JSON.parse(sessionRaw));
-    } catch {
-      return null;
-    }
-  }, [sessionHome, sessionRaw]);
-  const service = sess?.service ? HOME_SERVICE_PORTAL_NAME[sess.service] : serviceProp;
-  const frequency =
-    frequencyProp ??
-    (sess?.frequency
-      ? sess.service === "MOVE_OUT"
-        ? "one-time"
-        : HOME_FREQUENCY_SLUG[sess.frequency]
-      : undefined);
-  const zip = zipProp ?? sess?.zip;
-  const sqft = sqftProp ?? (sess?.sqft !== undefined ? String(sess.sqft) : undefined);
-  const addons = addonsProp ?? (sess?.addons && sess.addons.length > 0 ? sess.addons : undefined);
-  const bedrooms = bedroomsProp ?? beds ?? (sess?.beds !== undefined ? String(sess.beds) : undefined);
-  const bathrooms = bathroomsProp ?? baths ?? (sess?.baths !== undefined ? String(sess.baths) : undefined);
   const searchParams = useSearchParams();
   const home = useBookingHome();
   const [status, setStatus] = useState<PrefillSendStatus | null>(null);
@@ -266,7 +153,6 @@ export default function BookingPortalLink({
   // Only actual visitor edits (or an explicit accepted snapshot) establish a
   // known home to carry straight into /book while keeping 27017ca attribution
   // and mobile same-tab navigation intact.
-  const explicitZip = normalizedZip(zip || home?.zip);
   const knownHome: BookingPrefillPayload | null = !transferHomeDetails
     ? null
     : snapshot || (home ? {
@@ -274,10 +160,10 @@ export default function BookingPortalLink({
         bedrooms: bedrooms || home.bedrooms,
         bathrooms: bathrooms || home.bathrooms,
         squareFeet: sqft || home.size,
-        ...(explicitZip ? { zip: explicitZip } : {}),
+        ...(normalizedZip(zip || home.zip) ? { zip: normalizedZip(zip || home.zip)! } : {}),
         // A selected home ZIP wins over a city-page/campaign hint.
-        ...(!explicitZip && city ? { city } : {}),
-        ...(normalizePortalFrequency(frequency) ? { frequency: normalizePortalFrequency(frequency)! } : {}),
+        ...(!home.zip && !zip && city ? { city } : {}),
+        ...(frequency ? { frequency } : {}),
         market: "fresno",
       } : null);
 
@@ -296,10 +182,9 @@ export default function BookingPortalLink({
 
     const draftHome = transferHomeDetails ? (snapshot || home) : null;
     const draftSqft = snapshot ? snapshot.squareFeet : home?.size;
-    const explicitPostal = normalizedZip(zip || draftHome?.zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
     const resolvedService = normalizePortalService(service || draftHome?.service || searchParams.get("nsc_service") || undefined);
-    const resolvedCity = (!explicitPostal ? city : undefined) || searchParams.get("nsc_city") || undefined;
-    const resolvedFrequency = normalizePortalFrequency(frequency || (snapshot?.frequency) || searchParams.get("nsc_frequency") || undefined);
+    const resolvedCity = (!draftHome?.zip && !zip ? city : undefined) || searchParams.get("nsc_city") || undefined;
+    const resolvedFrequency = frequency || (snapshot?.frequency) || searchParams.get("nsc_frequency") || undefined;
     const resolvedSqft = normalizePortalSqft(sqft || draftSqft || searchParams.get("nsc_sqft") || searchParams.get("sqft") || undefined);
     const resolvedBeds = bedrooms || draftHome?.bedrooms || searchParams.get("nsc_beds") || searchParams.get("beds") || undefined;
     const resolvedBaths = bathrooms || draftHome?.bathrooms || searchParams.get("nsc_baths") || searchParams.get("baths") || undefined;
@@ -319,6 +204,7 @@ export default function BookingPortalLink({
     if (resolvedBeds && /^\d+$/.test(resolvedBeds.trim())) url.searchParams.set("nsc_beds", resolvedBeds.trim());
     if (resolvedBaths && /^\d+(?:\.5)?$/.test(resolvedBaths.trim())) url.searchParams.set("nsc_baths", resolvedBaths.trim());
     if (resolvedAddons) url.searchParams.set("nsc_addons", resolvedAddons);
+    const explicitPostal = normalizedZip(zip || draftHome?.zip || searchParams.get("zip") || searchParams.get("nsc_zip"));
     const postal = resolveZipWithNeighborhoodHint(explicitPostal, resolvedHood);
     for (const key of ["zip", "nsc_zip", "market", "nsc_market"]) url.searchParams.delete(key);
     if (postal) { url.searchParams.set("zip", postal); url.searchParams.set("nsc_zip", postal); }
@@ -378,8 +264,7 @@ export default function BookingPortalLink({
         });
         const resolvedZip = resolveZipWithNeighborhoodHint(knownHome.zip, referral.hood);
         const resolvedService = bookingServiceName(knownHome.service);
-        const activeOffer = offer || searchParams.get("offer") || undefined;
-        const baseTargetUrl = buildPaidBookingTargetUrl(`${targetDestination.origin}${targetDestination.pathname}`, {
+        const targetUrl = buildPaidBookingTargetUrl(`${targetDestination.origin}${targetDestination.pathname}`, {
           service: resolvedService,
           bedrooms: knownHome.bedrooms,
           bathrooms: knownHome.bathrooms,
@@ -390,24 +275,9 @@ export default function BookingPortalLink({
           ref: referral.ref,
           hood: referral.hood,
           day: referral.day,
-          offer: activeOffer === "first_deep_20" ? "first_deep_20" : undefined,
           internal,
           attribution,
         });
-        // The shared target builder only knows the oven and fridge labels, so
-        // stamp the full add-on slug list and the city hint onto the same URL.
-        let targetUrl = baseTargetUrl;
-        try {
-          const stamped = new URL(baseTargetUrl);
-          const stampedAddons = normalizePortalAddons(addons || snapshot?.moveOutAddons || undefined);
-          if (stampedAddons) stamped.searchParams.set("nsc_addons", stampedAddons);
-          if (!stamped.searchParams.get("nsc_city") && knownHome.city) {
-            stamped.searchParams.set("nsc_city", knownHome.city);
-          }
-          targetUrl = stamped.toString();
-        } catch {
-          targetUrl = baseTargetUrl;
-        }
         if (shouldNavigateSameTabOnMobile(window)) {
           const handoffId = navigatePaidBookingSameTab(window, targetUrl);
           trackFunnelEvent("booking_cta_click", {

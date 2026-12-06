@@ -1,295 +1,149 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useSyncExternalStore, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import type { ReactNode } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import { bookingServiceName, homeQuoteParams } from "@/lib/homeQuoteContext";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import {
-  CHECKLIST_POINT_TOTAL,
-  CLEANING_ROOMS,
-  ROOM_TIER_SUMMARIES,
-  SCOPE_TIER_META,
-  TIER_TASK_COUNTS,
-  type ScopeTier,
-} from "@/lib/cleaningScope";
 
 const directBookingUrl = resolveDirectBookingUrl();
-
 const choices = [
   {
-    tier: "STANDARD",
     slug: "standard-cleaning",
-    label: "Standard",
-    floor: SCOPE_TIER_META.STANDARD.floor,
-    fit: "Weekly, bi-weekly, monthly, or one-time upkeep",
+    label: "Standard cleaning",
+    fit: "Regular upkeep weekly, every other week, or monthly.",
+    includes: [
+      "Kitchen counters, sink, stovetop, range hood, and empty microwave interior",
+      "Bathrooms scrubbed and sanitized, mirrors polished, and floors vacuumed and mopped",
+      "All supplies, HEPA vacuums, and dry dusting of reachable blinds and window sills included",
+    ],
+    photo: "kitchen-island-clean-new-star.webp",
+    alt: "Kitchen island, cooktop and pendant lights",
   },
   {
-    tier: "DEEP",
     slug: "deep-cleaning",
-    label: "Deep",
-    floor: SCOPE_TIER_META.DEEP.floor,
-    fit: "First visits, seasonal resets, and built-up rooms",
+    label: "Deep cleaning",
+    fit: "A first visit or seasonal reset when buildup has set in.",
+    includes: [
+      "Everything in Standard plus heavy shower-glass mineral descaling and reachable tile detail",
+      "Baseboards, door frames, door fronts, switch plates, vents, and ceiling fans hand-wiped",
+      "Cabinet fronts, pulls, window sills, and floor edges detailed across every room",
+    ],
+    photo: "clean-bathroom-new-star.webp",
+    alt: "Bathroom with marble shower and freestanding tub",
   },
   {
-    tier: "MOVE_OUT",
     slug: "move-out-cleaning",
-    label: "Move-In / Move-Out",
-    floor: SCOPE_TIER_META.MOVE_OUT.floor,
-    fit: "Empty homes before keys change hands",
+    label: "Move-in / move-out",
+    fit: "Empty-home turnover before keys change hands.",
+    includes: [
+      "Full deep-cleaning scope across empty rooms, baseboards, doors, reachable blinds, and floors",
+      "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets wiped inside and out",
+      "Optional Complete Out-the-Door bundle adds inside fridge, oven, and auto-sized interior windows",
+    ],
+    photo: "dining-kitchen-turnover-new-star.webp",
+    alt: "Empty dining room and kitchen during a move-out cleaning",
   },
-] as const satisfies ReadonlyArray<{
-  tier: ScopeTier;
-  slug: string;
-  label: string;
-  floor: number;
-  fit: string;
-}>;
+] as const;
+type ServiceSlug = (typeof choices)[number]["slug"];
 
-export type ServiceSlug = (typeof choices)[number]["slug"];
-
-const subscribeEmpty = () => () => {};
-const getClientSearch = () =>
-  typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : "";
-const getServerSearch = (): string | null => null;
-
-export function buildTierQuoteQuery(
-  slug: ServiceSlug,
-  search: string,
-  defaultCity?: string,
-): URLSearchParams {
-  const query = homeQuoteParams(search);
-  query.set("service", slug);
-  query.delete("market");
-  query.delete("nsc_market");
-  query.set("market", "fresno");
-  query.delete("nsc_service");
-  if (defaultCity) {
-    query.set("city", defaultCity);
-    query.delete("nsc_city");
-  }
-  return query;
-}
-
-function buildSsrPortalHref(args: {
-  baseUrl: string;
-  service: string;
-  city?: string;
-  frequency?: string;
-  utmSource?: string;
-  pathname: string;
-}): string {
-  try {
-    const url = new URL(args.baseUrl);
-    url.searchParams.set("nsc_service", args.service);
-    if (args.city) url.searchParams.set("nsc_city", args.city);
-    if (args.frequency) url.searchParams.set("nsc_frequency", args.frequency);
-    if (args.utmSource) url.searchParams.set("utm_source", args.utmSource);
-    url.searchParams.set("market", "fresno");
-    url.searchParams.set("nsc_market", "fresno");
-    url.searchParams.set(
-      "utm_source_page",
-      args.pathname ? `newstarcleaning.com${args.pathname}` : "newstarcleaning.com",
-    );
-    return url.toString();
-  } catch {
-    return args.baseUrl;
-  }
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="mt-[3px] h-[18px] w-[18px] shrink-0 text-navy"
-    >
-      <path d="M4.5 10.5 8 14l7.5-8" />
-    </svg>
-  );
-}
-
-/**
- * Service comparison for the homepage and area hubs. Every cell is a
- * standalone description of that tier's work from the canonical scope in
- * lib/cleaningScope.ts. Desktop (>= 1024px) shows the comparison table; below
- * that each tier collapses to a single compact block with its own CTA.
- */
+// `photos` lets a page swap a card photo so no frame shows twice on it.
 export default function HomeServices({
   defaultCity,
-  photos: _photos,
-  initialSearch,
+  photos,
   children,
 }: {
   defaultCity?: string;
   photos?: Partial<Record<ServiceSlug, { src: string; alt: string }>>;
-  initialSearch?: string;
   children?: ReactNode;
 }) {
-  void _photos;
+  const searchParams = useSearchParams();
   const pathname = usePathname();
-  const clientSearch = useSyncExternalStore(subscribeEmpty, getClientSearch, getServerSearch);
-  const hydrated = clientSearch !== null;
-  const effectiveSearch = initialSearch !== undefined ? initialSearch : (clientSearch ?? "");
-
   return (
-    <div className="space-y-6" data-service-comparison-matrix>
-      <div className="overflow-hidden rounded-[14px] border border-hairline bg-paper">
-        <table className="w-full border-collapse text-left">
-          <caption className="sr-only">
-            Comparison of Standard, Deep, and Move-In / Move-Out house cleaning scope and starting
-            prices
-          </caption>
-          <thead className="hidden border-b border-hairline bg-band lg:table-header-group">
-            <tr>
-              <th
-                scope="col"
-                className="w-[22%] px-5 py-5 align-bottom text-[14px] font-[560] text-slate"
-              >
-                Room &amp; scope
-              </th>
-              {choices.map((choice) => (
-                <th
-                  key={choice.slug}
-                  scope="col"
-                  className="w-[26%] border-l border-hairline px-5 py-5 align-top"
-                >
-                  <span className="block text-lg font-[600] leading-[1.35] text-ink">
-                    {choice.label}
-                  </span>
-                  <span className="mt-1 block text-lg font-[650] text-navy tabular-nums">
-                    from ${choice.floor}
-                  </span>
-                  <span className="mt-1 block text-[14px] font-[420] leading-[1.45] text-slate">
-                    {TIER_TASK_COUNTS[choice.tier]} of {CHECKLIST_POINT_TOTAL} checklist tasks.{" "}
-                    {choice.fit}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody className="hidden lg:table-row-group">
-            {CLEANING_ROOMS.map((room) => (
-              <tr key={room.id} className="border-b border-hairline">
-                <th
-                  scope="row"
-                  className="px-5 py-4 align-top text-lg font-[600] leading-[1.35] text-ink"
-                >
-                  {room.name}
-                </th>
-                {choices.map((choice) => (
-                  <td
-                    key={choice.slug}
-                    className="border-l border-hairline px-5 py-4 align-top text-[15px] leading-[1.55] text-slate"
-                  >
-                    <span className="flex gap-2.5">
-                      <CheckIcon />
-                      <span>{ROOM_TIER_SUMMARIES[room.id][choice.tier]}</span>
-                    </span>
-                  </td>
+    <div className="home-service-rows">
+      {choices.map((choice) => {
+        const query = homeQuoteParams(searchParams.toString());
+        query.set("service", choice.slug);
+        query.delete("market");
+        query.delete("nsc_market");
+        query.set("market", "fresno");
+        query.delete("nsc_service");
+        if (defaultCity) {
+          query.set("city", defaultCity);
+          query.delete("nsc_city");
+        }
+        const photo = photos?.[choice.slug] ?? {
+          src: `/photos/real-work/${choice.photo}`,
+          alt: choice.alt,
+        };
+        return (
+          <article key={choice.slug} className="home-service-row" data-service={choice.slug}>
+            <div className="home-service-photo" data-work-photo="service">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw"
+              />
+            </div>
+            <div className="home-service-content">
+              <h3>{choice.label}</h3>
+              <p>{choice.fit}</p>
+              <p className="home-service-start">Priced for your ZIP and home.</p>
+              <ul className="home-scope-includes">
+                {choice.includes.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-
-          <tfoot className="block bg-paper lg:table-footer-group lg:bg-band">
-            <tr className="block lg:table-row">
-              <th
-                scope="row"
-                className="hidden px-5 py-5 align-middle text-[14px] font-[560] text-slate lg:table-cell"
-              >
-                Select tier
-              </th>
-              {choices.map((choice) => {
-                const query = buildTierQuoteQuery(choice.slug, effectiveSearch, defaultCity);
-                const portalService = bookingServiceName(choice.slug) ?? choice.label;
-                const cityValue = query.get("city") || undefined;
-                const frequencyValue = query.get("frequency") || undefined;
-                const utmSourceValue = query.get("utm_source") || undefined;
-                const isPrimary = choice.slug === "deep-cleaning";
-                const buttonClassName = isPrimary
-                  ? "inline-flex min-h-[48px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-gold bg-gold px-4 py-2.5 text-center text-base font-[600] text-navy-900 transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
-                  : "inline-flex min-h-[48px] min-w-[44px] w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2.5 text-center text-base font-[600] text-navy transition-colors hover:bg-band active:scale-[0.985]";
-
-                const ssrPortalAnchor = directBookingUrl ? (
-                  <a
-                    href={buildSsrPortalHref({
-                      baseUrl: directBookingUrl,
-                      service: portalService,
-                      city: cityValue,
-                      frequency: frequencyValue,
-                      utmSource: utmSourceValue,
-                      pathname: pathname || "/",
-                    })}
-                    className={buttonClassName}
-                  >
-                    Book online
-                  </a>
-                ) : null;
-
-                return (
-                  <td
-                    key={choice.slug}
-                    data-service={choice.slug}
-                    className="block border-t border-hairline px-5 py-5 first-of-type:border-t-0 lg:table-cell lg:border-t-0 lg:border-l lg:border-hairline lg:align-top"
-                  >
-                    <div className="mb-4 flex items-baseline justify-between gap-3 lg:hidden">
-                      <span className="text-[17px] font-[600] text-ink">{choice.label}</span>
-                      <span className="text-[17px] font-[650] text-navy tabular-nums">
-                        from ${choice.floor}
-                      </span>
-                    </div>
-                    <p className="-mt-2 mb-4 text-[15px] leading-[1.5] text-slate lg:hidden">
-                      {TIER_TASK_COUNTS[choice.tier]} of {CHECKLIST_POINT_TOTAL} checklist tasks.{" "}
-                      {choice.fit}
-                    </p>
-                    <div className="flex flex-col gap-1">
-                      {directBookingUrl ? (
-                        hydrated ? (
-                          <Suspense fallback={ssrPortalAnchor}>
-                            <BookingPortalLink
-                              baseUrl={directBookingUrl}
-                              service={portalService}
-                              city={cityValue}
-                              frequency={frequencyValue}
-                              sourcePage={pathname}
-                              ctaLocation="service_row"
-                              label="Book online"
-                              showIcon={false}
-                              className={buttonClassName}
-                            />
-                          </Suspense>
-                        ) : (
-                          ssrPortalAnchor
-                        )
-                      ) : (
-                        <Link href={`/book-now?${query.toString()}`} className={buttonClassName}>
-                          Get a quote
-                        </Link>
-                      )}
-                      <Link
-                        href={`/services/${choice.slug}#whats-included`}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[15px] font-[600] text-navy underline decoration-hairline decoration-2 underline-offset-[6px] hover:decoration-current"
-                      >
-                        What&apos;s included
-                      </Link>
-                    </div>
-                  </td>
-                );
-              })}
-            </tr>
-          </tfoot>
-        </table>
+              </ul>
+            </div>
+            <div className="home-service-row-actions">
+              {directBookingUrl ? (
+                <BookingPortalLink
+                  baseUrl={directBookingUrl}
+                  service={bookingServiceName(choice.slug)}
+                  city={query.get("city") || undefined}
+                  frequency={query.get("frequency") || undefined}
+                  sourcePage={pathname}
+                  ctaLocation="service_row"
+                  label="Book online"
+                  showIcon={false}
+                  className="home-service-book"
+                />
+              ) : (
+                <Link href={`/book-now?${query.toString()}`} className="home-service-book">
+                  Get a quote
+                </Link>
+              )}
+              <Link href={`/services/${choice.slug}#whats-included`} className="home-text-link">
+                What&apos;s included
+              </Link>
+            </div>
+          </article>
+        );
+      })}
+      <div className="site-disclosures home-service-compare">
+        <details>
+          <summary>How the three differ</summary>
+          <div>
+            <p>The kitchen is the easiest place to see it.</p>
+            <div className="home-service-compare-grid">
+              {choices.map((choice) => (
+                <div key={choice.slug}>
+                  <h4>{choice.label}</h4>
+                  <ul>
+                    {choice.includes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            {children}
+          </div>
+        </details>
       </div>
-
-      {children ? <div>{children}</div> : null}
     </div>
   );
 }

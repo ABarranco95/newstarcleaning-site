@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { HeroProofChip } from "@/components/GoogleRating";
 import type { RealWorkPhoto } from "@/lib/realWorkPhotos";
 
 interface SiteHeroProps {
@@ -16,14 +15,6 @@ interface SiteHeroProps {
   aside?: ReactNode;
   proof?: ReactNode;
   tone?: "light" | "dark";
-  /** Below 1024px render the hero photo as a compact 16:9 strip (e.g. /checklist). */
-  compactPhoto?: boolean;
-  /** Frosted proof chip over the photo. Defaults to the approved standing line; pass false to hide. */
-  photoBadge?: ReactNode | false;
-}
-
-export function HeroPhotoBadge({ children }: { children?: ReactNode }) {
-  return <HeroProofChip>{children}</HeroProofChip>;
 }
 
 export default function SiteHero({
@@ -38,24 +29,21 @@ export default function SiteHero({
   aside,
   proof,
   tone = "light",
-  compactPhoto = false,
-  photoBadge,
 }: SiteHeroProps) {
   const hasRightVisual = Boolean(photo || visual);
   const isDark = tone === "dark";
-  const showPhotoFirst = Boolean(photo && !visual);
+
   return (
     <section
-      data-site-hero=""
-      className={`site-hero-band${isDark ? " site-hero-band-dark ns-on-dark" : ""}`}
+      className={`site-hero-band${
+        isDark
+          ? " site-hero-band-dark ns-on-dark !bg-[#0E2A4D] !border-white/15"
+          : " !bg-[#FFFFFF] !bg-none !border-[#E0E4EA]"
+      }`}
     >
-      <div
-        className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}
-        data-hero-photo={showPhotoFirst ? "" : undefined}
-        data-compact-photo={compactPhoto ? "" : undefined}
-      >
+      <div className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}>
         <div className="site-hero-copy">
-          {breadcrumbs && (
+          {breadcrumbs ? (
             <nav className="site-breadcrumbs" aria-label="Breadcrumb">
               {breadcrumbs.map((crumb) => (
                 <Link href={crumb.href} key={crumb.href}>
@@ -63,22 +51,36 @@ export default function SiteHero({
                 </Link>
               ))}
             </nav>
-          )}
-          {eyebrow && <p className="site-eyebrow">{eyebrow}</p>}
+          ) : null}
+          {eyebrow ? (
+            <p
+              className={`site-eyebrow !text-[14px] !font-normal !normal-case !tracking-normal ${
+                isDark ? "!text-white/80" : "!text-[#525D6E]"
+              }`}
+            >
+              {eyebrow}
+            </p>
+          ) : null}
           <h1>{title}</h1>
-          {descriptionBeforeProof && description && (
+          {descriptionBeforeProof && description ? (
             <p className="site-hero-description">{description}</p>
-          )}
+          ) : null}
           {proof}
-          {!descriptionBeforeProof && description && (
+          {!descriptionBeforeProof && description ? (
             <p className="site-hero-description">{description}</p>
-          )}
+          ) : null}
         </div>
         {children ? <div className="site-hero-action">{children}</div> : null}
         {visual ??
           (photo ? (
             <figure className="site-hero-photo" data-work-photo="hero">
-              <div className="site-hero-photo-frame">
+              <div
+                className={`site-hero-photo-frame !aspect-[4/3] sm:!aspect-[16/10] !rounded-[var(--radius-lg,14px)] overflow-hidden ${
+                  isDark
+                    ? "!border-white/15 !bg-[#0E2A4D]"
+                    : "!border-[#E0E4EA] !bg-[#F1F3F5]"
+                }`}
+              >
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -86,17 +88,14 @@ export default function SiteHero({
                   preload
                   fetchPriority="high"
                   sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
+                  className="object-cover"
                 />
-                {photoBadge === false ? null : <HeroPhotoBadge>{photoBadge}</HeroPhotoBadge>}
               </div>
+              <figcaption className="ns-sr">{photo.caption}</figcaption>
             </figure>
           ) : null)}
         {aside ? (
-          <div
-            className={
-              hasRightVisual ? "site-hero-aside" : "site-hero-aside lg:[grid-area:photo]"
-            }
-          >
+          <div className={hasRightVisual ? "site-hero-aside" : "site-hero-aside lg:[grid-area:photo]"}>
             {aside}
           </div>
         ) : null}

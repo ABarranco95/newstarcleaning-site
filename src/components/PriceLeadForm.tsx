@@ -14,6 +14,7 @@ import PaidPriceBookingButton from "@/components/PaidPriceBookingButton";
 import {
   acceptedPrefillSnapshot,
   allowedPrefillPair,
+  bookableUrlSqft,
   bookingAttributionSnapshot,
   buildPaidBookingTargetUrl,
   navigatePaidBookingSameTab,
@@ -27,7 +28,11 @@ import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import usePaidPriceRange from "@/lib/usePaidPriceRange";
 import { PAID_HOME_SIZES, paidHomeSize, paidLeadHomeSize } from "@/lib/paidHomeSize";
 import { claimFormStart, claimPriceView, ensureQuoteDraft, updateQuoteDraft, useQuoteDraft } from "@/lib/quoteDraft";
-import { buildRecurringUpkeepPreview } from "@/lib/fresnoPricingEngine";
+import {
+  buildRecurringUpkeepPreview,
+  calculateFresnoPrice,
+  largeHomePhotoRequired,
+} from "@/lib/fresnoPricingEngine";
 import {
   parseDraftBathsParam,
   parseDraftBedsParam,
@@ -135,6 +140,7 @@ const residentialAddons = [
   "Inside refrigerator",
   "Inside empty cabinets or drawers",
   "Interior Windows (glass + tracks)",
+  "Heavy Blind Cleaning",
   "Carpet Shampooing",
 ];
 
@@ -206,10 +212,6 @@ const emptyContact: ContactState = {
   quoteWebsiteUrl: "",
 };
 
-function ArrowIcon() {
-  return null;
-}
-
 function LockIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="ns-icon">
@@ -238,7 +240,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-hairline bg-band px-3.5 py-2 text-sm font-bold text-primary transition-colors hover:border-primary hover:bg-paper"
+      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-[#E0E4EA] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2A4D] transition-[border-color,background-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-[#F1F3F5] active:scale-[0.985]"
     >
       <svg
         viewBox="0 0 20 20"
@@ -261,7 +263,7 @@ function ShareQuoteAction({
         )}
       </svg>
       <span role="status" aria-live="polite">
-        {copied ? "Link copied" : "Share / copy quote link"}
+        {copied ? "Link copied!" : "Share / copy quote link"}
       </span>
     </button>
   );
@@ -299,10 +301,6 @@ export type PriceLeadFormProps = {
   source: string;
   priceSource?: string;
   service?: string;
-  lockService?: boolean;
-  defaultBedrooms?: string;
-  defaultBathrooms?: string;
-  defaultSize?: string;
   defaultCity?: string;
   id?: string;
   paidSearch?: boolean;
@@ -314,7 +312,6 @@ export type PriceLeadFormProps = {
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
   expanded?: boolean;
-  offer?: string;
 };
 
 export default function PriceLeadForm(props: PriceLeadFormProps) {
@@ -327,10 +324,6 @@ function PriceLeadFormContent({
   source,
   priceSource,
   service,
-  lockService = false,
-  defaultBedrooms,
-  defaultBathrooms,
-  defaultSize,
   defaultCity,
   id,
   paidSearch = false,
@@ -342,7 +335,6 @@ function PriceLeadFormContent({
   onStickyPaidClick,
   directBookingUrl,
   expanded = false,
-  offer,
   pathname,
 }: PriceLeadFormProps & { pathname: string }) {
   // A page that pins a cleaning type (service pages, paid variants) has to
@@ -352,12 +344,7 @@ function PriceLeadFormContent({
   const normalizedPropService = service && !isCommercialService(service) ? normalizeServiceParam(service) : "";
   const pageDefaultService =
     normalizedPropService && normalizedPropService !== "Not sure yet" ? normalizedPropService : undefined;
-  const draft = useQuoteDraft(pathname, {
-    service: pageDefaultService,
-    bedrooms: defaultBedrooms,
-    bathrooms: defaultBathrooms,
-    size: defaultSize,
-  });
+  const draft = useQuoteDraft(pathname, pageDefaultService);
   const siteOrigin = useSyncExternalStore(subscribeOrigin, readOrigin, serverOrigin);
   const uid = useId();
   const field = (name: string) => `${uid}-${name}`;
@@ -400,15 +387,7 @@ function PriceLeadFormContent({
     }
   }, []);
 
-  const autoPinSingleService =
-    placement === "hero" &&
-    Boolean(service) &&
-    service !== "Not sure yet" &&
-    !pathname.startsWith("/blog/");
-  const pinnedService =
-    (paidSearch || lockService || autoPinSingleService) && service && service !== "Not sure yet"
-      ? service
-      : "";
+  const pinnedService = paidSearch && service && service !== "Not sure yet" ? service : "";
   const leadService = walkthrough ? walkthroughService : draft.service;
   const postal = normalizedZip(draft.zip);
   const unsureSize = draft.size === "not-sure";
@@ -437,26 +416,6 @@ function PriceLeadFormContent({
   const resolvedBookingUrl = directBookingUrl === undefined ? resolveDirectBookingUrl() : directBookingUrl;
   const bookableService: ResidentialService =
     draft.service === "Deep cleaning" || draft.service === "Move-in / move-out cleaning" ? draft.service : "Standard recurring cleaning";
-  const resolvedOffer = (offer || "").trim();
-  const hasFirstCleanOffer = resolvedOffer === "first_deep_20";
-  const readyOfferDisplay = (() => {
-    if (!ready || !hasFirstCleanOffer || ready.onlineBookingBlocked || ready.priceLowCents === undefined) {
-      return null;
-    }
-    const lowReg = Math.floor(ready.priceLowCents / 100);
-    const highReg =
-      ready.priceHighCents !== undefined
-        ? Math.ceil(Math.max(ready.priceHighCents, ready.priceLowCents) / 100)
-        : lowReg;
-    const lowDisc = Math.round(lowReg * 0.8);
-    const highDisc = Math.round(highReg * 0.8);
-    const discLabel =
-      lowDisc === highDisc
-        ? previewCurrency.format(lowDisc)
-        : `${previewCurrency.format(lowDisc)}–${previewCurrency.format(highDisc)}`;
-    const regLabel = ready.range ?? ready.low;
-    return { discLabel, regLabel };
-  })();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -478,9 +437,9 @@ function PriceLeadFormContent({
     ensureQuoteDraft(pathname, {
       ...(draftService ? { service: draftService } : {}),
       ...(queryZip ? { zip: queryZip } : {}),
-      ...(queryBeds || defaultBedrooms ? { bedrooms: queryBeds || defaultBedrooms } : {}),
-      ...(queryBaths || defaultBathrooms ? { bathrooms: queryBaths || defaultBathrooms } : {}),
-      ...(querySqft || defaultSize ? { size: querySqft || defaultSize } : {}),
+      ...(queryBeds ? { bedrooms: queryBeds } : {}),
+      ...(queryBaths ? { bathrooms: queryBaths } : {}),
+      ...(querySqft ? { size: querySqft } : {}),
     });
     setPrefillFrequency(
       normalizeFrequencyParam(
@@ -721,7 +680,6 @@ function PriceLeadFormContent({
           quoteWebsiteUrl: contact.quoteWebsiteUrl,
           ...tracking,
           ...attribution,
-          ...(resolvedOffer === "first_deep_20" ? { offer: "first_deep_20" } : {}),
           homeSize: leadHomeSize,
           source,
           sourceForm: source,
@@ -782,17 +740,13 @@ function PriceLeadFormContent({
 
       const summaryLine = walkthrough
         ? ""
-        : `${serviceCaption(draft.service)}, ${draft.bedrooms} bed, ${draft.bathrooms} bath, ${sizeSummary}${postedZip ? `, ${postedZip}` : ""}`;
+        : `${serviceCaption(draft.service)} · ${draft.bedrooms} bed · ${draft.bathrooms} bath · ${sizeSummary}${postedZip ? ` · ${postedZip}` : ""}`;
       setSent({
         firstWord: contact.name.trim().split(/\s+/)[0] || "",
         phone: contact.phone.trim(),
         smsOptIn,
         line: summaryLine,
-        price: readyOfferDisplay
-          ? `${readyOfferDisplay.discLabel} (${readyOfferDisplay.regLabel} regular)`
-          : ready
-            ? ready.range ?? ready.low
-            : "Price confirmed with you",
+        price: ready ? ready.range ?? ready.low : "Price confirmed with you",
         ready: Boolean(ready),
         market: marketId,
         acceptedSnapshot: apexAccepted ? submittedSnapshot : null,
@@ -885,7 +839,6 @@ function PriceLeadFormContent({
       ref: referralHints.ref,
       hood: referralHints.hood,
       day: referralHints.day,
-      offer: resolvedOffer === "first_deep_20" ? "first_deep_20" : undefined,
       internal,
       attribution,
     });
@@ -970,28 +923,25 @@ function PriceLeadFormContent({
     form.requestSubmit();
   };
 
-  // Only promise a text once the visitor checked the text box.
+  // Only promise a text once the visitor ticked the text box.
   const submitText = isSubmitting
-    ? "Sending"
+    ? "Sending…"
     : smsOptIn
       ? paidSearch && submitLabel
         ? submitLabel
         : ready ? "Text me this quote" : "Text me a quote"
       : "Get a quote";
 
+  // Keep exact stickyStepOneLabel strings pinned by scripts/verify-assisted-intake.mjs (L889, L905).
   const stickyStepOneLabel = showBooking
-    ? "Pick your day & book"
+    ? "Pick your day & book →"
     : ready
       ? "Text me this quote"
       : directQuote || askState
         ? "Get a quote"
-        : "See your price";
+        : "See your price →";
 
-  const summaryPrice = readyOfferDisplay
-    ? `${readyOfferDisplay.discLabel} (${readyOfferDisplay.regLabel} regular)`
-    : ready
-      ? ready.range ?? ready.low
-      : "Price confirmed with you";
+  const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
   const serviceName = serviceCaption(draft.service);
   const neighborBadgeText = walkthrough
     ? null
@@ -1021,6 +971,78 @@ function PriceLeadFormContent({
       baths: numericBaths,
       sqft: previewSqft,
     });
+  })();
+
+  const instantPreview = (() => {
+    if (
+      walkthrough ||
+      postal ||
+      unsureSize ||
+      openEnded ||
+      !sizeBand ||
+      sizeBand.max === null ||
+      !/^\d+$/.test(draft.bedrooms) ||
+      !/^\d+(\.5)?$/.test(draft.bathrooms)
+    ) {
+      return null;
+    }
+    const serviceType =
+      draft.service === "Deep cleaning"
+        ? ("DEEP" as const)
+        : draft.service === "Move-in / move-out cleaning"
+          ? ("MOVE_OUT" as const)
+          : ("STANDARD" as const);
+    if (largeHomePhotoRequired({ serviceType, sqft: sizeBand.min })) {
+      return null;
+    }
+    const beds = Number(draft.bedrooms);
+    const baths = Math.floor(Number(draft.bathrooms));
+    const halfBaths = Number(draft.bathrooms) % 1 === 0 ? 0 : 1;
+    if (beds > 10 || baths > 10) return null;
+    const lowCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.min,
+      frequency: "ONE_TIME",
+      condition: "normal",
+    }).totalPrice;
+    const highCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.max,
+      frequency: "ONE_TIME",
+      condition: "dusty",
+    }).totalPrice;
+    const lowDollars = Math.floor(lowCents / 100);
+    const highDollars = Math.ceil(Math.max(highCents, lowCents) / 100);
+    const lowFormatted = previewCurrency.format(lowDollars);
+    const highFormatted = previewCurrency.format(highDollars);
+    const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
+    const biweeklyDollars =
+      serviceType === "STANDARD"
+        ? Math.round(
+            calculateFresnoPrice({
+              serviceType: "STANDARD",
+              beds,
+              baths,
+              halfBaths,
+              sqft: sizeBand.min,
+              frequency: "BIWEEKLY",
+              condition: "normal",
+            }).totalPrice / 100,
+          )
+        : null;
+    return {
+      range,
+      biweekly:
+        biweeklyDollars !== null && biweeklyDollars < lowDollars
+          ? previewCurrency.format(biweeklyDollars)
+          : null,
+    };
   })();
 
   const handleShareQuote = () => {
@@ -1059,15 +1081,15 @@ function PriceLeadFormContent({
         <>
           <p className="ns-price-prompt">
             {unsureSize
-              ? "Home size to confirm with our team."
+              ? "Not sure on home size?"
               : openEnded
                 ? "This home needs a direct quote."
                 : "Homes over 5,500 sq ft get a direct quote."}
           </p>
           <p className="ns-price-help">
             {unsureSize
-              ? "Send your details and we will confirm the size and price with you."
-              : "Send us the home and we will price it with you."}
+              ? "Send your details and we'll confirm the size and price with you."
+              : "Send us the home and we'll price it with you."}
           </p>
         </>
       );
@@ -1076,28 +1098,25 @@ function PriceLeadFormContent({
       return (
         <>
           <p className="ns-price-label">Your price</p>
-          <p className="ns-price-value">{readyOfferDisplay ? readyOfferDisplay.discLabel : (ready.range ?? ready.low)}</p>
-          {readyOfferDisplay ? (
-            <p className="ns-price-recurring" data-testid="price-form-offer-savings">
-              with 20% off your first clean ({readyOfferDisplay.regLabel} regular)
-            </p>
-          ) : null}
-          <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
+          <p className="ns-price-value">{ready.range ?? ready.low}</p>
+          <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-3 border-t border-hairline pt-2.5 text-sm font-normal leading-[1.45] text-ink"
+              className="mt-2.5 rounded-[10px] border border-[#166440]/25 bg-[#F1F3F5] px-3 py-2 text-[14px] leading-[1.45] text-[#111927]"
             >
-              Ongoing bi-weekly upkeep: ${recurringPreview.biweeklyDollars}/visit (15% off) or monthly ${recurringPreview.monthlyDollars}/visit (10% off), no contracts.
+              {recurringPreview.message}
             </p>
           ) : ready.biweekly ? (
-            <p className="ns-price-recurring">Every other week: {ready.biweekly} a visit</p>
+            <p className="ns-price-recurring">Every other week: <strong>{ready.biweekly}</strong> a visit</p>
           ) : null}
           {ready.onlineBookingBlocked ? (
             <p className="ns-price-help">Homes 3,500 sq ft and up are confirmed directly with our team before booking.</p>
           ) : ready.range ? (
-            <p className="ns-price-help">A kept-up home lands near the low end. More buildup or a bigger home moves it up.</p>
-          ) : null}
+            <p className="ns-price-help">A kept-up home lands near the low end. More buildup or a bigger home moves it up. Supplies, HEPA vacuum, and dry blind dusting included.</p>
+          ) : (
+            <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
+          )}
         </>
       );
     }
@@ -1117,13 +1136,27 @@ function PriceLeadFormContent({
           </p>
           <p className="ns-price-help">
             {nearbyAssisted
-              ? "Send your details and we will check route availability and quote your home."
-              : "Send us the home and we will check the address and price it with you."}
+              ? "Send your details and we'll check route availability and quote your home."
+              : "Send us the home and we'll check the address and price it with you."}
           </p>
         </>
       );
     }
-    return null;
+    if (instantPreview) {
+      return (
+        <>
+          <p className="ns-price-label">Estimated price · Fresno, Clovis &amp; Madera</p>
+          <p className="ns-price-value">{instantPreview.range}</p>
+          {instantPreview.biweekly ? (
+            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit · No contracts</p>
+          ) : (
+            <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+          )}
+          <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
+        </>
+      );
+    }
+    return <p className="ns-price-prompt">Enter your ZIP to see your price.</p>;
   };
 
   const renderActions = () => {
@@ -1133,7 +1166,7 @@ function PriceLeadFormContent({
         <div className="nq-actions">
           <div>
             <button type="button" className="home-button" data-quote-next onClick={openContact}>
-              Get a quote <ArrowIcon />
+              Get a quote
             </button>
             <p className="nq-note">{ready ? "We'll confirm your exact price and the days we have open. Nothing is booked until you say so." : "Leave a name and number and we'll get back to you during the day."}</p>
           </div>
@@ -1165,7 +1198,6 @@ function PriceLeadFormContent({
               refCode={referralHints.ref}
               hood={referralHints.hood}
               day={referralHints.day}
-              offer={resolvedOffer === "first_deep_20" ? "first_deep_20" : undefined}
               source={source}
               ctaLocation={paidSearch ? "paid_live_price" : "organic_live_price"}
             />
@@ -1178,7 +1210,7 @@ function PriceLeadFormContent({
         ) : (
           <div>
             <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
-              Text me this quote <ArrowIcon />
+              Text me this quote
             </button>
             <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
           </div>
@@ -1224,10 +1256,10 @@ function PriceLeadFormContent({
           {resolvedBookingUrl && sent.accepted && !sent.commercial && sent.ready ? (
             <div className="nq-sent-book">
               <BookingPrefillLink baseUrl={resolvedBookingUrl} snapshot={sent.acceptedSnapshot} onRelease={() => setSent((current) => current ? { ...current, acceptedSnapshot: null } : current)} />
-              <p className="nq-note">Pick your day and time now, and review the price before you confirm.</p>
+              <p className="nq-note">Rather not wait? Pick your day and time now. You review the price before you confirm.</p>
             </div>
           ) : null}
-          <a href={BUSINESS.phoneHref} className="qf-success-call" data-phone-location="quote_success">{`Call ${BUSINESS.phoneDisplay} with any questions`}</a>
+          <a href={BUSINESS.phoneHref} className="qf-success-call" data-phone-location="quote_success">Questions? {`Call ${BUSINESS.phoneDisplay}`}</a>
           <button
             type="button"
             className="qf-reset"
@@ -1293,7 +1325,7 @@ function PriceLeadFormContent({
             <textarea className="qf-input" id={field("walkthrough-message")} name="message" required rows={2} placeholder="Areas to clean, frequency or handoff date, access notes" value={contact.message} onChange={(event) => setContactField("message", event.target.value)} />
           </div>
           <div>
-            <p className="nq-consent-lead">Check this box if you want your walkthrough reply by text.</p>
+            <p className="nq-consent-lead">Want it by text? Tick this box.</p>
             <label className="qf-consent">
               <input type="checkbox" name="smsOptIn" checked={smsOptIn} onChange={(event) => setSmsOptIn(event.target.checked)} />
               <span>{QUOTE_SMS_DISCLOSURE}</span>
@@ -1309,19 +1341,19 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-[10px] border border-hairline bg-band px-3 py-2 text-sm font-bold leading-5 text-ink"
+              className="mb-3 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2 text-[14px] font-bold leading-[1.45] text-[#111927]"
             >
               {neighborBadgeText}
             </div>
           ) : null}
           <div className="nq-summary">
             <div>
-              <p className="nq-summary-line">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}{postal ? `, ${postal}` : ""}</p>
+              <p className="nq-summary-line">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}{postal ? ` · ${postal}` : ""}</p>
               <p className="nq-summary-price">{summaryPrice}</p>
             </div>
             <button type="button" className="nq-edit" onClick={returnToPrice}>Change</button>
           </div>
-          <h2 className="nq-title" ref={titleRef} tabIndex={-1}>{ready ? "Send this quote to your phone" : "Send your quote details"}</h2>
+          <h2 className="nq-title" ref={titleRef} tabIndex={-1}>{ready ? "Want this quote by text?" : "Where should we send it?"}</h2>
           <div className="qf-stack">
             <div className="qf-row qf-row-2">
               <div>
@@ -1340,7 +1372,7 @@ function PriceLeadFormContent({
               <input className="qf-input" id={field("email")} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={(event) => { setContactField("email", event.target.value); clearInvalid(event.target); }} />
             </div>
             <div>
-              <p className="nq-consent-lead">Check this box if you want your quote sent by text.</p>
+              <p className="nq-consent-lead">{ready ? "Tick the box so we can text it to you." : "Want it by text? Tick this box."}</p>
               <label className="qf-consent">
                 <input
                   ref={smsConsentRef}
@@ -1404,11 +1436,11 @@ function PriceLeadFormContent({
         >
           {walkthrough
             ? isSubmitting
-              ? "Sending"
-              : <>Request a walkthrough <ArrowIcon /></>
+              ? "Sending…"
+              : "Request a walkthrough"
             : smsNudgeShown && !smsOptIn && !contact.email.trim()
-              ? <>Call me with this quote <ArrowIcon /></>
-              : <>{submitText} <ArrowIcon /></>}
+              ? "Call me with this quote"
+              : submitText}
         </button>
       </div>
       {submitAlternative}
@@ -1437,18 +1469,18 @@ function PriceLeadFormContent({
             {showDetails ? (
               <div className="qf-stack mt-4">
                 <div>
-                  <label className="qf-label" htmlFor={field("timeline")}>Timing<span className="qf-optional">Optional</span></label>
+                  <label className="qf-label" htmlFor={field("timeline")}>When do you need it?<span className="qf-optional">Optional</span></label>
                   {paidSearch && draft.service === "Move-in / move-out cleaning" ? (
                     <select className="qf-input" id={field("timeline")} name="timeline" value={contact.timeline} onChange={(event) => setContactField("timeline", event.target.value)}>
-                      <option value="">Choose timing</option>
+                      <option value="">Choose timing…</option>
                       {paidMoveTimingChoices.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
                     </select>
                   ) : (
                     <select className="qf-input" id={field("timeline")} name="timeline" value={contact.timeline} onChange={(event) => setContactField("timeline", event.target.value)}>
-                      <option value="">Select timing</option>
+                      <option value="">Select timing…</option>
                       <option value="this-week">This week</option>
                       <option value="next-week">Next week</option>
-                      <option value="specific-deadline">Specific deadline</option>
+                      <option value="specific-deadline">Specific deadline (walkthrough or lease date)</option>
                       <option value="flexible">Flexible</option>
                     </select>
                   )}
@@ -1462,17 +1494,16 @@ function PriceLeadFormContent({
                   </div>
                 ) : null}
                 <div>
-                  {/* Optional field: what is the home like right now */}
-                  <label className="qf-label" htmlFor={field("condition")}>Home condition<span className="qf-optional">Optional</span></label>
+                  <label className="qf-label" htmlFor={field("condition")}>What&apos;s the home like right now?<span className="qf-optional">Optional</span></label>
                   <select className="qf-input" id={field("condition")} name="condition" value={contact.condition} onChange={(event) => setContactField("condition", event.target.value)}>
-                    <option value="">Choose one</option>
+                    <option value="">Choose one…</option>
                     <option value="mostly-maintained">Regular upkeep, no major buildup</option>
                     <option value="some-buildup-needs-detail">Some areas need extra detail</option>
                     <option value="heavy-buildup-pet-hair-neglected">Heavy buildup or a lot of pet hair</option>
                   </select>
                 </div>
                 <fieldset className="qf-step">
-                  <legend className="qf-label">Pets in the home<span className="qf-optional">Optional</span></legend>
+                  <legend className="qf-label">Pets in the home?<span className="qf-optional">Optional</span></legend>
                   <div className="qf-chips qf-chips-2 mt-2">
                     {[
                       { value: "no", label: "No pets" },
@@ -1493,9 +1524,9 @@ function PriceLeadFormContent({
                 </fieldset>
                 {draft.service === "Standard recurring cleaning" ? (
                   <div>
-                    <label className="qf-label" htmlFor={field("frequency")}>Cleaning frequency<span className="qf-optional">Optional</span></label>
+                    <label className="qf-label" htmlFor={field("frequency")}>How often would you like cleaning?<span className="qf-optional">Optional</span></label>
                     <select className="qf-input" id={field("frequency")} name="frequency" value={contact.frequency || prefillFrequency} onChange={(event) => setContactField("frequency", event.target.value)}>
-                      <option value="">Choose a frequency</option>
+                      <option value="">Choose a frequency…</option>
                       <option value="one-time">One-Time</option>
                       <option value="weekly">Weekly</option>
                       <option value="bi-weekly">Biweekly</option>
@@ -1511,7 +1542,7 @@ function PriceLeadFormContent({
                     </label>
                     <fieldset className="qf-step">
                       <legend className="qf-label">Move-out add-ons<span className="qf-optional">Optional</span></legend>
-                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors. Inside the oven and refrigerator, window glass, and tracks are optional additions.</p>
+                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors, plus supplies, HEPA vacuums, and dry blind dusting. Inside the oven and refrigerator, interior window glass and tracks, and Heavy Blind Cleaning (hand-washed stained slats) are optional additions.</p>
                       <div className="qf-checks mt-3 sm:grid-cols-2">
                         {moveOutAddons.map((addon) => (
                           <label key={addon} className="qf-check">
@@ -1533,7 +1564,7 @@ function PriceLeadFormContent({
                 ) : (
                   <fieldset className="qf-step">
                     <legend className="qf-label">Optional add-ons<span className="qf-optional">Optional</span></legend>
-                    <p className="qf-help">Add any extras you want included in your quote.</p>
+                    <p className="qf-help">Supplies, HEPA vacuums, and dry blind dusting are included with every visit. Add any extras you want included in your quote (Heavy Blind Cleaning covers hand-washed stained slats).</p>
                     <div className="qf-checks mt-3 sm:grid-cols-2">
                       {residentialAddons.map((addon) => (
                         <label key={addon} className="qf-check">
@@ -1568,14 +1599,14 @@ function PriceLeadFormContent({
                       }
                     }}
                   >
-                    <option value="">Choose one</option>
+                    <option value="">Best way?</option>
                     <option value="text">Text</option>
                     <option value="call">Call</option>
                     <option value="either">Either</option>
                   </select>
                 </div>
                 <div>
-                  <label className="qf-label" htmlFor={field("message")}>Notes for our crew<span className="qf-optional">Optional</span></label>
+                  <label className="qf-label" htmlFor={field("message")}>Anything we should know?<span className="qf-optional">Optional</span></label>
                   <textarea className="qf-input" id={field("message")} name="message" rows={3} placeholder="Pets, priority areas, access notes, or preferred day" value={contact.message} onChange={(event) => setContactField("message", event.target.value)} />
                 </div>
               </div>
@@ -1587,10 +1618,122 @@ function PriceLeadFormContent({
     </form>
   );
 
-  const priceOutput = renderPriceOutput();
+  const preZipBookableSqft = !postal && !directQuote && instantPreview ? bookableUrlSqft(draft.size) : undefined;
+  const showPreZipBooking = Boolean(
+    preZipBookableSqft &&
+      resolvedBookingUrl &&
+      bookingButtonRenders(siteOrigin, resolvedBookingUrl),
+  );
 
   const handlePreZipAction = () => {
-    zipRef.current?.focus({ preventScroll: true });
+    if (!showPreZipBooking || !resolvedBookingUrl || !preZipBookableSqft) {
+      zipRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    let destination = "";
+    try {
+      const url = new URL(resolvedBookingUrl);
+      if (
+        allowedPrefillPair(window.location.origin, url.origin) &&
+        ["/book", "/book/"].includes(url.pathname) &&
+        !url.username &&
+        !url.password
+      ) {
+        destination = `${url.origin}/book`;
+      }
+    } catch {
+      destination = "";
+    }
+    if (!destination) {
+      zipRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    stickyBookCancelRef.current?.();
+    let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
+    try {
+      internal ||= window.localStorage.getItem("ns_internal") === "1";
+    } catch {
+      // URL flag still applies without storage.
+    }
+    const attribution = bookingAttributionSnapshot({
+      ...captureFirstPaidTouch(),
+      funnelSessionId: paidSessionId(),
+      ...(internal ? { nsinternal: "1" } : {}),
+    });
+    const targetUrl = buildPaidBookingTargetUrl(destination, {
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: preZipBookableSqft,
+      zip: referralHints.resolvedZip || undefined,
+      frequency: leadFrequency || undefined,
+      ref: referralHints.ref,
+      hood: referralHints.hood,
+      day: referralHints.day,
+      internal,
+      attribution,
+    });
+    if (shouldNavigateSameTabOnMobile(window)) {
+      const handoffId = navigatePaidBookingSameTab(window, targetUrl);
+      try {
+        trackFunnelEvent("booking_cta_click", {
+          source,
+          service: bookableService,
+          page: page(),
+          ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: preZipBookableSqft,
+          }),
+        });
+        trackFunnelEvent("booking_handoff_started", {
+          source,
+          service: bookableService,
+          page: page(),
+          handoffId: handoffId || undefined,
+          home: completedHome({
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: preZipBookableSqft,
+          }),
+        });
+      } catch {
+        // Analytics must not interrupt synchronous handoff.
+      }
+      return;
+    }
+    const snapshot: BookingPrefillPayload = Object.freeze({
+      service: bookableService,
+      bedrooms: draft.bedrooms,
+      bathrooms: draft.bathrooms,
+      squareFeet: preZipBookableSqft,
+      ...(referralHints.resolvedZip ? { zip: referralHints.resolvedZip } : {}),
+      market: "fresno",
+      frequency: leadFrequency || "one-time",
+      condition: "normal",
+      ...(bookableService === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
+      ...attribution,
+    });
+    stickyBookCancelRef.current = startBookingPrefill(window, targetUrl, snapshot, () => {});
+    try {
+      trackFunnelEvent("booking_cta_click", {
+        source,
+        service: bookableService,
+        page: page(),
+        ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
+        home: completedHome({
+          service: bookableService,
+          bedrooms: draft.bedrooms,
+          bathrooms: draft.bathrooms,
+          sqft: preZipBookableSqft,
+        }),
+      });
+    } catch {
+      // Analytics must not interrupt synchronous handoff.
+    }
   };
 
   return (
@@ -1607,7 +1750,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-hairline bg-band px-3 py-2.5 text-sm leading-5 text-ink"
+            className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2.5 text-[14px] leading-[1.45] text-[#111927]"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1617,14 +1760,14 @@ function PriceLeadFormContent({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#0E2A4D]"
             >
               <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
             </svg>
             <div className="min-w-0">
-              <p className="font-bold text-ink">{neighborBadgeText}</p>
+              <p className="font-bold text-[#111927]">{neighborBadgeText}</p>
               {referralHints.dayLabel ? (
-                <p className="mt-0.5 text-sm font-normal text-slate">
+                <p className="mt-0.5 text-[14px] text-[#525D6E]">
                   Local route day: crews in your corridor on {referralHints.dayLabel}.
                 </p>
               ) : null}
@@ -1699,12 +1842,10 @@ function PriceLeadFormContent({
                   aria-describedby={field("output")}
                 />
               </div>
-              {!homeExpanded ? (
-                <div className="ns-price-home-summary">
-                  <span id={field("summary")}>{draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</span>
-                  <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
-                </div>
-              ) : null}
+              <div className="ns-price-home-summary">
+                <span id={field("summary")}>{draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</span>
+                <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
+              </div>
               <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>
                 <div>
                   <label htmlFor={field("bedrooms")}>Bedrooms</label>
@@ -1732,27 +1873,29 @@ function PriceLeadFormContent({
         <div
           id={field("output")}
           className="ns-price-output nq-out"
-          hidden={!priceOutput}
+          data-instant-preview={instantPreview ? "" : undefined}
           role="status"
           aria-live="polite"
           aria-atomic="true"
         >
-          {priceOutput}
+          {renderPriceOutput()}
         </div>
         {!postal && !directQuote ? (
           <>
             <button type="button" className="home-button ns-price-start" data-quote-next onClick={handlePreZipAction}>
-              See your price <ArrowIcon />
+              {showPreZipBooking ? "Pick your day & exact price" : "See your price"}
             </button>
             <p className="ns-price-help">
-              Enter your 5-digit ZIP above to see your price right here. No phone number needed.
+              {showPreZipBooking
+                ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today."
+                : "Enter your 5-digit ZIP above to see your price right here. No phone number needed."}
             </p>
           </>
         ) : null}
         {renderActions()}
         {placement === "page" && !paidSearch ? (
           <p className="qf-aside">
-            For offices, commercial spaces, or post-construction: <Link href="/commercial-quote">Request a walkthrough</Link>
+            Office, commercial, or construction? <Link href="/commercial-quote">Request a walkthrough</Link>
           </p>
         ) : null}
       </div>}

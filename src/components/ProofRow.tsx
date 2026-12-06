@@ -3,26 +3,24 @@ import Icon from "@/components/Icon";
 
 interface ProofRowProps {
   tone: "dark" | "light";
-  commercial?: boolean;
 }
 
-export default function ProofRow({ tone, commercial = false }: ProofRowProps) {
+export default function ProofRow({ tone }: ProofRowProps) {
   const isDark = tone === "dark";
 
   return (
-    <div
-      className={`ns-proof-row${isDark ? " ns-proof-row-dark" : ""}`}
-      data-vector-trust-strip
-    >
+    <div className={`ns-proof-row${isDark ? " ns-proof-row-dark" : ""}`} data-vector-trust-strip>
       <div className="ns-trust-strip">
-        <GoogleRating onDark={isDark} showClientProof />
-        <span className="ns-trust-pill">
+        <GoogleRating onDark={isDark} />
+        <span className="ns-trust-divider" aria-hidden="true" />
+        <span className="ns-trust-item-inline">
           <Icon name="shield" className="ns-trust-icon" />
-          <span>Liability insured, COI available on request</span>
+          <span>Liability Insured</span>
         </span>
-        <span className="ns-trust-pill">
+        <span className="ns-trust-divider" aria-hidden="true" />
+        <span className="ns-trust-item-inline">
           <Icon name="check" className="ns-trust-icon" />
-          <span>{commercial ? "Month-to-month, no long contracts" : "24-hour make-it-right"}</span>
+          <span>24-Hr Re-Clean</span>
         </span>
       </div>
     </div>

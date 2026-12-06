@@ -1,34 +1,28 @@
-export type BreadcrumbItem = {
+type BreadcrumbItem = {
   name: string;
   url: string;
 };
 
-export function buildBreadcrumbSchema(items: readonly BreadcrumbItem[]) {
-  return {
-    "@context": "https://schema.org" as const,
-    "@type": "BreadcrumbList" as const,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem" as const,
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
-export function BreadcrumbSchema({
+export default function BreadcrumbSchema({
   items,
 }: {
-  items: readonly BreadcrumbItem[];
+  items: BreadcrumbItem[];
 }) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(buildBreadcrumbSchema(items)),
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            item: item.url,
+          })),
+        }),
       }}
     />
   );
 }
-
-export default BreadcrumbSchema;

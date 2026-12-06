@@ -24,7 +24,6 @@ const stubs = {
   "next/link": { default: link, __esModule: true },
   "next/image": require("next/image"),
   "next/navigation": {
-    usePathname: () => "/services",
     useSearchParams: () => {
       if (suspendSearch) throw new Promise(() => {});
       return new URLSearchParams(incomingSearch);

@@ -68,11 +68,11 @@ assert(
 );
 
 assert(
-  serviceDetailPage.includes("<UnifiedCleaningChecklist") &&
+  serviceDetailPage.includes("<InteractiveScopeExplorer") &&
     serviceDetailPage.includes("scopeNotes") &&
     serviceDetailPage.includes("clientPrepChecklist") &&
     serviceDetailPage.includes("/checklist"),
-  "service detail pages render UnifiedCleaningChecklist, scope notes, prep checklist, and checklist link",
+  "service detail pages render InteractiveScopeExplorer, scope notes, prep checklist, and checklist link",
 );
 
 assert(
@@ -158,13 +158,10 @@ assert(
 );
 
 assert(
-  deepPage.includes("from $235") &&
-    !deepPage.toLowerCase().includes("inside oven included") &&
-    moveOutPage.includes("from $325") &&
-    moveOutPage.includes("cleared cabinets, drawers, closets") &&
-    services.includes("Oven and refrigerator interiors available as add-ons") &&
-    !moveOutPage.toLowerCase().includes("same-week") &&
-    !moveOutPage.toLowerCase().includes("deposit back"),
+  deepPage.includes("Optional add-ons quoted separately") &&
+    moveOutPage.includes("empty cabinet and closet interiors") &&
+    moveOutPage.includes("Oven and refrigerator interiors are optional add-ons") &&
+    !moveOutPage.toLowerCase().includes("same-week"),
   "service metadata avoids base-scope overpromises",
 );
 

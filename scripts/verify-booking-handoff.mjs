@@ -25,10 +25,6 @@ const homeQuoteContextModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/homeQuoteContext.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { module: homeQuoteContextModule, exports: homeQuoteContextModule.exports, URLSearchParams });
-const homeSessionContextModule = { exports: {} };
-vm.runInNewContext(ts.transpileModule(readFileSync("src/lib/homeSessionContext.ts", "utf8"), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText, { module: homeSessionContextModule, exports: homeSessionContextModule.exports });
 const urlHintsModule = { exports: {} };
 let sessionStore = new Map();
 const referralWindow = {
@@ -84,7 +80,6 @@ vm.runInNewContext(emitted, {
       useEffect() {},
       useRef: (current) => ({ current }),
       useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
-      useSyncExternalStore: (_sub, _read, srv) => (srv ? srv() : _read()),
     };
     if (name === "next/navigation") return { useSearchParams: () => params };
     if (name === "@/lib/attribution") return { readFirstPaidTouch: () => stored, captureFirstPaidTouch: () => stored };
@@ -93,7 +88,6 @@ vm.runInNewContext(emitted, {
     if (name === "@/lib/markets") return marketsModule.exports;
     if (name === "@/lib/quoteDraft") return { useBookingHome: () => knownHome };
     if (name === "@/lib/homeQuoteContext") return homeQuoteContextModule.exports;
-    if (name === "@/lib/homeSessionContext") return homeSessionContextModule.exports;
     if (name === "@/lib/bookingPrefill") return {
       ...genericPrefillModule.exports,
       startBookingPrefill: (_win, destination, snapshot) => {
@@ -161,7 +155,7 @@ const organicPage = ts.createSourceFile("book-now/page.tsx", readFileSync("src/a
 const organicForms = [];
 const duplicateQuickQuote = [];
 function collectOrganicForms(node) {
-  if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "UnifiedPriceEstimator") organicForms.push(node);
+  if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "PricePicker") organicForms.push(node);
   if ((ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) && node.tagName.getText(organicPage) === "QuickQuoteForm") duplicateQuickQuote.push(node);
   ts.forEachChild(node, collectOrganicForms);
 }
@@ -169,7 +163,7 @@ collectOrganicForms(organicPage);
 check(organicForms.length === 1 && duplicateQuickQuote.length === 0 && organicForms.every(node => node.attributes.properties.some(attr =>
   ts.isJsxAttribute(attr) && attr.name.getText(organicPage) === "directBookingUrl" && attr.initializer &&
   ts.isJsxExpression(attr.initializer) && attr.initializer.expression?.getText(organicPage) === "directBookingUrl"
-)), "book-now renders a single hero UnifiedPriceEstimator carrying directBookingUrl without a duplicate QuickQuoteForm");
+)), "book-now renders a single hero PricePicker carrying directBookingUrl without a duplicate QuickQuoteForm");
 // Success-card carryover now uses a frozen, accepted in-memory snapshot, not
 // the ordinary link's URL-context props. Execute the actual snapshot contract
 // rather than pinning the retired submittedFrequency hook/source string.

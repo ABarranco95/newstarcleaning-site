@@ -21,7 +21,6 @@ function assert(condition, message) {
 
 const layout = read("src/app/layout.tsx");
 const footer = read("src/components/Footer.tsx") + read("src/components/HomeFooter.tsx");
-const homeQuoteLink = read("src/components/HomeQuoteLink.tsx");
 const home = read("src/app/page.tsx");
 const quickQuoteForm = read("src/components/QuickQuoteForm.tsx");
 const priceForm = read("src/components/PriceLeadForm.tsx");
@@ -66,19 +65,18 @@ assert(
 assert(
   !footer.includes("ContactForm") &&
     !footer.includes("home-footer-cta") &&
-    footer.includes("<HomeQuoteLink") &&
-    homeQuoteLink.includes("siteQuoteHref(pathname"),
+    footer.includes("<HomeQuoteLink") && footer.includes("siteQuoteHref(pathname"),
   "footer keeps contextual quote access without a repeating CTA band or site-wide form",
 );
 
 assert(
   !home.includes("ContactForm") &&
-    home.includes("<UnifiedPriceEstimator") &&
+    home.includes("<FresnoInstantPriceCalculator") &&
     !home.includes("<QuickQuoteForm") &&
     home.includes("<HomeQuoteLink") &&
     home.includes('href="/book-now"') &&
     home.includes("Book online at your price"),
-  "homepage keeps a single hero UnifiedPriceEstimator and clean closing CTA band without a duplicate QuickQuoteForm",
+  "homepage keeps a single hero calculator and clean closing CTA band without a duplicate QuickQuoteForm",
 );
 
 assert(
@@ -89,17 +87,17 @@ assert(
   "the price-first form validates its visible contact step with native constraints and shows the first invalid message in place",
 );
 
-// Service and area templates keep ONE expanded hero UnifiedPriceEstimator + closing CTA band (zero duplicate calculators).
+// Service and area templates keep ONE expanded hero PricePicker + closing CTA band (zero duplicate calculators).
 for (const file of [
   "src/components/ServiceDetailPage.tsx",
   "src/components/ServiceAreaPage.tsx",
 ]) {
   const contents = read(file);
   assert(
-    contents.includes("<UnifiedPriceEstimator") &&
+    contents.includes("<PricePicker") &&
       !contents.includes("<QuickQuoteForm") &&
       !contents.includes("QuotePathPanel"),
-    `${file} keeps a single expanded UnifiedPriceEstimator and closing CTA band with no duplicate QuickQuoteForm`,
+    `${file} keeps a single expanded PricePicker and closing CTA band with no duplicate QuickQuoteForm`,
   );
 }
 
@@ -202,56 +200,48 @@ assert(
 );
 
 assert(
-  bookNow.split("</section>")[0]?.includes("UnifiedPriceEstimator") && !bookNow.includes("<QuickQuoteForm"),
-  "book-now keeps one expanded UnifiedPriceEstimator in the hero with no duplicate bottom QuickQuoteForm",
+  bookNow.split("</section>")[0]?.includes("PricePicker") && !bookNow.includes("<QuickQuoteForm"),
+  "book-now keeps one expanded PricePicker in the hero with no duplicate bottom QuickQuoteForm",
 );
 
 // --- Conversion UX & Interactive Features Verification ---
 const scopeExplorerSource = read("src/components/InteractiveScopeExplorer.tsx");
-const unifiedChecklistSource = read("src/components/UnifiedCleaningChecklist.tsx");
-const cleaningScopeSource = read("src/lib/cleaningScope.ts");
-const unifiedEstimatorSource = read("src/components/UnifiedPriceEstimator.tsx");
 const instantCalcSource = read("src/components/FresnoInstantPriceCalculator.tsx");
 const shareButtonSource = read("src/components/ShareQuoteButton.tsx");
 
 assert(
-  bookNow.includes("<UnifiedCleaningChecklist") &&
+  bookNow.includes("<InteractiveScopeExplorer") &&
     googleAds.includes("<InteractiveScopeExplorer") &&
-    unifiedChecklistSource.includes('role="radiogroup"') &&
-    unifiedChecklistSource.includes('role="radio"') &&
+    scopeExplorerSource.includes('role="tablist"') &&
+    scopeExplorerSource.includes('role="tabpanel"') &&
     scopeExplorerSource.includes("Standard from $") &&
     scopeExplorerSource.includes("Deep Clean from $") &&
     scopeExplorerSource.includes("Empty Move-Out from $") &&
     scopeExplorerSource.includes("hand-wiped baseboards, door frames, switch plates, vents, ceiling fans") &&
-    scopeExplorerSource.includes("shower-glass mineral descaling") &&
-    cleaningScopeSource.includes("Inside oven") &&
-    cleaningScopeSource.includes("Inside fridge") &&
-    !cleaningScopeSource.includes("Everything in Standard") &&
-    !cleaningScopeSource.includes("Everything in Deep") &&
-    unifiedEstimatorSource.includes("Text me this quote") &&
-    unifiedEstimatorSource.includes('"/api/lead"') &&
-    unifiedEstimatorSource.includes("buildQuoteSmsConsent"),
-  "UnifiedCleaningChecklist mounts on /book-now (and via InteractiveScopeExplorer on /google-ads) with accessible radiogroup tiers, $165/$235/$325 floor labels, Deep/Move-Out highlights, flat add-ons, inline organic quote capture, and zero lazy tier shortcuts",
+    scopeExplorerSource.includes("Heavy shower-glass mineral descaling") &&
+    scopeExplorerSource.includes("Inside cleared kitchen cabinets, drawers") &&
+    scopeExplorerSource.includes("Inside oven") &&
+    scopeExplorerSource.includes("Inside empty fridge"),
+  "InteractiveScopeExplorer mounts on /book-now and /google-ads with accessible tabs, $165/$235/$325 tier toggles, Deep/Move-Out highlights, and flat add-on prices",
 );
 
 assert(
-  unifiedEstimatorSource.includes("<ShareQuoteButton") &&
-    instantCalcSource.includes("<ShareQuoteButton") &&
+  instantCalcSource.includes("<ShareQuoteButton") &&
     shareButtonSource.includes("Share / copy quote link") &&
-    shareButtonSource.includes('"Link copied"') &&
+    shareButtonSource.includes("Link copied!") &&
     priceForm.includes("Share / copy quote link") &&
-    priceForm.includes('"Link copied"') &&
-    unifiedEstimatorSource.includes('pick("nsc_beds", "beds")') &&
-    unifiedEstimatorSource.includes('pick("nsc_baths", "baths")') &&
-    unifiedEstimatorSource.includes('pick("nsc_sqft", "sqft")') &&
-    unifiedEstimatorSource.includes('pick("nsc_zip", "zip")') &&
-    unifiedEstimatorSource.includes('pick("nsc_frequency", "frequency", "freq")') &&
+    priceForm.includes("Link copied!") &&
+    instantCalcSource.includes('params.get("beds")') &&
+    instantCalcSource.includes('params.get("baths")') &&
+    instantCalcSource.includes('params.get("sqft")') &&
+    instantCalcSource.includes('params.get("zip")') &&
+    instantCalcSource.includes('params.get("freq")') &&
     priceForm.includes('params.get("beds")') &&
     priceForm.includes('params.get("baths")') &&
     priceForm.includes('params.get("sqft")') &&
     priceForm.includes('params.get("zip")') &&
     priceForm.includes('params.get("freq")'),
-  "UnifiedPriceEstimator, FresnoInstantPriceCalculator, and PriceLeadForm expose Share / copy quote link and hydrate beds, baths, sqft, zip, freq, and service URL parameters on mount",
+  "both calculators expose Share / copy quote link and hydrate beds, baths, sqft, zip, freq, and service URL parameters on mount",
 );
 
 function loadTsForUxVerify(relativePath, modules = {}, extraGlobals = {}) {
@@ -289,9 +279,6 @@ const marketsMod = loadTsForUxVerify("src/lib/markets.ts", {}, { process: { env:
 const urlHintsMod = loadTsForUxVerify("src/lib/bookingUrlHints.ts", {
   "@/lib/markets": marketsMod,
 });
-const cleaningScopeMod = loadTsForUxVerify("src/lib/cleaningScope.ts", {
-  "@/lib/fresnoPricingEngine": engineMod,
-});
 const scopeExplorerMod = loadTsForUxVerify("src/components/InteractiveScopeExplorer.tsx", {
   react: {
     useId: () => "ux",
@@ -301,8 +288,6 @@ const scopeExplorerMod = loadTsForUxVerify("src/components/InteractiveScopeExplo
   },
   "react/jsx-runtime": { jsx: () => null, jsxs: () => null, Fragment: "fragment" },
   "@/lib/fresnoPricingEngine": engineMod,
-  "@/lib/cleaningScope": cleaningScopeMod,
-  "@/components/UnifiedCleaningChecklist": { default: () => null },
 });
 
 assert(
@@ -441,16 +426,13 @@ assert(
   parsedReferralShare.searchParams.get("ref") === "NSC-SARA-2525" &&
     parsedReferralShare.searchParams.get("hood") === "woodward-park" &&
     parsedReferralShare.searchParams.get("day") === "thu" &&
-    unifiedEstimatorSource.includes('data-testid="neighbor-invite-badge"') &&
-    unifiedEstimatorSource.includes("captureReferralUrlHints") &&
-    unifiedEstimatorSource.includes("formatNeighborInviteBadge") &&
     instantCalcSource.includes('data-testid="neighbor-invite-badge"') &&
     instantCalcSource.includes("captureReferralUrlHints") &&
     instantCalcSource.includes("formatNeighborInviteBadge") &&
     priceForm.includes('data-testid="neighbor-invite-badge"') &&
     priceForm.includes("captureReferralUrlHints") &&
     priceForm.includes("formatNeighborInviteBadge"),
-  "UnifiedPriceEstimator, FresnoInstantPriceCalculator, PriceLeadForm, and ShareQuoteButton preserve ref/hood/day and render the Neighbor Invite badge",
+  "FresnoInstantPriceCalculator, PriceLeadForm, and ShareQuoteButton preserve ref/hood/day and render the Neighbor Invite badge",
 );
 
 const fresnoPageSource = read("src/app/cleaning-services-fresno/page.tsx");

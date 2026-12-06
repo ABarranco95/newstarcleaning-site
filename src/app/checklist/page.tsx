@@ -1,150 +1,297 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
-import HomeBookingLink from "@/components/HomeBookingLink";
-import MarketPhone from "@/components/MarketPhone";
-import SiteHero from "@/components/SiteHero";
-import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
-import { business } from "@/lib/business";
-import { CHECKLIST_POINT_TOTAL } from "@/lib/cleaningScope";
-import { homeResultPhotos } from "@/lib/realWorkPhotos";
-import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
 import { socialMetadata } from "@/lib/socialMeta";
-import "./../fresno-checklist.css";
+import Link from "next/link";
+import HomeBookingLink from "@/components/HomeBookingLink";
+import ProofRow from "@/components/ProofRow";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import PriceCtaBand from "@/components/PriceCtaBand";
+import SiteHero from "@/components/SiteHero";
 
-const renderedTitle = `${CHECKLIST_POINT_TOTAL}-Point Cleaning Checklist in Fresno | New Star Cleaning`;
-const metaDescription = `See all ${CHECKLIST_POINT_TOTAL} room-by-room tasks in standard ($165+), deep ($235+), and move-out ($325+) house cleaning in Fresno, Clovis, and Madera, plus optional add-ons.`;
+import { Suspense } from "react";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import FresnoInteractiveChecklist from "@/components/FresnoInteractiveChecklist";
+import { homeResultPhotos, kitchenSurfacesPhoto } from "@/lib/realWorkPhotos";
+import "./../fresno-checklist.css";
+import {
+  clientPrepChecklist,
+  getFullIncludedList,
+  serviceLimitations,
+  services,
+} from "@/lib/services";
+
+const siteUrl = "https://newstarcleaning.com";
 
 export const metadata: Metadata = {
-  title: { absolute: renderedTitle },
-  description: metaDescription,
+  title: { absolute: "45-Point House Cleaning Checklist | New Star Cleaning" },
+  description:
+    "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. Supplies and dry blind dusting included.",
   alternates: {
     canonical: "/checklist",
   },
   ...socialMetadata({
-    title: renderedTitle,
-    description: metaDescription,
-    url: `${business.siteUrl}/checklist`,
+    title: "45-Point House Cleaning Checklist | New Star Cleaning",
+    description:
+      "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. Supplies and dry blind dusting included.",
+    url: `${siteUrl}/checklist`,
   }),
 };
 
+const serviceLinks = {
+  "standard-cleaning": "/services/standard-cleaning",
+  "deep-cleaning": "/services/deep-cleaning",
+  "move-out-cleaning": "/services/move-out-cleaning",
+} as const;
+
 const faqs = [
   {
-    question: "Do you do laundry, wash dishes, make beds, or organize clutter?",
+    question: "Do you bring cleaning supplies and dust blinds?",
     answer:
-      "No. We clean surfaces, fixtures, and floors. Dishes, laundry, changing sheets, bed making, organizing, and packing are left out so your whole visit goes toward cleaning.",
+      "Yes. Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry dusting of reachable blinds and window sills. Hand-washing stained or grease-coated blind slats is an optional $15/set upgrade.",
   },
   {
-    question: "Are the inside of the oven and fridge part of the 40 points?",
+    question: "Do you do laundry, dishes, organizing, or bed making?",
     answer:
-      "No. They are optional add-ons on every service: inside oven +$45 (cool and empty) and inside fridge +$35 (cleared of food). The microwave interior is included when it is empty.",
+      "No. New Star Cleaning is a cleaning service, not a household task service. We do not wash dishes, load dishwashers, do laundry, fold clothes, change linens, make beds, organize belongings, pack, or unpack.",
   },
   {
-    question: "When are cabinet and closet interiors included?",
+    question: "Are add-ons included automatically?",
     answer:
-      "Every Move-Out clean wipes the inside of empty cabinets, drawers, vanities, closets, and the laundry area at no extra cost. On furnished Standard or Deep visits, cabinet interiors are quoted on request once they are emptied.",
+      "No. Add-ons are included only when requested before the appointment and listed in your confirmed quote, so we reserve enough time and confirm your full price upfront.",
   },
   {
-    question: "Does move-out cleaning promise a security deposit return?",
+    question: "Which detail items are optional?",
     answer:
-      "No cleaning service controls a landlord or property manager's deposit decision, because paint scuffs, carpet wear, repairs, and lease clauses sit outside cleaning scope. If any item on your agreed checklist is missed, tell us within 24 hours and we return to fix it at no charge.",
+      "Inside the oven ($45), inside the refrigerator ($35), interior window glass and tracks ($6-$9/window), heavy hand-washed blind slats ($15/set), and carpet shampooing ($60/room) are optional add-ons. Cabinet, drawer, pantry shelf, and closet interiors are optional for standard and deep cleaning, and included when empty in Move-In / Move-Out Essentials Turnover. Move-outs can also add Complete Out-the-Door in 1 click to bundle Inside Fridge, Inside Oven, and Auto-Sized Interior Windows and Tracks.",
   },
   {
-    question: "Will deep cleaning remove permanent hard-water etching or damaged grout?",
+    question: "Does deep cleaning include every add-on?",
     answer:
-      "Deep cleaning lifts removable soap scum, mineral buildup, and surface grime. Permanent glass etching, failing caulk, rust stains, or stained grout need repair or restoration trades.",
+      "No. Deep cleaning includes more detail than standard cleaning, such as baseboards, reachable vents, trim, fixtures, shower descaling, and buildup areas. The inside of the oven and refrigerator, cabinet interiors, heavy hand-washed blind slats, and interior window glass are add-ons unless the quote specifically includes them.",
   },
-] as const;
+  {
+    question: "Does move-out cleaning guarantee a deposit return?",
+    answer:
+      "No. We clean against a clear move-out scope, but a landlord or property manager controls deposit decisions. Damage, repairs, paint, carpet condition, lease rules, and wear are outside our control.",
+  },
+  {
+    question: "What should I do before the cleaner arrives?",
+    answer:
+      "Please pick up loose items, clothing, toys, paperwork, dishes, valuables, and personal belongings so surfaces are accessible. For move-out cleaning, empty appliances, cabinets, drawers, closets, and rooms before the visit.",
+  },
+  {
+    question: "What if the home has heavy buildup?",
+    answer:
+      "Heavy buildup can require deep cleaning, extra time, or a custom quote. Some stains, hard-water damage, mold, paint, grease damage, or worn surfaces may not fully come clean with normal cleaning.",
+  },
+];
+
+const comparisonRows = [
+  { label: "Professional supplies, color-coded microfiber, HEPA vacuums", standard: true, deep: true, moveOut: true },
+  { label: "Reachable blinds and window sills dry-dusted", standard: true, deep: true, moveOut: true },
+  { label: "Kitchen counters, sink, stovetop, and range hood exterior", standard: true, deep: true, moveOut: true },
+  { label: "Inside microwave (when empty)", standard: true, deep: true, moveOut: true },
+  { label: "Bathrooms (toilet, tub, shower, vanity, mirrors)", standard: true, deep: true, moveOut: true },
+  { label: "Floors vacuumed and mopped", standard: true, deep: true, moveOut: true },
+  { label: "Dusting of accessible surfaces, light fixtures, and fans", standard: true, deep: true, moveOut: true },
+  { label: "Trash emptied from accessible bins", standard: true, deep: true, moveOut: true },
+  { label: "Baseboards, door frames, switch plates, and vents hand-wiped", standard: false, deep: true, moveOut: true },
+  { label: "Heavy shower-glass descaling and reachable grout detail", standard: false, deep: true, moveOut: true },
+  { label: "Window sills damp-wiped and floor edges detailed", standard: false, deep: true, moveOut: true },
+  { label: "Under accessible furniture vacuumed (furnished homes)", standard: false, deep: true, moveOut: false },
+  { label: "Empty kitchen and bath cabinets, drawers, and pantry shelves", standard: false, deep: false, moveOut: true },
+  { label: "Empty closet shelves, rods, and hallway built-ins wiped", standard: false, deep: false, moveOut: true },
+  { label: "Range hood filter degreased and dishwasher interior checked", standard: false, deep: false, moveOut: true },
+];
 
 export default function ChecklistPage() {
   return (
     <div className="site-reference">
       <SiteHero
         eyebrow="Fresno, Clovis & Madera"
-        title={`${CHECKLIST_POINT_TOTAL}-point room\u2011by\u2011room cleaning checklist`}
-        description="Every visit follows this written checklist. Pick a service to see each task it includes, room by room."
-        photo={homeResultPhotos[0]}
-        compactPhoto
-        breadcrumbs={[
-          { label: "New Star", href: "/" },
-          { label: "Checklist", href: "/checklist" },
-        ]}
+        title="House cleaning checklist for Fresno and Clovis homes"
+        description="See every included task across Standard, Deep Clean, and Empty Move-Out, plus supplies and dry blind dusting included on every visit."
+        photo={kitchenSurfacesPhoto}
+        proof={<ProofRow tone="light" />}
+        breadcrumbs={[{ label: "Home", href: "/" }]}
       >
         <div className="site-actions">
           <HomeBookingLink />
+          <Suspense fallback={null}>
+            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+          </Suspense>
         </div>
+        <a href="#interactive-checklist" className="home-text-link mt-4">
+          Jump to 45-point checklist
+        </a>
       </SiteHero>
 
-      <section
-        id="interactive-checklist"
-        className="ucc-page-section scroll-mt-24"
-        aria-label={`${CHECKLIST_POINT_TOTAL}-point cleaning checklist`}
-      >
-        <UnifiedCleaningChecklist variant="full" showBoundaries={false} />
+      <section id="interactive-checklist" className="site-section scroll-mt-24">
+        <FresnoInteractiveChecklist />
       </section>
 
-      <section className="site-muted" aria-labelledby="checklist-faq-title">
-        <div className="site-section site-split">
+      <section id="services" className="site-section scroll-mt-24">
+        <div className="ns-section-head">
           <div>
-            <h2 id="checklist-faq-title">Scope questions</h2>
+            <h2>What is included, room by room</h2>
             <p className="site-intro">
-              We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration sit outside our scope.
+              Standard maintains your home week to week. Deep adds baseboards, trim, vents, and
+              shower descaling. Move-out adds empty kitchen and bath cabinets, drawers, pantry
+              shelves, and closets inside and out.
             </p>
-            <div className="site-links">
-              <Link href="/services">Compare cleaning services</Link>
-              <Link href="/our-work">See local before-and-after photos</Link>
-            </div>
           </div>
-          <div className="site-disclosures">
-            {faqs.map((faq) => (
-              <details key={faq.question}>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-            <details>
-              <summary>Not included</summary>
+        </div>
+        <div className="site-disclosures">
+          {services.map((service, index) => (
+            <details key={service.slug} open={index === 0}>
+              <summary>
+                <h3>{service.name}</h3>
+              </summary>
+              <p>{service.description}</p>
               <ul className="site-list">
-                {serviceLimitations.map((item) => (
-                  <li key={item}>{item}</li>
+                {service.scopeNotes.map((note) => (
+                  <li key={note}>{note}</li>
                 ))}
               </ul>
-            </details>
-            <details>
-              <summary>Before our crew arrives</summary>
-              <ul className="site-list">
-                {clientPrepChecklist.map((item) => (
-                  <li key={item}>{item}</li>
+              <div className="my-8 grid gap-6 sm:grid-cols-2">
+                {getFullIncludedList(service.slug).map((group) => (
+                  <div
+                    key={group.title}
+                    className="rounded-[14px] border border-[#E0E4EA] bg-white p-6 last:sm:col-span-2"
+                  >
+                    <h4 className="text-lg font-bold text-[#0E2A4D]">{group.title}</h4>
+                    <ul className="site-list">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
+              <Link href={serviceLinks[service.slug]} className="home-text-link">
+                {service.shortName} details
+              </Link>
             </details>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="ns-moon-haze-stage" aria-labelledby="checklist-closing-title">
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
-          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8 site-split">
+      <section className="site-muted">
+        <div className="site-section">
+          <div className="ns-section-head">
             <div>
-              <h2 id="checklist-closing-title">See your flat&#8209;rate price online</h2>
+              <h2>Optional add-ons priced before the visit</h2>
               <p className="site-intro">
-                Enter your home size, pick a time, and reserve with $0 charged today. Free cancel or reschedule up to 24 hours before (50% after).
+                An add-on is part of your cleaning only when you pick it before the appointment and
+                it appears in your confirmed price.
               </p>
             </div>
-            <div>
-              <div className="site-actions mt-0">
-                <HomeBookingLink />
-              </div>
-              <MarketPhone className="site-hero-phone mt-4" location="checklist_closing" />
-            </div>
+          </div>
+          <div className="grid gap-8 lg:grid-cols-3">
+            {services.map((service) => (
+              <article key={service.slug} className="border-t border-[#E0E4EA] pt-5">
+                <h3>{service.name}</h3>
+                <dl className="mt-5 space-y-5">
+                  {service.availableAddOns.map((addOn) => (
+                    <div key={addOn.title}>
+                      <dt className="font-bold text-[#111927]">{addOn.title}</dt>
+                      <dd className="mt-1.5 leading-relaxed text-[#525D6E]">{addOn.description}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+
+      <section className="site-section site-split">
+        <div>
+          <h2>Not part of the job</h2>
+          <p className="site-intro">
+            We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration are not part of it.
+          </p>
+        </div>
+        <div className="site-disclosures">
+          <details open>
+            <summary>Not included</summary>
+            <ul className="site-list">
+              {serviceLimitations.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section className="site-muted">
+        <div className="site-section">
+          <div className="ns-section-head">
+            <div>
+              <h2>Standard, deep, and move-out side by side</h2>
+            </div>
+          </div>
+          <div
+            className="overflow-x-auto rounded-[14px] border border-[#E0E4EA] bg-white"
+            tabIndex={0}
+            role="region"
+            aria-label="Service comparison table"
+          >
+            <table className="site-comparison">
+              <caption>Included in the base cleaning scope</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Work</th>
+                  <th scope="col">Standard</th>
+                  <th scope="col">Deep</th>
+                  <th scope="col">Move-out</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.standard ? "Included" : "Not included"}</td>
+                    <td>{row.deep ? "Included" : "Not included"}</td>
+                    <td>{row.moveOut ? "Included" : "Not included"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-split">
+        <h2>Before we arrive</h2>
+        <ul className="site-list">
+          {clientPrepChecklist.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="site-section site-split site-rule">
+        <h2>Scope questions</h2>
+        <div className="site-disclosures">
+          {faqs.map((faq) => (
+            <details key={faq.question}>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <PriceCtaBand
+        photo={homeResultPhotos[0]}
+        line="Pick your cleaning tier and home size to see your confirmed flat rate online, with $0 charged when you book."
+        phoneLocation="checklist_cta"
+      />
 
       <BreadcrumbSchema
         items={[
-          { name: "Home", url: business.siteUrl },
-          { name: `${CHECKLIST_POINT_TOTAL}-Point Checklist`, url: `${business.siteUrl}/checklist` },
+          { name: "Home", url: siteUrl },
+          { name: "Service Checklist", url: `${siteUrl}/checklist` },
         ]}
       />
       <script

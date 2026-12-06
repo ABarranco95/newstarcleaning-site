@@ -778,7 +778,7 @@ const componentStubs = Object.fromEntries([...comboSource.matchAll(/import (\w+)
   .map(([, name, module]) => [module, { default: name }]));
 const element = (type, props) => ({ type, props: props || {} });
 const comboPage = loadTs(site, "src/components/ServiceCityPage.tsx", { modules: {
-  ...componentStubs, react: { Suspense: "suspense" }, "next/image": { default: "img" }, "next/link": { default: "a" },
+  ...componentStubs, react: { Suspense: "suspense" }, "next/link": { default: "a" },
   "react/jsx-runtime": { jsx: element, jsxs: element, Fragment: "fragment" },
   "next/navigation": { notFound: unexpected("unknown combo route") },
   "@/lib/bookingPortal": { resolveDirectBookingUrl: () => null },
@@ -791,25 +791,21 @@ const areas = loadTs(site, "src/lib/serviceAreas.ts").serviceAreas;
 const comboMounts = [];
 for (const params of comboPage.generateStaticParams()) {
   const tree = flattenElements(await comboPage.default({ params: Promise.resolve(params) }));
-  const picker = tree.find((node) => node.type === "UnifiedPriceEstimator" || node.type === "PricePicker");
+  const picker = tree.find((node) => node.type === "PricePicker");
   assert(picker, `${params.serviceCity} has its hero form`);
   const area = [...areas].sort((a, b) => b.slug.length - a.slug.length).find((candidate) => params.serviceCity.endsWith(`-${candidate.slug}`));
   assert(area, "combo area exists");
   const serviceSlug = params.serviceCity.slice(0, -(area.slug.length + 1));
   const expectedService = serviceSlug === "standard-cleaning" ? "Standard recurring cleaning" : serviceSlug === "deep-cleaning" ? "Deep cleaning" : "Move-in / move-out cleaning";
-  const expectedCalcService = serviceSlug === "standard-cleaning" ? "STANDARD" : serviceSlug === "deep-cleaning" ? "DEEP" : "MOVE_OUT";
-  const isUnified = picker.type === "UnifiedPriceEstimator";
-  const resolvedSource = isUnified ? picker.props.source : picker.props.leadSource;
-  const resolvedCity = isUnified ? picker.props.city : picker.props.defaultCity;
-  assert.equal(resolvedSource, isUnified ? `organic_${serviceSlug}_${area.slug}_price` : `organic_${serviceSlug}_${area.slug}`);
-  assert.equal(resolvedCity, area.name);
-  assert.equal(isUnified ? picker.props.defaultService : picker.props.service, isUnified ? expectedCalcService : expectedService);
+  assert.equal(picker.props.leadSource, `organic_${serviceSlug}_${area.slug}`);
+  assert.equal(picker.props.defaultCity, area.name);
+  assert.equal(picker.props.service, expectedService);
   for (const pageForm of tree.filter((node) => node.type === "QuickQuoteForm")) {
-    assert.equal(pageForm.props.source, resolvedSource);
+    assert.equal(pageForm.props.source, picker.props.leadSource);
     assert.equal(pageForm.props.defaultCity, area.name);
     assert.equal(pageForm.props.defaultService, expectedService);
   }
-  comboMounts.push({ path: `/${params.serviceCity}`, leadSource: `organic_${serviceSlug}_${area.slug}`, defaultCity: resolvedCity, service: expectedService });
+  comboMounts.push({ path: `/${params.serviceCity}`, ...picker.props });
 }
 const clovis = comboMounts.find((mount) => mount.path === "/deep-cleaning-clovis");
 assert(clovis, "requested Fresno-market combo case exists");
@@ -890,7 +886,7 @@ const sticky = mountForm({ paidSearch: true, defaultService: "Deep cleaning", st
 const stickyNode = sticky.nodes().find((node) => node.type === "paid-sticky");
 assert.equal(stickyNode.props.formRef, sticky.nodes().find((node) => node.props.className?.split(/\s+/).includes("nq-form")).props.ref, "observer receives the whole card");
 assert.equal(stickyNode.props.bookingAvailable, true);
-assert.equal(stickyNode.props.label, "Pick your day & book", "bookable ready sticky CTA promotes online booking");
+assert.equal(stickyNode.props.label, "Pick your day & book →", "bookable ready sticky CTA promotes online booking");
 stickyNode.props.onClick();
 assert.equal(sticky.nodes().find((node) => node.type === "form").props.hidden, true, "bookable sticky CTA triggers booking handoff instead of opening quote form");
 assert.equal(sticky.submissions.length, 0);
@@ -906,7 +902,7 @@ assert.equal(assistedSticky.submissions.length, 0, "assisted sticky click opens 
 
 const emptySticky = mountForm({ paidSearch: true, stickyPaidCta: true, testSearch: "" });
 const emptyStickyNode = emptySticky.nodes().find((node) => node.type === "paid-sticky");
-assert.equal(emptyStickyNode.props.label, "See your price");
+assert.equal(emptyStickyNode.props.label, "See your price →");
 emptyStickyNode.props.onClick();
 assert.equal(emptySticky.nodes().find((node) => node.type === "form").props.hidden, true);
 assert.equal(emptySticky.submissions.length, 0);

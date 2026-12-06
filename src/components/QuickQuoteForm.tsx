@@ -20,7 +20,6 @@ type QuickQuoteFormProps = {
   paidFlow?: boolean;
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
-  offer?: string;
 };
 
 /**
@@ -42,7 +41,6 @@ export default function QuickQuoteForm({
   stickyPaidCta = false,
   onStickyPaidClick,
   directBookingUrl,
-  offer,
 }: QuickQuoteFormProps) {
   const service = normalizeServiceParam(defaultService || null) || defaultService || "";
   return (
@@ -50,7 +48,7 @@ export default function QuickQuoteForm({
       id="quote"
       data-paid-search={paidSearch || undefined}
       data-quote-layout={paidSearch ? "paid-price-first" : "price-first"}
-      className={paidSearch ? `qf paid-flow-form${compact ? " px-4 py-4 sm:p-6 [&_.qf-stack]:gap-3 [&_.qf-actions]:mt-3" : ""}` : "qf"}
+      className={paidSearch ? `qf paid-flow-form${compact ? " [&_.qf-stack]:gap-3 [&_.qf-actions]:mt-3" : ""}` : "qf"}
     >
       {paidSearch && (title || subtitle) ? (
         <div className="qf-head">
@@ -76,7 +74,6 @@ export default function QuickQuoteForm({
         stickyPaidCta={stickyPaidCta}
         onStickyPaidClick={onStickyPaidClick}
         directBookingUrl={directBookingUrl}
-        offer={offer}
       />
       {paidSearch ? decisionProof : null}
     </div>

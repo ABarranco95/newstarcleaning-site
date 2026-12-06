@@ -27,8 +27,8 @@ export function isWithinReplyWindow(now = new Date()): boolean {
 
 export function replyWindowExpectation(now = new Date()): string {
   return isWithinReplyWindow(now)
-    ? "We reply quickly during 8 AM-8 PM PT."
-    : "We're after hours right now, and we'll follow up first thing after 8 AM PT.";
+    ? "We reply quickly during 8 AM–8 PM PT."
+    : "We're after hours right now — we'll follow up first thing after 8 AM PT.";
 }
 
 function isCalendarDay(value: unknown): value is string {

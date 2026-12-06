@@ -1,27 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import SiteHero from "@/components/SiteHero";
 import GoogleRating from "@/components/GoogleRating";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import { FaqSchema, ServiceSchema } from "@/components/SchemaMarkup";
-import Icon from "@/components/Icon";
-import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
+import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
+import ServiceProof from "@/components/ServiceProof";
 import HowItWorks from "@/components/HowItWorks";
-import UnifiedCleaningChecklist from "@/components/UnifiedCleaningChecklist";
-import UnifiedPriceEstimator from "@/components/UnifiedPriceEstimator";
+import PricePicker from "@/components/PricePicker";
+import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import WorkPhoto from "@/components/WorkPhoto";
-import {
-  bathroomResultPhotos,
-  emptyHomeResultPhotos,
-  homeResultPhotos,
-  pickHeroSafePhoto,
-  showerDetailPair,
-  tubSurroundPair,
-} from "@/lib/realWorkPhotos";
+import { bathroomResultPhotos, homeResultPhotos, pickUnusedPhoto } from "@/lib/realWorkPhotos";
+
 import type { ServiceDefinition } from "@/lib/services";
 import { clientPrepChecklist, getFullIncludedList, moveOutConditionNote } from "@/lib/services";
 import { business, businessAreaServed } from "@/lib/business";
@@ -34,17 +26,32 @@ const siteUrl = "https://newstarcleaning.com";
 
 const heroDescriptions = {
   "standard-cleaning":
-    "Consistent house cleaning across Fresno, Clovis, and Madera starting at $165. We bring our own supplies and take care of kitchens, bathrooms, dusting, and floors on your schedule.",
+    "Kitchen, bathrooms, dry-dusted blinds and window sills, dusting, and floors. One visit, or weekly, every other week, or monthly with all supplies included.",
   "deep-cleaning":
-    "Detailed house cleaning in Fresno, Clovis, and Madera starting at $235. Ideal for first-time visits and seasonal catch-ups when showers, baseboards, vents, and trim need extra attention.",
+    "Everything in Standard plus heavy shower-glass descaling, hand-wiped baseboards, door frames, switch plates, vents, and reachable fixtures.",
   "move-out-cleaning":
-    "Vacant-home cleaning across Fresno, Clovis, and Madera starting at $325. We clean kitchens, bathrooms, baseboards, and floors, and wipe inside cleared cabinets, drawers, and closets.",
+    "Essentials Turnover cleans the empty home including cleared kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out.",
 };
 
 const reviewTopics = {
   "standard-cleaning": "standard",
   "deep-cleaning": "deep",
   "move-out-cleaning": "move",
+} as const;
+
+const costGuideLinks = {
+  "standard-cleaning": {
+    href: "/blog/house-cleaning-cost-fresno",
+    label: "2026 Fresno house cleaning cost guide",
+  },
+  "deep-cleaning": {
+    href: "/blog/deep-cleaning-cost-fresno",
+    label: "2026 Fresno deep cleaning cost guide",
+  },
+  "move-out-cleaning": {
+    href: "/blog/move-out-cleaning-cost-fresno",
+    label: "2026 Fresno move-out cleaning cost guide",
+  },
 } as const;
 
 function quoteFormService(service: ServiceDefinition) {
@@ -58,35 +65,35 @@ function quoteFormService(service: ServiceDefinition) {
 const cadenceRows = [
   {
     term: "Weekly",
-    note: "More frequent help for busy households, pets, and heavily used kitchens and bathrooms.",
+    note: "Steady upkeep for busy households, pets, and heavily used kitchens and bathrooms.",
   },
   {
     term: "Bi-weekly",
-    note: "A regular visit every other week, with light upkeep between appointments.",
+    note: "A scheduled visit every other week, with light day-to-day upkeep between appointments.",
   },
   {
     term: "Monthly",
-    note: "Works for quieter homes or lighter use between visits. We tell you honestly if a home needs more than a monthly visit.",
+    note: "Works for quieter homes or lighter use between visits. We tell you honestly if a home needs a deeper reset first.",
   },
 ];
 
 const deepTargets = [
-  "More time for buildup on showers, tubs, and reachable tile",
-  "Baseboards, door frames, switch plates, and vent covers wiped",
-  "Ceiling fan blades and light fixtures detailed within normal reach",
-  "Extra attention to floor edges and corners",
+  "All supplies, color-coded microfiber cloths, HEPA vacuums, and dry blind dusting included",
+  "Heavy shower-glass mineral descaling, tub scrub, tile, and reachable grout detail",
+  "Baseboards, door frames, door fronts, switch plates, and vent covers hand-wiped",
+  "Ceiling fan blades, light fixtures, window sills, and floor edges detailed within normal reach",
 ];
 
 const handoffRows = [
   {
-    term: "Included",
+    term: "Essentials",
     tagClass: "se-tag-included",
-    note: "Empty cabinet, drawer, and closet interiors are wiped out. The kitchen, bathrooms, floors, and deep-cleaning details are included too.",
+    note: "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets wiped inside and out, plus full kitchen, bath, baseboard, dry blind dusting, and edge-to-edge floor detail.",
   },
   {
-    term: "Add-on",
+    term: "Complete",
     tagClass: "se-tag-addon",
-    note: "Inside the oven, inside the refrigerator, interior window glass, and reachable tracks. Requested and priced before the visit.",
+    note: "One-click Complete Out-the-Door upgrade adds Inside Refrigerator ($35), Inside Oven ($45), and Auto-Sized Interior Windows and Tracks ($9/window) to Essentials Turnover.",
   },
 ];
 
@@ -105,122 +112,58 @@ export default function ServiceDetailPage({
   const isStandard = service.slug === "standard-cleaning";
   const isDeep = service.slug === "deep-cleaning";
   const directBookingUrl = resolveDirectBookingUrl();
-  const heroPhoto = isMoveOut
-    ? pickHeroSafePhoto([homeResultPhotos[0], bathroomResultPhotos[1], bathroomResultPhotos[0]])
-    : pickHeroSafePhoto([presentation.photo]);
-  const standardProofPhotos = [
-    homeResultPhotos[0],
-    bathroomResultPhotos[0],
-    bathroomResultPhotos[1],
-    bathroomResultPhotos[2],
-  ];
-  const moveOutProofPhotos = [
-    bathroomResultPhotos[0],
-    bathroomResultPhotos[1],
-    emptyHomeResultPhotos[5],
-    bathroomResultPhotos[2],
-  ];
-  const proofUsed = isStandard ? standardProofPhotos : isMoveOut ? moveOutProofPhotos : [];
   const contextPhoto = isStandard
-    ? pickHeroSafePhoto(
-        [tubSurroundPair.after, bathroomResultPhotos[1], homeResultPhotos[0]],
-        [heroPhoto, ...proofUsed],
-      )
+    ? homeResultPhotos[1]
     : isDeep
-      ? pickHeroSafePhoto([bathroomResultPhotos[1], homeResultPhotos[0]], [heroPhoto])
-      : pickHeroSafePhoto(
-          [tubSurroundPair.after, emptyHomeResultPhotos[5], bathroomResultPhotos[1]],
-          [heroPhoto, ...proofUsed],
-        );
-  const floorLabel = service.startingPrice ? `From $${service.startingPrice}` : null;
-  const calcService: "STANDARD" | "DEEP" | "MOVE_OUT" = isDeep
-    ? "DEEP"
-    : isMoveOut
-      ? "MOVE_OUT"
-      : "STANDARD";
+      ? bathroomResultPhotos[1]
+      : homeResultPhotos[0];
+  const bandPhoto = pickUnusedPhoto(
+    [bathroomResultPhotos[0], bathroomResultPhotos[2], homeResultPhotos[2]],
+    [presentation.photo, contextPhoto, ...(isStandard ? presentation.proofPhotos : [])],
+  );
+  const costGuide = costGuideLinks[service.slug];
 
   return (
-    <div className="site-reference se-detail-page">
+    <div className="site-reference">
       <SiteHero
         title={h1}
         description={intro ?? heroDescriptions[service.slug]}
-        visual={
-          <figure className="site-hero-photo" data-work-photo="hero">
-            <div className="site-hero-photo-frame">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 520px, 348px"
-              />
-            </div>
-          </figure>
-        }
+        descriptionBeforeProof={Boolean(intro)}
+        photo={presentation.photo}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
-          { label: "New Star", href: "/" },
+          { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
         ]}
       >
-        <UnifiedPriceEstimator
+        <PricePicker
           id="price"
-          defaultService={calcService}
-          directBookingUrl={directBookingUrl}
           source={`organic_${service.slug}_service_price`}
+          leadSource={`organic_${service.slug}_service`}
+          service={quoteFormService(service)}
+          directBookingUrl={directBookingUrl}
+          quoteHref="#price"
         />
       </SiteHero>
 
-      <section className="site-muted" aria-labelledby="service-reviews-title">
-        <div className="ns-section">
+      <section className="site-muted">
+        <div className="site-section">
           <div className="ns-section-head">
             <div>
-              <h2 id="service-reviews-title" className="ns-h2">
-                What customers say
+              <h2>
+                {isStandard
+                  ? "Rooms we have cleaned"
+                  : isMoveOut
+                    ? "Move-out results, before and after"
+                    : "Deep cleaning results, before and after"}
               </h2>
             </div>
-            <GoogleRating prominent showClientProof />
           </div>
-          <ReviewCards topic={reviewTopics[service.slug]} lead />
+          <ServiceProof service={service} />
         </div>
       </section>
 
-      <section className="site-section">
-        <div className="ns-section-head">
-          <div>
-            <h2>
-              {isStandard
-                ? "Rooms we have cleaned, before and after"
-                : isMoveOut
-                  ? "Move-out results, before and after"
-                  : "Deep cleaning, before and after"}
-            </h2>
-          </div>
-        </div>
-        <FresnoBeforeAfterSlider
-          leadBeforeImage={
-            <Image
-              src={showerDetailPair.before.src}
-              alt={showerDetailPair.before.alt}
-              fill
-              sizes="(min-width: 1024px) 780px, 94vw"
-              className="object-cover"
-            />
-          }
-          leadAfterImage={
-            <Image
-              src={showerDetailPair.after.src}
-              alt={showerDetailPair.after.alt}
-              fill
-              sizes="(min-width: 1024px) 780px, 94vw"
-              className="object-cover"
-            />
-          }
-        />
-      </section>
-
-      <div className="service-editorial site-muted">
+      <div className="service-editorial">
         <section className="site-section">
           <div className="site-split">
             <div className="se-fit-copy">
@@ -230,17 +173,17 @@ export default function ServiceDetailPage({
                     <h2>Move-out cleaning before your walkthrough</h2>
                     <p className="se-lead">
                       Tell us when the home will be empty and when the walkthrough is scheduled.
-                      Empty cabinet, drawer, and closet interiors are included in the $325+ base
-                      scope. The landlord or property manager decides deposit deductions; cleaning
-                      does not repair damage.
+                      Empty kitchen and bath cabinets, drawers, pantry shelves, and closets are
+                      included inside and out. The landlord or property manager decides deposit
+                      deductions; cleaning does not repair damage.
                     </p>
                   </section>
-                  <section className="mt-8">
+                  <section className="mt-6">
                     <h2>Move-in cleaning before furniture arrives</h2>
                     <p className="se-lead">
-                      Schedule cleaning after the previous occupants and belongings are out, and
-                      before your furniture and boxes arrive. Share your access arrangements and
-                      move date so we can confirm timing.
+                      Schedule cleaning after previous occupants and belongings are out, and before
+                      your furniture and boxes arrive. Share your access arrangements and move date
+                      so we can confirm timing.
                     </p>
                   </section>
                 </>
@@ -248,7 +191,7 @@ export default function ServiceDetailPage({
                 <>
                   <h2>
                     {isStandard
-                      ? "For homes we keep clean"
+                      ? "For homes we keep clean every week"
                       : "Deep cleaning for buildup a regular visit misses"}
                   </h2>
                   <p className="se-lead">{presentation.summary}</p>
@@ -265,16 +208,17 @@ export default function ServiceDetailPage({
                     ))}
                   </div>
                   <p className="se-note">
-                    If a first visit needs a deeper reset, we say so before you commit to a
-                    schedule.
+                    Every visit brings all supplies, color-coded microfiber cloths, HEPA vacuums,
+                    and dry dusting of reachable blinds and window sills. If a first visit needs a
+                    deeper reset, we say so before you commit.
                   </p>
                 </>
               )}
               {isDeep && (
                 <>
                   <p className="se-lead">
-                    Let us know if hard-water shower glass, kitchen grease, or pet hair along the
-                    baseboards need extra focus so we schedule the right time block.
+                    We provide deep cleaning across Fresno, Clovis, and Madera. Tell us about the
+                    rooms and buildup that need the most attention.
                   </p>
                   <ul className="home-scope-includes mt-6">
                     {deepTargets.map((item) => (
@@ -305,63 +249,68 @@ export default function ServiceDetailPage({
         </section>
       </div>
 
-      <section id="whats-included" className="scroll-mt-24">
+      <section id="whats-included" className="site-muted scroll-mt-24">
         <div className="site-section">
           <div className="site-copy mb-6">
-            <h2>{service.name}: room by room</h2>
+            <h2>{service.name}, room by room</h2>
             <p className="site-intro">{service.description}</p>
-            <p className="site-note">
-              Covers {fullIncluded.map((group) => group.title.toLowerCase()).join(", ")}.{" "}
-              {presentation.boundary}
-            </p>
-            <div className="site-links">
-              <Link href="/checklist" className="home-text-link">
-                Compare all 40 checklist points side by side
-              </Link>
-            </div>
+            <p className="site-note">{presentation.boundary}</p>
+            <Link href="/checklist" className="home-text-link">
+              Compare full 45-point checklists
+            </Link>
           </div>
-
-          <UnifiedCleaningChecklist
-            variant="service"
-            initialTier={calcService}
-            showAddOnBuilder
-            showBoundaries
-            directBookingUrl={directBookingUrl}
+          <InteractiveScopeExplorer
+            defaultTier={isDeep ? "DEEP" : isMoveOut ? "MOVE_OUT" : "STANDARD"}
           />
-
           <div className="service-editorial mt-8">
-            <div className="site-disclosures">
-              <details>
-                <summary>Before your appointment and home prep</summary>
-                <div>
+            <div className="site-room-grid">
+              {fullIncluded.map((group) => (
+                <div
+                  key={group.title}
+                  className="se-room rounded-[14px] border border-[#E0E4EA] bg-white p-6"
+                >
+                  <h3>{group.title}</h3>
                   <ul>
-                    {service.scopeNotes.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                    {clientPrepChecklist.map((item) => (
+                    {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
-              </details>
+              ))}
+            </div>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6">
+              <h3 className="text-base font-bold text-[#111927]">Before your appointment</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525D6E]">
+                {service.scopeNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6">
+              <h3 className="text-base font-bold text-[#111927]">Prepare your home</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#525D6E]">
+                {clientPrepChecklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {(isStandard || isMoveOut) && (
-        <section id="apartments" className="site-muted scroll-mt-24">
-          <div className="site-section">
+        <section id="apartments" className="site-section scroll-mt-24">
           {isStandard ? (
             <div className="site-copy">
               <h2>Apartment cleaning</h2>
               <p className="site-intro">
                 We clean apartments, condos, and duplexes on the same checklist as a house, priced
-                by size and condition starting at $165. When you send the address, tell us the
-                floor, where to park, and any gate or door code. For vacant turnovers and lease
-                handoffs, see{" "}
+                by size and condition. When you send the address, tell us the floor, where to park,
+                and any gate or door code. Moving out of the apartment? See our{" "}
                 <Link href="/services/move-out-cleaning#apartments" className="home-text-link">
-                  move-out cleaning
+                  move-out cleaning scope
                 </Link>
                 .
               </p>
@@ -371,9 +320,10 @@ export default function ServiceDetailPage({
               <div className="site-copy">
                 <h2>Apartment move-out cleaning</h2>
                 <p className="site-intro">
-                  An apartment gets the same room-by-room move-out scope as a house starting at
-                  $325, including empty cabinet, drawer, and closet interiors. Oven and fridge
-                  interiors, interior window glass, and reachable tracks are optional add-ons.
+                  An apartment receives the same room-by-room move-out scope as a house, including
+                  empty cabinet, drawer, pantry shelf, and closet interiors. Oven and fridge
+                  interiors and interior window glass and tracks can be added individually or in 1
+                  click with Complete Out-the-Door.
                 </p>
                 <p className="site-note">{moveOutConditionNote}</p>
               </div>
@@ -400,7 +350,6 @@ export default function ServiceDetailPage({
               </div>
             </div>
           )}
-          </div>
         </section>
       )}
 
@@ -408,137 +357,111 @@ export default function ServiceDetailPage({
         <HowItWorks />
       </div>
 
-      <section className="site-muted">
-        <div className="site-section site-split">
-          <div className="site-copy">
-            <h2>Good to know before you book</h2>
-            <div className="site-links">
-              {[
-                { city: "Fresno", href: `/${service.slug}-fresno` },
-                { city: "Clovis", href: `/${service.slug}-clovis` },
-                { city: "Madera", href: `/${service.slug}-madera` },
-              ].map(({ city, href }) => (
-                <Link key={city} href={href} className="home-text-link">
-                  {isDeep
-                    ? `Deep cleaning in ${city}`
-                    : isMoveOut
-                      ? `Move-in and move-out cleaning in ${city}`
-                      : `Recurring house cleaning in ${city}`}
-                </Link>
-              ))}
+      <section className="site-muted" aria-labelledby="service-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="service-reviews-title" className="ns-h2">
+                What Fresno and Clovis homeowners say
+              </h2>
             </div>
-            <div className="mt-6 flex flex-col items-start gap-3">
-              <Link
-                href={
-                  service.slug === "deep-cleaning"
-                    ? "/services/standard-cleaning"
-                    : "/services/deep-cleaning"
-                }
-                className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
-              >
-                Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
-              </Link>
-              {isMoveOut && (
-                <Link
-                  href="/blog/move-out-cleaning-checklist-before-inspection"
-                  className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
-                >
-                  Fresno rental turnover guide
-                </Link>
-              )}
-            </div>
+            <GoogleRating prominent />
           </div>
-          <div>
-            {service.faqs && service.faqs.length > 0 && (
-              <div className="site-disclosures">
-                {service.faqs.map((faq) => (
-                  <details key={faq.question}>
-                    <summary>{faq.question}</summary>
-                    <p>{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            )}
-            <div className="mt-4">
-              <Link
-                href="/contact"
-                className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center"
-              >
-                Contact us if you have a specific question
-              </Link>
-            </div>
-          </div>
+          <ReviewCards topic={reviewTopics[service.slug]} lead />
         </div>
       </section>
 
-      <section id="quote" className="ns-moon-haze-stage" aria-labelledby="service-closing-title">
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8 lg:px-10">
-          <div className="rounded-[14px] border border-hairline bg-paper p-6 text-ink lg:p-8">
-            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-              <div className="site-copy">
-                <p className="ns-kicker">
-                  Upfront flat rate{floorLabel ? ` (${floorLabel})` : ""}, $0 charged today. Free
-                  cancel or reschedule up to 24 hours before (50% after).
-                </p>
-                <h2 id="service-closing-title" className="mt-2">
-                  Book your {service.shortName.toLowerCase()} online
-                </h2>
-                <p className="site-intro">
-                  Pick an open day online, check your flat rate above, or call or text us directly
-                  in Fresno. {business.hoursDisplay}.
-                </p>
-              </div>
-              <div className="grid gap-3">
-                {directBookingUrl ? (
-                  <Suspense
-                    fallback={
-                      <a href="#price" className="home-button w-full">
-                        See price form
-                      </a>
-                    }
-                  >
-                    <BookingPortalLink
-                      baseUrl={directBookingUrl}
-                      service={quoteFormService(service)}
-                      sourcePage={`/services/${service.slug}`}
-                      ctaLocation="service_closing_band"
-                      sessionHome
-                      label="Book online"
-                      showIcon={false}
-                      className="home-button w-full"
-                    />
-                  </Suspense>
-                ) : (
-                  <Link href={`/book-now?service=${service.slug}`} className="home-button w-full">
-                    Book online
-                  </Link>
-                )}
-                <a href="#price" className="home-button-secondary w-full">
-                  See price form
-                </a>
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center gap-2"
-                    data-phone-location="service_quote_text"
-                  >
-                    <Icon name="message" />
-                    <span>Text {business.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={business.phoneHref}
-                    className="home-text-link min-h-[44px] min-w-[44px] inline-flex items-center gap-2"
-                    data-phone-location="service_quote"
-                  >
-                    <Icon name="phone" />
-                    <span>Call {business.phoneDisplay}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+      <section className="site-section site-split">
+        <div className="site-copy">
+          <h2>Good to know before you book</h2>
+
+          <div className="site-links">
+            {[
+              { city: "Fresno", href: `/${service.slug}-fresno` },
+              { city: "Clovis", href: `/${service.slug}-clovis` },
+              { city: "Madera", href: `/${service.slug}-madera` },
+              { city: "North Fresno", href: `/${service.slug}-north-fresno` },
+              { city: "Woodward Park", href: `/${service.slug}-woodward-park` },
+              { city: "Fig Garden", href: `/${service.slug}-fig-garden` },
+              { city: "Tower District", href: `/${service.slug}-tower-district` },
+            ].map(({ city, href }) => (
+              <Link key={city} href={href} className="home-text-link">
+                {isDeep
+                  ? `Deep cleaning in ${city}`
+                  : isMoveOut
+                    ? `Move-out cleaning in ${city}`
+                    : `Standard cleaning in ${city}`}
+              </Link>
+            ))}
           </div>
+
+          <div className="mt-6 flex flex-col items-start gap-2">
+            <Link href={costGuide.href} className="home-text-link">
+              {costGuide.label}
+            </Link>
+            <Link
+              href={
+                service.slug === "deep-cleaning"
+                  ? "/services/standard-cleaning"
+                  : "/services/deep-cleaning"
+              }
+              className="home-text-link"
+            >
+              Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
+            </Link>
+            {isMoveOut && (
+              <Link
+                href="/blog/move-out-cleaning-checklist-before-inspection"
+                className="home-text-link"
+              >
+                Fresno rental turnover guide
+              </Link>
+            )}
+          </div>
+
+          {directBookingUrl ? (
+            <div className="site-actions">
+              <Suspense fallback={null}>
+                <BookingPortalLink
+                  baseUrl={directBookingUrl}
+                  service={quoteFormService(service)}
+                  sourcePage={`/services/${service.slug}`}
+                  ctaLocation="service_details"
+                  label="Book online"
+                  showIcon={false}
+                  className="home-button"
+                />
+              </Suspense>
+            </div>
+          ) : null}
+        </div>
+        <div>
+          {service.faqs && service.faqs.length > 0 && (
+            <div className="site-disclosures">
+              {service.faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>
+                    {faq.question}
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          )}
+          <Link href="/contact" className="home-text-link mt-4">
+            Still have questions? Contact us
+          </Link>
         </div>
       </section>
+
+      <div id="quote">
+        <PriceCtaBand
+          photo={bandPhoto}
+          line="Pick your cleaning tier and enter your home size to see your confirmed flat rate online, with $0 charged today."
+          phoneLocation="service_price_band"
+        />
+      </div>
 
       <BreadcrumbSchema
         items={[
@@ -547,16 +470,55 @@ export default function ServiceDetailPage({
           { name: service.name, url: `${siteUrl}/services/${service.slug}` },
         ]}
       />
-      <ServiceSchema
-        id={`${siteUrl}/services/${service.slug}#service`}
-        name={isMoveOut ? "Move-In and Move-Out Cleaning" : service.name}
-        serviceType={service.schemaServiceType}
-        description={service.description}
-        url={`${siteUrl}/services/${service.slug}`}
-        minPrice={service.startingPrice}
-        areaServed={businessAreaServed}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": `${siteUrl}/services/${service.slug}#service`,
+            url: `${siteUrl}/services/${service.slug}`,
+            name: isMoveOut ? "Move-In and Move-Out Cleaning" : service.name,
+            serviceType: service.schemaServiceType,
+            description: service.description,
+            provider: { "@id": `${business.siteUrl}/#localbusiness` },
+            areaServed: businessAreaServed,
+            ...(service.startingPrice
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    url: `${siteUrl}/services/${service.slug}`,
+                    priceCurrency: "USD",
+                    priceSpecification: {
+                      "@type": "PriceSpecification",
+                      minPrice: service.startingPrice,
+                      priceCurrency: "USD",
+                    },
+                  },
+                }
+              : {}),
+          }),
+        }}
       />
-      {service.faqs && service.faqs.length > 0 && <FaqSchema faqs={service.faqs} />}
+      {service.faqs && service.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: service.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            }),
+          }}
+        />
+      )}
     </div>
   );
 }

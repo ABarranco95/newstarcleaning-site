@@ -4,19 +4,18 @@ import ServiceDetailPage from "@/components/ServiceDetailPage";
 import { getService } from "@/lib/services";
 
 const service = getService("deep-cleaning")!;
-const renderedTitle = "Deep House Cleaning Fresno & Clovis | New Star Cleaning";
-const metaDescription =
-  "Deep house cleaning in Fresno, Clovis, and Madera from $235. Scrubs shower glass, tile, baseboards, door frames, vents, fans, kitchens, and floors.";
 
 export const metadata: Metadata = {
-  title: { absolute: renderedTitle },
-  description: metaDescription,
+  title: { absolute: "Deep House Cleaning Fresno, Clovis & Madera | New Star" },
+  description:
+    "Detailed deep house cleaning in Fresno, Clovis & Madera from $235. Baseboards, shower buildup, vents, fans, and floors priced upfront online.",
   alternates: {
     canonical: "/services/deep-cleaning",
   },
   ...socialMetadata({
-    title: renderedTitle,
-    description: metaDescription,
+    title: "Deep House Cleaning Fresno, Clovis & Madera | New Star",
+    description:
+      "Deep cleaning for Fresno, Clovis, and Madera homes from $235: kitchens, bathrooms, floors, baseboards, vents, and fixtures. Optional add-ons quoted separately.",
     url: "https://newstarcleaning.com/services/deep-cleaning",
   }),
 };
@@ -25,7 +24,7 @@ export default function DeepCleaningPage() {
   return (
     <ServiceDetailPage
       service={service}
-      h1="Deep house cleaning in Fresno, Clovis & Madera"
+      h1="Deep house cleaning in Fresno, Clovis, and Madera"
     />
   );
 }

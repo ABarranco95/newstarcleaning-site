@@ -44,7 +44,6 @@ export default function PaidPriceBookingButton({
   primary = false,
   source = "google-ads",
   ctaLocation = "paid_live_price",
-  offer,
 }: {
   baseUrl: string;
   service: "Deep cleaning" | "Standard recurring cleaning" | "Move-in / move-out cleaning";
@@ -59,7 +58,6 @@ export default function PaidPriceBookingButton({
   primary?: boolean;
   source?: string;
   ctaLocation?: string;
-  offer?: string;
 }) {
   const [destination] = useState<string | null>(() => {
     try {
@@ -87,13 +85,12 @@ export default function PaidPriceBookingButton({
         disabled={pending}
         className={primary
           ? "qf-submit w-full disabled:cursor-wait disabled:opacity-60"
-          : "flex min-h-12 w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-3 text-center text-sm font-bold text-navy transition-colors hover:bg-band focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-wait disabled:opacity-60"}
+          : "flex min-h-12 w-full items-center justify-center rounded-lg border border-primary bg-white px-4 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60"}
         onClick={() => {
           cancelRef.current?.();
           // Deliberately independent of acceptedPrefillSnapshot: this explicit
           // click transfers home inputs and attribution, never a lead or consent.
-          const currentSearch = new URLSearchParams(window.location.search);
-          let internal = currentSearch.get("nsinternal") === "1";
+          let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
           try { internal ||= window.localStorage.getItem("ns_internal") === "1"; } catch { /* URL flag still works without storage. */ }
           const attribution = bookingAttributionSnapshot({ ...captureFirstPaidTouch(), funnelSessionId: paidSessionId(), ...(internal ? { nsinternal: "1" } : {}) });
           const referral = resolveReferralUrlHints(window.location.search, {
@@ -109,7 +106,7 @@ export default function PaidPriceBookingButton({
             ...(service === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
             ...attribution,
           });
-          const baseTargetUrl = buildPaidBookingTargetUrl(destination, {
+          const targetUrl = buildPaidBookingTargetUrl(destination, {
             service,
             bedrooms,
             bathrooms,
@@ -122,13 +119,6 @@ export default function PaidPriceBookingButton({
             internal,
             attribution,
           });
-          const activeOffer = offer || currentSearch.get("offer");
-          let targetUrl = baseTargetUrl;
-          if (activeOffer === "first_deep_20") {
-            const withOffer = new URL(baseTargetUrl);
-            withOffer.searchParams.set("offer", "first_deep_20");
-            targetUrl = withOffer.toString();
-          }
           setFallbackHref(targetUrl);
           if (shouldNavigateSameTabOnMobile(window)) {
             const handoffId = navigatePaidBookingSameTab(window, targetUrl);
@@ -156,16 +146,16 @@ export default function PaidPriceBookingButton({
           } catch { /* Analytics must not interrupt the synchronous handoff. */ }
         }}
       >
-        Pick your day &amp; exact price
+        Pick your day &amp; exact price <span aria-hidden="true">→</span>
       </button>
-      <p className="mt-2.5 text-sm leading-5 text-slate">Choose your open day, exact home size, and optional add-ons next. $0 charged today. Free cancellation until 24 hours before; 50% fee within 24 hours.</p>
-      {status ? <p role="status" className="mt-1 text-sm leading-5 text-slate">{messages[status]}</p> : null}
+      <p className="mt-2.5 text-xs leading-5 text-ink-soft">Choose your open day, exact home size, and optional add-ons next. $0 charged today.</p>
+      {status ? <p role="status" className="mt-1 text-xs leading-4 text-ink-soft">{messages[status]}</p> : null}
       {showDirectFallback && fallbackHref ? (
         <a
           href={fallbackHref}
-          className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-navy bg-paper px-4 py-2 text-sm font-bold text-navy hover:bg-band"
+          className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-primary bg-white px-4 py-2 text-sm font-semibold text-primary hover:bg-slate-50"
         >
-          Continue to online booking
+          Continue to online booking <span aria-hidden="true" className="ml-1">→</span>
         </a>
       ) : null}
     </div>

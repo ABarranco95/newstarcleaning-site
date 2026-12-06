@@ -1,18 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import QuickQuoteForm from "@/components/QuickQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
 import BookingPortalLink from "@/components/BookingPortalLink";
+import TrustStrip from "@/components/TrustStrip";
 import ReviewCards from "@/components/ReviewCards";
 import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
-import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
-import Icon from "@/components/Icon";
+import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
-import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
+import { reviewsFor } from "@/lib/googleReviews";
 import { bathroomResultPhotos, emptyHomeResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { usePaidDropOffTracking } from "./usePaidDropOffTracking";
 import { business } from "@/lib/business";
@@ -23,7 +23,7 @@ const PAID_HERO_PHOTOS = {
   house: homeResultPhotos.find((photo) => photo.src.endsWith("/kitchen-island-clean-new-star.webp")),
 };
 
-type PaidIntent = "house" | "move" | "deep" | "recurring" | "postConstruction" | "commercial" | "brand";
+type PaidIntent = "house" | "move" | "deep" | "recurring" | "postConstruction" | "commercial";
 
 type CityKey =
   | "fresno"
@@ -39,32 +39,22 @@ type ProofPairKey = "shower" | "tub" | "oven" | "refrigerator" | "refrigeratorDe
 
 type ProofPair = {
   title: string;
+  /** Interior-appliance work is an optional add-on; tag it at its caption. */
   optionalAddOn?: boolean;
   addOnPrice?: string;
   before: { src: string; alt: string };
   after: { src: string; alt: string };
 };
 
-type CityCopy = {
-  h1: string;
-  subhead: string;
-};
-
 type PaidIntentConfig = {
   eyebrow: string;
-  byCity: {
-    default: CityCopy;
-    fresno?: CityCopy;
-    clovis?: CityCopy;
-    madera?: CityCopy;
-  };
-  h1Fallback?: (cityLabel: string) => string;
+  h1: (city: string) => string;
+  subhead: string;
   serviceDefault: string;
   formTitle: string;
   priceLine?: string;
-  proofRow: readonly string[];
-  lateCancelDisclosure: string;
-  reviewIds: readonly string[];
+
+  /** Included scope and optional add-ons, from the service scope contracts. */
   scope?: {
     included: string;
     addOns: string;
@@ -83,51 +73,6 @@ const CITY_LABELS: Record<CityKey, string> = {
   "tower-district": "Tower District",
   "near-me": "Fresno-area",
 };
-
-const RESIDENTIAL_PROOF_ROW = [
-  "Supplies and vacuums brought to every visit",
-  "Open Mon-Sat starting 2 days out",
-  "24-hour make-it-right promise",
-] as const;
-
-const COMMERCIAL_PROOF_ROW = [
-  "Quoted from your square footage, scope, or a quick walkthrough",
-  "Month-to-month, no long contracts",
-] as const;
-
-const POST_CONSTRUCTION_PROOF_ROW = [
-  "Walkthrough or photo review with written proposal",
-  "Supplies & commercial HEPA vacuums included",
-] as const;
-
-const RESIDENTIAL_LATE_CANCEL_DISCLOSURE =
-  "Card saved on file; $0 charged today and billed after your cleaning is finished. Free cancellation until 24 hours before; 50% fee within 24 hours.";
-
-const COMMERCIAL_DISCLOSURE =
-  "No card needed to request a written commercial quote. Recurring accounts run month-to-month, no long contracts.";
-
-const POST_CONSTRUCTION_DISCLOSURE =
-  "Share square footage, dust stage, and target handoff date for a written project quote. Ongoing builder or facility work runs month-to-month, no long contracts.";
-
-const FIRST_DEEP_20_OFFER = {
-  title: "First-visit deep clean rate",
-  body: "Enter your ZIP code and home size below to check your flat rate before booking.",
-  h1: "20% off your first clean in Fresno, Clovis & Madera",
-  subhead:
-    "Detailed kitchen, bathroom, baseboard, shower, and floor cleaning with all supplies included. $304 first deep clean, normally $380 for a 3 bed, 2 bath, 1,500 sq ft home.",
-  faqs: [
-    {
-      question: "How do I check my exact deep-clean price?",
-      answer:
-        "Enter your ZIP code, bedrooms, bathrooms, and square footage above to see your flat rate before booking. You pick a day only if the price works for you.",
-    },
-    {
-      question: "When is payment captured?",
-      answer:
-        "You pay $0 today when reserving an open Monday-Saturday window starting 2 days out. A temporary hold runs roughly 24 hours before arrival and captures after completion. Free cancellation until 24 hours before; 50% fee within 24 hours.",
-    },
-  ],
-} as const;
 
 const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   shower: {
@@ -206,313 +151,130 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
 
 const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   house: {
-    eyebrow: "Fresno, Clovis & Madera house cleaning",
-    byCity: {
-      fresno: {
-        h1: "House cleaning in Fresno, priced upfront before booking",
-        subhead:
-          "Our local crews bring all supplies and clean on a room-by-room checklist. Enter your ZIP and home size to see your flat rate before you book.",
-      },
-      clovis: {
-        h1: "House cleaning in Clovis, priced upfront before booking",
-        subhead:
-          "Local crews serving 93611, 93612, and 93619 with all supplies included. Enter your ZIP and home size to see your flat rate before you book.",
-      },
-      madera: {
-        h1: "House cleaning in Madera, Tesoro Viejo & Riverstone",
-        subhead:
-          "Local crews serving Madera, 93636, and 93637 with no travel fees. Enter your ZIP and home size to see your flat rate before you book.",
-      },
-      default: {
-        h1: "House cleaning in Fresno, Clovis & Madera, priced upfront",
-        subhead:
-          "Our local crews bring all supplies for one-time or recurring visits. Enter your ZIP and home size to see your flat rate before you book.",
-      },
-    },
-    h1Fallback: (cityLabel) => `House cleaning in ${cityLabel}, priced upfront before booking`,
+    eyebrow: "Professional house cleaning",
+    h1: (city) => `House cleaning in ${city}`,
+    subhead: "Kitchen, bathrooms, dusting and floors, once or on a schedule.",
     serviceDefault: "Not sure yet",
     formTitle: "See your price & book",
-    priceLine: "Enter your ZIP and home size for your flat rate.",
-    proofRow: RESIDENTIAL_PROOF_ROW,
-    lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
-    reviewIds: ["nicholas-m", "daumdatta", "merle-f"],
+    priceLine: "See your house-cleaning price for your ZIP and home. Total confirmed before you book.",
     scope: {
-      included:
-        "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped.",
-      addOns:
-        "Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room",
+      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior windows +$9/window",
     },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
-        question: "Can I book one-time cleaning or set up recurring visits?",
-        answer:
-          "Either works. Book one visit with no ongoing commitment, or choose weekly (20% off), bi-weekly (15% off), or monthly (10% off) upkeep starting on your second clean with no contracts.",
+        question: "One-time or recurring?",
+        answer: "Either. Book a single clean, or set up weekly, every-other-week or monthly visits. Tell us what you have in mind and we’ll send your price before anything is booked.",
       },
       {
-        question: "Should I pick standard cleaning or deep cleaning?",
-        answer:
-          "Pick standard cleaning if your kitchens, bathrooms, and floors are already kept up. Choose deep cleaning if you want extra time on shower buildup, baseboards, door frames, and vents.",
+        question: "Standard or deep clean?",
+        answer: "Standard covers the kitchen, bathrooms, dusting and floors. If there’s buildup or it’s been a while, tell us and we’ll quote enough time for a deep clean. Your price depends on size, condition and how often we come, and we confirm it before booking.",
       },
     ],
   },
   move: {
-    eyebrow: "Empty-home move-in & move-out cleaning",
-    byCity: {
-      fresno: {
-        h1: "Empty-home move-out cleaning in Fresno, priced upfront",
-        subhead:
-          "Vacant-home cleaning in Fresno, priced upfront. Includes kitchens, bathrooms, baseboards, floors, and wiping inside cleared cabinets, drawers, and closets.",
-      },
-      clovis: {
-        h1: "Empty-home move-out cleaning in Clovis, priced upfront",
-        subhead:
-          "Vacant-home cleaning across Clovis, Harlan Ranch, and Loma Vista, priced upfront. Includes kitchens, baths, baseboards, floors, and cleared cabinets and drawers.",
-      },
-      madera: {
-        h1: "Move-in and move-out cleaning in Madera, Tesoro Viejo & Riverstone",
-        subhead:
-          "Vacant-home cleaning in Madera, Tesoro Viejo, Riverstone, and Madera Ranchos, including cleared cabinets, drawers, baseboards, baths, and floors.",
-      },
-      default: {
-        h1: "Empty-home move-out cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Vacant-home cleaning for houses, apartments, and escrow closings. We wipe inside cleared cabinets, drawers, and closets as part of the base job.",
-      },
-    },
-    h1Fallback: (cityLabel) => `Empty-home move-out cleaning in ${cityLabel}, priced upfront`,
+    eyebrow: "Move-in / move-out cleaning",
+    h1: (city) => `Move-out & move-in cleaning in ${city}`,
+    subhead: "Empty cabinet, drawer and closet interiors included.",
     serviceDefault: "Move-in / move-out cleaning",
     formTitle: "See your price & book",
-    priceLine: "Enter your ZIP and home size for your move-out rate.",
-    proofRow: RESIDENTIAL_PROOF_ROW,
-    lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
-    reviewIds: ["merle-f", "daumdatta", "joel-s"],
+    priceLine: "See your move-in/out price for your ZIP and home. Total confirmed before you book.",
     scope: {
-      included:
-        "Empty kitchen, bathrooms, floors, and baseboards, plus wiped interiors of cleared kitchen cabinets, bathroom vanities, drawers, and closets.",
-      addOns:
-        "Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room",
+      included: "Empty kitchen, bathrooms, floors and baseboards, plus empty cabinet, drawer, and closet interiors.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior window glass and reachable window tracks +$9/window",
     },
     proofOrder: ["tub", "shower", "vent", "refrigerator", "refrigeratorDetail", "oven"],
     faqs: [
       {
-        question: "Are empty cabinets, drawers, oven, and fridge included?",
-        answer:
-          "Cleared kitchen cabinets, bathroom vanities, drawers, closet shelves, and rods are included in our empty-home move-out visit. Inside the oven (+$45, cool and empty) and inside an empty refrigerator (+$35) are optional add-ons, itemized before you confirm.",
+        question: "Are oven, fridge, cabinets, or windows included?",
+        answer: "Move-out cleaning covers the empty home: kitchen, bathrooms, floors, baseboards, and empty cabinet, drawer, and closet interiors. Inside the oven and refrigerator, plus reachable interior window glass and tracks, are optional add-ons. Your quote lists the full scope before booking.",
       },
       {
-        question: "When is my card charged and what is the cancellation rule?",
-        answer:
-          "You pay $0 today to reserve an open Monday-Saturday window starting 2 days out. A temporary hold runs about 24 hours before arrival and captures after completion. Free cancellation until 24 hours before; 50% fee within 24 hours.",
-      },
-      {
-        question: "What needs to be ready before the move-out crew arrives?",
-        answer:
-          "All furniture, belongings, food, and trash must be out, and electricity, lighting, and running water must stay on through completion. Missed items from your agreed scope reported within 24 hours are fixed at no charge.",
+        question: "What if the home has heavy buildup?",
+        answer: "Tell us before booking. Heavy grease, pet hair, or neglected areas may need additional time and pricing so the cleaner arrives prepared.",
       },
     ],
   },
   deep: {
-    eyebrow: "Detailed deep house cleaning",
-    byCity: {
-      fresno: {
-        h1: "Deep house cleaning in Fresno, priced upfront",
-        subhead:
-          "Detailed house cleaning in Fresno, priced upfront. Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
-      },
-      clovis: {
-        h1: "Deep house cleaning in Clovis, priced upfront",
-        subhead:
-          "Detailed house cleaning in Clovis, priced upfront. Covers hard-water shower glass, tile, baseboards, vents, fans, kitchens, and floors.",
-      },
-      madera: {
-        h1: "Deep house cleaning in Madera, Tesoro Viejo & Riverstone",
-        subhead:
-          "Detailed house cleaning across 93636 and 93637, priced upfront. Clears settled dust, shower buildup, baseboards, and vents.",
-      },
-      default: {
-        h1: "Deep house cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Detailed house cleaning, priced upfront. Covers shower glass and tile, baseboards, door frames, vents, fans, kitchens, and floors.",
-      },
-    },
-    h1Fallback: (cityLabel) => `Deep house cleaning in ${cityLabel}, priced upfront`,
+    eyebrow: "Detailed deep cleaning",
+    h1: (city) => `Deep house cleaning in ${city}`,
+    subhead: "Baseboards, fixtures and the buildup a regular clean skips.",
     serviceDefault: "Deep cleaning",
     formTitle: "See your price & book",
-    priceLine: "Enter your ZIP and home size for your deep-clean rate.",
-    proofRow: RESIDENTIAL_PROOF_ROW,
-    lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
-    reviewIds: ["daumdatta", "joel-s", "nicholas-m"],
+    priceLine: "See your deep-cleaning price for your ZIP and home. Total confirmed before you book.",
     scope: {
-      included:
-        "Kitchen, bathrooms, dusting, and floors, plus shower glass and tile scrubbing, hand-wiped baseboards, door frames, switch plates, return vents, window sills, and ceiling fans.",
-      addOns:
-        "Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room",
+      included: "Kitchen, bathrooms, dusting and floors, plus baseboards, doors, trim, fixtures and reachable vents, with extra time for buildup.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Empty cabinet interiors · Interior windows +$9/window",
     },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
-        question: "What does a deep clean cover beyond standard cleaning?",
-        answer:
-          "Deep cleaning adds extended shower glass, tub, and grout scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, window sills, cabinet fronts, and reachable ceiling fan blades.",
+        question: "Why can one Deep clean cost more than another?",
+        answer: "A maintained home and a home with heavier buildup do not require the same labor. Size, bathrooms, condition, pet hair, and detail priorities determine how much time the cleaner needs.",
       },
       {
-        question: "When is my card billed when I book online?",
-        answer:
-          "You pay $0 today when picking your Monday-Saturday arrival window. We place a standard card hold within 24 hours of arrival and capture payment only after the cleaning is completed. Free cancellation until 24 hours before; 50% fee within 24 hours.",
-      },
-      {
-        question: "Do your cleaners bring supplies and carry insurance?",
-        answer:
-          "Yes. Our crews bring commercial vacuums and supplies on every visit, and New Star Cleaning is liability insured with a certificate of insurance (COI) available on request.",
+        question: "Can I choose priority areas?",
+        answer: "Yes. Add the rooms or surfaces that matter most and we’ll reflect them in the confirmed quote.",
       },
     ],
   },
   commercial: {
-    eyebrow: "Commercial & office cleaning",
-    byCity: {
-      default: {
-        h1: "Commercial and office cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Reliable cleaning for offices, clinics, and commercial spaces. We quote from your property details or a quick site walk, and recurring service runs month-to-month, no long contracts.",
-      },
-    },
-    h1Fallback: (cityLabel) => `Commercial and office cleaning in ${cityLabel}`,
+    eyebrow: "Office & commercial cleaning",
+    h1: (city) => `Commercial cleaning proposals for ${city} workplaces.`,
+    subhead: "Tell us about your workplace and when cleaning would fit around your team. We’ll review the space before we quote.",
     serviceDefault: "Office / commercial cleaning",
-    formTitle: "Request a commercial quote",
-    proofRow: COMMERCIAL_PROOF_ROW,
-    lateCancelDisclosure: COMMERCIAL_DISCLOSURE,
-    reviewIds: ["merle-f", "nicholas-m", "miranda-g"],
+    formTitle: "Request a walkthrough",
     proofOrder: [],
     faqs: [
       {
-        question: "How is commercial or clinic cleaning scoped and priced?",
-        answer:
-          "We review your square footage, restroom and breakroom count, flooring, visit cadence, and access hours during a quick walkthrough or photo check, then send a written flat-rate proposal.",
+        question: "How is commercial cleaning priced?",
+        answer: "We review the facility size, required areas, frequency, and access before preparing a written proposal. The proposal defines the task list, exclusions, price, and start conditions.",
       },
       {
-        question: "Do you require annual janitorial contracts or carry liability insurance?",
-        answer:
-          "Every commercial schedule is month-to-month, no long contracts, and you can start with one paid visit first. New Star Cleaning is liability insured, with a certificate of insurance (COI) available on request.",
+        question: "Can you work around our business hours?",
+        answer: "Share your occupied hours, security requirements, and preferred service window. We confirm access and capacity before proposing a schedule.",
       },
     ],
   },
   postConstruction: {
-    eyebrow: "Post-construction & remodel final cleaning",
-    byCity: {
-      default: {
-        h1: "Post-construction and remodel final cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Final interior dust removal for new builds, tenant improvements, and remodels once trades wrap up. Share your square footage, photos, and handoff date for a written quote.",
-      },
-    },
-    h1Fallback: (cityLabel) => `Post-construction and remodel final cleaning in ${cityLabel}`,
+    eyebrow: "Post-construction cleaning",
+    h1: (city) => `Post-construction cleaning for ${city} projects.`,
+    subhead: "Once the trades are finished, we handle the dust and detail work. Tell us about the site and when it needs to be ready.",
     serviceDefault: "Post-construction cleaning",
-    formTitle: "Request a written quote",
-    proofRow: POST_CONSTRUCTION_PROOF_ROW,
-    lateCancelDisclosure: POST_CONSTRUCTION_DISCLOSURE,
-    reviewIds: ["merle-f", "nicholas-m", "joel-s"],
+    formTitle: "Request a final-clean proposal",
     proofOrder: [],
     faqs: [
       {
-        question: "Is bulk construction debris hauling included?",
-        answer:
-          "No. Lumber, drywall scraps, cardboard, and bulk waste must be cleared by trades before we arrive so our crew focuses strictly on fine dust, interior cabinetry, fixtures, and floors.",
+        question: "Is debris hauling included?",
+        answer: "No. Lumber, drywall, packaging, and bulk waste need to be out before we clean. We handle the dust and detail work on the finished surfaces, not demo waste.",
       },
       {
-        question: "When should builders or owners book the final interior clean?",
-        answer:
-          "Schedule after dusty trades finish, paint and grout cure, and running water, lighting, and electricity are active. Certificate of insurance (COI) is available on request prior to site entry.",
+        question: "When should the final clean happen?",
+        answer: "After dusty trades are finished, utilities are on, and debris is removed. If more trade work leaves new dust after cleaning, a return visit is quoted separately.",
       },
     ],
   },
   recurring: {
-    eyebrow: "Weekly, bi-weekly & monthly cleaning",
-    byCity: {
-      fresno: {
-        h1: "Weekly and bi-weekly house cleaning in Fresno",
-        subhead:
-          "Regular kitchen, bathroom, dusting, and floor care in Fresno. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
-      },
-      clovis: {
-        h1: "Weekly and bi-weekly house cleaning in Clovis",
-        subhead:
-          "Regular upkeep across Old Town Clovis, Harlan Ranch, and Loma Vista. Save 10% to 20% after your first clean, with no contracts.",
-      },
-      madera: {
-        h1: "Recurring house cleaning in Madera, Tesoro Viejo & Riverstone",
-        subhead:
-          "Weekly, bi-weekly, and monthly upkeep across Madera, Tesoro Viejo, and Riverstone, saving 10% to 20% after your first clean.",
-      },
-      default: {
-        h1: "Recurring house cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Weekly, bi-weekly, and monthly house cleaning. Save 20% weekly, 15% bi-weekly, or 10% monthly after your first clean, with no contracts.",
-      },
-    },
-    h1Fallback: (cityLabel) => `Weekly and bi-weekly house cleaning in ${cityLabel}`,
+    eyebrow: "Weekly · biweekly · monthly",
+    h1: (city) => `Reliable recurring house cleaning for ${city} homes.`,
+    subhead: "We’ll keep up with the kitchen, bathrooms, dusting, and floors. Choose weekly, every other week, or monthly cleaning.",
     serviceDefault: "Standard recurring cleaning",
     formTitle: "See your price & book",
-    priceLine: "Enter your ZIP and home size for your recurring rate.",
-    proofRow: RESIDENTIAL_PROOF_ROW,
-    lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
-    reviewIds: ["nicholas-m", "daisy-m", "miranda-g"],
+    priceLine: "See your recurring cleaning price for your ZIP and home. Total confirmed before you book.",
     scope: {
-      included:
-        "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped on your schedule.",
-      addOns:
-        "Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room",
+      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped on your schedule.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Need baseboards & heavy buildup first? Choose Deep",
     },
     proofOrder: ["shower", "tub", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
-        question: "Are recurring plans locked into a long-term contract?",
-        answer:
-          "No. Residential recurring service is cleaning to cleaning with zero contracts. Pause, reschedule, or cancel any visit free until 24 hours before arrival (50% fee within 24 hours).",
+        question: "Do I need a Deep clean first?",
+        answer: "Not always. If the home needs extra attention before regular cleaning, we’ll explain the first-visit scope and price before booking.",
       },
       {
-        question: "How does first-visit vs ongoing pricing work?",
-        answer:
-          "Your first clean runs at our standard one-time rate so the crew has full time to get every room caught up. Your 10% to 20% recurring savings apply automatically starting on your second visit.",
-      },
-    ],
-  },
-  brand: {
-    eyebrow: "Locally owned in Fresno since 2020",
-    byCity: {
-      default: {
-        h1: "New Star Cleaning in Fresno, Clovis & Madera",
-        subhead:
-          "Local crews for Fresno, Clovis, and Madera homes, with open Monday through Saturday spots. Enter your ZIP and home size to see your flat rate before you book.",
-      },
-    },
-    serviceDefault: "Standard recurring cleaning",
-    formTitle: "See your price & book",
-    priceLine: "Enter your ZIP and home size for your flat rate.",
-    proofRow: [
-      "Locally owned in Fresno since 2020",
-      "Open Mon-Sat starting 2 days out",
-      "$0 charged today; card billed after cleaning",
-    ],
-    lateCancelDisclosure: RESIDENTIAL_LATE_CANCEL_DISCLOSURE,
-    reviewIds: ["nicholas-m", "daumdatta", "merle-f"],
-    scope: {
-      included:
-        "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped.",
-      addOns:
-        "Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room",
-    },
-    proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
-    faqs: [
-      {
-        question: "How fast can I see my price and book online?",
-        answer:
-          "Enter your ZIP code, bedrooms, bathrooms, and square footage above to see your exact flat price in under 30 seconds, then choose an open Monday-Saturday window starting 2 days out.",
-      },
-      {
-        question: "What if something in my agreed checklist is missed?",
-        answer:
-          "Tell us within 24 hours of completion at (559) 785-2822 and our local team comes back to make it right at no charge.",
+        question: "Can I choose biweekly instead of weekly?",
+        answer: "Yes. Weekly, biweekly, and monthly options depend on the home, expectations, and available appointment times.",
       },
     ],
   },
@@ -575,46 +337,12 @@ function detectIntent(
   ) {
     return "recurring";
   }
-  if (normalizedLane === "brand" || normalizedService === "brand") {
-    return "brand";
-  }
   return "house";
-}
-
-function resolveIntentCopy(intent: PaidIntentConfig, city: { key: CityKey; label: string; formValue: string }): CityCopy {
-  if (city.key === "fresno" && intent.byCity.fresno) return intent.byCity.fresno;
-  if (city.key === "clovis" && intent.byCity.clovis) return intent.byCity.clovis;
-  if (city.key === "madera" && intent.byCity.madera) return intent.byCity.madera;
-  if (city.formValue && intent.h1Fallback) {
-    return { h1: intent.h1Fallback(city.label), subhead: intent.byCity.default.subhead };
-  }
-  return intent.byCity.default;
-}
-
-function reviewsByIds(ids: readonly string[]): GoogleReview[] {
-  const byId = new Map(googleReviews.map((review) => [review.id, review]));
-  const ordered = ids.map((id) => byId.get(id)).filter((review): review is GoogleReview => Boolean(review));
-  return ordered.length > 0 ? ordered : googleReviews.slice(0, 3);
-}
-
-const subscribeHydrated = () => () => {};
-const getClientHydrated = () => true;
-const getServerHydrated = () => false;
-
-function appendOfferToBookingUrl(baseUrl: string | null, isOffer: boolean): string | null {
-  if (!baseUrl || !isOffer) return baseUrl;
-  try {
-    const url = new URL(baseUrl);
-    url.searchParams.set("offer", "first_deep_20");
-    return url.toString();
-  } catch {
-    return baseUrl;
-  }
 }
 
 function PaidBrand() {
   return (
-    <div aria-label="New Star Cleaning" className="flex items-center gap-3">
+    <div aria-label="New Star Cleaning">
       <Image
         src="/brand/nsc-lockup-horizontal-reverse.svg"
         alt="New Star Cleaning"
@@ -622,7 +350,6 @@ function PaidBrand() {
         height={150}
         className="paid-wordmark"
       />
-      <span className="paid-topbar-area">{business.serviceAreaName}</span>
     </div>
   );
 }
@@ -631,12 +358,28 @@ function TrustLine({ commercial = false }: { commercial?: boolean }) {
   return (
     <div className="paid-trust-inline">
       <GoogleRating />
+      <span className="ns-trust-sep" aria-hidden="true">·</span>
       <span className="paid-trust-facts">
         {commercial
-          ? "Hundreds of happy clients, insured, COI available on request, month-to-month, no long contracts"
-          : "Hundreds of happy clients, liability insured, COI available on request"}
+          ? "Liability Insured · Locally Owned"
+          : "Liability Insured · 24-Hr Re-Clean"}
       </span>
     </div>
+  );
+}
+
+function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> }) {
+  return (
+    <dl className="paid-scope mt-5 grid gap-2.5 text-[15px] leading-[1.55]">
+      <div>
+        <dt className="inline font-bold text-[#0E2A4D]">Included every visit: </dt>
+        <dd className="inline text-[#525D6E]">{scope.included}</dd>
+      </div>
+      <div>
+        <dt className="inline font-bold text-[#0E2A4D]">Optional add-ons: </dt>
+        <dd className="inline text-[#525D6E]">{scope.addOns}</dd>
+      </div>
+    </dl>
   );
 }
 
@@ -648,186 +391,168 @@ function ZeroSurpriseScopeSummary({
   defaultTier: ScopeTier;
 }) {
   return (
-    <section className="border-b border-hairline bg-paper" aria-labelledby="paid-scope-summary-title">
-      <div className="home-wrap py-12 md:py-16">
+    <section className="border-b border-[#E0E4EA] bg-white" aria-labelledby="paid-scope-summary-title">
+      <div className="home-wrap py-12 md:py-20">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="paid-scope-summary-title" className="type-h2 text-ink">
-              What is included and optional add-ons
+            <p className="text-[14px] leading-[1.45] text-[#525D6E]">Room-by-room checklist</p>
+            <h2 id="paid-scope-summary-title" className="mt-1.5 text-[#111927]">
+              What&apos;s included vs. optional add-ons
             </h2>
           </div>
-          <p className="text-[14px] text-slate">
-            Included every visit: our crew brings every supply and tool.
+          <p className="text-[14px] leading-[1.45] text-[#525D6E]">
+            Included every visit: supplies, HEPA vacuums, and dry blind dusting.
           </p>
         </div>
         <InteractiveScopeExplorer defaultTier={defaultTier} compact />
-        <p className="mt-5 border-t border-hairline pt-4 text-[14px] leading-6 text-slate">
-          <strong className="font-bold text-ink">24-hour make-it-right promise:</strong>{" "}
-          If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Optional upfront extras: {scope.addOns}.
+        <p className="mt-5 border-t border-[#E0E4EA] pt-4 text-[14px] leading-[1.55] text-[#525D6E]">
+          <strong className="font-bold text-[#111927]">24-hour make-it-right promise:</strong>{" "}
+          If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Popular add-ons: {scope.addOns}.
         </p>
       </div>
     </section>
-  );
-}
-
-function PaidSplitRevealCard({ pair }: { pair: ProofPair }) {
-  const [pos, setPos] = useState<number>(50);
-  const draggingRef = useRef(false);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-
-  const updateFromClientX = (clientX: number) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const nextPct = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.min(95, Math.max(5, nextPct)));
-  };
-
-  return (
-    <article className="paid-proof-card min-w-0">
-      <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[14px]">
-        <span className="font-bold text-ink">{pair.title}</span>
-        {pair.addOnPrice ? <span className="font-bold text-navy">{pair.addOnPrice}</span> : null}
-      </div>
-      <div
-        ref={stageRef}
-        onPointerDown={(event) => {
-          if (event.button !== 0 && event.pointerType === "mouse") return;
-          draggingRef.current = true;
-          event.currentTarget.setPointerCapture?.(event.pointerId);
-          updateFromClientX(event.clientX);
-        }}
-        onPointerMove={(event) => {
-          if (!draggingRef.current) return;
-          updateFromClientX(event.clientX);
-        }}
-        onPointerUp={() => {
-          draggingRef.current = false;
-        }}
-        onPointerCancel={() => {
-          draggingRef.current = false;
-        }}
-        className="paid-proof-frame relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y bg-band select-none"
-      >
-        <Image
-          src={pair.after.src}
-          alt={pair.after.alt}
-          fill
-          sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 360px"
-          className="pointer-events-none object-cover select-none"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none"
-          style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-        >
-          <Image
-            src={pair.before.src}
-            alt={pair.before.alt}
-            fill
-            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 360px"
-            className="pointer-events-none object-cover select-none"
-          />
-        </div>
-        <div
-          className="absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-paper"
-          style={{ left: `${pos}%` }}
-        >
-          <div
-            role="slider"
-            tabIndex={0}
-            aria-label={`Compare ${pair.title} before and after cleaning`}
-            aria-valuemin={5}
-            aria-valuemax={95}
-            aria-valuenow={Math.round(pos)}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                setPos((current) => Math.max(5, current - 5));
-              } else if (event.key === "ArrowRight") {
-                event.preventDefault();
-                setPos((current) => Math.min(95, current + 5));
-              } else if (event.key === "Home") {
-                event.preventDefault();
-                setPos(5);
-              } else if (event.key === "End") {
-                event.preventDefault();
-                setPos(95);
-              }
-            }}
-            className="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-[10px] border-2 border-navy bg-paper text-navy focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.25}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="h-5 w-5"
-            >
-              <path d="m9 8-4 4 4 4" />
-              <path d="m15 8 4 4-4 4" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </article>
   );
 }
 
 function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
   const pairs = order.map((key) => ({ key, ...PROOF_PAIRS[key] }));
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const scrollGallery = (direction: number) => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    gallery.scrollBy({ left: direction * gallery.clientWidth * 0.86, behavior: "auto" });
+  };
 
   return (
-    <section className="border-b border-hairline bg-paper" aria-labelledby="paid-proof-title">
+    <section className="border-b border-[#E0E4EA] bg-white" aria-labelledby="paid-proof-title">
       <div className="site-section">
-        <div>
-          {/* Real New Star work */}
-          {/* Six real before-and-after results */}
-          <h2 id="paid-proof-title" className="type-h2 text-ink">
-            Before and after results from local homes
-          </h2>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[14px] leading-[1.45] text-[#525D6E]">Real New Star work</p>
+            <h2 id="paid-proof-title" className="mt-1.5 text-[#111927]">
+              Six real before-and-after results
+            </h2>
+          </div>
+          <p className="max-w-sm text-[14px] leading-[1.5] text-[#525D6E]">Photographed from actual Fresno, Clovis, and Madera jobs.</p>
         </div>
 
         <div
           id="paid-proof-gallery"
+          ref={galleryRef}
           role="region"
           aria-label="Six New Star before-and-after cleaning results"
-          aria-describedby="paid-proof-caption"
-          className="paid-proof-gallery mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 lg:grid-cols-3"
+          aria-describedby="paid-proof-guidance paid-proof-caption"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              scrollGallery(event.key === "ArrowRight" ? 1 : -1);
+            }
+          }}
+          className="paid-proof-gallery mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-8 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-8 md:overflow-visible md:pb-0"
         >
           {pairs.map((pair) => (
-            <PaidSplitRevealCard key={pair.key} pair={pair} />
+            <article key={pair.key} className="paid-proof-card min-w-[90%] snap-start sm:min-w-[64%] md:min-w-0">
+              <div className="grid grid-cols-2 gap-2">
+                {(["before", "after"] as const).map((stage) => {
+                  const image = pair[stage];
+                  return (
+                    <figure key={stage} className="paid-proof-frame relative aspect-[4/5] bg-[#F1F3F5]">
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="(max-width: 767px) 44vw, 200px"
+                        className="object-cover"
+                      />
+                      <figcaption className={`paid-proof-badge paid-proof-badge-${stage}`}>
+                        {stage}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 pt-3">
+                <h3 className="text-[15px] font-bold text-[#111927]">{pair.title}</h3>
+                {pair.optionalAddOn ? (
+                  <span className="rounded-[6px] border border-[#E0E4EA] bg-[#F1F3F5] px-2 py-0.5 text-[13px] font-bold text-[#525D6E] tabular-nums">
+                    {pair.addOnPrice ? `Optional add-on · ${pair.addOnPrice}` : "Optional add-on"}
+                  </span>
+                ) : null}
+              </div>
+            </article>
           ))}
         </div>
-        <p id="paid-proof-caption" className="mt-4 max-w-3xl text-[14px] leading-6 text-slate">
-          Optional upfront extras: inside oven (+$45) and empty refrigerator (+$35).
+        <div className="paid-proof-controls md:hidden">
+          <p id="paid-proof-guidance" className="text-[14px] text-[#525D6E]">Swipe to see all six results, or use the arrow keys.</p>
+          <div className="flex gap-2">
+            <button type="button" aria-label="Previous cleaning result" aria-controls="paid-proof-gallery" onClick={() => scrollGallery(-1)}>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4">
+                <path d="M12.5 4.5 7 10l5.5 5.5" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Next cleaning result" aria-controls="paid-proof-gallery" onClick={() => scrollGallery(1)}>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4">
+                <path d="M7.5 4.5 13 10l-5.5 5.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="paid-proof-caption" className="mt-4 max-w-3xl text-[14px] leading-[1.45] text-[#525D6E]">
+          Cleaning doesn’t remove every stain or sign of wear. Oven and fridge interiors are optional extras.
         </p>
       </div>
     </section>
   );
 }
 
-function ReviewStrip({ reviewIds }: { reviewIds: readonly string[] }) {
-  const reviews = reviewsByIds(reviewIds);
+const REVIEW_TOPIC: Record<PaidIntent, "home" | "standard" | "deep" | "move"> = {
+  house: "home",
+  move: "move",
+  deep: "deep",
+  recurring: "standard",
+  postConstruction: "home",
+  commercial: "home",
+};
+
+const DECISION_REVIEW_ID: Partial<Record<PaidIntent, string>> = {
+  deep: "daumdatta",
+  move: "merle-f",
+  house: "merle-f",
+  recurring: "daisy-m",
+};
+
+const HOME_POINTS = [
+  "One flat price for your home, confirmed before you book",
+  "We bring every supply and tool, nothing for you to buy or prep",
+  "Missed something? Tell us within 24 hours and we’ll come back and fix it at no charge",
+];
+
+const BUSINESS_POINTS = [
+  "Walkthrough or photo review before we quote",
+  "Written scope and price before work starts",
+  "Locally owned and based in Fresno",
+];
+
+// Verbatim Google reviews (src/lib/googleReviews.ts), led by the ones about
+// the service this ad promised.
+function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeReviewId?: string }) {
   return (
-    <section className="border-b border-hairline bg-band" aria-labelledby="paid-reviews-title">
+    <section className="border-b border-[#E0E4EA] bg-[#F1F3F5]" aria-labelledby="paid-reviews-title">
       <div className="site-section">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="paid-reviews-title" className="type-h2 text-ink">
-              What customers say on Google
-            </h2>
+            <p className="text-[14px] leading-[1.45] text-[#525D6E]">Customer feedback</p>
+            <h2 id="paid-reviews-title" className="mt-1.5 text-[#111927]">What customers say on Google</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <GoogleRating prominent />
-            <span className="text-[14px] text-slate">Trusted by hundreds of happy clients</span>
+          <div className="paid-review-kicker">
+            <GoogleGMark className="paid-google-g" />
+            <StarRow className="ns-stars paid-stars" />
+            <span>Verified Google feedback</span>
           </div>
         </div>
         <div className="mt-6 md:mt-8">
-          <ReviewCards showRating reviews={reviews} />
+          <ReviewCards showRating reviews={reviewsFor(REVIEW_TOPIC[intent]).filter((review) => review.id !== excludeReviewId)} />
         </div>
       </div>
     </section>
@@ -835,29 +560,24 @@ function ReviewStrip({ reviewIds }: { reviewIds: readonly string[] }) {
 }
 
 function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
-  const steps = commercial
-    ? [
-        ["1", "Share property or project details"],
-        ["2", "Quick site walk or photo review"],
-        ["3", "Get your written flat-rate quote"],
-      ]
-    : [
-        ["1", "See your exact price online"],
-        ["2", "Pick an open Mon-Sat day (2+ days out)"],
-        ["3", "$0 charged today; card billed after cleaning"],
-      ];
+  const steps = commercial ? [
+    ["1", "Share the property details"],
+    ["2", "Walkthrough & scope review"],
+    ["3", "Review your written proposal"],
+  ] : [
+    ["1", "See your instant price"],
+    ["2", "Pick your open day online"],
+    ["3", "$0 due until clean is done"],
+  ];
 
   return (
-    <section
-      className="border-b border-hairline bg-band"
-      aria-label={commercial ? "How the proposal works" : "How online booking works"}
-    >
+    <section className="border-b border-[#E0E4EA] bg-[#F1F3F5]" aria-label={commercial ? "How the proposal works" : "How online booking works"}>
       <div className="home-wrap py-8 sm:py-10">
         <div className="paid-process-grid">
           {steps.map(([number, label]) => (
             <div key={number} className="paid-process-step">
               <span className="paid-process-num">{number}</span>
-              <span className="text-base font-bold text-ink lg:text-lg">{label}</span>
+              <span className="text-[15px] font-bold text-[#111927] sm:text-[16px]">{label}</span>
             </div>
           ))}
         </div>
@@ -867,7 +587,7 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
 }
 
 function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div className="paid-faq-stack">
@@ -877,20 +597,18 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy lg:text-lg"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-[16px] font-bold text-[#111927] transition-colors duration-120 hover:text-[#0E2A4D]"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
             <span>{faq.question}</span>
-            <span className="paid-faq-toggle" aria-hidden="true">
-              {openIndex === index ? "−" : "+"}
-            </span>
+            <span className="paid-faq-toggle" aria-hidden="true">{openIndex === index ? "−" : "+"}</span>
           </button>
           <div
             id={`paid-faq-panel-${index}`}
             role="region"
             aria-labelledby={`paid-faq-trigger-${index}`}
-            className={openIndex === index ? "pb-4 text-base leading-6 text-slate md:pb-5 lg:text-lg" : "hidden"}
+            className={openIndex === index ? "pb-4 text-[15px] leading-[1.6] text-[#525D6E]" : "hidden"}
           >
             {faq.answer}
           </div>
@@ -900,8 +618,71 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
   );
 }
 
+function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { onQuoteClick: () => void; onCallClick: () => void; commercial?: boolean }) {
+  const [visible, setVisible] = useState(false);
+  const phone = business;
+
+  useEffect(() => {
+    const form = document.getElementById("booking-form");
+    if (!form) return;
+
+    const viewport = window.visualViewport;
+    const updateVisibility = () => {
+      const editing = document.activeElement?.matches("input, textarea, select, [contenteditable='true']");
+      const keyboardOpen = viewport ? window.innerHeight - viewport.height > 150 : false;
+      setVisible(form.getBoundingClientRect().bottom <= 0 && !editing && !keyboardOpen);
+    };
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    viewport?.addEventListener("resize", updateVisibility);
+    viewport?.addEventListener("scroll", updateVisibility);
+    document.addEventListener("focusin", updateVisibility);
+    document.addEventListener("focusout", updateVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+      viewport?.removeEventListener("resize", updateVisibility);
+      viewport?.removeEventListener("scroll", updateVisibility);
+      document.removeEventListener("focusin", updateVisibility);
+      document.removeEventListener("focusout", updateVisibility);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-[#E0E4EA] bg-white/95 backdrop-blur-md md:hidden">
+      <div className="mx-auto flex max-w-md items-center gap-2.5">
+        <a
+          href={phone.phoneHref}
+          onClick={onCallClick}
+          aria-label={`Call ${phone.phoneDisplay}`}
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] text-[#0E2A4D] transition-[background-color,border-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-white active:scale-[0.985]"
+        >
+          <Icon name="phone" className="h-[19px] w-[19px]" />
+          <span className="ns-sr">Call {phone.phoneDisplay}</span>
+        </a>
+        <a
+          href={phone.phoneHref.replace("tel:", "sms:")}
+          aria-label={`Text ${phone.phoneDisplay}`}
+          data-phone-location="paid_mobile_text"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] text-[#0E2A4D] transition-[background-color,border-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-white active:scale-[0.985]"
+        >
+          <Icon name="message" className="h-[19px] w-[19px]" />
+          <span className="ns-sr">Text {phone.phoneDisplay}</span>
+        </a>
+        <a href="#booking-form" onClick={onQuoteClick} className="paid-dock-primary flex-1">
+          {commercial ? "Request a proposal" : "See price & book"}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export default function GoogleAdsLandingPageClient({
-  directBookingUrl: rawDirectBookingUrl = null,
+  directBookingUrl = null,
   lane = null,
   service = null,
   city: cityParam = null,
@@ -916,43 +697,25 @@ export default function GoogleAdsLandingPageClient({
   offer?: string | null;
 }) {
   const hasTrackedLandingView = useRef(false);
-  const bookingFormRef = useRef<HTMLDivElement | null>(null);
-  const hydrated = useSyncExternalStore(subscribeHydrated, getClientHydrated, getServerHydrated);
   const city = useMemo(() => normalizeCity(cityParam), [cityParam]);
   const isFirstDeep20Offer = (offer || "").trim().toLowerCase() === "first_deep_20";
   const intentKey = useMemo(() => {
     if (!service && !lane && !frequency && isFirstDeep20Offer) return "deep" as const;
     return detectIntent(service, frequency, lane);
   }, [service, frequency, lane, isFirstDeep20Offer]);
-
   const intent = INTENT_CONFIG[intentKey];
+  const headline = intent.h1(city.formValue ? city.label : business.serviceAreaName);
+  const decisionReview = reviewsFor(REVIEW_TOPIC[intentKey]).find((review) => review.id === DECISION_REVIEW_ID[intentKey]);
   const isProjectRequest = intentKey === "postConstruction";
   const isCommercialRequest = intentKey === "commercial";
   const isBusinessRequest = isProjectRequest || isCommercialRequest;
-  const showFirstDeep20 = isFirstDeep20Offer && !isBusinessRequest;
-  const isPureOfferLanding = showFirstDeep20 && !service && !lane && !frequency;
-
-  const resolvedCopy = resolveIntentCopy(intent, city);
-  const headline = isPureOfferLanding ? FIRST_DEEP_20_OFFER.h1 : resolvedCopy.h1;
-  const subhead = isPureOfferLanding ? FIRST_DEEP_20_OFFER.subhead : resolvedCopy.subhead;
-  const activeFaqs = isPureOfferLanding ? [...FIRST_DEEP_20_OFFER.faqs] : intent.faqs;
-
-  const compactResidentialHero = !isBusinessRequest;
-  const directBookingUrl = appendOfferToBookingUrl(rawDirectBookingUrl, showFirstDeep20);
+  const compactResidentialHero =
+    intentKey === "deep" || intentKey === "move" || intentKey === "house" || intentKey === "recurring";
   const residentialBookingUrl = isBusinessRequest ? null : directBookingUrl;
   const requestedFrequency = frequency?.trim().toLowerCase().replace(/^bi-weekly$/, "biweekly");
-  const bookingFrequency =
-    intentKey === "recurring" &&
-    (requestedFrequency === "weekly" || requestedFrequency === "biweekly" || requestedFrequency === "monthly")
-      ? requestedFrequency
-      : undefined;
-  const heroPhoto = isBusinessRequest
-    ? null
-    : intentKey === "deep"
-      ? PAID_HERO_PHOTOS.deep
-      : intentKey === "move"
-        ? PAID_HERO_PHOTOS.move
-        : PAID_HERO_PHOTOS.house;
+  const bookingFrequency = intentKey === "recurring" && (requestedFrequency === "weekly" || requestedFrequency === "biweekly" || requestedFrequency === "monthly") ? requestedFrequency : undefined;
+  const heroPhoto = isBusinessRequest ? null : intentKey === "deep" ? PAID_HERO_PHOTOS.deep : intentKey === "move" ? PAID_HERO_PHOTOS.move : PAID_HERO_PHOTOS.house;
+  const proofPoints = isBusinessRequest ? BUSINESS_POINTS : HOME_POINTS;
 
   useEffect(() => {
     captureFirstPaidTouch({
@@ -972,11 +735,7 @@ export default function GoogleAdsLandingPageClient({
     }
   }, [city.formValue, city.label, intent.serviceDefault, intentKey, lane, service, cityParam]);
 
-  usePaidDropOffTracking({
-    service: intent.serviceDefault,
-    city: city.formValue || city.label,
-    intent: intentKey,
-  });
+  usePaidDropOffTracking({ service: intent.serviceDefault, city: city.formValue || city.label, intent: intentKey });
 
   const trackQuoteCta = (ctaLocation: string) => {
     trackFunnelEvent("quote_cta_click", {
@@ -1001,25 +760,10 @@ export default function GoogleAdsLandingPageClient({
     if (quote) trackQuoteCta(ctaLocation);
   };
 
-  const closingBookingService =
-    intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault;
-
-  const ssrClosingBookingAnchor = residentialBookingUrl ? (
-    <a href={residentialBookingUrl} className="paid-closing-chip">
-      Book online
-    </a>
-  ) : null;
-
   return (
-    <div
-      className={
-        compactResidentialHero
-          ? "site-reference paid-reference paid-flow bg-paper text-ink"
-          : "site-reference paid-reference bg-paper text-ink"
-      }
-    >
-      <header className="paid-topbar">
-        <div className="home-wrap flex min-h-[64px] items-center justify-between gap-3 py-2">
+    <div className={compactResidentialHero ? "site-reference paid-reference paid-flow bg-white text-[#111927]" : "site-reference paid-reference bg-white text-[#111927]"}>
+      <header className="paid-topbar bg-[#0E2A4D] text-white">
+        <div className="home-wrap flex h-15 items-center justify-between gap-3 md:h-16">
           <PaidBrand />
           <div className="flex items-center gap-2">
             <a
@@ -1030,10 +774,12 @@ export default function GoogleAdsLandingPageClient({
               className="paid-header-icon-btn"
             >
               <Icon name="message" />
-              <span className="hidden sm:inline">Text</span>
-              <span className="ns-sr sm:hidden">Text {business.phoneDisplay}</span>
+              <span className="ns-sr">Text</span>
             </a>
-            <a href={business.phoneHref} className="home-header-quote shrink-0 whitespace-nowrap">
+            <a
+              href={business.phoneHref}
+              className="home-header-quote shrink-0 whitespace-nowrap"
+            >
               <Icon name="phone" />
               <span>{business.phoneDisplay}</span>
             </a>
@@ -1042,69 +788,80 @@ export default function GoogleAdsLandingPageClient({
       </header>
 
       <section className="paid-hero-band" data-compact-hero={compactResidentialHero || undefined} aria-labelledby="paid-title">
-        <div className="home-wrap py-4 sm:py-6 lg:py-8">
+        <div className={compactResidentialHero ? "home-wrap pt-5 pb-7 sm:py-9 lg:py-13" : "home-wrap py-6 sm:py-9 lg:py-13"}>
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
-                <p className="paid-eyebrow">{intent.eyebrow}</p>
+                <p className={compactResidentialHero ? "paid-eyebrow hidden md:block" : "paid-eyebrow"}>{intent.eyebrow}</p>
                 <h1 id="paid-title" className="paid-h1">
                   {headline}
                 </h1>
-                <p className="paid-subhead">{subhead}</p>
+                <p className="paid-subhead">
+                  {intent.subhead}
+                </p>
                 <TrustLine commercial={isBusinessRequest} />
-                <ul className="paid-hero-proof-list hidden lg:grid">
-                  {intent.proofRow.map((point) => (
-                    <li key={point}>
-                      <Icon name="check" />
-                      <span>{point}</span>
-                    </li>
+                {intent.scope && !compactResidentialHero ? <ScopeNote scope={intent.scope} /> : null}
+                <ul className="site-form-points paid-hero-points">
+                  {proofPoints.map((point) => (
+                    <li key={point}><Icon name="check" /><span>{point}</span></li>
                   ))}
                 </ul>
               </div>
 
-              {!isBusinessRequest && heroPhoto ? (
+              {!isBusinessRequest ? (
                 <div className="paid-hero-media">
-                  <div className="paid-job-photo">
-                    <div className="paid-job-photo-frame">
-                      <Image
-                        src={heroPhoto.src}
-                        alt={heroPhoto.alt}
-                        fill
-                        priority
-                        fetchPriority="high"
-                        sizes="(min-width: 1024px) 480px, 348px"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
+                  {heroPhoto ? (
+                    <figure className="paid-job-photo">
+                      <div className="paid-job-photo-frame">
+                        <Image
+                          src={heroPhoto.src}
+                          alt={heroPhoto.alt}
+                          fill
+                          preload
+                          fetchPriority="high"
+                          sizes="(min-width: 1024px) 48vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="ns-sr">{heroPhoto.caption} · Real New Star work</figcaption>
+                    </figure>
+                  ) : null}
                 </div>
               ) : null}
             </div>
 
-            <div id="booking-form" ref={bookingFormRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
-              {isBusinessRequest ? (
-                <div data-quote-next="">
-                  <CommercialQuoteForm
-                    source="google-ads"
-                    defaultService={intent.serviceDefault}
-                    defaultCity={city.formValue || undefined}
-                    title={intent.formTitle}
-                    subtitle={
-                      isProjectRequest
-                        ? "Share your square footage, photos or scope, and handoff date for a written quote."
-                        : "Share your square footage and cleaning needs for a written commercial quote. Month-to-month, no long contracts."
-                    }
-                  />
+            <div id="booking-form" className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
+              {isFirstDeep20Offer && !isBusinessRequest ? (
+                <div className="paid-offer-banner" role="status" data-offer="first_deep_20">
+                  <span className="paid-offer-tag">New customer offer</span>
+                  <div className="min-w-0">
+                    <p className="paid-offer-title">20% off your first deep clean</p>
+                    <p className="paid-offer-sub">
+                      Request your quote below to lock in 20% off your first one-time deep clean ($235 minimum).
+                    </p>
+                  </div>
                 </div>
+              ) : null}
+              {isBusinessRequest ? (
+                <CommercialQuoteForm
+                  source="google-ads"
+                  defaultService={intent.serviceDefault}
+                  defaultCity={city.formValue || undefined}
+                  title={intent.formTitle}
+                  subtitle={
+                    isProjectRequest
+                      ? "Share the project details. Angel will confirm scope, timing, and whether a walkthrough is needed."
+                      : "Share your facility details. We confirm scope and availability before proposing work."
+                  }
+                />
               ) : (
                 <QuickQuoteForm
                   source="google-ads"
                   title={intent.formTitle}
-                  subtitle={intent.priceLine || "See your exact price online before booking."}
+                  subtitle={intent.priceLine || "We’ll follow up with your price and available dates."}
                   landingCity={city.formValue || city.label}
                   defaultService={intent.serviceDefault}
                   directBookingUrl={residentialBookingUrl}
-                  {...(showFirstDeep20 ? { offer: "first_deep_20" } : {})}
                   extended
                   paidSearch
                   compact={Boolean(intent.priceLine)}
@@ -1112,36 +869,40 @@ export default function GoogleAdsLandingPageClient({
                   stickyPaidCta={compactResidentialHero}
                   onStickyPaidClick={() => trackStickyCta("sticky_paid")}
                   submitLabel={compactResidentialHero ? "Text me this quote" : undefined}
-                  submitAlternative={
-                    intent.priceLine ? (
-                      <a
-                        href={business.phoneHref}
-                        data-phone-location="paid_quote_submit"
-                        className="mt-1 flex min-h-11 items-center justify-center text-center text-[14px] font-bold text-navy underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                      >
-                        Call {business.phoneDisplay}
-                      </a>
-                    ) : null
-                  }
+                  submitAlternative={intent.priceLine ? (
+                    <a
+                      href={business.phoneHref}
+                      data-phone-location="paid_quote_submit"
+                      className="mt-1 flex min-h-12 items-center justify-center text-center text-[15px] font-bold text-[#0E2A4D] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2A4D]"
+                    >
+                      Call {business.phoneDisplay}
+                    </a>
+                  ) : null}
+                  decisionProof={decisionReview ? (
+                    <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
+                      <div className="paid-decision-meta">
+                        <StarRow className="ns-stars paid-stars-sm" />
+                        <span>{decisionReview.author} · Google review</span>
+                      </div>
+                      <blockquote>
+                        <p>&ldquo;{decisionReview.excerpt.join(" … ")}&rdquo;</p>
+                      </blockquote>
+                    </figure>
+                  ) : null}
                 />
               )}
               <div className="paid-under-form">
-                <div className="paid-under-row">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    data-phone-location="paid_under_form"
-                    className="paid-under-chip"
-                  >
-                    <Icon name="message" className="h-4 w-4" />
-                    <span>{`Text ${business.phoneDisplay}`}</span>
-                  </a>
-                  <span className="paid-under-meta">
-                    {isBusinessRequest
-                      ? `${business.hoursDisplay}, month-to-month, no long contracts`
-                      : business.hoursDisplay}
-                  </span>
-                </div>
-                <p className="text-[14px] leading-5 text-slate">{intent.lateCancelDisclosure}</p>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location="paid_under_form"
+                  className="paid-under-chip"
+                >
+                  <Icon name="message" className="h-3.5 w-3.5" />
+                  <span>{`Text ${business.phoneDisplay}`}</span>
+                </a>
+                <span className="paid-under-meta">
+                  {isBusinessRequest ? "Mon-Sat 8am-6pm" : "Mon-Sat 8am-6pm · $0 today"}
+                </span>
               </div>
             </div>
           </div>
@@ -1154,50 +915,35 @@ export default function GoogleAdsLandingPageClient({
           defaultTier={intentKey === "deep" ? "DEEP" : intentKey === "move" ? "MOVE_OUT" : "STANDARD"}
         />
       ) : null}
-      <ReviewStrip reviewIds={intent.reviewIds} />
+      {!isBusinessRequest ? <TrustStrip links={false} /> : null}
+      <ReviewStrip intent={intentKey} excludeReviewId={decisionReview?.id} />
       {!isBusinessRequest ? <BeforeAfterGallery order={intent.proofOrder} /> : null}
       <ProcessStrip commercial={isBusinessRequest} />
 
-      <section className="bg-paper">
+      <section className="bg-white">
         <div className="site-section grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-14">
           <div>
-            <h2 className="type-h2 text-ink">
-              {isBusinessRequest ? "Before we propose the work" : "Before you book"}
-            </h2>
+            <h2 className="text-[#111927]">{isBusinessRequest ? "Before we propose the work." : "Before you book"}</h2>
             <div className="mt-5">
-              <FAQAccordion faqs={activeFaqs} />
+              <FAQAccordion faqs={intent.faqs} />
             </div>
           </div>
 
           <div id="paid-footer">
-            <h2>
+            <h2>{isCommercialRequest ? "Let’s scope your facility" : isProjectRequest ? "Let’s scope your project" : "Ready to check your price?"}</h2>
+            <p className="mt-2.5 max-w-md text-[15px] leading-[1.6] text-[#525D6E]">
               {isCommercialRequest
-                ? "Request a commercial quote"
+                ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal."
                 : isProjectRequest
-                  ? "Request a post-construction quote"
-                  : "Check your price and book online"}
-            </h2>
-            <p className="mt-3 max-w-md text-base leading-6 text-slate lg:text-lg">
-              {isCommercialRequest
-                ? "Send your square footage, schedule, and priority areas for a written quote. Month-to-month, no long contracts."
-                : isProjectRequest
-                  ? "Send your square footage and target handoff date for a written final-clean quote. Insured, COI available on request."
-                  : "Enter your ZIP above to see your flat rate, pick an open Mon-Sat spot starting 2 days out, or have us text your quote. $0 charged today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
+                  ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work."
+                  : "Enter your ZIP above to see your price, pick an open day online, or request your quote by text."}
             </p>
             <div className="paid-closing-actions">
-              <a
-                href="#booking-form"
-                onClick={() => trackQuoteCta("closing_section")}
-                className="paid-closing-primary"
-              >
-                {isBusinessRequest ? "Request walkthrough" : "See your price & book"}
+              <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="paid-closing-primary">
+                {isBusinessRequest ? "Request a proposal" : "See your price & book"}
               </a>
               <div className="paid-closing-links">
-                <a
-                  href={business.phoneHref}
-                  className="paid-closing-chip"
-                  aria-label={`Call ${business.phoneDisplay}`}
-                >
+                <a href={business.phoneHref} className="paid-closing-chip" aria-label={`Call ${business.phoneDisplay}`}>
                   <Icon name="phone" className="h-4 w-4" />
                   <span>Call</span>
                 </a>
@@ -1211,24 +957,17 @@ export default function GoogleAdsLandingPageClient({
                   <span>Text</span>
                 </a>
                 {residentialBookingUrl ? (
-                  hydrated ? (
-                    <Suspense fallback={ssrClosingBookingAnchor}>
-                      <BookingPortalLink
-                        baseUrl={residentialBookingUrl}
-                        sourcePage="/google-ads"
-                        ctaLocation="paid_closing"
-                        service={closingBookingService}
-                        city={city.formValue || undefined}
-                        frequency={bookingFrequency}
-                        {...(showFirstDeep20 ? { offer: "first_deep_20" } : {})}
-                        label="Book online"
-                        showIcon={false}
-                        className="paid-closing-chip"
-                      />
-                    </Suspense>
-                  ) : (
-                    ssrClosingBookingAnchor
-                  )
+                  <BookingPortalLink
+                    baseUrl={residentialBookingUrl}
+                    sourcePage="/google-ads"
+                    ctaLocation="paid_closing"
+                    service={intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault}
+                    city={city.formValue || undefined}
+                    frequency={bookingFrequency}
+                    label="Book online"
+                    showIcon={false}
+                    className="paid-closing-chip"
+                  />
                 ) : null}
               </div>
             </div>
@@ -1237,44 +976,21 @@ export default function GoogleAdsLandingPageClient({
       </section>
 
       <footer className="paid-legal-footer">
-        <div className="home-wrap flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>
-              <strong className="font-bold text-white">New Star Cleaning LLC</strong>, Fresno, Clovis &amp; Madera, CA
-            </span>
-            <a
-              href={business.phoneHref}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
-            >
+        <div className="home-wrap flex flex-col gap-2 text-[14px] text-white/80 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <strong className="font-bold text-white">New Star Cleaning LLC</strong> · Fresno, Clovis &amp; Madera, CA ·{" "}
+            <a href={business.phoneHref} className="whitespace-nowrap tabular-nums underline underline-offset-4 hover:text-white">
               {business.phoneDisplay}
             </a>
           </p>
-          <div className="flex items-center gap-2">
-            <a
-              href="/privacy"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
-            >
-              Privacy
-            </a>
-            <a
-              href="/terms"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 underline underline-offset-4 hover:text-white"
-            >
-              Terms
-            </a>
+          <div className="flex items-center gap-4">
+            <a href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy</a>
+            <a href="/terms" className="underline underline-offset-4 hover:text-white">Terms</a>
           </div>
         </div>
       </footer>
 
-      {isBusinessRequest ? (
-        <PaidQuoteStickyCTA
-          formRef={bookingFormRef}
-          href="#booking-form"
-          label="Request walkthrough"
-          onClick={() => trackStickyCta("sticky_mobile")}
-          onCallClick={() => trackStickyCta("sticky_mobile_call", false)}
-        />
-      ) : null}
+      {!compactResidentialHero ? <StickyMobileCTA commercial={isBusinessRequest} onQuoteClick={() => trackStickyCta("sticky_mobile")} onCallClick={() => trackStickyCta("sticky_mobile_call", false)} /> : null}
     </div>
   );
 }

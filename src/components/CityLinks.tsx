@@ -17,19 +17,11 @@ export default function CityLinks({ omit, allAreas = false }: CityLinksProps) {
       {cities
         .filter((city) => city.slug !== omit)
         .map((city) => (
-          <Link
-            key={city.slug}
-            href={`/cleaning-services-${city.slug}`}
-            className="inline-flex min-h-[44px] items-center lg:text-lg"
-          >
+          <Link key={city.slug} href={`/cleaning-services-${city.slug}`}>
             House cleaning in {city.name}, CA
           </Link>
         ))}
-      {allAreas ? (
-        <Link href="/service-areas" className="inline-flex min-h-[44px] items-center lg:text-lg">
-          All service areas
-        </Link>
-      ) : null}
+      {allAreas ? <Link href="/service-areas">All Fresno, Clovis and Madera areas</Link> : null}
     </div>
   );
 }

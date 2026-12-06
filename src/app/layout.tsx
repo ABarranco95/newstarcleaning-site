@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./nsc-tokens.css";
+import { Newsreader, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
 import "./brand-system.css";
-import "./fresno-flagship.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SchemaMarkup from "@/components/SchemaMarkup";
@@ -14,17 +12,22 @@ import PageViewTracker from "@/components/PageViewTracker";
 import WebsiteCallTracker from "@/components/WebsiteCallTracker";
 import PaidAttributionTracker from "@/components/PaidAttributionTracker";
 import MobileContactActions from "@/components/MobileContactActions";
+import { Suspense } from "react";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
 
-// Mona Sans variable (SIL OFL 1.1): wght 200-900, wdth 75-125 from one self-hosted file.
-// The font-stretch range descriptor lets headings use the width axis (112.5% display).
-const monaSans = localFont({
-  src: "./fonts/MonaSansVF.woff2",
-  weight: "200 900",
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: "700",
   style: "normal",
-  variable: "--font-nsc",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  variable: "--font-display",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
@@ -34,18 +37,8 @@ export const metadata: Metadata = {
     template: "%s | New Star Cleaning",
   },
   description:
-    "Local house cleaning in Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning with insured local crews.",
-  keywords: [
-    "house cleaning Fresno",
-    "fresno house cleaning services",
-    "cleaning service Fresno CA",
-    "house cleaners in Clovis CA",
-    "recurring house cleaning Clovis",
-    "house cleaning Madera",
-    "deep cleaning Fresno",
-    "move out cleaning Fresno",
-    "commercial cleaning Fresno",
-  ],
+    "Fresno house cleaning services from local house cleaners serving Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning.",
+  keywords: ["house cleaning Fresno", "fresno house cleaning services", "cleaning service Fresno CA", "house cleaners in Clovis CA", "recurring house cleaning Clovis", "house cleaning Madera", "deep cleaning Fresno", "move out cleaning Fresno", "commercial cleaning Fresno"],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -85,17 +78,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={monaSans.variable}>
-      <body className="font-sans antialiased text-ink bg-paper">
+    <html lang="en" className={`${newsreader.variable} ${sourceSans.variable}`}>
+      <body className="font-sans antialiased text-ink bg-cream">
         <AnalyticsTags />
         <PageViewTracker />
         <PaidAttributionTracker />
         <WebsiteCallTracker />
         <SchemaMarkup />
         <Header />
-        <main className="nsc-main min-h-dvh">{children}</main>
+        <main className="min-h-dvh">{children}</main>
         <Footer />
-        <MobileContactActions />
+        <Suspense fallback={null}><MobileContactActions /></Suspense>
       </body>
     </html>
   );

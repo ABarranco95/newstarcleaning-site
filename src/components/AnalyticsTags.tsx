@@ -6,15 +6,14 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const googleAdsConversionId = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID;
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const rawClarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
-const clarityId =
-  rawClarityId && /^[a-z0-9]{4,32}$/i.test(rawClarityId) ? rawClarityId : undefined;
+const clarityId = rawClarityId && /^[a-z0-9]{4,32}$/i.test(rawClarityId) ? rawClarityId : undefined;
 
 /**
- * Tracking architecture:
- *  - First-party PaidAttributionTracker (in layout.tsx) and JourneyPageView run immediately.
- *  - Third-party cookie pixels (GTM / gtag, Meta Pixel, Microsoft Clarity) defer until the
- *    first pointerdown, keydown, scroll, or touchstart interaction so initial page loads set
- *    zero eager third-party cookies and protect Lighthouse Best Practices >= 90.
+ * Tracking architecture — pick ONE Google path to avoid double-counting:
+ *  - If NEXT_PUBLIC_GTM_ID is set, GTM owns everything (GA4 + Google Ads
+ *    configured inside the GTM container). Do NOT also load gtag.js here.
+ *  - Otherwise, load gtag.js ONCE and config both GA4 and Google Ads onto it.
+ * Meta Pixel and Clarity are independent of the Google path.
  */
 const useGtm = Boolean(gtmId);
 const gtagIds = [gaId, googleAdsConversionId].filter(
@@ -23,102 +22,87 @@ const gtagIds = [gaId, googleAdsConversionId].filter(
 const gtagLoaderId = gaId || googleAdsConversionId;
 
 export default function AnalyticsTags() {
-  const hasAnyTag = Boolean((useGtm && gtmId) || gtagLoaderId || metaPixelId || clarityId);
-
-  const deferredBootScript = hasAnyTag
-    ? `
-      (function () {
-        if (window.__nscTagsArmed) return;
-        window.__nscTagsArmed = true;
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { window.dataLayer.push(arguments); }
-        window.gtag = window.gtag || gtag;
-        gtag('consent', 'default', {
-          ad_storage: 'granted',
-          ad_user_data: 'granted',
-          ad_personalization: 'granted',
-          analytics_storage: 'granted',
-          functionality_storage: 'granted',
-          security_storage: 'granted',
-          wait_for_update: 500
-        });
-
-        var loaded = false;
-        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-        function injectScript(src) {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = src;
-          document.head.appendChild(s);
-        }
-        function bootThirdPartyTags() {
-          if (loaded) return;
-          loaded = true;
-          for (var i = 0; i < events.length; i++) {
-            window.removeEventListener(events[i], bootThirdPartyTags, { capture: true });
-          }
-          ${
-            useGtm && gtmId
-              ? `
-          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          injectScript(${JSON.stringify(`https://www.googletagmanager.com/gtm.js?id=${gtmId}`)});
-          `
-              : gtagLoaderId
-                ? `
-          injectScript(${JSON.stringify(`https://www.googletagmanager.com/gtag/js?id=${gtagLoaderId}`)});
-          gtag('js', new Date());
-          ${gtagIds.map((id) => `gtag('config', ${JSON.stringify(id)}, { send_page_view: true });`).join("\n          ")}
-          `
-                : ""
-          }
-          ${
-            metaPixelId
-              ? `
-          if (!window.fbq) {
-            var n = window.fbq = function () {
-              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-            };
-            if (!window._fbq) window._fbq = n;
-            n.push = n;
-            n.loaded = true;
-            n.version = '2.0';
-            n.queue = [];
-            injectScript('https://connect.facebook.net/en_US/fbevents.js');
-          }
-          window.fbq('init', ${JSON.stringify(metaPixelId)});
-          window.fbq('track', 'PageView');
-          `
-              : ""
-          }
-          ${
-            clarityId
-              ? `
-          (function (c, l, a, r, i) {
-            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-            var t = l.createElement(r);
-            t.async = true;
-            t.src = 'https://www.clarity.ms/tag/' + i;
-            var y = l.getElementsByTagName(r)[0];
-            if (y && y.parentNode) y.parentNode.insertBefore(t, y);
-            else document.head.appendChild(t);
-          })(window, document, 'clarity', 'script', ${JSON.stringify(clarityId)});
-          `
-              : ""
-          }
-        }
-        for (var j = 0; j < events.length; j++) {
-          window.addEventListener(events[j], bootThirdPartyTags, { once: true, passive: true, capture: true });
-        }
-      })();
-    `
-    : "";
-
   return (
     <>
       <JourneyPageView />
-      {hasAnyTag ? (
-        <Script id="nsc-deferred-analytics" strategy="afterInteractive">
-          {deferredBootScript}
+      {/*
+        Google Consent Mode v2 — default granted (US, no consent banner yet).
+        If a consent banner is added later, set these to 'denied' by default
+        and update them when the visitor consents. Runs before the tag scripts
+        below so the default state is set first.
+      */}
+      <Script id="consent-default" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted',
+            functionality_storage: 'granted',
+            security_storage: 'granted',
+            wait_for_update: 500
+          });
+        `}
+      </Script>
+
+      {useGtm && gtmId ? (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            `}
+          </Script>
+          <Script
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            strategy="afterInteractive"
+          />
+        </>
+      ) : gtagLoaderId ? (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${gtagLoaderId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              ${gtagIds.map((id) => `gtag('config', '${id}', { send_page_view: true });`).join("\n")}
+            `}
+          </Script>
+        </>
+      ) : null}
+
+      {metaPixelId ? (
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '${metaPixelId}');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+      ) : null}
+
+      {clarityId ? (
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${clarityId}");
+          `}
         </Script>
       ) : null}
     </>
