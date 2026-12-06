@@ -52,7 +52,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     priceTag: `from $${FRESNO_RATE_CARD.STANDARD.floor}`,
     fullLabel: `Standard from $${FRESNO_RATE_CARD.STANDARD.floor}`,
     summary:
-      "Maintained-home upkeep across kitchens, bathrooms, reachable dusting, and all floors. Every cleaning supply and tool included.",
+      "Maintained-home upkeep across kitchens, bathrooms, reachable blinds and window sills, dusting, and all floors. All supplies, color-coded microfiber cloths, and HEPA-grade vacuums included.",
   },
   {
     key: "DEEP",
@@ -70,7 +70,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     priceTag: `from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     fullLabel: `Empty Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     summary:
-      "Full empty-home turnover: everything in Deep Clean plus inside cleared kitchen/bath cabinets, drawers, and closet shelves.",
+      "Essentials Turnover covers the full empty home: everything in Deep Clean plus inside and out of cleared kitchen and bath cabinets, drawers, pantry shelves, and closets.",
   },
 ];
 
@@ -85,9 +85,9 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
   kitchen: [
     { text: "Counters and backsplashes wiped clean where cleared", addedIn: "STANDARD" },
     { text: "Stovetop, burner grates, control knobs, and range hood exterior cleaned", addedIn: "STANDARD" },
-    { text: "Microwave interior wiped out (when empty) plus appliance exteriors polished", addedIn: "STANDARD" },
+    { text: "Empty microwave interior wiped clean plus refrigerator and dishwasher exteriors polished", addedIn: "STANDARD" },
     { text: "Sink basin scrubbed, faucet fixtures shined, and cabinet fronts spot-cleaned", addedIn: "STANDARD" },
-    { text: "Kitchen floors swept/vacuumed and mopped; accessible trash bins emptied", addedIn: "STANDARD" },
+    { text: "Kitchen floors vacuumed with HEPA-grade equipment and mopped; accessible trash emptied", addedIn: "STANDARD" },
     {
       text: "Cabinet fronts, pulls, range hood, and backsplash grease buildup detailed by hand",
       addedIn: "DEEP",
@@ -97,33 +97,38 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
       addedIn: "DEEP",
     },
     {
-      text: "Inside cleared kitchen cabinets, drawers, and pantry shelves wiped clean",
+      text: "Inside cleared kitchen cabinets, drawers, and pantry shelves wiped clean inside and out",
+      addedIn: "MOVE_OUT",
+    },
+    {
+      text: "Range hood filter degreased and dishwasher interior and filter checked where accessible",
       addedIn: "MOVE_OUT",
     },
   ],
   bathrooms: [
-    { text: "Toilets scrubbed, sanitized, and wiped clean inside and out", addedIn: "STANDARD" },
-    { text: "Tub, shower walls, vanity counters, sinks, mirrors, and chrome cleaned", addedIn: "STANDARD" },
-    { text: "Cabinet fronts spot-cleaned, accessible trash emptied, and floors mopped", addedIn: "STANDARD" },
+    { text: "Toilets scrubbed, sanitized, and wiped clean inside, behind, and around the base", addedIn: "STANDARD" },
+    { text: "Tub, shower walls, vanity counters, sinks, mirrors, and chrome fixtures cleaned", addedIn: "STANDARD" },
+    { text: "Cabinet fronts spot-cleaned, accessible trash emptied, and floors vacuumed and mopped", addedIn: "STANDARD" },
     {
       text: "Heavy shower-glass mineral descaling, tile scrub, and reachable grout detailing",
       addedIn: "DEEP",
     },
     {
-      text: "Hand-wiped baseboards, door frames, switch plates, vents, and behind toilet base",
+      text: "Hand-wiped baseboards, door frames, switch plates, vents, and floor corners detailed",
       addedIn: "DEEP",
     },
     {
-      text: "Inside cleared bathroom vanity cabinets, drawers, and medicine cabinets wiped out",
+      text: "Inside cleared bathroom vanity cabinets, drawers, and medicine cabinets wiped inside and out",
       addedIn: "MOVE_OUT",
     },
   ],
   living: [
-    { text: "Accessible furniture tops, shelves, decor surfaces, and mirrors dusted/cleaned", addedIn: "STANDARD" },
-    { text: "Reachable light fixtures, ceiling fans, and cobwebs dusted within normal reach", addedIn: "STANDARD" },
-    { text: "Hardwood, tile, LVP, and carpeted floors vacuumed and mopped throughout", addedIn: "STANDARD" },
+    { text: "Dry dusting of reachable blinds and window sills included on every visit", addedIn: "STANDARD" },
+    { text: "Accessible furniture tops, shelves, decor surfaces, and mirrors dusted and cleaned", addedIn: "STANDARD" },
+    { text: "Reachable light fixtures, ceiling fans, and visible cobwebs dusted within normal reach", addedIn: "STANDARD" },
+    { text: "Hardwood, tile, LVP, and carpeted floors vacuumed with HEPA-grade equipment and mopped", addedIn: "STANDARD" },
     {
-      text: "Hand-wiped baseboards, door frames, switch plates, vents, ceiling fans, and window sills",
+      text: "Hand-wiped baseboards, door frames, door fronts, switch plates, vents, ceiling fans, and damp-wiped window sills",
       addedIn: "DEEP",
     },
     {
@@ -131,13 +136,22 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
       addedIn: "DEEP",
     },
     {
-      text: "Inside cleared bedroom and hallway closet shelves, rods, and built-in cubbies wiped clean",
+      text: "Inside cleared bedroom, linen, and hallway closet shelves, hanging rods, and built-in drawers wiped clean",
+      addedIn: "MOVE_OUT",
+    },
+    {
+      text: "Empty-room floors vacuumed edge to edge and mopped across every cleared room",
       addedIn: "MOVE_OUT",
     },
   ],
 };
 
 const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
+  {
+    name: "Complete Out-the-Door (Move-Out bundle)",
+    priceLabel: "1-click bundle",
+    detail: `Combines Inside Refrigerator (+$${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and Auto-Sized Interior Windows & Tracks (+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) on top of Essentials Turnover.`,
+  },
   {
     name: "Inside oven",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}`,
@@ -151,18 +165,18 @@ const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
   {
     name: "Interior windows (glass + tracks)",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window`,
-    detail: `Or +$${FRESNO_ADDON_CATALOG.interior_windows_glass.dollars}/window glass only and +$${FRESNO_ADDON_CATALOG.window_tracks.dollars}/window tracks & sills within normal reach.`,
+    detail: `Auto-sized to your home when bundled on Move-Out, or add +$${FRESNO_ADDON_CATALOG.interior_windows_glass.dollars}/window glass only and +$${FRESNO_ADDON_CATALOG.window_tracks.dollars}/window tracks within normal reach.`,
+  },
+  {
+    name: "Heavy blind cleaning (hand-washed)",
+    priceLabel: `+$${FRESNO_ADDON_CATALOG.blinds.dollars}/set`,
+    detail: "Optional hand-washing for stained or grease-coated slats. Dry dusting of reachable blinds and window sills is already included on every visit.",
   },
   {
     name: "Inside cleared cabinets & drawers",
-    priceLabel: "Quoted by kitchen/bath",
+    priceLabel: "Quoted by room",
     detail: "Optional for lived-in Standard or Deep visits when emptied ahead of time.",
     moveOutIncluded: true,
-  },
-  {
-    name: "Blind dusting or hand-washing",
-    priceLabel: `+$${FRESNO_ADDON_CATALOG.blind_dusting.dollars}-$${FRESNO_ADDON_CATALOG.blinds.dollars}/set`,
-    detail: `Both sides dusted (+$${FRESNO_ADDON_CATALOG.blind_dusting.dollars}/set) or greasy slats hand-washed (+$${FRESNO_ADDON_CATALOG.blinds.dollars}/set).`,
   },
   {
     name: "Carpet shampooing",
@@ -257,13 +271,21 @@ export default function InteractiveScopeExplorer({
     <div
       id={id}
       data-testid="interactive-scope-explorer"
-      className={`rounded-[20px] border border-[#e2e8f0] bg-[#f8fafc] ${compact ? "p-4 sm:p-6" : "p-4 sm:p-6"}`}
+      className={`rounded-[14px] border border-[#E0E4EA] bg-white ${compact ? "p-4 sm:p-6" : "p-5 sm:p-8"}`}
     >
-      {/* 1. Modern Recessed Segmented Tier Switcher (14px outer -> 10px inner) */}
+      {/* Included-Every-Visit Standards Bar */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E0E4EA] pb-4 text-sm leading-6 text-[#111927]">
+        <p className="font-normal">
+          <strong className="font-bold text-[#0E2A4D]">Included across every visit: </strong>
+          All professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills.
+        </p>
+      </div>
+
+      {/* 1. Segmented Tier Switcher */}
       <div
         role="group"
         aria-label="Cleaning tier"
-        className="grid grid-cols-3 gap-1 rounded-[14px] border border-[#e4ebf3] bg-[#edf2f8] p-1"
+        className="grid grid-cols-3 gap-1.5 rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] p-1"
       >
         {SCOPE_TIER_OPTIONS.map((tier) => {
           const selected = activeTier === tier.key;
@@ -273,17 +295,17 @@ export default function InteractiveScopeExplorer({
               type="button"
               aria-pressed={selected}
               onClick={() => selectTier(tier.key)}
-              className={`flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-[10px] px-2 py-1.5 text-center transition-all sm:flex-row sm:gap-2 ${
+              className={`flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-[6px] px-2.5 py-2 text-center transition-colors sm:flex-row sm:gap-2 ${
                 selected
-                  ? "bg-white font-bold text-ink shadow-[0_1px_3px_rgb(15_28_46/12%),0_1px_2px_rgb(15_28_46/6%)]"
-                  : "bg-transparent font-semibold text-[#475569] hover:text-ink"
+                  ? "bg-[#0E2A4D] font-bold text-white"
+                  : "bg-transparent font-normal text-[#111927] hover:bg-white"
               }`}
             >
-              <span className="text-[13px] leading-tight sm:hidden">{tier.shortName}</span>
-              <span className="hidden text-sm sm:inline">{tier.name}</span>
+              <span className="text-sm leading-tight font-bold sm:hidden">{tier.shortName}</span>
+              <span className="hidden text-[15px] font-bold sm:inline">{tier.name}</span>
               <span
-                className={`text-[11.5px] leading-tight tabular-nums sm:text-xs ${
-                  selected ? "font-bold text-primary" : "font-semibold text-mute"
+                className={`text-xs leading-tight font-bold tabular-nums sm:text-[13px] ${
+                  selected ? "text-[#E5A524]" : "text-[#525D6E]"
                 }`}
               >
                 {tier.priceTag}
@@ -294,16 +316,23 @@ export default function InteractiveScopeExplorer({
       </div>
 
       {/* Live Tier Summary Line */}
-      <p aria-live="polite" className="mt-3.5 px-1 text-sm leading-6 text-ink-soft">
-        <strong className="font-bold text-ink">{currentTierMeta.fullLabel}: </strong>
+      <p aria-live="polite" className="mt-4 text-[15px] leading-6 text-[#525D6E]">
+        <strong className="font-bold text-[#111927]">{currentTierMeta.fullLabel}: </strong>
         <span>{currentTierMeta.summary}</span>
       </p>
 
-      {/* 2. Tactile Pill Room & Add-Ons Tablist (Zero Scrollbar) */}
+      {activeTier === "MOVE_OUT" ? (
+        <p className="mt-3 border-l-2 border-[#0E2A4D] pl-3.5 text-sm leading-6 text-[#111927]">
+          <strong className="font-bold text-[#0E2A4D]">Complete Out-the-Door option: </strong>
+          Add Inside Fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and Auto-Sized Interior Windows &amp; Tracks (+${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) in 1 click when booking online.
+        </p>
+      ) : null}
+
+      {/* 2. Architectural Room & Add-Ons Tablist */}
       <div
         role="tablist"
         aria-label="Room-by-room scope breakdown"
-        className="mt-4 grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:gap-2"
+        className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
       >
         {SCOPE_ROOM_TABS.map((tab, index) => {
           const selected = activeTab === tab.key;
@@ -321,10 +350,10 @@ export default function InteractiveScopeExplorer({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-full px-2 py-1.5 text-[12.5px] whitespace-nowrap transition-all sm:px-4 sm:text-[13.5px] ${
+              className={`inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[10px] border px-3.5 py-2 text-sm whitespace-nowrap transition-colors sm:px-4 ${
                 selected
-                  ? "bg-primary font-bold text-white shadow-[0_2px_8px_-2px_rgb(18_50_91/35%)]"
-                  : "border border-[#dce5f0] bg-white font-semibold text-ink-soft hover:border-primary/40 hover:text-ink"
+                  ? "border-[#0E2A4D] bg-[#0E2A4D] font-bold text-white"
+                  : "border-[#E0E4EA] bg-white font-bold text-[#111927] hover:border-[#0E2A4D] hover:bg-[#F1F3F5]"
               }`}
             >
               <span className="sm:hidden">{tab.mobileLabel}</span>
@@ -334,52 +363,55 @@ export default function InteractiveScopeExplorer({
         })}
       </div>
 
-      {/* 3. Active Room or Optional Add-Ons Panel — Concentric 14px White Inset Sheet */}
+      {/* 3. Active Room or Optional Add-Ons Panel (Hairline-Separated, Zero Nested Cards) */}
       <div
         id={`${uid}-panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`${uid}-tab-${activeTab}`}
-        className="mt-3.5 rounded-[14px] border border-[#e6edf5] bg-white px-4 py-1.5 sm:px-5 sm:py-2"
+        className="mt-5 border-t border-[#E0E4EA] pt-2"
       >
         {activeTab === "addons" ? (
           <div>
-            <div className="divide-y divide-[#eef2f7] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+            <div className="divide-y divide-[#E0E4EA] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
               {ADDON_ITEMS.map((addon, idx) => {
                 const includedNow = Boolean(addon.moveOutIncluded && activeTier === "MOVE_OUT");
-                const isLastPair = idx >= ADDON_ITEMS.length - 2;
+                const isLastRow =
+                  ADDON_ITEMS.length % 2 === 0
+                    ? idx >= ADDON_ITEMS.length - 2
+                    : idx === ADDON_ITEMS.length - 1;
                 return (
                   <div
                     key={addon.name}
-                    className={`py-3 ${isLastPair ? "" : "sm:border-b sm:border-[#eef2f7]"}`}
+                    className={`py-4 ${isLastRow ? "" : "sm:border-b sm:border-[#E0E4EA]"}`}
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-sm font-bold text-ink">{addon.name}</h3>
+                      <h3 className="text-[15px] font-bold text-[#111927]">{addon.name}</h3>
                       <span
-                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
+                        className={`shrink-0 rounded-[6px] px-2.5 py-0.5 text-xs font-bold tabular-nums ${
                           includedNow
-                            ? "bg-[#ecfdf5] text-success"
-                            : "bg-[#f1f5f9] text-primary"
+                            ? "bg-[#F1F3F5] text-[#166440]"
+                            : "bg-[#F1F3F5] text-[#0E2A4D]"
                         }`}
                       >
                         {includedNow ? "Included in Move-Out ($0)" : addon.priceLabel}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs leading-5 text-ink-soft">
+                    <p className="mt-1.5 text-sm leading-5 text-[#525D6E]">
                       {includedNow
-                        ? "Inside cleared kitchen/bath cabinets, drawers, and closet shelves are included automatically in Empty Move-Out."
+                        ? "Inside cleared kitchen and bath cabinets, drawers, pantry shelves, and closets are included automatically in Empty Move-Out."
                         : addon.detail}
                     </p>
                   </div>
                 );
               })}
             </div>
-            <p className="border-t border-[#eef2f7] py-2.5 text-xs leading-5 text-mute">
+            <p className="border-t border-[#E0E4EA] pt-3.5 text-sm leading-5 text-[#525D6E]">
               Request any add-ons before your appointment so your flat quote and arrival window include the right crew time.
             </p>
           </div>
         ) : (
           <div>
-            <ul className="divide-y divide-[#eef2f7] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+            <ul className="divide-y divide-[#E0E4EA] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
               {includedTasks.map((task, idx) => {
                 const isDeepAddition = task.addedIn === "DEEP";
                 const isMoveAddition = task.addedIn === "MOVE_OUT";
@@ -391,22 +423,22 @@ export default function InteractiveScopeExplorer({
                 return (
                   <li
                     key={task.text}
-                    className={`flex items-start gap-2.5 py-3 text-sm leading-5 text-ink ${
-                      hideDesktopBottomBorder ? "" : "sm:border-b sm:border-[#eef2f7]"
+                    className={`flex items-start gap-2.5 py-3.5 text-[15px] leading-6 text-[#111927] ${
+                      hideDesktopBottomBorder ? "" : "sm:border-b sm:border-[#E0E4EA]"
                     }`}
                   >
-                    <span className={highlighted ? "text-primary" : "text-success"}>
+                    <span className={highlighted ? "text-[#0E2A4D]" : "text-[#166440]"}>
                       <CheckMark />
                     </span>
                     <div className="min-w-0 flex-1">
                       <span>{task.text}</span>
                       {isDeepAddition ? (
-                        <span className="ml-2 inline-block rounded-full bg-selected px-2 py-0.5 text-[11px] font-bold text-primary align-middle">
+                        <span className="ml-2 inline-block rounded-[6px] bg-[#F1F3F5] px-2 py-0.5 text-xs font-bold text-[#0E2A4D] align-middle">
                           Deep Clean
                         </span>
                       ) : null}
                       {isMoveAddition ? (
-                        <span className="ml-2 inline-block rounded-full bg-selected px-2 py-0.5 text-[11px] font-bold text-primary align-middle">
+                        <span className="ml-2 inline-block rounded-[6px] bg-[#F1F3F5] px-2 py-0.5 text-xs font-bold text-[#0E2A4D] align-middle">
                           Move-Out
                         </span>
                       ) : null}
@@ -417,23 +449,23 @@ export default function InteractiveScopeExplorer({
             </ul>
 
             {upgradeTasks.length > 0 ? (
-              <div className="my-2 rounded-[10px] bg-[#f8fafc] px-3.5 py-3">
-                <p className="text-xs font-bold text-ink">
-                  Available in higher tiers for this room:
+              <div className="mt-3 border-t border-[#E0E4EA] bg-[#F1F3F5] rounded-[10px] px-4 py-3.5">
+                <p className="text-sm font-bold text-[#111927]">
+                  Available in higher tiers for this room
                 </p>
-                <ul className="mt-1.5 grid gap-1.5">
+                <ul className="mt-2 grid gap-2">
                   {upgradeTasks.map((task) => {
                     const targetLabel =
                       task.addedIn === "DEEP"
                         ? `Deep Clean ($${FRESNO_RATE_CARD.DEEP.floor}+)`
                         : `Empty Move-Out ($${FRESNO_RATE_CARD.MOVE_OUT.floor}+)`;
                     return (
-                      <li key={task.text} className="text-xs leading-5 text-ink-soft">
+                      <li key={task.text} className="text-sm leading-5 text-[#525D6E]">
                         <span>+ {task.text} </span>
                         <button
                           type="button"
                           onClick={() => selectTier(task.addedIn)}
-                          className="inline cursor-pointer font-bold whitespace-nowrap text-primary underline underline-offset-2 hover:text-primary-light"
+                          className="inline cursor-pointer font-bold whitespace-nowrap text-[#0E2A4D] underline underline-offset-2 hover:text-[#111927]"
                         >
                           Switch to {targetLabel}
                         </button>
@@ -448,17 +480,17 @@ export default function InteractiveScopeExplorer({
       </div>
 
       {/* 4. Clear Scope Boundary Note */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs leading-5 text-mute">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E0E4EA] pt-4 text-sm leading-5 text-[#525D6E]">
         <span>
-          <strong className="font-semibold text-ink-soft">Not included:</strong> laundry, dishes, bed making, organizing, exterior windows, moving furniture over 25 lbs, or restoration work.
+          <strong className="font-bold text-[#111927]">Not included:</strong> laundry, dishes, bed making, organizing, exterior windows, moving furniture over 25 lbs, or restoration work.
         </span>
         {activeTab !== "addons" ? (
           <button
             type="button"
             onClick={() => setActiveTab("addons")}
-            className="shrink-0 cursor-pointer font-bold text-primary underline underline-offset-4 hover:text-primary-light"
+            className="min-h-[44px] shrink-0 cursor-pointer font-bold text-[#0E2A4D] underline underline-offset-4 hover:text-[#111927]"
           >
-            See oven (+$45) &amp; fridge (+$35) add-ons →
+            See oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}), fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), and heavy blind upgrades
           </button>
         ) : null}
       </div>

@@ -6,16 +6,16 @@ import { getService } from "@/lib/services";
 const service = getService("standard-cleaning")!;
 
 export const metadata: Metadata = {
-  title: "Recurring & Standard House Cleaning in Fresno & Clovis",
+  title: { absolute: "Standard & Recurring House Cleaning Fresno | New Star" },
   description:
-    "Recurring & standard house cleaning in Fresno, Clovis, and Madera: weekly, bi-weekly, or monthly maid-style upkeep, plus one-time standard cleans. See what's included and get your price.",
+    "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera from $165. Supplies included, no contracts, and upfront flat rates.",
   alternates: {
     canonical: "/services/standard-cleaning",
   },
   ...socialMetadata({
-    title: "Recurring & Standard House Cleaning in Fresno & Clovis | New Star Cleaning",
+    title: "Standard & Recurring House Cleaning Fresno | New Star",
     description:
-      "Recurring & standard house cleaning in Fresno, Clovis, and Madera: weekly, bi-weekly, or monthly visits, plus one-time standard cleans. See what's included and get your price.",
+      "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera from $165. Supplies included, no contracts, and upfront flat rates.",
     url: "https://newstarcleaning.com/services/standard-cleaning",
   }),
 };
@@ -24,8 +24,8 @@ export default function StandardCleaningPage() {
   return (
     <ServiceDetailPage
       service={service}
-      h1="Recurring & standard house cleaning in Fresno & Clovis."
-      intro="Regular upkeep for Fresno, Clovis, and Madera homes: kitchen, bathrooms, dusting, and floors on the same checklist every visit. Book weekly, every two weeks, monthly, or one-time."
+      h1="Recurring and standard house cleaning in Fresno and Clovis"
+      intro="Steady upkeep for Fresno, Clovis, and Madera homes: kitchen, bathrooms, dry-dusted blinds and window sills, dusting, and HEPA-vacuumed floors on the same checklist every visit. Book weekly, every two weeks, monthly, or one-time."
     />
   );
 }
