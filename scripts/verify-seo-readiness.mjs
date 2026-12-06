@@ -104,7 +104,13 @@ const cityServicePairs = new Set(
 );
 const blogPostsSource = read("src/lib/blogPosts.ts");
 const blogSlugCount = [...blogPostsSource.matchAll(/slug:\s*"([^"]+)"/g)].length;
-const expectedSitemapUrlCount = 11 + expectedAreaSlugs.length + indexedServiceSlugs.length + cityServicePairs.size + blogSlugCount;
+const buyerIntentMoneySlugs = [
+  "pricing",
+  "apartment-cleaning-fresno",
+  "maid-service-fresno",
+  "airbnb-cleaning-fresno",
+];
+const expectedSitemapUrlCount = 15 + expectedAreaSlugs.length + indexedServiceSlugs.length + cityServicePairs.size + blogSlugCount;
 
 assert(
   cityServiceContentCities.length === 21 &&
@@ -120,9 +126,42 @@ assert(
   sitemap.includes("indexableServiceCityPaths") &&
     sitemap.includes("...cityServicePages") &&
     !sitemap.includes("COMBO_CITY_SLUGS") &&
-    expectedSitemapUrlCount === 64,
-  "the sitemap lists all twenty-one content-backed Service×Area pages within the 64 total indexed URLs",
+    sitemap.includes("/pricing") &&
+    sitemap.includes("/maid-service-fresno") &&
+    sitemap.includes("/apartment-cleaning-fresno") &&
+    sitemap.includes("/airbnb-cleaning-fresno") &&
+    expectedSitemapUrlCount === 68,
+  "the sitemap lists all twenty-one content-backed Service×Area pages and four buyer-intent money routes within the 68 total indexed URLs",
 );
+
+const llmsTxt = read("public/llms.txt");
+const llmsCountClaim = /(\d[\d,]*)\s*\+?\s*(?:five-star\s+|5-star\s+|google\s+|customer\s+|verified\s+|happy\s+)*reviews?\b/i;
+assert(
+  llmsTxt.includes("68 total sitemap URLs") &&
+    !llmsTxt.includes("\u2014") &&
+    !llmsCountClaim.test(llmsTxt) &&
+    !/\$55|\$65|\/PH\b/i.test(llmsTxt) &&
+    buyerIntentMoneySlugs.every((slug) => llmsTxt.includes(`https://newstarcleaning.com/${slug}`)),
+  "public/llms.txt indexes all four buyer-intent money routes within 68 sitemap URLs with zero review counts, hourly rates, or em dashes",
+);
+
+for (const slug of buyerIntentMoneySlugs) {
+  assert(
+    sitemap.includes(`/${slug}`),
+    `buyer-intent money route is included in sitemap: /${slug}`,
+  );
+  const routeFile = path.join(root, `src/app/${slug}/page.tsx`);
+  if (existsSync(routeFile)) {
+    const src = read(`src/app/${slug}/page.tsx`);
+    assert(
+      /className="[^"]*\bsite-reference\b/.test(src) &&
+        src.includes("FAQPage") &&
+        src.includes("BreadcrumbSchema") &&
+        !/streetAddress|postalCode|GeoCoordinates|\u2014/.test(src),
+      `buyer-intent money route /${slug} meets site-reference, FAQPage, BreadcrumbSchema, and zero-address/em-dash contracts`,
+    );
+  }
+}
 
 assert(
   sitemap.includes("/services") && sitemap.includes("/service-areas"),

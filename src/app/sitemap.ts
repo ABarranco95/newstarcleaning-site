@@ -22,6 +22,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/pricing`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/maid-service-fresno`,
+      changeFrequency: "monthly",
+      priority: 0.82,
+    },
+    {
+      url: `${baseUrl}/apartment-cleaning-fresno`,
+      changeFrequency: "monthly",
+      priority: 0.82,
+    },
+    {
+      url: `${baseUrl}/airbnb-cleaning-fresno`,
+      changeFrequency: "monthly",
+      priority: 0.78,
+    },
+    {
       url: `${baseUrl}/services`,
       changeFrequency: "monthly",
       priority: 0.85,
