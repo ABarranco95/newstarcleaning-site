@@ -20,8 +20,8 @@
       "copy"
       "calc"
       "showcase";
-    gap: 24px;
-    padding-block: 32px 48px;
+    gap: 16px;
+    padding-block: 16px 36px;
     align-items: start;
   }
 
@@ -35,17 +35,17 @@
 
   .home-reference .fresno-eyebrow {
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.35;
     font-weight: 400;
     color: #525D6E;
   }
 
   .home-reference .fresno-hero h1 {
-    margin-top: 8px;
-    max-width: 18ch;
+    margin-top: 4px;
+    max-width: 19ch;
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
-    line-height: 1.08;
+    font-size: clamp(2.125rem, 1.8rem + 1.7vw, 3.25rem);
+    line-height: 1.07;
     letter-spacing: -0.015em;
     font-weight: 700;
     font-variation-settings: "opsz" 60;
@@ -53,13 +53,30 @@
     text-wrap: balance;
   }
 
+  .home-reference .fresno-hero .ns-proof-row {
+    margin-top: 8px;
+  }
+
+  .home-reference .fresno-hero .ns-trust-strip {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    gap: 4px 10px;
+    font-size: 14px;
+  }
+
   .home-reference .fresno-hero-lead {
-    margin-top: 16px;
-    max-width: 58ch;
-    font-size: 16px;
-    line-height: 1.55;
+    margin-top: 8px;
+    max-width: 54ch;
+    font-size: 15px;
+    line-height: 1.48;
     font-weight: 400;
     color: #525D6E;
+  }
+
+  .fresno-calc-details[open] .fresno-calc-details-caret {
+    transform: rotate(180deg);
   }
 
   /* Starter Calculator Controls (iOS >= 16px focus-zoom safe) */
@@ -399,6 +416,18 @@
     background: #F1F3F5;
   }
 
+  .home-reference .fresno-areas-band {
+    background: #FFFFFF;
+  }
+
+  .home-reference .fresno-areas-band .ns-section {
+    padding-bottom: 24px;
+  }
+
+  .home-reference .fresno-areas-action {
+    padding-bottom: 64px;
+  }
+
   @media (min-width: 540px) {
     .fresno-starter-fields {
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
@@ -415,8 +444,8 @@
     }
 
     .home-reference .fresno-hero-grid {
-      padding-block: 40px 56px;
-      gap: 28px;
+      padding-block: 20px 40px;
+      gap: 20px;
     }
 
     .home-reference .fresno-section-head {
@@ -446,27 +475,55 @@
     .home-reference .fresno-hero-grid {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       grid-template-areas:
-        "copy showcase"
-        "calc showcase";
+        "copy calc"
+        "showcase calc";
       grid-template-rows: auto 1fr;
-      column-gap: 48px;
-      row-gap: 24px;
-      padding-block: 56px 72px;
+      gap: 18px 44px;
+      padding-block: 24px 40px;
       align-items: start;
     }
 
+    .home-reference .fresno-hero-copy {
+      max-width: 580px;
+    }
+
+    .home-reference .fresno-hero .ns-proof-row {
+      margin-top: 10px;
+    }
+
     .home-reference .fresno-hero-lead {
-      font-size: 18px;
-      line-height: 1.6;
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .home-reference .fresno-hero-showcase {
+      gap: 12px;
     }
 
     .home-reference .fresno-hero .hx-photo-frame {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 2 / 1;
+      max-height: 270px;
+    }
+
+    .home-reference .fresno-hero-bar {
+      padding-top: 12px;
+      gap: 8px 16px;
+    }
+
+    .home-reference .fresno-hero-phone {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 15px;
     }
 
     .home-reference .fresno-band,
     .home-reference .fresno-band-soft {
       padding-block: 96px;
+    }
+
+    .home-reference .fresno-areas-action {
+      padding-bottom: 96px;
     }
 
     .home-reference .fresno-sublead {

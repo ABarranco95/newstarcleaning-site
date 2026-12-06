@@ -14,6 +14,7 @@ import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import SectionActionPair from "@/components/SectionActionPair";
 import TrustStrip from "@/components/TrustStrip";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
@@ -97,8 +98,7 @@ export default function Home() {
 
             <p className="fresno-hero-lead">
               Local house cleaners in Fresno, Clovis, and Madera for recurring upkeep, deep cleans,
-              and empty-home move-outs, with all supplies, HEPA vacuums, dry blind dusting, and
-              liability insurance included.
+              and move-outs with all supplies included.
             </p>
           </div>
 
@@ -108,6 +108,7 @@ export default function Home() {
                 id="price"
                 directBookingUrl={directBookingUrl}
                 source="home_hero_calc"
+                compact
               />
             </Suspense>
           </div>
@@ -119,7 +120,7 @@ export default function Home() {
                   src={hero.src}
                   alt={hero.alt}
                   fill preload fetchPriority="high"
-                  sizes="(min-width: 1024px) 560px, 100vw"
+                  sizes="(min-width: 1024px) 580px, 100vw"
                 />
               </div>
               <figcaption className="ns-sr">{hero.caption} - New Star work</figcaption>
@@ -169,6 +170,11 @@ export default function Home() {
             <GoogleRating prominent />
           </div>
           <ReviewCards reviews={reviews} lead />
+          <SectionActionPair
+            ctaLocation="home_reviews_pair"
+            phoneLocation="home_reviews_pair_phone"
+            note="Upfront flat rate · $0 charged today"
+          />
         </div>
       </section>
 
@@ -192,6 +198,11 @@ export default function Home() {
           </div>
 
           <InteractiveScopeExplorer />
+          <SectionActionPair
+            ctaLocation="home_scope_pair"
+            phoneLocation="home_scope_pair_phone"
+            note="All supplies & HEPA vacuums included"
+          />
         </div>
       </section>
 
@@ -230,6 +241,11 @@ export default function Home() {
                 sizes="(min-width: 1024px) 720px, 94vw"
               />
             }
+          />
+          <SectionActionPair
+            ctaLocation="home_results_pair"
+            phoneLocation="home_results_pair_phone"
+            note="24-hour make-it-right promise"
           />
         </div>
       </section>
@@ -292,7 +308,17 @@ export default function Home() {
       <HowItWorks />
 
       {/* Section 6: Service Areas + Crawlable FAQ Accordion + 03 Moon haze Closing Stage */}
-      <MarketAreas home />
+      <div className="fresno-areas-band">
+        <MarketAreas home />
+        <div className="fresno-container fresno-areas-action">
+          <SectionActionPair
+            ctaLocation="home_areas_pair"
+            phoneLocation="home_areas_pair_phone"
+            note="Local Fresno, Clovis & Madera crews"
+            className="mt-0"
+          />
+        </div>
+      </div>
 
       <section className="fresno-band-soft" aria-labelledby="home-faq-title">
         <div className="fresno-container">
