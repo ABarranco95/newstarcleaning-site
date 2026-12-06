@@ -8,19 +8,19 @@
   /* Pure Daylight Paper SiteHero (default) + optional dark navy variant */
   .site-hero-band { background: var(--color-paper); border-bottom: 1px solid var(--color-hairline); }
   .site-hero-band-dark { background: var(--color-navy); border-bottom-color: var(--color-on-dark-line); }
-  .site-hero { max-width: 1200px; margin-inline: auto; display: grid; grid-template-areas: "copy" "action"; gap: 28px; padding: 32px 20px 48px; }
+  .site-hero { max-width: 1200px; margin-inline: auto; display: grid; grid-template-areas: "copy" "action"; gap: 18px; padding: 20px 20px 32px; }
   .site-hero-visual { grid-template-areas: "copy" "action" "photo"; }
   .site-hero-copy { grid-area: copy; min-width: 0; }
   .site-hero h1 { max-width: 18ch; color: var(--color-ink); }
   .ns-on-dark .site-hero h1 { color: var(--color-on-dark); }
   .site-hero-action { grid-area: action; min-width: 0; }
-  .site-breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 14px; color: var(--color-slate); }
+  .site-breadcrumbs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; font-size: 14px; color: var(--color-slate); }
   .ns-on-dark .site-breadcrumbs { color: var(--color-on-dark-mute); }
   .site-breadcrumbs a + a::before { content: "/"; margin-right: 8px; text-decoration: none; }
-  .site-breadcrumbs a { display: inline-flex; min-height: 36px; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
-  .site-eyebrow { display: block; margin-bottom: 10px; font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--color-slate); }
+  .site-breadcrumbs a { display: inline-flex; min-height: 28px; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+  .site-eyebrow { display: block; margin-bottom: 8px; font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--color-slate); }
   .ns-on-dark .site-eyebrow { color: var(--color-on-dark-soft); }
-  .site-hero-description, .site-intro { max-width: 64ch; margin-top: 16px; font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); line-height: 1.6; color: var(--color-slate); }
+  .site-hero-description, .site-intro { max-width: 64ch; margin-top: 12px; font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); line-height: 1.55; color: var(--color-slate); }
   .ns-on-dark .site-hero-description { color: var(--color-on-dark-soft); }
   .site-note { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--color-slate); }
   .site-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 24px; font-size: 16px; color: var(--color-slate); }
@@ -170,15 +170,18 @@
 
   @media (max-width: 639px) {
     .home-reference .ns-section, .site-reference .ns-section, .site-reference .site-section { padding-block: 64px; }
-    .site-hero { gap: 24px; }
-    .ns-proof-row { margin-top: 16px; }
+    .site-hero { gap: 16px; padding: 18px 20px 28px; }
+    .site-hero-copy { order: 1; }
+    .site-hero-action { order: 2; }
+    .site-hero-photo { order: 3; }
+    .ns-proof-row { margin-top: 10px; }
     .site-local-plan { grid-template-columns: 1fr; }
     .site-local-plan > figure { max-width: 280px; }
   }
 
   /* Tablet (>= 640px) */
   @media (min-width: 640px) {
-    .site-hero { padding: 44px 32px 56px; gap: 28px; }
+    .site-hero { padding: 32px 32px 44px; gap: 22px; }
     .site-hero-photo-frame { aspect-ratio: 16 / 10; }
     .site-booking-actions .home-button { width: auto; }
     .site-section { padding: 64px 32px; }
@@ -195,12 +198,37 @@
 
   /* Desktop (>= 1024px) */
   @media (min-width: 1024px) {
-    .site-hero { padding: 64px 40px 72px; }
-    .site-hero-visual { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); grid-template-rows: auto 1fr; grid-template-areas: "copy photo" "action photo"; gap: 28px 48px; align-items: start; }
+    .site-hero { padding: 48px 40px 56px; }
+    .site-hero-visual { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); grid-template-rows: auto 1fr; grid-template-areas: "copy photo" "action photo"; gap: 24px 48px; align-items: start; }
     .site-hero-photo { width: 100%; max-width: 540px; margin: 0; justify-self: end; }
     .site-hero-photo-frame { aspect-ratio: 4 / 3; }
     .site-hero-photo img { object-position: 50% 50%; }
     .site-hero-photo img[src*="primary-bathroom"] { object-position: 50% 58%; }
+    /* Above-the-fold Two-Lane Closer Hero: Left = Copy + 16:9 Photo; Right = PricePicker/Calculator starting at top */
+    .site-hero.site-hero-visual:has(.site-hero-action :is([data-price-picker], .ns-price-picker, .nq-form, [data-testid="fresno-instant-calculator"])):has(.site-hero-photo) {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "copy action"
+        "photo action";
+      gap: 18px 44px;
+      padding-block: 24px 40px;
+      align-items: start;
+    }
+    .site-hero.site-hero-visual:has(.site-hero-action :is([data-price-picker], .ns-price-picker, .nq-form, [data-testid="fresno-instant-calculator"])):has(.site-hero-photo) .site-hero-photo {
+      max-width: 100%;
+      justify-self: stretch;
+    }
+    .site-hero.site-hero-visual:has(.site-hero-action :is([data-price-picker], .ns-price-picker, .nq-form, [data-testid="fresno-instant-calculator"])):has(.site-hero-photo) .site-hero-photo-frame {
+      aspect-ratio: 16 / 9;
+      max-height: 270px;
+      width: 100%;
+    }
+    .site-hero.site-hero-visual:has(.site-hero-action :is([data-price-picker], .ns-price-picker, .nq-form, [data-testid="fresno-instant-calculator"])):has(.site-hero-photo) .site-hero-description {
+      margin-top: 12px;
+      font-size: 17px;
+      line-height: 1.55;
+    }
     .site-section { padding: 96px 40px; }
     .site-split, .site-quote-layout { grid-template-columns: 0.92fr 1.08fr; gap: 56px; }
     .site-quote-layout { column-gap: 48px; padding-block: 64px; }
@@ -212,5 +240,108 @@
     .site-plan-cards, .site-room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .site-plan-card { display: block; }
     .site-plan-card h3 { margin-top: 20px; font-size: 20px; }
+  }
+
+  /* Compact hero PriceLeadForm (beats brand-system.css via attribute specificity so hero stays <= 430px resting height) */
+  .ns-price-picker[data-hero-compact] {
+    padding: 14px 16px;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-segments {
+    gap: 3px;
+    padding: 3px;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-segments span {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ns-price-picker[data-hero-compact]:not(:has(.ns-price-home[data-collapsed])) .ns-price-home-summary {
+    display: none;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-home:not([data-collapsed]) {
+    display: contents;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-home > div:last-child {
+    grid-column: auto;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-fields label {
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-fields input,
+  .ns-price-picker[data-hero-compact] .ns-price-fields select {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-fields select {
+    padding-right: 30px;
+    background-position: right 9px center;
+    background-size: 14px;
+  }
+  .ns-price-picker[data-hero-compact][data-has-zip] .ns-price-output,
+  .ns-price-picker[data-hero-compact] .ns-price-output[data-instant-preview] {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-label {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-value {
+    margin-top: 2px;
+    font-size: clamp(1.9rem, 1.65rem + 1.05vw, 2.5rem);
+    line-height: 1.08;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-recurring {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-help,
+  .ns-price-picker[data-hero-compact] .ns-price-caption {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .ns-price-picker[data-hero-compact] .ns-price-start {
+    margin-top: 10px;
+    min-height: 48px;
+    padding: 10px 18px;
+    font-size: 17px;
+  }
+  .ns-price-picker[data-hero-compact] .nq-actions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .ns-price-picker[data-hero-compact] .nq-actions .home-button,
+  .ns-price-picker[data-hero-compact] .nq-actions .home-button-secondary {
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  .ns-price-picker[data-hero-compact] .nq-note {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  @media (min-width: 640px) {
+    .ns-price-picker[data-hero-compact] {
+      padding: 16px 18px;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-fields {
+      gap: 8px 10px;
+    }
+  }
+  @container (min-width: 440px) {
+    .ns-price-picker[data-hero-compact] .ns-price-fields {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.78fr) minmax(0, 0.85fr) minmax(0, 1.45fr);
+      gap: 8px;
+    }
   }
 }

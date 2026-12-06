@@ -13,12 +13,15 @@ const groups = [
   {
     label: "Home cleaning",
     links: [
+      ["What's included checklist", "/checklist"],
       ["Standard cleaning", "/services/standard-cleaning"],
       ["Deep cleaning", "/services/deep-cleaning"],
       ["Move-in / move-out", "/services/move-out-cleaning"],
+      ["Recurring maid service", "/maid-service-fresno"],
+      ["Apartment & condo cleaning", "/apartment-cleaning-fresno"],
+      ["Airbnb & rental turnovers", "/airbnb-cleaning-fresno"],
+      ["Before & after gallery", "/our-work"],
       ["All services", "/services"],
-      ["Service checklist", "/checklist"],
-      ["Our work", "/our-work"],
     ],
   },
   {
@@ -37,6 +40,7 @@ const groups = [
   {
     label: "Pricing & local",
     links: [
+      ["Pricing & cost guide", "/pricing"],
       ["Fresno cleaning cost", "/blog/house-cleaning-cost-fresno"],
       ["Clovis cleaning cost", "/blog/house-cleaning-cost-clovis"],
       ["Deep cleaning cost", "/blog/deep-cleaning-cost-fresno"],
@@ -53,7 +57,7 @@ const groups = [
     links: [
       ["About", "/about"],
       ["Contact", "/contact"],
-      ["All cleaning guides", "/blog"],
+      ["Local cleaning guides", "/blog"],
       ["Commercial cleaning Fresno", "/services/commercial-cleaning"],
       ["Post-construction", "/services/post-construction-cleaning"],
       ["Commercial cost guide", "/blog/commercial-cleaning-cost-fresno"],
