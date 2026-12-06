@@ -455,6 +455,64 @@
     text-underline-offset: 4px;
   }
 
+  /* Architectural 2x2 hairline grid for specialty & buyer-intent routes */
+  .service-editorial .se-specialty-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 32px;
+    border-top: 1px solid #E0E4EA;
+  }
+
+  .service-editorial .se-specialty-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 24px;
+    border-bottom: 1px solid #E0E4EA;
+  }
+
+  .service-editorial .se-specialty-meta {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #525D6E;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .service-editorial .se-specialty-item h3 {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111927;
+  }
+
+  .service-editorial .se-specialty-item h3 a {
+    color: #0E2A4D;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .service-editorial .se-specialty-item p {
+    margin-top: 8px;
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #525D6E;
+  }
+
+  .service-editorial .se-specialty-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0E2A4D;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   /* About page */
   .service-editorial .se-about-facts {
     border-top: 2px solid #0E2A4D;
@@ -551,7 +609,8 @@
   }
 
   @media (pointer: coarse) {
-    .service-editorial .se-guide-links a {
+    .service-editorial .se-guide-links a,
+    .service-editorial .se-specialty-link {
       min-height: 48px;
     }
   }
@@ -580,6 +639,10 @@
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
+    }
+
+    .service-editorial .se-specialty-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

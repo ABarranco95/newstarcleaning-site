@@ -11,6 +11,7 @@ import PricePicker from "@/components/PricePicker";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import SectionActionPair from "@/components/SectionActionPair";
 import WorkPhoto from "@/components/WorkPhoto";
 import { bathroomResultPhotos, homeResultPhotos, pickUnusedPhoto } from "@/lib/realWorkPhotos";
 
@@ -146,6 +147,26 @@ export default function ServiceDetailPage({
         />
       </SiteHero>
 
+      <section aria-labelledby="service-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="service-reviews-title" className="ns-h2">
+                What Fresno and Clovis homeowners say
+              </h2>
+            </div>
+            <GoogleRating prominent />
+          </div>
+          <ReviewCards topic={reviewTopics[service.slug]} lead />
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`service_${service.slug}_reviews`}
+            phoneLocation={`service_${service.slug}_reviews_phone`}
+            note="Upfront flat rate, $0 charged today."
+          />
+        </div>
+      </section>
+
       <section className="site-muted">
         <div className="site-section">
           <div className="ns-section-head">
@@ -160,6 +181,12 @@ export default function ServiceDetailPage({
             </div>
           </div>
           <ServiceProof service={service} />
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`service_${service.slug}_results`}
+            phoneLocation={`service_${service.slug}_results_phone`}
+            note="All supplies, HEPA vacuums, and dry blind dusting included."
+          />
         </div>
       </section>
 
@@ -297,6 +324,12 @@ export default function ServiceDetailPage({
               </ul>
             </div>
           </div>
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`service_${service.slug}_scope`}
+            phoneLocation={`service_${service.slug}_scope_phone`}
+            note="Flat rate confirmed before arrival, charged only after completion."
+          />
         </div>
       </section>
 
@@ -357,21 +390,8 @@ export default function ServiceDetailPage({
         <HowItWorks />
       </div>
 
-      <section className="site-muted" aria-labelledby="service-reviews-title">
-        <div className="ns-section">
-          <div className="ns-section-head">
-            <div>
-              <h2 id="service-reviews-title" className="ns-h2">
-                What Fresno and Clovis homeowners say
-              </h2>
-            </div>
-            <GoogleRating prominent />
-          </div>
-          <ReviewCards topic={reviewTopics[service.slug]} lead />
-        </div>
-      </section>
-
-      <section className="site-section site-split">
+      <section className="site-section site-rule">
+        <div className="site-split">
         <div className="site-copy">
           <h2>Good to know before you book</h2>
 
@@ -396,6 +416,9 @@ export default function ServiceDetailPage({
           </div>
 
           <div className="mt-6 flex flex-col items-start gap-2">
+            <Link href="/pricing" className="home-text-link">
+              2026 flat-rate pricing by home size
+            </Link>
             <Link href={costGuide.href} className="home-text-link">
               {costGuide.label}
             </Link>
@@ -408,6 +431,15 @@ export default function ServiceDetailPage({
               className="home-text-link"
             >
               Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
+            </Link>
+            <Link href="/maid-service-fresno" className="home-text-link">
+              Recurring maid service in Fresno and Clovis
+            </Link>
+            <Link href="/apartment-cleaning-fresno" className="home-text-link">
+              Apartment cleaning in Fresno and Clovis
+            </Link>
+            <Link href="/airbnb-cleaning-fresno" className="home-text-link">
+              Airbnb and short-term rental turnover cleaning
             </Link>
             {isMoveOut && (
               <Link
@@ -453,6 +485,13 @@ export default function ServiceDetailPage({
             Still have questions? Contact us
           </Link>
         </div>
+        </div>
+        <SectionActionPair
+          priceAnchorHref="#price"
+          ctaLocation={`service_${service.slug}_local`}
+          phoneLocation={`service_${service.slug}_local_phone`}
+          note="Serving Fresno, Clovis, Madera, and nearby neighborhoods."
+        />
       </section>
 
       <div id="quote">

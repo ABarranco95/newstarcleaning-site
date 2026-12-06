@@ -5,6 +5,7 @@ import HomeBookingLink from "@/components/HomeBookingLink";
 import ProofRow from "@/components/ProofRow";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import PriceCtaBand from "@/components/PriceCtaBand";
+import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
 
 import { Suspense } from "react";
@@ -120,13 +121,25 @@ export default function ChecklistPage() {
             <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
           </Suspense>
         </div>
-        <a href="#interactive-checklist" className="home-text-link mt-4">
-          Jump to 45-point checklist
-        </a>
+        <div className="site-actions">
+          <a href="#interactive-checklist" className="home-text-link">
+            Jump to 45-point checklist
+          </a>
+          <Link href="/pricing" className="home-text-link">
+            See flat-rate pricing by home size
+          </Link>
+        </div>
       </SiteHero>
 
       <section id="interactive-checklist" className="site-section scroll-mt-24">
         <FresnoInteractiveChecklist />
+        <SectionActionPair
+          useDirectBooking
+          priceAnchorHref="/book-now"
+          ctaLocation="checklist_hero"
+          phoneLocation="checklist_hero"
+          note="All supplies, HEPA vacuums, and dry blind dusting included."
+        />
       </section>
 
       <section id="services" className="site-section scroll-mt-24">
@@ -139,6 +152,9 @@ export default function ChecklistPage() {
               shelves, and closets inside and out.
             </p>
           </div>
+          <Link href="/pricing" className="home-text-link">
+            See flat-rate pricing by home size
+          </Link>
         </div>
         <div className="site-disclosures">
           {services.map((service, index) => (
@@ -173,6 +189,13 @@ export default function ChecklistPage() {
             </details>
           ))}
         </div>
+        <SectionActionPair
+          useDirectBooking
+          priceAnchorHref="/book-now"
+          ctaLocation="checklist_breakdown"
+          phoneLocation="checklist_breakdown"
+          note="Upfront flat rate confirmed before arrival, $0 charged today."
+        />
       </section>
 
       <section className="site-muted">
