@@ -14,6 +14,7 @@ import PriceCtaBand from "@/components/PriceCtaBand";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
 import TrustStrip from "@/components/TrustStrip";
 import WorkPhoto from "@/components/WorkPhoto";
@@ -200,6 +201,12 @@ export default function ServiceAreaPage({
             <GoogleRating prominent />
           </div>
           <ReviewCards topic="home" reviews={reviews} lead />
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`area_${area.slug}_reviews`}
+            phoneLocation={`area_${area.slug}_reviews_phone`}
+            note="Upfront flat rate, $0 charged today."
+          />
         </div>
       </section>
 
@@ -219,6 +226,12 @@ export default function ServiceAreaPage({
               See all before-and-after results
             </Link>
           </div>
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`area_${area.slug}_results`}
+            phoneLocation={`area_${area.slug}_results_phone`}
+            note="All supplies, HEPA vacuums, and dry blind dusting included."
+          />
         </div>
       </section>
 
@@ -384,6 +397,12 @@ export default function ServiceAreaPage({
               <WorkPhoto photo={planPhoto} caption={planPhoto.caption} />
             </div>
           ) : null}
+          <SectionActionPair
+            priceAnchorHref="#price"
+            ctaLocation={`area_${area.slug}_local`}
+            phoneLocation={`area_${area.slug}_local_phone`}
+            note={`Serving ${areaDisplay} and nearby ${area.county} streets.`}
+          />
         </div>
       </section>
 
@@ -416,6 +435,9 @@ export default function ServiceAreaPage({
                 Local pricing and neighborhood guides
               </p>
               <div className="site-links mt-2">
+                <Link href="/pricing" className="home-text-link">
+                  2026 flat-rate pricing by home size
+                </Link>
                 <Link href={primaryCostGuide.href} className="home-text-link">
                   {primaryCostGuide.label}
                 </Link>
@@ -430,6 +452,18 @@ export default function ServiceAreaPage({
                   className="home-text-link"
                 >
                   Move-out cleaning cost guide
+                </Link>
+                <Link href="/maid-service-fresno" className="home-text-link">
+                  Recurring maid service in Fresno and Clovis
+                </Link>
+                <Link
+                  href="/apartment-cleaning-fresno"
+                  className="home-text-link"
+                >
+                  Apartment cleaning in Fresno and Clovis
+                </Link>
+                <Link href="/airbnb-cleaning-fresno" className="home-text-link">
+                  Airbnb and short-term rental turnover cleaning
                 </Link>
                 {(area.guideLinks ?? []).map((guide) => (
                   <Link

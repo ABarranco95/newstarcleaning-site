@@ -15,6 +15,7 @@ import MarketPhone from "@/components/MarketPhone";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import SectionActionPair from "@/components/SectionActionPair";
 import Icon, { type IconName } from "@/components/Icon";
 import { homeResultPhotos, cleanBathroomPhoto, emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
 import { googleReviews } from "@/lib/googleReviews";
@@ -109,6 +110,41 @@ const serviceSchemaItems = [
   ...services.map((service) => ({ name: service.name, href: serviceLinks[service.slug] })),
   ...projectServices.map((service) => ({ name: service.name, href: service.href })),
 ];
+
+const specialtyRoutes = [
+  {
+    href: "/maid-service-fresno",
+    meta: "Weekly, bi-weekly, or monthly from $165",
+    title: "Recurring maid service in Fresno and Clovis",
+    description:
+      "Consistent recurring home upkeep with zero long-term contracts, recurring savings after your first visit, and all supplies, HEPA vacuums, and dry blind dusting included.",
+    cta: "See recurring maid service",
+  },
+  {
+    href: "/apartment-cleaning-fresno",
+    meta: "Studios, lofts, condos, and move-outs",
+    title: "Apartment cleaning in Fresno and Clovis",
+    description:
+      "Routine maintenance, deep resets, and empty apartment move-out turnovers across Downtown Fresno, River Park, Woodward Park, Campus Pointe, and Clovis.",
+    cta: "See apartment cleaning",
+  },
+  {
+    href: "/airbnb-cleaning-fresno",
+    meta: "Short-term and furnished rental turnovers",
+    title: "Airbnb and short-term rental cleaning",
+    description:
+      "Checklist-driven guest turnovers between check-out and check-in across Tower District, Fig Garden, Woodward Park, and Old Town Clovis.",
+    cta: "See Airbnb turnover cleaning",
+  },
+  {
+    href: "/pricing",
+    meta: "Standard $165+, Deep $235+, Move-Out $325+",
+    title: "2026 flat-rate pricing guide",
+    description:
+      "Compare flat-rate cleaning prices by home size, recurring discounts, Move-Out Essentials vs. Complete Out-the-Door, and flat add-on rates before you book.",
+    cta: "See flat-rate pricing by home size",
+  },
+] as const;
 
 const primaryAreas = serviceAreas.filter((area) =>
   ["fresno", "clovis", "madera"].includes(area.slug),
@@ -253,6 +289,56 @@ export default function ServicesPage() {
           frequency, and requested work. Laundry, dishes, bed making, organizing, and packing are
           not included.
         </p>
+
+        <SectionActionPair
+          useDirectBooking
+          priceAnchorHref="/book-now"
+          ctaLocation="services_compare"
+          phoneLocation="services_compare_phone"
+          note="Upfront flat rate, $0 charged today."
+        />
+      </section>
+
+      <section
+        className="border-t border-[#E0E4EA] bg-white"
+        aria-labelledby="services-specialty-title"
+      >
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <div>
+              <h2 id="services-specialty-title" className="ns-h2">
+                Specialty &amp; recurring cleaning in Fresno &amp; Clovis
+              </h2>
+              <p className="ns-lead">
+                Dedicated guides for recurring maid schedules, apartments and condos, short-term
+                rental turnovers, and 2026 flat-rate pricing by home size.
+              </p>
+            </div>
+            <Link href="/pricing" className="home-text-link">
+              2026 flat-rate pricing guide
+            </Link>
+          </div>
+          <div className="service-editorial">
+            <div className="se-specialty-grid">
+              {specialtyRoutes.map((item) => (
+                <article key={item.href} className="se-specialty-item">
+                  <div>
+                    <p className="se-specialty-meta">{item.meta}</p>
+                    <h3>
+                      <Link href={item.href}>{item.title}</Link>
+                    </h3>
+                    <p>{item.description}</p>
+                  </div>
+                  <div>
+                    <Link href={item.href} className="se-specialty-link">
+                      {item.cta}
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="site-muted">
@@ -304,6 +390,13 @@ export default function ServicesPage() {
             <GoogleRating prominent />
           </div>
           <ReviewCards reviews={reviews} lead />
+          <SectionActionPair
+            useDirectBooking
+            priceAnchorHref="/book-now"
+            ctaLocation="services_reviews"
+            phoneLocation="services_reviews_phone"
+            note="Insured local crews serving Fresno, Clovis, and Madera."
+          />
         </div>
       </section>
 

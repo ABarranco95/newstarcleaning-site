@@ -10,6 +10,7 @@ import HowItWorks from "@/components/HowItWorks";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import SectionActionPair from "@/components/SectionActionPair";
 import { googleReviews } from "@/lib/googleReviews";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import { Suspense } from "react";
@@ -207,6 +208,27 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         {isMove ? <p className="site-note">{moveOutConditionNote}</p> : null}
       </SiteHero>
 
+      <section aria-labelledby="combo-reviews-title">
+        <div className="ns-section">
+          <div className="ns-section-head">
+            <h2 id="combo-reviews-title" className="ns-h2">
+              What {cityName} and Fresno homeowners say
+            </h2>
+            <GoogleRating prominent />
+          </div>
+          <ReviewCards reviews={reviews} lead />
+          <SectionActionPair
+            useDirectBooking
+            priceAnchorHref={quoteHref}
+            service={quoteFormService(service)}
+            city={cityName}
+            ctaLocation={`service_city_${service.slug}_${citySlug}_reviews`}
+            phoneLocation={`service_city_${service.slug}_${citySlug}_reviews_phone`}
+            note="Upfront flat rate, $0 charged today."
+          />
+        </div>
+      </section>
+
       {content ? <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} /> : null}
 
       <section
@@ -318,12 +340,24 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               <Link href="/checklist" className="home-text-link">
                 See the full room-by-room checklist
               </Link>
+              <Link href="/pricing" className="home-text-link">
+                2026 flat-rate pricing guide
+              </Link>
               <Link href={costGuide.href} className="home-text-link">
                 {costGuide.label}
               </Link>
             </div>
           </div>
         </div>
+        <SectionActionPair
+          useDirectBooking
+          priceAnchorHref={quoteHref}
+          service={quoteFormService(service)}
+          city={cityName}
+          ctaLocation={`service_city_${service.slug}_${citySlug}_scope`}
+          phoneLocation={`service_city_${service.slug}_${citySlug}_scope_phone`}
+          note="All supplies, HEPA vacuums, and dry blind dusting included."
+        />
       </section>
 
       <section className="border-y border-[#E0E4EA] bg-[#F1F3F5]">
@@ -345,6 +379,15 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               flat rate.
             </p>
           ) : null}
+          <SectionActionPair
+            useDirectBooking
+            priceAnchorHref={quoteHref}
+            service={quoteFormService(service)}
+            city={cityName}
+            ctaLocation={`service_city_${service.slug}_${citySlug}_results`}
+            phoneLocation={`service_city_${service.slug}_${citySlug}_results_phone`}
+            note="Real New Star work across Fresno, Clovis, and Madera."
+          />
         </div>
       </section>
 
@@ -352,19 +395,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         <HowItWorks />
       </div>
 
-      <section className="border-y border-[#E0E4EA] bg-[#F1F3F5]">
-        <div className="ns-section">
-          <div className="ns-section-head">
-            <h2 className="ns-h2">What {cityName} and Fresno homeowners say</h2>
-            <GoogleRating prominent />
-          </div>
-          <ReviewCards reviews={reviews} lead />
-        </div>
-      </section>
-
       {area ? (
         <section
-          className="site-section"
+          className="site-section site-rule"
           aria-labelledby="city-service-planning-title"
         >
           <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
@@ -388,8 +421,18 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                 <Link href={`/cleaning-services-${citySlug}?service=${service.slug}`}>
                   All {cityName} house cleaning services
                 </Link>
+                <Link href="/pricing">2026 flat-rate pricing guide</Link>
                 <Link href="/checklist">Room-by-room cleaning checklist</Link>
                 <Link href={costGuide.href}>{costGuide.label}</Link>
+                <Link href="/maid-service-fresno">
+                  Recurring maid service in Fresno and Clovis
+                </Link>
+                <Link href="/apartment-cleaning-fresno">
+                  Apartment cleaning in Fresno and Clovis
+                </Link>
+                <Link href="/airbnb-cleaning-fresno">
+                  Airbnb and short-term rental turnover cleaning
+                </Link>
                 {(area.guideLinks ?? []).slice(0, 2).map((guide) => (
                   <Link key={guide.href} href={guide.href}>
                     {guide.label}
@@ -432,6 +475,18 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       ) : null}
 
       {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
+
+      <div className="site-section pt-0">
+        <SectionActionPair
+          useDirectBooking
+          priceAnchorHref={quoteHref}
+          service={quoteFormService(service)}
+          city={cityName}
+          ctaLocation={`service_city_${service.slug}_${citySlug}_local`}
+          phoneLocation={`service_city_${service.slug}_${citySlug}_local_phone`}
+          note={`Serving ${cityName} with upfront flat-rate pricing and $0 charged today.`}
+        />
+      </div>
 
       <BreadcrumbSchema
         items={[

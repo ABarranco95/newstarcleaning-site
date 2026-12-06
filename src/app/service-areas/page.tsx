@@ -6,6 +6,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import MapEmbed from "@/components/MapEmbed";
 import ProofRow from "@/components/ProofRow";
+import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import MarketPhone from "@/components/MarketPhone";
@@ -95,6 +96,9 @@ export default function ServiceAreasPage() {
                 </div>
               </dl>
               <div className="site-links mt-6">
+                <Link href="/pricing" className="home-text-link">
+                  2026 flat-rate pricing guide
+                </Link>
                 <Link href="/checklist" className="home-text-link">
                   Compare room-by-room checklists
                 </Link>
@@ -110,12 +114,31 @@ export default function ServiceAreasPage() {
                 >
                   2026 Clovis pricing guide
                 </Link>
+                <Link href="/maid-service-fresno" className="home-text-link">
+                  Recurring maid service in Fresno and Clovis
+                </Link>
+                <Link
+                  href="/apartment-cleaning-fresno"
+                  className="home-text-link"
+                >
+                  Apartment cleaning in Fresno and Clovis
+                </Link>
+                <Link href="/airbnb-cleaning-fresno" className="home-text-link">
+                  Airbnb and short-term rental turnover cleaning
+                </Link>
               </div>
             </div>
             <div className="overflow-hidden rounded-[14px] border border-[#E0E4EA] bg-white">
               <MapEmbed showAreasLink={false} />
             </div>
           </div>
+          <SectionActionPair
+            useDirectBooking
+            priceAnchorHref="/book-now"
+            ctaLocation="service_areas_routes"
+            phoneLocation="service_areas_routes_phone"
+            note="Upfront flat rate, $0 charged today."
+          />
         </div>
       </section>
 
