@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import MarketAreas from "@/components/MarketAreas";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -11,6 +10,8 @@ import HomeServices from "@/components/HomeServices";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
+import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
+import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import TrustStrip from "@/components/TrustStrip";
@@ -27,50 +28,82 @@ const directBookingUrl = resolveDirectBookingUrl();
 export const metadata: Metadata = {
   title: { absolute: "Fresno House Cleaning Services | New Star Cleaning" },
   description:
-    "Fresno house cleaning services from local house cleaners serving Fresno, Clovis & Madera. Standard, deep & move-out cleaning priced upfront before you book.",
+    "Upfront flat-rate house cleaning in Fresno, Clovis & Madera from $165. Standard, deep & move-out cleans with supplies included. Book online.",
   alternates: { canonical: "/" },
   ...socialMetadata({
     title: "Fresno House Cleaning Services | New Star Cleaning",
     description:
-      "Fresno house cleaning services from local house cleaners serving Fresno, Clovis & Madera. Standard, deep & move-out cleaning priced upfront before you book.",
+      "Upfront flat-rate house cleaning in Fresno, Clovis & Madera from $165. Standard, deep & move-out cleans with supplies included. Book online.",
     url: "https://newstarcleaning.com",
   }),
 };
 
 const faqs = [
-  { question: "How do I get a price?", answer: "Tap your cleaning type, bedrooms, bathrooms, and home size in the calculator above for an instant Fresno & Clovis estimate, or enter your ZIP when booking online. You always see your confirmed total before you book." },
-  { question: "What's included in move-out vs regular cleaning?", answer: "Every visit follows our room-by-room checklist. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, and carpet shampooing are optional add-ons. We do not haul trash, repair damage, or guarantee a deposit return." },
-  { question: "What isn't included?", answer: "Laundry, dishes, organizing, bed making, moving heavy furniture, exterior windows, pressure washing, biohazard, and repairs aren't included." },
-  { question: "Do I need to supply anything?", answer: "No. We bring our own cleaning supplies." },
-  { question: "When am I charged?", answer: "Nothing is charged when you book. Within 24 hours before the cleaning we place a hold for the visit total, and it becomes the charge after the cleaning is finished." },
-  { question: "What if something was missed?", answer: "Tell us within 24 hours and we come back and make it right at no charge, as long as it was part of the agreed scope." },
-  { question: "Can I cancel or pause recurring cleaning?", answer: "Yes. Cancellation is free until 24 hours before your arrival window (inside 24 hours, 50% of that visit is charged). Recurring service has no contract: pause or stop with 24 hours' notice." },
+  {
+    question: "How do I get a price?",
+    answer:
+      "Pick your cleaning type, bedrooms, bathrooms, and home size in the calculator above for an instant Fresno and Clovis estimate, or enter your ZIP when booking online. You always see your confirmed total before you book.",
+  },
+  {
+    question: "What is included in move-out vs regular cleaning?",
+    answer:
+      "Every visit follows our room-by-room checklist and includes all cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, heavy hand-washed blind slats, and carpet shampooing are optional add-ons (or bundle fridge, oven, and auto-sized windows in Complete Out-the-Door). We do not haul trash, repair damage, or guarantee a deposit return.",
+  },
+  {
+    question: "What isn't included?",
+    answer:
+      "Laundry, dishes, organizing, bed making, moving heavy furniture, exterior windows, pressure washing, biohazard, and repairs aren't included.",
+  },
+  {
+    question: "Do I need to supply anything?",
+    answer:
+      "No. We bring all professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuum equipment.",
+  },
+  {
+    question: "When am I charged?",
+    answer:
+      "Nothing is charged when you book. Within 24 hours before the cleaning we place a hold for the visit total, and it becomes the charge after the cleaning is finished.",
+  },
+  {
+    question: "What if something was missed?",
+    answer:
+      "Tell us within 24 hours and we come back and make it right at no charge, as long as it was part of the agreed scope.",
+  },
+  {
+    question: "Can I cancel or pause recurring cleaning?",
+    answer:
+      "Yes. Cancellation is free until 24 hours before your arrival window (inside 24 hours, 50% of that visit is charged). Recurring service has no contract: pause or stop with 24 hours' notice.",
+  },
 ];
 
-const reviews = ["merle-f", "daumdatta", "joel-s"].map((id) => googleReviews.find((review) => review.id === id)!);
+const reviews = ["merle-f", "daumdatta", "joel-s"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
 const hero = bathroomResultPhotos[0];
 const heroKitchen = homeResultPhotos[0];
 
 export default function Home() {
   return (
     <div className="home-reference">
+      {/* Section 1: Answer-First Daylight Hero */}
       <section className="fresno-hero" aria-labelledby="home-title">
         <div className="fresno-container fresno-hero-grid">
           <div className="fresno-hero-copy min-w-0">
             <p className="fresno-eyebrow">Fresno, Clovis &amp; Madera</p>
 
-            <h1 id="home-title">Fresno house cleaning services, priced upfront.</h1>
+            <h1 id="home-title">Fresno house cleaning services, priced upfront</h1>
 
             <ProofRow tone="light" />
 
             <p className="fresno-hero-lead">
               Local house cleaners in Fresno, Clovis, and Madera for recurring upkeep, deep cleans,
-              and empty-home move-outs, with supplies and liability insurance included.
+              and empty-home move-outs, with all supplies, HEPA vacuums, dry blind dusting, and
+              liability insurance included.
             </p>
           </div>
 
           <div className="fresno-hero-calc min-w-0">
-            <Suspense fallback={<div className="fresno-calc-skeleton">Loading instant estimate...</div>}>
+            <Suspense fallback={<div className="fresno-calc-skeleton">Loading instant estimate</div>}>
               <FresnoInstantPriceCalculator
                 id="price"
                 directBookingUrl={directBookingUrl}
@@ -80,31 +113,17 @@ export default function Home() {
           </div>
 
           <div className="fresno-hero-showcase min-w-0">
-            <div className="fresno-hero-photos">
-              <figure className="hx-photo" data-work-photo="hero">
-                <div className="hx-photo-frame">
-                  <Image
-                    src={hero.src}
-                    alt={hero.alt}
-                    fill preload fetchPriority="high"
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                  />
-                </div>
-                <figcaption>{hero.caption} · New Star work</figcaption>
-              </figure>
-
-              <figure className="fresno-hero-secondary">
-                <div className="fresno-hero-secondary-frame">
-                  <Image
-                    src={heroKitchen.src}
-                    alt={heroKitchen.alt}
-                    fill
-                    sizes="(min-width: 1024px) 560px, 50vw"
-                  />
-                </div>
-                <figcaption>{heroKitchen.caption} · New Star work</figcaption>
-              </figure>
-            </div>
+            <figure className="hx-photo" data-work-photo="hero">
+              <div className="hx-photo-frame">
+                <Image
+                  src={hero.src}
+                  alt={hero.alt}
+                  fill preload fetchPriority="high"
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                />
+              </div>
+              <figcaption className="ns-sr">{hero.caption} - New Star work</figcaption>
+            </figure>
 
             <div className="fresno-hero-bar">
               <div className="fresno-hero-contact">
@@ -119,20 +138,32 @@ export default function Home() {
                 <span className="fresno-hero-hours">Mon-Sat 8am-6pm</span>
               </div>
 
-              <Link href="/checklist" className="home-text-link">
-                45-point checklist <span aria-hidden="true">→</span>
-              </Link>
+              <div className="fresno-hero-links">
+                <Link href="/checklist" className="home-text-link">
+                  45-point checklist
+                </Link>
+                <Suspense
+                  fallback={
+                    <Link href="/book-now" className="home-text-link">
+                      Request a quote
+                    </Link>
+                  }
+                >
+                  <HomeQuoteLink className="home-text-link">Request a quote</HomeQuoteLink>
+                </Suspense>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Section 2: Verbatim Google Reviews Immediately Below Hero */}
       <section id="reviews" className="fresno-band-soft" aria-labelledby="home-reviews-title">
-        <div className="ns-section">
-          <div className="ns-section-head">
+        <div className="fresno-container">
+          <div className="fresno-section-head">
             <div>
-              <h2 id="home-reviews-title" className="ns-h2">
-                What Fresno &amp; Clovis homeowners say.
+              <h2 id="home-reviews-title" className="fresno-h2">
+                What Fresno and Clovis homeowners say
               </h2>
             </div>
             <GoogleRating prominent />
@@ -141,20 +172,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="results" className="fresno-band" aria-labelledby="home-results-title">
+      {/* Section 3: Interactive Room-by-Room Scope Preview right on / */}
+      <section id="whats-included" className="fresno-band" aria-labelledby="home-scope-title">
+        <div className="fresno-container">
+          <div className="fresno-section-head">
+            <div>
+              <h2 id="home-scope-title" className="fresno-h2">
+                What is included in every room
+              </h2>
+              <p className="fresno-sublead">
+                Inspect kitchen, bathroom, bedroom, and move-out tasks before you book. Every visit
+                brings all supplies, color-coded microfiber cloths, HEPA vacuums, and dry dusting of
+                reachable blinds and window sills.
+              </p>
+            </div>
+            <Link href="/checklist" className="home-text-link">
+              Compare all 45 checklist tasks
+            </Link>
+          </div>
+
+          <InteractiveScopeExplorer />
+        </div>
+      </section>
+
+      {/* Section 4: Before & After Real-Work Stage */}
+      <section id="results" className="fresno-band-soft" aria-labelledby="home-results-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
               <h2 id="home-results-title" className="fresno-h2">
-                Slide to inspect our before &amp; after work.
+                Real kitchen and bath results from Fresno-area homes
               </h2>
               <p className="fresno-sublead">
-                Drag the divider or tap any surface below. Every photo comes from a real New Star
-                appointment.
+                Every photo comes from a real New Star Cleaning appointment in Fresno, Clovis, or
+                Madera.
               </p>
             </div>
             <Link href="/our-work" className="home-text-link">
-              See all of our work <span aria-hidden="true">→</span>
+              See all of our work
             </Link>
           </div>
 
@@ -179,20 +234,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="fresno-band fresno-band-soft" aria-labelledby="home-services-title">
+      {/* Section 5: Stacked Architectural Tier Rows & Commercial Band */}
+      <section id="services" className="fresno-band" aria-labelledby="home-services-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
               <h2 id="home-services-title" className="fresno-h2">
-                Fresno house cleaning services for every visit.
+                House cleaning services for every visit
               </h2>
               <p className="fresno-sublead">
                 Compare standard recurring upkeep, deep cleaning resets, and empty-home move-out
-                cleaning from our local house cleaners.
+                cleaning from our local crews.
               </p>
             </div>
             <Link href="/checklist" className="home-text-link">
-              Compare 45-point checklist <span aria-hidden="true">→</span>
+              Compare 45-point checklist
             </Link>
           </div>
 
@@ -200,27 +256,28 @@ export default function Home() {
             <HomeServices photos={{ "deep-cleaning": bathroomResultPhotos[1] }}>
               <p className="home-service-notes">
                 Empty cabinet, drawer, and closet interiors are included in move-in / move-out
-                cleaning. Oven and fridge interiors, interior window glass, carpet shampooing, and
-                cabinet interiors on standard or deep cleans are optional add-ons. We do not
-                guarantee a deposit return.
+                cleaning. Oven and fridge interiors, interior window glass, heavy hand-washed blind
+                slats, carpet shampooing, and cabinet interiors on standard or deep cleans are
+                optional add-ons. We do not guarantee a deposit return.
               </p>
             </HomeServices>
           </Suspense>
 
           <div className="home-commercial-band">
             <div>
-              <h3>Commercial &amp; office cleaning services in Fresno</h3>
+              <h3>Commercial and office cleaning in Fresno</h3>
               <p>
-                Need recurring janitorial work or a final clean after a remodel or build? We walk
-                the space first and put the scope, schedule, and price in writing.
+                Recurring office janitorial and post-construction final cleaning on month-to-month
+                terms with no long contracts, a written walkthrough scope, and a certificate of
+                insurance (COI) available on request.
               </p>
             </div>
             <div className="home-commercial-actions">
               <Link href="/services/commercial-cleaning" className="home-text-link">
-                Commercial cleaning services in Fresno <span aria-hidden="true">→</span>
+                Commercial cleaning in Fresno
               </Link>
               <Link href="/services/post-construction-cleaning" className="home-text-link">
-                Post-construction cleaning <span aria-hidden="true">→</span>
+                Post-construction cleaning
               </Link>
               <Link href="/commercial-quote" className="home-service-book">
                 Request a walkthrough
@@ -234,91 +291,30 @@ export default function Home() {
 
       <HowItWorks />
 
+      {/* Section 6: Service Areas + Crawlable FAQ Accordion + 03 Moon haze Closing Stage */}
       <MarketAreas home />
 
-      <section className="site-muted" aria-labelledby="home-faq-title">
-        <div className="ns-section">
-          <div className="ns-section-head">
-            <h2 id="home-faq-title" className="ns-h2">
-              Before the visit.
+      <section className="fresno-band-soft" aria-labelledby="home-faq-title">
+        <div className="fresno-container">
+          <div className="fresno-section-head">
+            <h2 id="home-faq-title" className="fresno-h2">
+              Questions before your visit
             </h2>
             <Link href="/checklist" className="home-text-link">
-              See the full checklist <span aria-hidden="true">→</span>
+              See the full checklist
             </Link>
           </div>
           <FaqList faqs={faqs} />
         </div>
       </section>
 
-      <section id="quote" aria-labelledby="home-quote-title">
-        <div className="site-section">
-          <div className="rounded-[24px] border border-[#dde5f0] bg-white p-6 shadow-[0_1px_3px_rgb(15_28_46/4%),0_18px_40px_-20px_rgb(15_28_46/12%)] sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-              <div className="site-copy">
-                <p className="ns-kicker">Upfront flat rate · $0 charged today</p>
-                <h2 id="home-quote-title" className="ns-h2">
-                  Ready to book your clean at your flat rate?
-                </h2>
-                <p className="ns-lead">
-                  Lock in your arrival window online in 60 seconds, jump back to the instant calculator above, or text our local Fresno team directly. Mon-Sat 8am-6pm.
-                </p>
-                <div className="mt-4">
-                  <Suspense
-                    fallback={
-                      <Link href="/book-now" className="home-text-link">
-                        Get a quote →
-                      </Link>
-                    }
-                  >
-                    <HomeQuoteLink className="home-text-link">
-                      Prefer a custom quote on /book-now <span aria-hidden="true">→</span>
-                    </HomeQuoteLink>
-                  </Suspense>
-                </div>
-              </div>
-              <div className="grid gap-3">
-                {directBookingUrl ? (
-                  <Suspense fallback={<Link href="/book-now" className="home-button w-full">Book online at your price →</Link>}>
-                    <BookingPortalLink
-                      baseUrl={directBookingUrl}
-                      sourcePage="/"
-                      ctaLocation="home_closing_band"
-                      label="Book online at your price →"
-                      showIcon={false}
-                      className="home-button w-full"
-                    />
-                  </Suspense>
-                ) : (
-                  <Link href="/book-now" className="home-button w-full">
-                    Book online at your price →
-                  </Link>
-                )}
-                <a href="#price" className="home-button-secondary w-full">
-                  Jump to instant calculator ↑
-                </a>
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link"
-                    data-phone-location="home_quote"
-                  >
-                    <Icon name="message" />
-                    <span>Text {business.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={business.phoneHref}
-                    className="home-text-link"
-                    data-phone-location="home_quote_call"
-                  >
-                    <Icon name="phone" />
-                    <span>Call {business.phoneDisplay}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div id="quote">
+        <PriceCtaBand
+          photo={heroKitchen}
+          line="Book online at your price in 60 seconds with $0 charged today, backed by our 24-hour make-it-right promise."
+          phoneLocation="home_quote"
+        />
+      </div>
 
       <script
         type="application/ld+json"

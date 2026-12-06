@@ -13,11 +13,11 @@ const choices = [
   {
     slug: "standard-cleaning",
     label: "Standard cleaning",
-    fit: "Regular upkeep weekly, every other week or monthly.",
+    fit: "Regular upkeep weekly, every other week, or monthly.",
     includes: [
-      "Counters and backsplashes wiped where cleared",
-      "Stovetop, knobs, and range hood cleaned",
-      "Bathrooms, mirrors, dusting, and floors in every room",
+      "Kitchen counters, sink, stovetop, range hood, and empty microwave interior",
+      "Bathrooms scrubbed and sanitized, mirrors polished, and floors vacuumed and mopped",
+      "All supplies, HEPA vacuums, and dry dusting of reachable blinds and window sills included",
     ],
     photo: "kitchen-island-clean-new-star.webp",
     alt: "Kitchen island, cooktop and pendant lights",
@@ -25,11 +25,11 @@ const choices = [
   {
     slug: "deep-cleaning",
     label: "Deep cleaning",
-    fit: "A first visit or a reset when buildup has set in.",
+    fit: "A first visit or seasonal reset when buildup has set in.",
     includes: [
-      "Counters, sink, backsplash, and stovetop scrubbed",
-      "Baseboards, trim, door frames, and reachable vents",
-      "Extra time on shower tile, glass, and floor edges",
+      "Everything in Standard plus heavy shower-glass mineral descaling and reachable tile detail",
+      "Baseboards, door frames, door fronts, switch plates, vents, and ceiling fans hand-wiped",
+      "Cabinet fronts, pulls, window sills, and floor edges detailed across every room",
     ],
     photo: "clean-bathroom-new-star.webp",
     alt: "Bathroom with marble shower and freestanding tub",
@@ -37,11 +37,11 @@ const choices = [
   {
     slug: "move-out-cleaning",
     label: "Move-in / move-out",
-    fit: "Empty-home cleaning before the keys change hands.",
+    fit: "Empty-home turnover before keys change hands.",
     includes: [
-      "Full deep-cleaning scope across empty rooms",
-      "Empty cabinet, drawer, and closet interiors wiped",
-      "Oven and refrigerator interiors available as add-ons",
+      "Full deep-cleaning scope across empty rooms, baseboards, doors, reachable blinds, and floors",
+      "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets wiped inside and out",
+      "Optional Complete Out-the-Door bundle adds inside fridge, oven, and auto-sized interior windows",
     ],
     photo: "dining-kitchen-turnover-new-star.webp",
     alt: "Empty dining room and kitchen during a move-out cleaning",
@@ -117,7 +117,7 @@ export default function HomeServices({
                 </Link>
               )}
               <Link href={`/services/${choice.slug}#whats-included`} className="home-text-link">
-                What&apos;s included <span aria-hidden="true">→</span>
+                What&apos;s included
               </Link>
             </div>
           </article>
