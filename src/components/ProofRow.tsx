@@ -12,13 +12,13 @@ export default function ProofRow({ tone }: ProofRowProps) {
     <div className={`ns-proof-row${isDark ? " ns-proof-row-dark" : ""}`} data-vector-trust-strip>
       <div className="ns-trust-strip">
         <GoogleRating onDark={isDark} />
-        <span className="ns-trust-sep" aria-hidden="true">·</span>
-        <span className="ns-trust-pill">
+        <span className="ns-trust-divider" aria-hidden="true" />
+        <span className="ns-trust-item-inline">
           <Icon name="shield" className="ns-trust-icon" />
           <span>Liability Insured</span>
         </span>
-        <span className="ns-trust-sep" aria-hidden="true">·</span>
-        <span className="ns-trust-pill">
+        <span className="ns-trust-divider" aria-hidden="true" />
+        <span className="ns-trust-item-inline">
           <Icon name="check" className="ns-trust-icon" />
           <span>24-Hr Re-Clean</span>
         </span>
