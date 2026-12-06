@@ -22,6 +22,12 @@ const residentialLinks: NavLink[] = [
   { label: "Move-in / move-out", href: "/services/move-out-cleaning", price: "From $325", sub: "Empty home plus inside cabinets" },
 ];
 
+const specialtyLinks: NavLink[] = [
+  { label: "Recurring maid service", href: "/maid-service-fresno" },
+  { label: "Apartment & condo cleaning", href: "/apartment-cleaning-fresno" },
+  { label: "Airbnb & rental turnovers", href: "/airbnb-cleaning-fresno" },
+];
+
 const businessLinks: NavLink[] = [
   { label: "Office & commercial", href: "/services/commercial-cleaning" },
   { label: "Post-construction", href: "/services/post-construction-cleaning" },
@@ -62,15 +68,26 @@ export default function HomeHeader() {
   const serviceLinks = residentialLinks;
   const areaLinks = centralValleyLinks;
   const mobileGroups: { title: string; links: NavLink[] }[] = [
+    { title: "Specialty home cleaning", links: specialtyLinks },
     { title: "Areas", links: [...areaLinks, ...fresnoNeighborhoodLinks, { label: "All service areas", href: "/service-areas" }] },
-    { title: "Guides & company", links: [{ label: "Cost guides", href: "/blog" }, { label: "About New Star", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "All services", href: "/services" }] },
+    {
+      title: "Pricing, guides & company",
+      links: [
+        { label: "Pricing & cost guide", href: "/pricing" },
+        { label: "Local cleaning guides", href: "/blog" },
+        { label: "About New Star", href: "/about" },
+        { label: "Contact", href: "/contact" },
+        { label: "All services", href: "/services" },
+      ],
+    },
     { title: "Fresno-area businesses", links: [...businessLinks, { label: "Request a walkthrough", href: "/commercial-quote" }] },
   ];
   const pathname = usePathname();
   const quoteHref = siteQuoteHref(pathname, "");
   const routeService = siteQuoteParams(pathname, "").get("service");
   const localService = residentialLinks.find((link) => pathname !== link.href && link.href === `/services/${routeService}`);
-  const servicesCurrent = pathname === "/services" || pathname.startsWith("/services/") || Boolean(localService);
+  const specialtyCurrent = specialtyLinks.some((link) => pathname === link.href);
+  const servicesCurrent = pathname === "/services" || pathname.startsWith("/services/") || specialtyCurrent || Boolean(localService);
   const currentLocation = (href: string): "page" | "location" | undefined => {
     if (pathname === href) return "page";
     if (localService && href === localService.href) return "location";
@@ -156,6 +173,10 @@ export default function HomeHeader() {
         </Link>
 
         <nav className="home-desktop-nav" aria-label="Main navigation">
+          <Link href="/checklist" aria-current={currentLocation("/checklist")} className={currentLocation("/checklist") ? "is-active" : undefined}>
+            What&apos;s Included
+          </Link>
+
           <div
             ref={panel}
             className={`home-nav-item home-nav-panel${servicesOpen ? " is-open" : ""}`}
@@ -183,6 +204,11 @@ export default function HomeHeader() {
                     {link.price ? <span className="text-sm font-bold text-slate tabular-nums">{link.price}</span> : null}
                   </Link>
                 ))}
+                {specialtyLinks.map((link) => (
+                  <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} className="home-services-panel-link">
+                    {link.label}
+                  </Link>
+                ))}
               </div>
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Fresno-area businesses</p>
@@ -197,16 +223,15 @@ export default function HomeHeader() {
               </div>
               <div className="home-services-panel-group">
                 <p className="home-services-panel-label">Before you book</p>
-                <Link href="/checklist" className="home-services-panel-more">45-point checklist</Link>
-                <Link href="/our-work" className="home-services-panel-more">Before &amp; after gallery</Link>
-                <Link href="/services" className="home-services-panel-more">All services</Link>
+                <Link href="/pricing" aria-current={currentLocation("/pricing")} className="home-services-panel-more">Pricing &amp; cost guide</Link>
+                <Link href="/checklist" aria-current={currentLocation("/checklist")} className="home-services-panel-more">45-point checklist</Link>
+                <Link href="/our-work" aria-current={currentLocation("/our-work")} className="home-services-panel-more">Before &amp; after gallery</Link>
+                <Link href="/blog" aria-current={currentLocation("/blog")} className="home-services-panel-more">Local cleaning guides</Link>
+                <Link href="/services" aria-current={currentLocation("/services")} className="home-services-panel-more">All services</Link>
               </div>
             </div>
           </div>
 
-          <Link href="/checklist" aria-current={currentLocation("/checklist")} className={currentLocation("/checklist") ? "is-active" : undefined}>
-            What&apos;s Included
-          </Link>
           <Link href="/our-work" aria-current={currentLocation("/our-work")} className={currentLocation("/our-work") ? "is-active" : undefined}>
             Before &amp; After
           </Link>
@@ -250,8 +275,8 @@ export default function HomeHeader() {
             </div>
           </div>
 
-          <Link href="/blog" aria-current={currentLocation("/blog")} className={currentLocation("/blog") ? "is-active" : undefined}>
-            Cost Guides
+          <Link href="/pricing" aria-current={currentLocation("/pricing")} className={currentLocation("/pricing") ? "is-active" : undefined}>
+            Pricing
           </Link>
         </nav>
 
@@ -322,15 +347,18 @@ export default function HomeHeader() {
             <div className="home-mobile-group">
               <p className="home-mobile-group-title">Residential cleaning</p>
               <div>
+                <Link href="/checklist" aria-current={currentLocation("/checklist")} onClick={() => setOpen(false)}>
+                  <span className="font-bold text-primary">What&apos;s Included (45-Point Checklist)</span>
+                </Link>
+                <Link href="/pricing" aria-current={currentLocation("/pricing")} onClick={() => setOpen(false)}>
+                  <span className="font-bold text-primary">Pricing &amp; cost guide</span>
+                </Link>
                 {serviceLinks.map((link) => (
                   <Link key={link.href} href={link.href} aria-current={currentLocation(link.href)} onClick={() => setOpen(false)}>
                     <span className="font-bold text-ink">{link.label}</span>
                     <span className="text-sm font-bold text-slate tabular-nums">{link.price}</span>
                   </Link>
                 ))}
-                <Link href="/checklist" aria-current={currentLocation("/checklist")} onClick={() => setOpen(false)}>
-                  <span className="font-bold text-primary">What&apos;s Included (45-Point Checklist)</span>
-                </Link>
                 <Link href="/our-work" aria-current={currentLocation("/our-work")} onClick={() => setOpen(false)}>
                   <span className="font-bold text-primary">Before &amp; After Work Photos</span>
                 </Link>

@@ -75,7 +75,7 @@ export default function SiteHero({
           (photo ? (
             <figure className="site-hero-photo" data-work-photo="hero">
               <div
-                className={`site-hero-photo-frame !aspect-[4/3] sm:!aspect-[16/10] !rounded-[var(--radius-lg,14px)] overflow-hidden ${
+                className={`site-hero-photo-frame !rounded-[var(--radius-lg,14px)] overflow-hidden ${
                   isDark
                     ? "!border-white/15 !bg-[#0E2A4D]"
                     : "!border-[#E0E4EA] !bg-[#F1F3F5]"
