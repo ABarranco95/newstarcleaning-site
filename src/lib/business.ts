@@ -6,6 +6,7 @@ export const business = {
   phoneE164: "+1-559-785-2822",
   phoneHref: "tel:+15597852822",
   email: "support@newstarcleaning.com",
+  hoursDisplay: "Mon-Sat 8am-6pm",
   // Public Google identity (Angel / Front, 2026-11-16): the surviving verified
   // profile is CID 17160713985942079636, service-area only, no public street
   // address. The retired 132 W Nees Ave listing is gone; its review link now

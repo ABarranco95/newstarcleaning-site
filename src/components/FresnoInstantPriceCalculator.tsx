@@ -38,6 +38,8 @@ export interface FresnoInstantPriceCalculatorProps {
   directBookingUrl?: string | null;
   source?: string;
   compact?: boolean;
+  offer?: "first_deep_20";
+  lockService?: boolean;
 }
 
 type MoveOutPackageTier = "ESSENTIALS" | "COMPLETE";
@@ -124,6 +126,8 @@ export default function FresnoInstantPriceCalculator({
   directBookingUrl,
   source = "instant_calculator",
   compact = false,
+  offer,
+  lockService = false,
 }: FresnoInstantPriceCalculatorProps) {
   const pathname = usePathname();
   const uid = useId();
@@ -241,11 +245,15 @@ export default function FresnoInstantPriceCalculator({
     return estimate.standardOneTime;
   }, [estimate, frequency]);
 
+  const baseDeepDollars = estimate.deepClean;
+  const offerDeepDollars =
+    offer === "first_deep_20" ? Math.max(235, Math.round(baseDeepDollars * 0.8)) : baseDeepDollars;
+
   const activeDollars =
     service === "STANDARD"
       ? activeStandardPrice
       : service === "DEEP"
-        ? estimate.deepClean
+        ? offerDeepDollars
         : moveOutTier === "COMPLETE"
           ? moveOutBundle.completeDollars
           : moveOutBundle.essentialsDollars;
@@ -451,33 +459,35 @@ export default function FresnoInstantPriceCalculator({
       ) : null}
 
       {/* 1. Service Type Segmented Control (10px outer -> 6px active navy thumb) */}
-      <div
-        role="group"
-        aria-label="Cleaning service type"
-        className="grid grid-cols-3 gap-1 rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] p-1"
-      >
-        {SERVICE_TABS.map((tab) => {
-          const selected = service === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                recordInteraction(tab.key);
-                setService(tab.key);
-              }}
-              className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-[6px] px-2 py-2 text-center text-[14px] font-bold transition-[background-color,color,transform] duration-120 active:scale-[0.985] sm:text-[15px] ${
-                selected
-                  ? "bg-[#0E2A4D] text-white"
-                  : "bg-transparent text-[#525D6E] hover:text-[#111927]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      {!lockService ? (
+        <div
+          role="group"
+          aria-label="Cleaning service type"
+          className="grid grid-cols-3 gap-1 rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] p-1"
+        >
+          {SERVICE_TABS.map((tab) => {
+            const selected = service === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  recordInteraction(tab.key);
+                  setService(tab.key);
+                }}
+                className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-[6px] px-2 py-2 text-center text-[14px] font-bold transition-[background-color,color,transform] duration-120 active:scale-[0.985] sm:text-[15px] ${
+                  selected
+                    ? "bg-[#0E2A4D] text-white"
+                    : "bg-transparent text-[#525D6E] hover:text-[#111927]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {/* 2. Home Size Selectors */}
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -765,7 +775,16 @@ export default function FresnoInstantPriceCalculator({
               <span className="text-[36px] font-bold leading-[1.1] tracking-[-0.015em] text-[#111927] tabular-nums">
                 ${activeDollars}
               </span>
-              <span className="text-[15px] text-[#525D6E]">flat rate</span>
+              {offer === "first_deep_20" && service === "DEEP" && offerDeepDollars < baseDeepDollars ? (
+                <>
+                  <span className="text-[16px] text-[#525D6E] line-through tabular-nums">
+                    ${baseDeepDollars}
+                  </span>
+                  <span className="text-[14px] font-bold text-[#166440]">20% off first clean</span>
+                </>
+              ) : (
+                <span className="text-[15px] text-[#525D6E]">flat rate</span>
+              )}
             </div>
           )}
         </div>
@@ -792,6 +811,7 @@ export default function FresnoInstantPriceCalculator({
                 refCode={referralHints.ref}
                 hood={referralHints.hood}
                 day={referralHints.day}
+                offer={offer}
                 sourcePage={pathname}
                 ctaLocation="instant_calculator"
                 label={ctaLabel}

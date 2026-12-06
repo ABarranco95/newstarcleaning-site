@@ -5,39 +5,58 @@ import Icon from "@/components/Icon";
 import { business } from "@/lib/business";
 
 type PaidQuoteStickyCTAProps = {
-  formRef: RefObject<HTMLElement | null>;
-  isSubmitting: boolean;
+  formRef?: RefObject<HTMLElement | null>;
+  isSubmitting?: boolean;
   label: string;
-  onClick: () => void;
+  onClick?: () => void;
+  onCallClick?: () => void;
+  href?: string;
   activeStep?: number;
   bookingAvailable?: boolean;
 };
 
+function sanitizeStickyLabel(value: string): string {
+  return value.replace(/\s*(?:\u2192|\u2197|->)\s*$/g, "").trim();
+}
+
 export default function PaidQuoteStickyCTA({
   formRef,
-  isSubmitting,
+  isSubmitting = false,
   label,
   onClick,
+  onCallClick,
+  href,
   activeStep,
   bookingAvailable = false,
 }: PaidQuoteStickyCTAProps) {
   const [actionInView, setActionInView] = useState(false);
 
   useEffect(() => {
-    const form = formRef.current;
+    const form = formRef?.current;
     const scope = activeStep ? form?.querySelector(`[data-quote-step="${activeStep}"]`) : form;
-    const actions = scope?.querySelectorAll<HTMLButtonElement>(
-      'button[type="submit"], [data-paid-booking] button, [data-quote-next]',
+    const actions = scope?.querySelectorAll<HTMLElement>(
+      'button[type="submit"], [data-paid-booking] button, [data-quote-next], .fresno-calc-cta',
     );
-    if (!actions?.length) return;
+    if (!actions?.length || typeof IntersectionObserver === "undefined") return;
     const visibility = new Map<Element, boolean>();
+    const syncInitial = () => {
+      const vh = window.innerHeight || 0;
+      let anyVisible = false;
+      actions.forEach((action) => {
+        const rect = action.getBoundingClientRect();
+        const visible = rect.height > 0 && rect.top < vh + 120 && rect.bottom > 0;
+        visibility.set(action, visible);
+        if (visible) anyVisible = true;
+      });
+      setActionInView(anyVisible);
+    };
+    syncInitial();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) visibility.set(entry.target, entry.isIntersecting);
         setActionInView([...visibility.values()].some(Boolean));
       },
       {
-        // Step aside before either in-form action reaches the fixed bar.
         rootMargin: "0px 0px 120px 0px",
       },
     );
@@ -45,69 +64,91 @@ export default function PaidQuoteStickyCTA({
     return () => observer.disconnect();
   }, [formRef, activeStep, bookingAvailable]);
 
-  // While someone is typing, the phone keyboard is up and a fixed bar would
-  // sit on top of the field they're filling, so step aside until they leave.
+  // While someone is typing in a field, the mobile keyboard is up and a fixed
+  // dock would cover the active input, so step aside until they leave the field.
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {
-    const form = formRef.current;
-    if (!form) return;
     const viewport = window.visualViewport;
-    const update = () =>
-      setTyping(
-        Boolean(
-          form.contains(document.activeElement) &&
-            document.activeElement?.matches("input:not([type=checkbox]):not([type=radio]), select, textarea"),
-        ) || Boolean(viewport && window.innerHeight - viewport.height > 150),
+    const update = () => {
+      const active = document.activeElement;
+      const inForm = formRef?.current ? formRef.current.contains(active) : true;
+      const editingField = Boolean(
+        inForm &&
+          active?.matches(
+            "input:not([type=checkbox]):not([type=radio]), select, textarea, [contenteditable='true']",
+          ),
       );
+      const keyboardOpen = Boolean(viewport && window.innerHeight - viewport.height > 150);
+      setTyping(editingField || keyboardOpen);
+    };
     update();
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", update);
     viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
     return () => {
       document.removeEventListener("focusin", update);
       document.removeEventListener("focusout", update);
       viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
     };
   }, [formRef]);
 
-  if (actionInView || isSubmitting || typing) return null;
+  if (isSubmitting || typing) return null;
+
+  const cleanLabel = sanitizeStickyLabel(label) || "See price & book";
 
   return (
     <div
       data-sticky-paid
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e2e8f0]/90 bg-white/92 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] shadow-[0_-10px_28px_-14px_rgb(15_28_46/16%)] backdrop-blur-md md:hidden"
+      data-action-in-view={actionInView ? "true" : undefined}
+      hidden={actionInView}
+      role="region"
+      aria-label="Quick contact and booking actions"
+      className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-paper data-[action-in-view=true]:hidden md:hidden"
     >
-      <div className="mx-auto flex max-w-md items-center gap-2.5">
+      <div className="mx-auto flex max-w-md items-center gap-2">
         <a
           href={business.phoneHref}
+          onClick={onCallClick}
           aria-label={`Call ${business.phoneDisplay}`}
-          title={`Call ${business.phoneDisplay}`}
           data-phone-location="paid_sticky_contact"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#d6e0ec] bg-[#f4f7fb] text-primary transition-all hover:border-primary/40 hover:bg-[#eaf0f8] active:scale-[0.97]"
+          className="inline-flex h-12 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-navy bg-paper px-3 text-[14px] font-bold text-navy transition-colors hover:bg-band active:scale-[0.985]"
         >
-          <Icon name="phone" className="h-[19px] w-[19px]" />
-          <span className="ns-sr">Call {business.phoneDisplay}</span>
+          <Icon name="phone" className="h-[18px] w-[18px]" />
+          <span>Call</span>
         </a>
         <a
           href={business.phoneHref.replace("tel:", "sms:")}
           aria-label={`Text ${business.phoneDisplay}`}
-          title={`Text ${business.phoneDisplay}`}
           data-phone-location="paid_sticky_contact"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#d6e0ec] bg-[#f4f7fb] text-primary transition-all hover:border-primary/40 hover:bg-[#eaf0f8] active:scale-[0.97]"
+          className="inline-flex h-12 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-navy bg-paper px-3 text-[14px] font-bold text-navy transition-colors hover:bg-band active:scale-[0.985]"
         >
-          <Icon name="message" className="h-[19px] w-[19px]" />
-          <span className="ns-sr">Text {business.phoneDisplay}</span>
+          <Icon name="message" className="h-[18px] w-[18px]" />
+          <span>Text</span>
         </a>
-        <button
-          type="button"
-          onClick={onClick}
-          data-cta-location="sticky_paid"
-          data-sticky-mode={bookingAvailable ? "book" : "quote"}
-          className="flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-[14px] bg-primary px-4 text-[15px] font-bold tracking-[-0.01em] text-white shadow-[0_4px_14px_-4px_rgb(18_50_91/45%)] transition-all hover:bg-primary-light active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <span className="truncate">{label}</span>
-        </button>
+        {href ? (
+          <a
+            href={href}
+            onClick={onClick}
+            data-cta-location="sticky_paid"
+            data-sticky-mode={bookingAvailable ? "book" : "quote"}
+            className="inline-flex h-12 min-w-[44px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-gold bg-gold px-4 text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
+          >
+            <span className="truncate">{cleanLabel}</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onClick}
+            data-cta-location="sticky_paid"
+            data-sticky-mode={bookingAvailable ? "book" : "quote"}
+            className="inline-flex h-12 min-w-[44px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-gold bg-gold px-4 text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
+          >
+            <span className="truncate">{cleanLabel}</span>
+          </button>
+        )}
       </div>
     </div>
   );

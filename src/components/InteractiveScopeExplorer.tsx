@@ -86,7 +86,7 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
     { text: "Counters and backsplashes wiped clean where cleared", addedIn: "STANDARD" },
     { text: "Stovetop, burner grates, control knobs, and range hood exterior cleaned", addedIn: "STANDARD" },
     { text: "Empty microwave interior wiped clean plus refrigerator and dishwasher exteriors polished", addedIn: "STANDARD" },
-    { text: "Sink basin scrubbed, faucet fixtures shined, and cabinet fronts spot-cleaned", addedIn: "STANDARD" },
+    { text: "Sink basin scrubbed, faucet fixtures polished dry, and cabinet fronts spot-cleaned", addedIn: "STANDARD" },
     { text: "Kitchen floors vacuumed with HEPA-grade equipment and mopped; accessible trash emptied", addedIn: "STANDARD" },
     {
       text: "Cabinet fronts, pulls, range hood, and backsplash grease buildup detailed by hand",

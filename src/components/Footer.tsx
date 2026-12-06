@@ -5,6 +5,6 @@ import HomeFooter from "@/components/HomeFooter";
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname.startsWith("/google-ads")) return null;
+  if (pathname.startsWith("/google-ads") || pathname.startsWith("/lp")) return null;
   return <HomeFooter />;
 }

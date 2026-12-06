@@ -80,7 +80,7 @@ const ROOM_CARDS: RoomCard[] = [
       },
       {
         id: 5,
-        task: "Range hood exterior wiped and shined",
+        task: "Range hood exterior degreased and wiped clean",
         inclusion: "all-visits",
       },
       {

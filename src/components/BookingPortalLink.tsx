@@ -56,6 +56,7 @@ type BookingPortalLinkProps = {
   refCode?: string;
   hood?: string;
   day?: string;
+  offer?: string;
   sourcePage?: string;
   ctaLocation?: string;
   label?: ReactNode;
@@ -133,6 +134,7 @@ export default function BookingPortalLink({
   refCode,
   hood,
   day,
+  offer,
   sourcePage,
   ctaLocation,
   label = "Start my booking",
@@ -173,7 +175,7 @@ export default function BookingPortalLink({
       const value = searchParams.get(key) || stored?.[key];
       if (value) url.searchParams.set(key, value);
     });
-    const offerParam = searchParams.get("offer");
+    const offerParam = offer || searchParams.get("offer");
     if (offerParam === "first_deep_20") {
       url.searchParams.set("offer", offerParam);
     }
@@ -218,7 +220,7 @@ export default function BookingPortalLink({
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
     );
     return url.toString();
-  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day, home, snapshot, transferHomeDetails]);
+  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day, offer, home, snapshot, transferHomeDetails]);
 
   // The correlation ID is minted at click time and stamped onto the anchor
   // before navigation, so the analytics event and the booking URL carry
@@ -333,6 +335,10 @@ export default function BookingPortalLink({
             }
           }
         }
+      }
+      const activeOffer = offer || searchParams.get("offer");
+      if (activeOffer === "first_deep_20") {
+        url.searchParams.set("offer", "first_deep_20");
       }
       url.searchParams.set("nsc_handoff", handoffId);
       if (sessionId) url.searchParams.set("funnelSessionId", sessionId);
