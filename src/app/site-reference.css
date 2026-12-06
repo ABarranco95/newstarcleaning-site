@@ -170,11 +170,13 @@
 
   @media (max-width: 639px) {
     .home-reference .ns-section, .site-reference .ns-section, .site-reference .site-section { padding-block: 64px; }
-    .site-hero { gap: 16px; padding: 18px 20px 28px; }
+    .site-hero { gap: 12px; padding: 14px 20px 24px; }
+    .site-breadcrumbs { margin-bottom: 4px; }
+    .site-hero-description { margin-top: 8px; font-size: 16px; line-height: 1.45; }
     .site-hero-copy { order: 1; }
     .site-hero-action { order: 2; }
     .site-hero-photo { order: 3; }
-    .ns-proof-row { margin-top: 10px; }
+    .ns-proof-row { margin-top: 8px; }
     .site-local-plan { grid-template-columns: 1fr; }
     .site-local-plan > figure { max-width: 280px; }
   }
@@ -251,7 +253,7 @@
     padding: 3px;
   }
   .ns-price-picker[data-hero-compact] .ns-price-segments span {
-    min-height: 40px;
+    min-height: 44px;
     font-size: 14px;
   }
   .ns-price-picker[data-hero-compact] .ns-price-fields {
@@ -287,7 +289,12 @@
   .ns-price-picker[data-hero-compact][data-has-zip] .ns-price-output,
   .ns-price-picker[data-hero-compact] .ns-price-output[data-instant-preview] {
     margin-top: 10px;
-    padding: 10px 12px;
+    padding: 10px 0 2px;
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .ns-price-picker[data-hero-compact] .ns-price-label {
     font-size: 13px;
@@ -342,6 +349,46 @@
     .ns-price-picker[data-hero-compact] .ns-price-fields {
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.78fr) minmax(0, 0.85fr) minmax(0, 1.45fr);
       gap: 8px;
+    }
+  }
+  @media (max-width: 639px) {
+    .ns-price-picker[data-hero-compact] {
+      padding: 12px 14px;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-fields {
+      gap: 6px 8px;
+      margin-top: 8px;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-fields label {
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+    .ns-price-picker[data-hero-compact][data-has-zip] .ns-price-output,
+    .ns-price-picker[data-hero-compact] .ns-price-output[data-instant-preview] {
+      margin-top: 8px;
+      padding: 8px 0 0;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-value {
+      font-size: clamp(1.85rem, 1.65rem + 1vw, 2.5rem);
+      line-height: 1.05;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-help,
+    .ns-price-picker[data-hero-compact] .ns-price-caption {
+      line-height: 1.3;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-start {
+      margin-top: 8px;
+    }
+  }
+  @media (pointer: coarse) {
+    .site-breadcrumbs a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      margin-block: -8px;
+    }
+    .ns-price-picker[data-hero-compact] .ns-price-segments span {
+      min-height: 48px;
     }
   }
 }

@@ -172,9 +172,9 @@ export default function ChecklistPage() {
                 {getFullIncludedList(service.slug).map((group) => (
                   <div
                     key={group.title}
-                    className="rounded-[14px] border border-[#E0E4EA] bg-white p-6 last:sm:col-span-2"
+                    className="rounded-lg border border-hairline bg-paper p-6 last:sm:col-span-2"
                   >
-                    <h4 className="text-lg font-bold text-[#0E2A4D]">{group.title}</h4>
+                    <h4 className="text-lg font-bold text-navy">{group.title}</h4>
                     <ul className="site-list">
                       {group.items.map((item) => (
                         <li key={item}>{item}</li>
@@ -211,13 +211,13 @@ export default function ChecklistPage() {
           </div>
           <div className="grid gap-8 lg:grid-cols-3">
             {services.map((service) => (
-              <article key={service.slug} className="border-t border-[#E0E4EA] pt-5">
+              <article key={service.slug} className="border-t border-hairline pt-5">
                 <h3>{service.name}</h3>
                 <dl className="mt-5 space-y-5">
                   {service.availableAddOns.map((addOn) => (
                     <div key={addOn.title}>
-                      <dt className="font-bold text-[#111927]">{addOn.title}</dt>
-                      <dd className="mt-1.5 leading-relaxed text-[#525D6E]">{addOn.description}</dd>
+                      <dt className="font-bold text-ink">{addOn.title}</dt>
+                      <dd className="mt-1.5 leading-relaxed text-slate">{addOn.description}</dd>
                     </div>
                   ))}
                 </dl>
@@ -254,7 +254,7 @@ export default function ChecklistPage() {
             </div>
           </div>
           <div
-            className="overflow-x-auto rounded-[14px] border border-[#E0E4EA] bg-white"
+            className="overflow-x-auto rounded-lg border border-hairline bg-paper"
             tabIndex={0}
             role="region"
             aria-label="Service comparison table"

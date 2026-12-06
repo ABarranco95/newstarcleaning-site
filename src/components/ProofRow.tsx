@@ -8,18 +8,18 @@ interface ProofRowProps {
 export default function ProofRow({ tone }: ProofRowProps) {
   const isDark = tone === "dark";
   const dividerClass = isDark
-    ? "hidden sm:inline-block h-3.5 w-px shrink-0 bg-white/20"
-    : "hidden sm:inline-block h-3.5 w-px shrink-0 bg-[#E0E4EA]";
+    ? "hidden sm:inline-block h-3.5 w-px shrink-0 bg-on-dark-line"
+    : "hidden sm:inline-block h-3.5 w-px shrink-0 bg-hairline";
   const itemClass = isDark
-    ? "inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold leading-[1.35] text-white"
-    : "inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-bold leading-[1.35] text-[#111927]";
+    ? "inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-bold leading-snug text-on-dark"
+    : "inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-bold leading-snug text-ink";
   const iconClass = isDark
-    ? "h-3.5 w-3.5 shrink-0 text-[#E5A524]"
-    : "h-3.5 w-3.5 shrink-0 text-[#0E2A4D]";
+    ? "h-3.5 w-3.5 shrink-0 text-gold"
+    : "h-3.5 w-3.5 shrink-0 text-navy";
 
   return (
     <div
-      className={`ns-proof-row${isDark ? " ns-proof-row-dark" : ""} mt-3 max-w-full`}
+      className={`ns-proof-row${isDark ? " ns-proof-row-dark" : ""} mt-2 sm:mt-3 max-w-full`}
       data-vector-trust-strip
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">

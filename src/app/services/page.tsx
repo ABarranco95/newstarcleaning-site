@@ -300,7 +300,7 @@ export default function ServicesPage() {
       </section>
 
       <section
-        className="border-t border-[#E0E4EA] bg-white"
+        className="border-t border-hairline bg-paper"
         aria-labelledby="services-specialty-title"
       >
         <div className="ns-section">
@@ -375,7 +375,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className="bg-white [&_.site-muted]:bg-white">
+      <div className="bg-paper [&_.site-muted]:bg-paper">
         <HowItWorks priceHref="/book-now#price" />
       </div>
 
@@ -421,10 +421,10 @@ export default function ServicesPage() {
               <Link
                 key={area.slug}
                 href={`/cleaning-services-${area.slug}`}
-                className="flex min-h-20 flex-col justify-center gap-2 border-t border-[#E0E4EA] py-4 text-[#0E2A4D]"
+                className="flex min-h-20 flex-col justify-center gap-2 border-t border-hairline py-4 text-navy"
               >
                 <strong className="text-xl font-bold">{area.name}</strong>
-                <span className="text-sm text-[#525D6E]">{area.county}</span>
+                <span className="text-sm text-slate">{area.county}</span>
               </Link>
             ))}
           </div>

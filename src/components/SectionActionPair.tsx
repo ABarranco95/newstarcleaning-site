@@ -18,10 +18,10 @@ export interface SectionActionPairProps {
 }
 
 const PRIMARY_CLASS =
-  "inline-flex min-h-[48px] items-center justify-center rounded-[10px] bg-[#E5A524] px-5 py-2.5 text-[16px] font-bold leading-[1.35] text-[#111927] transition-[background-color,transform] duration-120 hover:bg-[#d2951c] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2A4D]";
+  "inline-flex min-h-12 items-center justify-center rounded-md bg-gold px-5 py-2.5 text-base font-bold leading-snug text-on-gold transition-[background-color,transform] duration-120 hover:bg-gold-hover active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 const PHONE_CLASS =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-[#E0E4EA] bg-[#FFFFFF] px-4 py-2.5 text-[16px] font-bold leading-[1.35] text-[#0E2A4D] tabular-nums transition-[border-color,background-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-[#F1F3F5] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E2A4D]";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-hairline bg-paper px-4 py-2.5 text-base font-bold leading-snug text-navy tabular-nums transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 export default function SectionActionPair({
   primaryLabel = "See your price & book",
@@ -38,7 +38,7 @@ export default function SectionActionPair({
 
   return (
     <div
-      className={`mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E0E4EA] pt-5 ${className}`.trim()}
+      className={`mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5 ${className}`.trim()}
     >
       <div className="flex flex-wrap items-center gap-3">
         {useDirectBooking && directBookingUrl ? (
@@ -75,7 +75,7 @@ export default function SectionActionPair({
       </div>
 
       {note ? (
-        <p className="text-[14px] font-normal leading-[1.45] text-[#525D6E]">
+        <p className="text-sm font-normal leading-normal text-slate">
           {note}
         </p>
       ) : null}

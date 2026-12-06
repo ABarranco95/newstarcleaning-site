@@ -21,8 +21,8 @@
   .ns-rating-stars svg { width: 14px; height: 14px; }
   .ns-rating-label { color: var(--color-slate); font-weight: 400; }
   .ns-rating-dark .ns-rating-label { color: var(--color-on-dark-soft); }
-  .ns-rating-lg { padding: 8px 14px; border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-paper); box-shadow: none; }
-  .ns-rating-lg.ns-rating-dark { border-color: var(--color-on-dark-line); background: rgb(255 255 255 / 8%); box-shadow: none; }
+  .ns-rating-lg { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .ns-rating-lg.ns-rating-dark { border: 0; background: transparent; box-shadow: none; }
   .ns-rating-lg .ns-rating-badge { gap: 6px; font-size: 14px; }
   .ns-rating-lg .ns-rating-g { width: 17px; height: 17px; }
   .ns-rating-lg .ns-rating-stars svg { width: 15px; height: 15px; }
@@ -121,7 +121,7 @@
   .ns-price-home > div:last-child { grid-column: 1 / -1; }
   .ns-price-home[data-collapsed], .ns-price-action[hidden] { display: none; }
   .ns-price-home-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-band-subtle); font-size: 14px; font-weight: 700; color: var(--color-ink); line-height: 1.4; }
-  .ns-price-home-summary button { flex-shrink: 0; min-height: 36px; padding-inline: 6px; font-size: 14px; font-weight: 700; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .ns-price-home-summary button { flex-shrink: 0; min-height: 44px; padding-inline: 6px; font-size: 14px; font-weight: 700; color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .ns-price-fields input, .ns-price-fields select { display: block; width: 100%; min-width: 0; min-height: 52px; padding: 10px 14px; border: 1px solid var(--color-slate); border-radius: var(--radius-md); background-color: var(--color-paper); color: var(--color-ink); font-size: 16px; font-weight: 400; line-height: 1.4; font-variant-numeric: tabular-nums; transition: border-color var(--motion-press), background-color var(--motion-press); }
   .ns-price-fields input::placeholder { font-weight: 400; color: var(--color-slate); }
   .ns-price-fields input:hover, .ns-price-fields select:hover { border-color: var(--color-navy); }
@@ -233,7 +233,7 @@
   }
   @media (max-width: 519px) {
     .qf-tiles { grid-template-columns: 1fr; gap: 8px; }
-    .qf-tile { min-height: 0; padding: 12px 44px 12px 14px; }
+    .qf-tile { min-height: 48px; padding: 12px 44px 12px 14px; }
     .qf-tile::after { top: 50%; transform: translateY(-50%); }
   }
   .qf-head h2 { text-wrap: balance; }
@@ -370,5 +370,8 @@
     .cost-guide-tiers { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .cost-guide-tier { padding: 14px 16px; }
     .cost-guide-tier-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+  }
+  @media (pointer: coarse) {
+    .ns-price-home-summary button { min-height: 48px; }
   }
 }

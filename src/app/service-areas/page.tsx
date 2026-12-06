@@ -57,13 +57,13 @@ export default function ServiceAreasPage() {
       <MarketAreas directory />
 
       <section
-        className="border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="border-y border-hairline bg-band-subtle"
         aria-labelledby="service-areas-map-title"
       >
         <div className="site-section">
           <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
             <div className="site-copy">
-              <p className="text-sm text-[#525D6E]">Active Fresno-area routes</p>
+              <p className="text-sm text-slate">Active Fresno-area routes</p>
               <h2 id="service-areas-map-title" className="ns-h2 mt-2">
                 Serving Fresno, Clovis and Madera
               </h2>
@@ -73,12 +73,12 @@ export default function ServiceAreasPage() {
                 planned Madera routes including Tesoro Viejo, Riverstone, and
                 Madera Ranchos (93636, 93637).
               </p>
-              <dl className="mt-6 grid gap-4 border-t border-[#E0E4EA] pt-6 sm:grid-cols-2">
+              <dl className="mt-6 grid gap-4 border-t border-hairline pt-6 sm:grid-cols-2">
                 <div>
-                  <dt className="text-sm font-bold text-[#111927]">
+                  <dt className="text-sm font-bold text-ink">
                     Local housing stock we clean daily
                   </dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-[#525D6E]">
+                  <dd className="mt-1 text-sm leading-relaxed text-slate">
                     Single-story ranch homes in Old Fig Garden and Madera
                     Ranchos, two-story Clovis Unified tract layouts in Harlan
                     Ranch and Loma Vista, Woodward Park estates, and Tower
@@ -86,10 +86,10 @@ export default function ServiceAreasPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-bold text-[#111927]">
+                  <dt className="text-sm font-bold text-ink">
                     Upfront pricing floors
                   </dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-[#525D6E] tabular-nums">
+                  <dd className="mt-1 text-sm leading-relaxed text-slate tabular-nums">
                     Standard cleaning from $165, deep cleaning from $235, and
                     empty-home move-in/move-out cleaning from $325.
                   </dd>
@@ -128,7 +128,7 @@ export default function ServiceAreasPage() {
                 </Link>
               </div>
             </div>
-            <div className="overflow-hidden rounded-[14px] border border-[#E0E4EA] bg-white">
+            <div className="overflow-hidden rounded-lg border border-hairline bg-paper">
               <MapEmbed showAreasLink={false} />
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function ServiceAreasPage() {
 
       <section aria-labelledby="service-areas-address-title">
         <div className="site-section">
-          <div className="grid gap-8 rounded-[14px] border border-[#E0E4EA] bg-white p-6 sm:p-10 lg:grid-cols-[7fr_5fr] lg:items-center">
+          <div className="grid gap-8 rounded-lg border border-hairline bg-paper p-6 sm:p-10 lg:grid-cols-[7fr_5fr] lg:items-center">
             <div>
               <h2 id="service-areas-address-title">
                 Not sure if we cover your street?
@@ -159,7 +159,7 @@ export default function ServiceAreasPage() {
               <MarketPhone
                 text
                 label="Text our Fresno team"
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[10px] bg-[#E5A524] px-5 text-base font-bold text-[#111927] transition-transform duration-150 active:scale-[0.985]"
+                className="inline-flex min-h-13 items-center justify-center rounded-md bg-gold px-5 text-base font-bold text-on-gold transition-[background-color,transform] duration-120 hover:bg-gold-hover active:scale-[0.985]"
               />
               <Suspense
                 fallback={

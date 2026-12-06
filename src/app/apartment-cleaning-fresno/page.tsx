@@ -136,7 +136,7 @@ export default function ApartmentCleaningFresnoPage() {
       {/* Section 1: Hero + Real New Star Photo + PricePicker */}
       <SiteHero
         title="Apartment and condo cleaning in Fresno and Clovis"
-        description="Flat-rate cleaning for Downtown Fresno lofts, North Fresno apartments, Campus Pointe rentals, and Clovis townhomes. Upfront pricing from $165 with supplies, HEPA vacuums, and liability insurance included."
+        description="Flat-rate apartment, loft, and condo cleaning in Fresno and Clovis from $165, supplies included."
         photo={bathroomResultPhotos[1]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
