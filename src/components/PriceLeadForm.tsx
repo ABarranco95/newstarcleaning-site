@@ -240,7 +240,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-[#E0E4EA] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2A4D] transition-[border-color,background-color,transform] duration-120 hover:border-[#0E2A4D] hover:bg-[#F1F3F5] active:scale-[0.985]"
+      className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-hairline bg-paper px-3.5 py-2 text-sm font-bold text-navy transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985]"
     >
       <svg
         viewBox="0 0 20 20"
@@ -417,6 +417,80 @@ function PriceLeadFormContent({
   const bookableService: ResidentialService =
     draft.service === "Deep cleaning" || draft.service === "Move-in / move-out cleaning" ? draft.service : "Standard recurring cleaning";
 
+  const instantPreview = (() => {
+    if (
+      walkthrough ||
+      postal ||
+      unsureSize ||
+      openEnded ||
+      !sizeBand ||
+      sizeBand.max === null ||
+      !/^\d+$/.test(draft.bedrooms) ||
+      !/^\d+(\.5)?$/.test(draft.bathrooms)
+    ) {
+      return null;
+    }
+    const serviceType =
+      draft.service === "Deep cleaning"
+        ? ("DEEP" as const)
+        : draft.service === "Move-in / move-out cleaning"
+          ? ("MOVE_OUT" as const)
+          : ("STANDARD" as const);
+    if (largeHomePhotoRequired({ serviceType, sqft: sizeBand.min })) {
+      return null;
+    }
+    const beds = Number(draft.bedrooms);
+    const baths = Math.floor(Number(draft.bathrooms));
+    const halfBaths = Number(draft.bathrooms) % 1 === 0 ? 0 : 1;
+    if (beds > 10 || baths > 10) return null;
+    const rawLowCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.min,
+      frequency: "ONE_TIME",
+      condition: "normal",
+    }).totalPrice;
+    const rawHighCents = calculateFresnoPrice({
+      serviceType,
+      beds,
+      baths,
+      halfBaths,
+      sqft: sizeBand.max,
+      frequency: "ONE_TIME",
+      condition: "dusty",
+    }).totalPrice;
+    const lowDollars = Math.floor(rawLowCents / 100);
+    const highDollars = Math.ceil(Math.max(rawHighCents, rawLowCents) / 100);
+    const lowFormatted = previewCurrency.format(lowDollars);
+    const highFormatted = previewCurrency.format(highDollars);
+    const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
+    const biweeklyDollars =
+      serviceType === "STANDARD"
+        ? Math.round(
+            calculateFresnoPrice({
+              serviceType: "STANDARD",
+              beds,
+              baths,
+              halfBaths,
+              sqft: sizeBand.min,
+              frequency: "BIWEEKLY",
+              condition: "normal",
+            }).totalPrice / 100,
+          )
+        : null;
+    return {
+      range,
+      lowCents: lowDollars * 100,
+      highCents: highDollars * 100,
+      biweekly:
+        biweeklyDollars !== null && biweeklyDollars < lowDollars
+          ? previewCurrency.format(biweeklyDollars)
+          : null,
+    };
+  })();
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const hints = captureReferralUrlHints(params);
@@ -461,21 +535,59 @@ function PriceLeadFormContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // A price becomes ready once; both placements share the set, so the same
-  // price is never reported twice on one page.
-  const priceLowCents = ready?.priceLowCents;
-  const priceHighCents = ready?.priceHighCents;
-  const readyMarket = ready?.market;
+  // Emit price_view once per distinct price/home state (for both pre-ZIP
+  // instantPreview and post-ZIP ready), shared across both placements.
+  const effectiveLowCents = ready?.priceLowCents ?? instantPreview?.lowCents;
+  const effectiveHighCents = ready?.priceHighCents ?? instantPreview?.highCents;
+  const effectiveMarket = ready?.market ?? (instantPreview ? "fresno_preview" : undefined);
+  const effectiveSqft = ready?.bookableSqft || bookableUrlSqft(draft.size) || "";
+  const effectiveCity = postal || (defaultCity && isLocalCity(defaultCity) ? defaultCity : "") || "";
   useEffect(() => {
-    if (!readyMarket || priceLowCents === undefined) return;
-    const key = JSON.stringify([draft.service, draft.bedrooms, draft.bathrooms, draft.size, postal, readyMarket, priceLowCents, priceHighCents]);
+    if (!effectiveMarket || effectiveLowCents === undefined) return;
+    const key = JSON.stringify([
+      draft.service,
+      draft.bedrooms,
+      draft.bathrooms,
+      draft.size,
+      postal || "",
+      effectiveMarket,
+      effectiveLowCents,
+      effectiveHighCents,
+    ]);
     if (!claimPriceView(key)) return;
     trackFunnelEvent("price_view", {
       source: priceSource || source,
       service: leadService,
-      home: { priceLowCents, priceHighCents },
+      city: effectiveCity || undefined,
+      page: typeof window !== "undefined" ? window.location.pathname : pathname,
+      home: completedHome(
+        {
+          bedrooms: draft.bedrooms,
+          bathrooms: draft.bathrooms,
+          sqft: effectiveSqft,
+          city: postal || effectiveCity || "",
+          service: draft.service,
+        },
+        effectiveLowCents,
+        effectiveHighCents,
+      ),
     });
-  }, [draft.service, leadService, draft.bedrooms, draft.bathrooms, draft.size, postal, readyMarket, priceLowCents, priceHighCents, priceSource, source]);
+  }, [
+    draft.service,
+    leadService,
+    draft.bedrooms,
+    draft.bathrooms,
+    draft.size,
+    postal,
+    effectiveMarket,
+    effectiveSqft,
+    effectiveCity,
+    effectiveLowCents,
+    effectiveHighCents,
+    priceSource,
+    source,
+    pathname,
+  ]);
 
   const trackFormStart = () => {
     if (!claimFormStart()) return;
@@ -537,7 +649,7 @@ function PriceLeadFormContent({
         city: postal || draft.zip,
         page: page(),
         ctaLocation: "step_1",
-        home: completedHome({ bedrooms: draft.bedrooms, bathrooms: draft.bathrooms, sqft: draft.size, city: postal || "", service: draft.service }, ready?.priceLowCents, ready?.priceHighCents),
+        home: completedHome({ bedrooms: draft.bedrooms, bathrooms: draft.bathrooms, sqft: effectiveSqft, city: postal || "", service: draft.service }, effectiveLowCents, effectiveHighCents),
       });
     }
     setError("");
@@ -850,24 +962,34 @@ function PriceLeadFormContent({
           service: bookableService,
           page: page(),
           ctaLocation: "sticky_paid_book",
-          home: completedHome({
-            service: bookableService,
-            bedrooms: draft.bedrooms,
-            bathrooms: draft.bathrooms,
-            sqft: ready.bookableSqft,
-          }),
+          home: completedHome(
+            {
+              service: bookableService,
+              bedrooms: draft.bedrooms,
+              bathrooms: draft.bathrooms,
+              sqft: ready.bookableSqft,
+              city: postal || referralHints.resolvedZip || "",
+            },
+            effectiveLowCents,
+            effectiveHighCents,
+          ),
         });
         trackFunnelEvent("booking_handoff_started", {
           source,
           service: bookableService,
           page: page(),
           handoffId: handoffId || undefined,
-          home: completedHome({
-            service: bookableService,
-            bedrooms: draft.bedrooms,
-            bathrooms: draft.bathrooms,
-            sqft: ready.bookableSqft,
-          }),
+          home: completedHome(
+            {
+              service: bookableService,
+              bedrooms: draft.bedrooms,
+              bathrooms: draft.bathrooms,
+              sqft: ready.bookableSqft,
+              city: postal || referralHints.resolvedZip || "",
+            },
+            effectiveLowCents,
+            effectiveHighCents,
+          ),
         });
       } catch {
         // Analytics must not interrupt synchronous handoff.
@@ -881,12 +1003,17 @@ function PriceLeadFormContent({
         service: bookableService,
         page: page(),
         ctaLocation: "sticky_paid_book",
-        home: completedHome({
-          service: bookableService,
-          bedrooms: draft.bedrooms,
-          bathrooms: draft.bathrooms,
-          sqft: ready.bookableSqft,
-        }),
+        home: completedHome(
+          {
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: ready.bookableSqft,
+            city: postal || referralHints.resolvedZip || "",
+          },
+          effectiveLowCents,
+          effectiveHighCents,
+        ),
       });
     } catch {
       // Analytics must not interrupt synchronous handoff.
@@ -973,78 +1100,6 @@ function PriceLeadFormContent({
     });
   })();
 
-  const instantPreview = (() => {
-    if (
-      walkthrough ||
-      postal ||
-      unsureSize ||
-      openEnded ||
-      !sizeBand ||
-      sizeBand.max === null ||
-      !/^\d+$/.test(draft.bedrooms) ||
-      !/^\d+(\.5)?$/.test(draft.bathrooms)
-    ) {
-      return null;
-    }
-    const serviceType =
-      draft.service === "Deep cleaning"
-        ? ("DEEP" as const)
-        : draft.service === "Move-in / move-out cleaning"
-          ? ("MOVE_OUT" as const)
-          : ("STANDARD" as const);
-    if (largeHomePhotoRequired({ serviceType, sqft: sizeBand.min })) {
-      return null;
-    }
-    const beds = Number(draft.bedrooms);
-    const baths = Math.floor(Number(draft.bathrooms));
-    const halfBaths = Number(draft.bathrooms) % 1 === 0 ? 0 : 1;
-    if (beds > 10 || baths > 10) return null;
-    const lowCents = calculateFresnoPrice({
-      serviceType,
-      beds,
-      baths,
-      halfBaths,
-      sqft: sizeBand.min,
-      frequency: "ONE_TIME",
-      condition: "normal",
-    }).totalPrice;
-    const highCents = calculateFresnoPrice({
-      serviceType,
-      beds,
-      baths,
-      halfBaths,
-      sqft: sizeBand.max,
-      frequency: "ONE_TIME",
-      condition: "dusty",
-    }).totalPrice;
-    const lowDollars = Math.floor(lowCents / 100);
-    const highDollars = Math.ceil(Math.max(highCents, lowCents) / 100);
-    const lowFormatted = previewCurrency.format(lowDollars);
-    const highFormatted = previewCurrency.format(highDollars);
-    const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
-    const biweeklyDollars =
-      serviceType === "STANDARD"
-        ? Math.round(
-            calculateFresnoPrice({
-              serviceType: "STANDARD",
-              beds,
-              baths,
-              halfBaths,
-              sqft: sizeBand.min,
-              frequency: "BIWEEKLY",
-              condition: "normal",
-            }).totalPrice / 100,
-          )
-        : null;
-    return {
-      range,
-      biweekly:
-        biweeklyDollars !== null && biweeklyDollars < lowDollars
-          ? previewCurrency.format(biweeklyDollars)
-          : null,
-    };
-  })();
-
   const handleShareQuote = () => {
     const baseHref = typeof window !== "undefined" ? window.location.href : "https://newstarcleaning.com/";
     void shareOrCopyQuoteLink({
@@ -1103,7 +1158,7 @@ function PriceLeadFormContent({
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
-              className="mt-2.5 rounded-[10px] border border-[#166440]/25 bg-[#F1F3F5] px-3 py-2 text-[14px] leading-[1.45] text-[#111927]"
+              className="mt-2 border-t border-hairline pt-2 text-sm leading-snug text-ink"
             >
               {recurringPreview.message}
             </p>
@@ -1200,6 +1255,8 @@ function PriceLeadFormContent({
               day={referralHints.day}
               source={source}
               ctaLocation={paidSearch ? "paid_live_price" : "organic_live_price"}
+              priceLowCents={effectiveLowCents}
+              priceHighCents={effectiveHighCents}
             />
           </div>
         ) : null}
@@ -1341,7 +1398,7 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2 text-[14px] font-bold leading-[1.45] text-[#111927]"
+              className="mb-3 rounded-md border border-gold/60 bg-band-subtle px-3 py-2 text-sm font-bold leading-snug text-ink"
             >
               {neighborBadgeText}
             </div>
@@ -1681,24 +1738,34 @@ function PriceLeadFormContent({
           service: bookableService,
           page: page(),
           ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
-          home: completedHome({
-            service: bookableService,
-            bedrooms: draft.bedrooms,
-            bathrooms: draft.bathrooms,
-            sqft: preZipBookableSqft,
-          }),
+          home: completedHome(
+            {
+              service: bookableService,
+              bedrooms: draft.bedrooms,
+              bathrooms: draft.bathrooms,
+              sqft: preZipBookableSqft,
+              city: referralHints.resolvedZip || "",
+            },
+            effectiveLowCents,
+            effectiveHighCents,
+          ),
         });
         trackFunnelEvent("booking_handoff_started", {
           source,
           service: bookableService,
           page: page(),
           handoffId: handoffId || undefined,
-          home: completedHome({
-            service: bookableService,
-            bedrooms: draft.bedrooms,
-            bathrooms: draft.bathrooms,
-            sqft: preZipBookableSqft,
-          }),
+          home: completedHome(
+            {
+              service: bookableService,
+              bedrooms: draft.bedrooms,
+              bathrooms: draft.bathrooms,
+              sqft: preZipBookableSqft,
+              city: referralHints.resolvedZip || "",
+            },
+            effectiveLowCents,
+            effectiveHighCents,
+          ),
         });
       } catch {
         // Analytics must not interrupt synchronous handoff.
@@ -1724,12 +1791,17 @@ function PriceLeadFormContent({
         service: bookableService,
         page: page(),
         ctaLocation: paidSearch ? "paid_prezip_book" : "organic_prezip_book",
-        home: completedHome({
-          service: bookableService,
-          bedrooms: draft.bedrooms,
-          bathrooms: draft.bathrooms,
-          sqft: preZipBookableSqft,
-        }),
+        home: completedHome(
+          {
+            service: bookableService,
+            bedrooms: draft.bedrooms,
+            bathrooms: draft.bathrooms,
+            sqft: preZipBookableSqft,
+            city: referralHints.resolvedZip || "",
+          },
+          effectiveLowCents,
+          effectiveHighCents,
+        ),
       });
     } catch {
       // Analytics must not interrupt synchronous handoff.
@@ -1751,7 +1823,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-[#E5A524]/60 bg-[#F1F3F5] px-3 py-2.5 text-[14px] leading-[1.45] text-[#111927]"
+            className="mb-3 flex items-start gap-2.5 rounded-md border border-gold/60 bg-band-subtle px-3 py-2.5 text-sm leading-snug text-ink"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1761,14 +1833,14 @@ function PriceLeadFormContent({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#0E2A4D]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
             >
               <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
             </svg>
             <div className="min-w-0">
-              <p className="font-bold text-[#111927]">{neighborBadgeText}</p>
+              <p className="font-bold text-ink">{neighborBadgeText}</p>
               {referralHints.dayLabel ? (
-                <p className="mt-0.5 text-[14px] text-[#525D6E]">
+                <p className="mt-0.5 text-sm text-slate">
                   Local route day: crews in your corridor on {referralHints.dayLabel}.
                 </p>
               ) : null}
@@ -1897,11 +1969,11 @@ function PriceLeadFormContent({
         {!outOfArea ? (
           <div
             data-testid="price-form-trust-strip"
-            className="mt-2.5 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 border-t border-[#E0E4EA] pt-2.5 text-[13px] leading-[1.35] text-[#525D6E]"
+            className="mt-2.5 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 border-t border-hairline pt-2.5 text-sm leading-snug text-slate"
           >
-            <span className="inline-flex items-center gap-1 font-bold text-[#111927]">
+            <span className="inline-flex items-center gap-1 font-bold text-ink">
               <span className="tabular-nums">5.0</span>
-              <span className="inline-flex items-center gap-[1.5px] text-[#E5A524]" aria-hidden="true">
+              <span className="inline-flex items-center gap-0.5 text-gold" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((index) => (
                   <svg key={index} viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 shrink-0">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z" />

@@ -44,6 +44,8 @@ export default function PaidPriceBookingButton({
   primary = false,
   source = "google-ads",
   ctaLocation = "paid_live_price",
+  priceLowCents,
+  priceHighCents,
 }: {
   baseUrl: string;
   service: "Deep cleaning" | "Standard recurring cleaning" | "Move-in / move-out cleaning";
@@ -58,6 +60,8 @@ export default function PaidPriceBookingButton({
   primary?: boolean;
   source?: string;
   ctaLocation?: string;
+  priceLowCents?: number;
+  priceHighCents?: number;
 }) {
   const [destination] = useState<string | null>(() => {
     try {
@@ -126,12 +130,12 @@ export default function PaidPriceBookingButton({
               trackFunnelEvent("booking_cta_click", {
                 source, service, page: window.location.pathname,
                 ctaLocation,
-                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet }),
+                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
               });
               trackFunnelEvent("booking_handoff_started", {
                 source, service, page: window.location.pathname,
                 handoffId: handoffId || undefined,
-                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet }),
+                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
               });
             } catch { /* Analytics must not interrupt the synchronous handoff. */ }
             return;
@@ -141,7 +145,7 @@ export default function PaidPriceBookingButton({
             trackFunnelEvent("booking_cta_click", {
               source, service, page: window.location.pathname,
               ctaLocation,
-              home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet }),
+              home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
             });
           } catch { /* Analytics must not interrupt the synchronous handoff. */ }
         }}
