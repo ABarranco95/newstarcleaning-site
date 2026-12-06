@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
           "Claude-SearchBot",
           "PerplexityBot",
           "Google-Extended",
+          "Applebot-Extended",
           "Bingbot",
         ],
         allow: "/",
@@ -22,5 +23,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://newstarcleaning.com/sitemap.xml",
+    host: "https://newstarcleaning.com",
   };
 }

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
-import { indexableServiceCityPages, type ServiceCityContent } from "@/lib/serviceCityPages";
+import {
+  indexableServiceCityPages,
+  type ServiceCityContent,
+} from "@/lib/serviceCityPages";
 
 const serviceLabels: Record<ServiceCityContent["serviceSlug"], string> = {
   "standard-cleaning": "Standard cleaning",
@@ -22,20 +25,26 @@ export function ServiceCityLocalIntro({
   cityName: string;
 }) {
   const siblings = indexableServiceCityPages.filter(
-    (page) => page.citySlug === content.citySlug && page.serviceSlug !== content.serviceSlug,
+    (page) =>
+      page.citySlug === content.citySlug &&
+      page.serviceSlug !== content.serviceSlug,
   );
+  const heading = content.localHeading.replace(/\.$/, "");
 
   return (
-    <section className="site-section site-rule" aria-labelledby="city-service-local-title">
-      <div className="site-split">
+    <section
+      className="site-section site-rule"
+      aria-labelledby="city-service-local-title"
+    >
+      <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
         <div className="site-copy">
-          <h2 id="city-service-local-title">{content.localHeading}</h2>
+          <h2 id="city-service-local-title">{heading}</h2>
           {content.local.map((paragraph) => (
             <p key={paragraph} className="site-intro">
               {paragraph}
             </p>
           ))}
-          <div className="site-links">
+          <div className="site-links mt-6">
             {siblings.map((sibling) => (
               <Link
                 key={sibling.serviceSlug}
@@ -45,16 +54,24 @@ export function ServiceCityLocalIntro({
                 {serviceLabels[sibling.serviceSlug]} in {cityName}
               </Link>
             ))}
-            <Link href={`/cleaning-services-${content.citySlug}`} className="home-text-link">
-              All {cityName} services
+            <Link
+              href={`/cleaning-services-${content.citySlug}`}
+              className="home-text-link"
+            >
+              All {cityName} cleaning services
             </Link>
           </div>
         </div>
-        <ul className="site-list">
-          {content.homeNotes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
+        <div className="rounded-[14px] border border-[#E0E4EA] bg-[#F1F3F5] p-6">
+          <h3 className="text-base font-bold text-[#111927]">
+            Local notes for {cityName} homes
+          </h3>
+          <ul className="site-list mt-3">
+            {content.homeNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -69,11 +86,18 @@ export function ServiceCityFaqs({
   cityName: string;
 }) {
   return (
-    <section className="site-section site-split site-rule" aria-labelledby="city-service-faq-title">
+    <section
+      className="site-section site-split site-rule"
+      aria-labelledby="city-service-faq-title"
+    >
       <div className="site-copy">
         <h2 id="city-service-faq-title">
-          {serviceLabels[content.serviceSlug]} questions in {cityName}.
+          {serviceLabels[content.serviceSlug]} questions in {cityName}
         </h2>
+        <p className="site-intro">
+          Answers specific to {cityName} homes, pricing floors, and included
+          scope.
+        </p>
       </div>
       <FaqList faqs={content.faqs} />
     </section>
