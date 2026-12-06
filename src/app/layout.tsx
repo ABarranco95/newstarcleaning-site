@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Newsreader, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
@@ -15,11 +15,19 @@ import MobileContactActions from "@/components/MobileContactActions";
 import { Suspense } from "react";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
 
-const jakarta = Plus_Jakarta_Sans({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-
+  weight: "700",
+  style: "normal",
   display: "swap",
+  variable: "--font-display",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
@@ -70,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={`${newsreader.variable} ${sourceSans.variable}`}>
       <body className="font-sans antialiased text-ink bg-cream">
         <AnalyticsTags />
         <PageViewTracker />
@@ -78,7 +86,7 @@ export default function RootLayout({
         <WebsiteCallTracker />
         <SchemaMarkup />
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-dvh">{children}</main>
         <Footer />
         <Suspense fallback={null}><MobileContactActions /></Suspense>
       </body>
