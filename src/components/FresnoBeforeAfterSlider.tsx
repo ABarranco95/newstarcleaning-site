@@ -176,11 +176,11 @@ export default function FresnoBeforeAfterSlider({
           : null;
 
   return (
-    <div className="space-y-6" data-testid="fresno-before-after-slider">
+    <div className="min-w-0 max-w-full space-y-6" data-testid="fresno-before-after-slider">
       <div
         role="tablist"
         aria-label="Room and surface comparison tabs"
-        className="flex items-center gap-6 overflow-x-auto border-b border-[#E0E4EA] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-8"
+        className="flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 border-b border-[#E0E4EA] sm:flex-nowrap sm:gap-8 sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {SURFACE_TABS.map((surface) => {
           const selected = surface.id === activeSurface.id;

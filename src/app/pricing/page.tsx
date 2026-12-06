@@ -196,43 +196,26 @@ export default function PricingPage() {
       <SiteHero
         title="Fresno and Clovis house cleaning prices"
         description="Upfront flat-rate pricing across Fresno, Clovis, and Madera with zero hourly surprises. Every visit includes supplies, HEPA vacuums, dry blind dusting, and liability insurance."
+        photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "Home", href: "/" },
         ]}
-        aside={
-          <Suspense
-            fallback={
-              <div className="rounded-lg border border-hairline bg-paper p-6 text-base text-slate">
-                Loading instant flat-rate calculator
-              </div>
-            }
-          >
-            <FresnoInstantPriceCalculator
-              id="price"
-              directBookingUrl={directBookingUrl}
-              source="pricing_hub_calc"
-            />
-          </Suspense>
-        }
       >
-        <div className="space-y-4">
-          <div className="hidden lg:block">
-            <WorkPhoto photo={homeResultPhotos[0]} hero />
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-base text-slate tabular-nums">
-            <a
-              href={business.phoneHref}
-              data-phone-location="pricing_hero"
-              className="inline-flex min-h-11 items-center gap-2 font-bold text-navy underline underline-offset-4"
-            >
-              <Icon name="phone" />
-              <span>{business.phoneDisplay}</span>
-            </a>
-            <span>Mon-Sat 8am-6pm</span>
-            <span>$0 charged at booking</span>
-          </div>
-        </div>
+        <Suspense
+          fallback={
+            <div className="rounded-lg border border-hairline bg-paper p-6 text-base text-slate">
+              Loading instant flat-rate calculator
+            </div>
+          }
+        >
+          <FresnoInstantPriceCalculator
+            id="price"
+            directBookingUrl={directBookingUrl}
+            source="pricing_hub_calc"
+            compact
+          />
+        </Suspense>
       </SiteHero>
 
       {/* Section 2: Verbatim Google Reviews directly below hero */}

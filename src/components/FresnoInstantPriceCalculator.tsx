@@ -121,7 +121,7 @@ function resolveZipCityLabel(zip: string): string {
 function formatCompactSqftOption(id: string, label: string, isCustom?: boolean): string {
   if (id === "under-1200") return "< 1,200";
   if (isCustom) return "3,500+";
-  return label;
+  return label.replace(/\s*sq\s*ft$/i, "");
 }
 
 function CheckMark() {
@@ -142,7 +142,7 @@ function CheckMark() {
 }
 
 const SELECT_CLASS =
-  "block w-full min-w-0 min-h-[46px] sm:min-h-[48px] cursor-pointer appearance-none rounded-[10px] border border-[#525D6E]/45 bg-white py-2 pr-6 pl-2 sm:pr-8 sm:pl-3 text-[16px] font-normal leading-[1.35] text-[#111927] tabular-nums transition-[border-color,background-color] duration-120 hover:border-[#0E2A4D] focus:border-[#0E2A4D] focus:outline-none focus:ring-2 focus:ring-[#0E2A4D]/20 bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A4D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")] bg-[length:14px] sm:bg-[length:16px] bg-[position:right_7px_center] sm:bg-[position:right_10px_center] bg-no-repeat";
+  "block w-full max-w-full min-w-0 min-h-[46px] sm:min-h-[48px] cursor-pointer appearance-none overflow-hidden text-ellipsis rounded-[10px] border border-[#525D6E]/45 bg-white py-2 pr-6 pl-2 sm:pr-8 sm:pl-3 text-[16px] font-normal leading-[1.35] text-[#111927] tabular-nums transition-[border-color,background-color] duration-120 hover:border-[#0E2A4D] focus:border-[#0E2A4D] focus:outline-none focus:ring-2 focus:ring-[#0E2A4D]/20 bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2A4D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")] bg-[length:14px] sm:bg-[length:16px] bg-[position:right_7px_center] sm:bg-[position:right_10px_center] bg-no-repeat";
 
 const TEXT_INPUT_CLASS =
   "block w-full min-w-0 min-h-[46px] rounded-[10px] border border-[#525D6E]/45 bg-white px-3 py-2 text-[16px] font-normal leading-[1.35] text-[#111927] placeholder:text-[#525D6E] transition-[border-color] duration-120 hover:border-[#0E2A4D] focus:border-[#0E2A4D] focus:outline-none focus:ring-2 focus:ring-[#0E2A4D]/20";
@@ -1027,14 +1027,14 @@ export default function FresnoInstantPriceCalculator({
 
         {/* Arbor Trail Trust Strip Directly Under Primary Button */}
         <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] leading-[1.35] text-[#525D6E]">
-          <span className="inline-flex items-center -space-x-1.5" aria-hidden="true">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-white bg-[#0E2A4D] text-[11px] font-bold text-white">
+          <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+            <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-[6px] bg-[#0E2A4D] px-1 text-[11px] font-bold text-white">
               MF
             </span>
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-white bg-[#F1F3F5] text-[11px] font-bold text-[#0E2A4D]">
+            <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-[6px] border border-[#E0E4EA] bg-[#F1F3F5] px-1 text-[11px] font-bold text-[#0E2A4D]">
               D
             </span>
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] border border-white bg-[#0E2A4D] text-[11px] font-bold text-white">
+            <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-[6px] bg-[#0E2A4D] px-1 text-[11px] font-bold text-white">
               JS
             </span>
           </span>

@@ -327,7 +327,7 @@ export default function PaidOfferLandingTemplate({
               aria-label={`Text ${business.phoneDisplay}`}
               title={`Text ${business.phoneDisplay}`}
               data-phone-location="paid_header_text"
-              className="paid-header-icon-btn"
+              className="paid-header-icon-btn inline-flex items-center gap-1.5 sm:!w-auto sm:!px-3.5"
             >
               <Icon name="message" />
               <span className="hidden sm:inline">Text</span>
@@ -467,15 +467,15 @@ export default function PaidOfferLandingTemplate({
                 </div>
               )}
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm text-slate">
-                <div className="inline-flex flex-wrap items-center gap-2">
-                  <GoogleRating />
-                  <span className="font-bold text-ink">Hundreds of happy clients</span>
+              {isCommercial ? (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm text-slate">
+                  <div className="inline-flex flex-wrap items-center gap-2">
+                    <GoogleRating />
+                    <span className="font-bold text-ink">Hundreds of happy clients</span>
+                  </div>
+                  <span>Insured, COI available on request</span>
                 </div>
-                <span>
-                  {isCommercial ? "Insured, COI available on request" : "$0 charged today"}
-                </span>
-              </div>
+              ) : null}
 
               {isCommercial ? (
                 <p className="mt-2 text-sm leading-5 text-slate">{lateCancelDisclosure}</p>

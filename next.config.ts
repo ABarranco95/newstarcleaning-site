@@ -23,13 +23,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // /pricing links from ads, GBP, and bookmarks land directly on the
-      // canonical Fresno & Clovis house cleaning pricing guide.
-      {
-        source: "/pricing",
-        destination: "/blog/house-cleaning-cost-fresno",
-        permanent: true,
-      },
       {
         source: "/house-cleaning-cost-fresno",
         destination: "/blog/house-cleaning-cost-fresno",

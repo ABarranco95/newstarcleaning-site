@@ -36,7 +36,10 @@ export default function HomeBookingContextLink({ baseUrl, onDark, placement }: H
       : <Link href={walkthroughHref} className={className}>{label}</Link>;
   }
   const label = placement === "header" ? (
-    <>Book<span className="home-header-booking-ext"> online</span></>
+    <>
+      <span className="sm:hidden">Book</span>
+      <span className="hidden sm:inline">Book online</span>
+    </>
   ) : "Book online";
   const className = placement === "hero" ? "home-button" : placement === "header" ? "home-header-booking" : placement === "mobile" ? "mobile-contact-link" : `home-text-link${onDark ? " home-text-link-light" : ""}`;
   return <BookingPortalLink baseUrl={baseUrl} zip={query.get("zip") || undefined} service={home?.service || bookingServiceName(query.get("service"))} city={query.get("city") || undefined} frequency={query.get("frequency") || undefined} sourcePage={pathname} ctaLocation={`home-${placement}`} label={label} showIcon={false} className={className} />;
