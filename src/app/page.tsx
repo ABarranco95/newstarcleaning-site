@@ -89,7 +89,7 @@ export default function Home() {
       <section className="fresno-hero" aria-labelledby="home-title">
         <div className="fresno-container fresno-hero-grid">
           <div className="fresno-hero-copy min-w-0">
-            <h1 id="home-title">Fresno house cleaning services, priced upfront</h1>
+            <h1 id="home-title">Fresno, Clovis &amp; Madera house cleaning services</h1>
 
             <ProofRow tone="light" />
 
@@ -169,7 +169,7 @@ export default function Home() {
           <ReviewCards reviews={reviews} lead />
           <div className="fresno-editorial-strip">
             <p className="fresno-editorial-note">
-              Upfront flat rate confirmed before arrival, $0 charged when you book.
+              Exact flat-rate quote confirmed before arrival, $0 charged when you book.
             </p>
             <div className="fresno-editorial-actions">
               <a href="#price" className="fresno-editorial-cta">

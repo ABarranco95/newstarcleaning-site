@@ -70,6 +70,70 @@
   .home-kicker { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-primary); }
   .home-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
 
+  /* Heritage Brand Navy (#0E2A4D) Top Authority Ribbon (88% Daylight Sky + 12% Structural Navy Anchor) */
+  .home-navy-topbar {
+    background: var(--color-navy, #0e2a4d);
+    color: #ffffff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .home-navy-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 34px;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 5px 16px;
+  }
+  .home-navy-topbar-left,
+  .home-navy-topbar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .home-navy-topbar-right,
+  .home-navy-topbar-desktop {
+    display: none;
+  }
+  .home-navy-topbar-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffffff;
+  }
+  .home-navy-topbar-star {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #f59e0b;
+  }
+  .home-navy-topbar strong {
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .home-navy-topbar-sep {
+    color: rgb(147 197 253 / 0.45);
+    font-weight: 400;
+  }
+  @media (min-width: 768px) {
+    .home-navy-topbar-inner {
+      justify-content: space-between;
+      padding-inline: 20px;
+    }
+    .home-navy-topbar-desktop {
+      display: inline;
+    }
+    .home-navy-topbar-right {
+      display: inline-flex;
+    }
+  }
+
   /* Sticky Translucent Glass Header + 2px GPU Sapphire Scroll-Progress Hairline */
   .home-header-sentinel {
     position: absolute;

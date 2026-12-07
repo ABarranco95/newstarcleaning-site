@@ -42,14 +42,14 @@ export default function MoveOutLandingPage() {
       unabridgedReviewIds={["merle-f", "daumdatta", "joel-s"]}
       faqs={[
         {
-          question: "What is included in the $325+ empty-home move-out base price?",
+          question: "What is included in the empty-home move-out clean?",
           answer:
             "Full kitchen and bathroom scrubbing, baseboards, door frames, vents, reachable fans, light blind dusting, edge-to-edge floors, plus wiping inside all cleared cabinets, drawers, vanities, and closets.",
         },
         {
           question: "Can I add inside the oven, fridge, or carpet shampooing for a lease inspection?",
           answer:
-            "Yes. Select inside oven (+$45, cool and empty), empty refrigerator (+$35), reachable interior windows (+$6 glass or +$9 with tracks), or carpet shampooing (+$60/room) upfront.",
+            "Yes. Select inside oven (cool and empty), empty refrigerator, reachable interior windows and tracks, or carpet shampooing when customizing your move-out package.",
         },
         {
           question: "What if an item on our agreed scope is missed before walkthrough?",

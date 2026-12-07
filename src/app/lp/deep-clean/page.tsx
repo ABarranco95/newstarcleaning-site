@@ -44,7 +44,7 @@ export default function DeepCleanLandingPage() {
         {
           question: "Why choose deep cleaning over a standard visit?",
           answer:
-            "Standard cleaning ($165+) maintains already caught-up rooms. Deep cleaning ($235+) adds focused scrubbing for mineral-spotted shower glass and grout plus hand-wiped baseboards, door frames, vents, switch plates, and ceiling fans.",
+            "Standard cleaning maintains already caught-up rooms. Deep cleaning adds focused scrubbing for mineral-spotted shower glass and grout plus hand-wiped baseboards, door frames, vents, switch plates, and ceiling fans.",
         },
         {
           question: "Do your cleaners bring vacuums and cleaning products?",

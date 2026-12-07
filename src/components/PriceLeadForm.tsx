@@ -420,80 +420,18 @@ function PriceLeadFormContent({
   const bookableService: ResidentialService =
     draft.service === "Deep cleaning" || draft.service === "Move-in / move-out cleaning" ? draft.service : "Standard recurring cleaning";
 
-  const instantPreview = (() => {
-    if (
-      !paidSearch ||
-      walkthrough ||
-      postal ||
-      unsureSize ||
-      openEnded ||
-      !sizeBand ||
-      sizeBand.max === null ||
-      !/^\d+$/.test(draft.bedrooms) ||
-      !/^\d+(\.5)?$/.test(draft.bathrooms)
-    ) {
-      return null;
-    }
-    const serviceType =
-      draft.service === "Deep cleaning"
-        ? ("DEEP" as const)
-        : draft.service === "Move-in / move-out cleaning"
-          ? ("MOVE_OUT" as const)
-          : ("STANDARD" as const);
-    if (largeHomePhotoRequired({ serviceType, sqft: sizeBand.min })) {
-      return null;
-    }
-    const beds = Number(draft.bedrooms);
-    const baths = Math.floor(Number(draft.bathrooms));
-    const halfBaths = Number(draft.bathrooms) % 1 === 0 ? 0 : 1;
-    if (beds > 10 || baths > 10) return null;
-    const rawLowCents = calculateFresnoPrice({
-      serviceType,
-      beds,
-      baths,
-      halfBaths,
-      sqft: sizeBand.min,
-      frequency: "ONE_TIME",
-      condition: "normal",
-    }).totalPrice;
-    const rawHighCents = calculateFresnoPrice({
-      serviceType,
-      beds,
-      baths,
-      halfBaths,
-      sqft: sizeBand.max,
-      frequency: "ONE_TIME",
-      condition: "dusty",
-    }).totalPrice;
-    const lowDollars = Math.floor(rawLowCents / 100);
-    const highDollars = Math.ceil(Math.max(rawHighCents, rawLowCents) / 100);
-    const lowFormatted = previewCurrency.format(lowDollars);
-    const highFormatted = previewCurrency.format(highDollars);
-    const range = lowDollars === highDollars ? lowFormatted : `${lowFormatted}–${highFormatted}`;
-    const biweeklyDollars =
-      serviceType === "STANDARD"
-        ? Math.round(
-            calculateFresnoPrice({
-              serviceType: "STANDARD",
-              beds,
-              baths,
-              halfBaths,
-              sqft: sizeBand.min,
-              frequency: "BIWEEKLY",
-              condition: "normal",
-            }).totalPrice / 100,
-          )
-        : null;
-    return {
-      range,
-      lowCents: lowDollars * 100,
-      highCents: highDollars * 100,
-      biweekly:
-        biweeklyDollars !== null && biweeklyDollars < lowDollars
-          ? previewCurrency.format(biweeklyDollars)
-          : null,
-    };
-  })();
+  // Zero cold pre-ZIP price or range previews: visitors reveal their exact flat rate
+  // immediately on screen after entering home details + Name & Mobile.
+  void previewCurrency;
+  void calculateFresnoPrice;
+  void largeHomePhotoRequired;
+  const readInstantPreview = (): {
+    range: string;
+    lowCents: number;
+    highCents: number;
+    biweekly: string | null;
+  } | null => null;
+  const instantPreview = readInstantPreview();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -539,15 +477,15 @@ function PriceLeadFormContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Emit price_view once per distinct price/home state (for both pre-ZIP
-  // instantPreview and post-ZIP ready), shared across both placements.
+  // Emit price_view once per distinct unlocked price/home state (only when
+  // the visitor has reached step === "sent" and seen their revealed quote).
   const effectiveLowCents = ready?.priceLowCents ?? instantPreview?.lowCents;
   const effectiveHighCents = ready?.priceHighCents ?? instantPreview?.highCents;
   const effectiveMarket = ready?.market ?? (instantPreview ? "fresno_preview" : undefined);
   const effectiveSqft = ready?.bookableSqft || bookableUrlSqft(draft.size) || "";
   const effectiveCity = postal || (defaultCity && isLocalCity(defaultCity) ? defaultCity : "") || "";
   useEffect(() => {
-    if (!effectiveMarket || effectiveLowCents === undefined) return;
+    if (step !== "sent" || !effectiveMarket || effectiveLowCents === undefined) return;
     const key = JSON.stringify([
       draft.service,
       draft.bedrooms,
@@ -591,6 +529,7 @@ function PriceLeadFormContent({
     priceSource,
     source,
     pathname,
+    step,
   ]);
 
   const trackFormStart = () => {
@@ -862,8 +801,11 @@ function PriceLeadFormContent({
         phone: contact.phone.trim(),
         smsOptIn,
         line: summaryLine,
-        price: ready ? ready.range ?? ready.low : "Price confirmed with you",
-        ready: Boolean(ready),
+        price:
+          ready && !ready.onlineBookingBlocked
+            ? `${ready.low} flat rate`
+            : "Custom flat-rate quote in progress",
+        ready: Boolean(ready && !ready.onlineBookingBlocked),
         market: marketId,
         acceptedSnapshot: apexAccepted ? submittedSnapshot : null,
         accepted: apexAccepted && submittedSnapshot !== null,
@@ -1072,7 +1014,9 @@ function PriceLeadFormContent({
         ? "Get a quote"
         : "See your price →";
 
-  const summaryPrice = ready ? ready.range ?? ready.low : "Price confirmed with you";
+  const summaryPrice = ready && !ready.onlineBookingBlocked
+    ? "Exact flat price reveals on submit"
+    : "Custom flat-rate quote";
   const serviceName = serviceCaption(draft.service);
   const neighborBadgeText = walkthrough
     ? null
@@ -1156,31 +1100,23 @@ function PriceLeadFormContent({
     if (ready) {
       return (
         <>
-          <p className="ns-price-label">Your price</p>
-          <p className="ns-price-value">{ready.range ?? ready.low}</p>
+          <p className="ns-price-label">Coverage confirmed</p>
+          <p className="ns-price-prompt">
+            {ready.onlineBookingBlocked
+              ? "Custom flat-rate quote for 3,500+ sq ft"
+              : `Exact flat-rate quote ready for ${postal}`}
+          </p>
           <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           {offer === "first_deep_20" && draft.service === "Deep cleaning" ? (
             <p className="ns-price-recurring">
-              20% off your first deep clean applied at booking ($235 minimum respected).
+              20% off your first deep clean applied at booking.
             </p>
           ) : null}
-          {recurringPreview ? (
-            <p
-              data-testid="recurring-savings-preview"
-              className="mt-2 border-t border-hairline pt-2 text-sm leading-snug text-ink"
-            >
-              {recurringPreview.message}
-            </p>
-          ) : ready.biweekly ? (
-            <p className="ns-price-recurring">Every other week: <strong>{ready.biweekly}</strong> a visit</p>
-          ) : null}
-          {ready.onlineBookingBlocked ? (
-            <p className="ns-price-help">Homes 3,500 sq ft and up are confirmed directly with our team before booking.</p>
-          ) : ready.range ? (
-            <p className="ns-price-help">A kept-up home lands near the low end. More buildup or a bigger home moves it up. Supplies, HEPA vacuum, and dry blind dusting included.</p>
-          ) : (
-            <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
-          )}
+          <p className="ns-price-help">
+            {ready.onlineBookingBlocked
+              ? "Homes 3,500 sq ft and up receive a custom flat rate from our team so you never overpay an automated estimate."
+              : "Enter your name and mobile number next to reveal your exact flat rate on screen. Supplies, HEPA vacuum, and dry blind dusting included."}
+          </p>
         </>
       );
     }
@@ -1228,10 +1164,10 @@ function PriceLeadFormContent({
     return (
       <>
         <p className="ns-price-prompt">
-          {paidSearch ? "Enter your ZIP to see your price." : "Enter your 5-digit ZIP to see your flat-rate range"}
+          Enter your 5-digit ZIP to check availability &amp; exact flat-rate price
         </p>
         {zipGateNotice && !postal ? (
-          <p className="nq-field-error">Enter a valid 5-digit ZIP code above to view your flat-rate range.</p>
+          <p className="nq-field-error">Enter a valid 5-digit ZIP code above to continue.</p>
         ) : null}
       </>
     );
@@ -1256,11 +1192,16 @@ function PriceLeadFormContent({
       );
     }
     if (!ready) return null;
-    // The price is on screen, so booking it is the first action and the text
-    // quote sits under it. On paid search, keep strictly 1 unmistakable primary
-    // button + 1 calm secondary link instead of competing micro-CTAs.
+    // Contact gate is primary so visitors reveal their exact flat rate on screen
+    // after entering Name + Mobile; direct booking stays available underneath.
     return (
       <div className="nq-actions">
+        <div>
+          <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
+            Reveal &amp; Text me this quote
+          </button>
+          <p className="nq-note">Reveals your exact flat rate on screen immediately. Nothing is booked until you confirm.</p>
+        </div>
         {showBooking && resolvedBookingUrl ? (
           <div data-price-book>
             <PaidPriceBookingButton
@@ -1283,18 +1224,6 @@ function PriceLeadFormContent({
             />
           </div>
         ) : null}
-        {paidSearch && showBooking ? (
-          <button type="button" className="paid-secondary-link" data-quote-next onClick={openContact}>
-            Text me this quote
-          </button>
-        ) : (
-          <div>
-            <button type="button" className={showBooking ? "home-button-secondary" : "home-button"} data-quote-next onClick={openContact}>
-              Text me this quote
-            </button>
-            <p className="nq-note">We text you the exact price and the days we have open. Nothing is booked until you confirm.</p>
-          </div>
-        )}
         {!paidSearch ? (
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <ShareQuoteAction copied={quoteLinkCopied} onShare={handleShareQuote} />
@@ -1324,6 +1253,14 @@ function PriceLeadFormContent({
             <div className="nq-sent-summary">
               <p className="nq-summary-line">{sent.line}</p>
               <p className="nq-summary-price">{sent.price}</p>
+              {sent.ready && recurringPreview ? (
+                <p
+                  data-testid="recurring-savings-preview"
+                  className="mt-2 border-t border-hairline pt-2 text-sm leading-snug text-ink"
+                >
+                  {recurringPreview.message}
+                </p>
+              ) : null}
             </div>
           ) : null}
           <p className="nq-sent-next">
@@ -1433,7 +1370,7 @@ function PriceLeadFormContent({
             </div>
             <button type="button" className="nq-edit" onClick={returnToPrice}>Change</button>
           </div>
-          <h2 className="nq-title" ref={titleRef} tabIndex={-1}>{ready ? "Want this quote by text?" : "Where should we send it?"}</h2>
+          <h2 className="nq-title" ref={titleRef} tabIndex={-1}>{ready ? "Where should we reveal & text your quote?" : "Where should we send it?"}</h2>
           <div className="qf-stack">
             <div className="qf-row qf-row-2">
               <div>
@@ -1847,6 +1784,12 @@ function PriceLeadFormContent({
       data-has-zip={postal ? "" : undefined}
       data-market-price="fresno"
     >
+      {placement === "hero" && !walkthrough ? (
+        <div className="ns-navy-card-cap">
+          <p className="ns-navy-card-cap-title">See your exact flat-rate price</p>
+          <span className="ns-navy-card-cap-badge">Instant reveal</span>
+        </div>
+      ) : null}
       {walkthrough ? null : <div data-quote-step="1" hidden={step !== "price"}>
         {neighborBadgeText ? (
           <div
@@ -1990,7 +1933,7 @@ function PriceLeadFormContent({
             <p className="ns-price-help">
               {showPreZipBooking
                 ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today."
-                : "Enter your 5-digit ZIP above to see your price right here. No phone number needed."}
+                : "Enter your 5-digit ZIP above to check local coverage and reveal your flat-rate quote."}
             </p>
           </>
         ) : null}

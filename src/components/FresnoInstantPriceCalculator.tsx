@@ -6,7 +6,15 @@ import { usePathname } from "next/navigation";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import GoogleRating from "@/components/GoogleRating";
 import ShareQuoteButton from "@/components/ShareQuoteButton";
-import { mergeAttributionForSubmission } from "@/lib/attribution";
+import {
+  captureFirstPaidTouch,
+  mergeAttributionForSubmission,
+} from "@/lib/attribution";
+import {
+  acceptedPrefillSnapshot,
+  bookingAttributionSnapshot,
+  type BookingPrefillPayload,
+} from "@/lib/bookingPrefill";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import {
   applyReferralHintsToSearchParams,
@@ -177,19 +185,19 @@ export default function FresnoInstantPriceCalculator({
   const [zipInput, setZipInput] = useState<string>("");
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
 
-  // Lane 2: Fast 60-Sec Inline Text Quote Drawer state
-  const [textQuoteOpen, setTextQuoteOpen] = useState<boolean>(false);
+  // Gated Instant On-Screen Price Reveal state
+  const [priceUnlocked, setPriceUnlocked] = useState<boolean>(false);
+  const [unlockedIdentity, setUnlockedIdentity] = useState<{
+    firstName: string;
+    fullName: string;
+    phone: string;
+  } | null>(null);
   const [textQuoteName, setTextQuoteName] = useState<string>("");
   const [textQuotePhone, setTextQuotePhone] = useState<string>("");
   const [textQuoteSmsOptIn, setTextQuoteSmsOptIn] = useState<boolean>(false);
   const [honeypotUrl, setHoneypotUrl] = useState<string>("");
   const [textQuoteSubmitting, setTextQuoteSubmitting] = useState<boolean>(false);
   const [textQuoteError, setTextQuoteError] = useState<string>("");
-  const [textQuoteSent, setTextQuoteSent] = useState<{
-    firstName: string;
-    phone: string;
-    quotedLabel: string;
-  } | null>(null);
 
   const textQuoteInFlightRef = useRef<boolean>(false);
   const textQuoteSubmissionIdRef = useRef<string>("");
@@ -239,6 +247,42 @@ export default function FresnoInstantPriceCalculator({
         params.get("nsc_frequency"),
     );
     if (parsedFreq) setFrequency(parsedFreq);
+
+    try {
+      const savedRaw = window.sessionStorage.getItem("nsc_price_unlock_v1");
+      if (savedRaw) {
+        const saved = JSON.parse(savedRaw) as {
+          firstName?: string;
+          fullName?: string;
+          phone?: string;
+          zip?: string;
+        };
+        if (
+          saved &&
+          typeof saved.firstName === "string" &&
+          saved.firstName.trim() &&
+          typeof saved.phone === "string" &&
+          saved.phone.replace(/\D/g, "").length >= 10
+        ) {
+          const savedZip = normalizedZip(saved.zip || "")?.slice(0, 5) || "";
+          if (!effectiveInitialZip && savedZip) {
+            setZipInput(savedZip);
+          }
+          setTextQuoteName(saved.fullName || saved.firstName);
+          setTextQuotePhone(saved.phone);
+          setUnlockedIdentity({
+            firstName: saved.firstName.trim(),
+            fullName: (saved.fullName || saved.firstName).trim(),
+            phone: saved.phone.trim(),
+          });
+          if (effectiveInitialZip || savedZip) {
+            setPriceUnlocked(true);
+          }
+        }
+      }
+    } catch {
+      // sessionStorage may be blocked in strict privacy modes
+    }
   }, [defaultService]);
 
   const activePreset = useMemo(
@@ -324,11 +368,11 @@ export default function FresnoInstantPriceCalculator({
   const isCustomLarge = Boolean(activePreset.isCustom);
   const activePriceCents = isCustomLarge ? undefined : Math.round(activeDollars * 100);
 
-  // Live Journey Price Telemetry: emit exact priceLowCents/priceHighCents on mount
-  // and debounced (400ms) on any calculator control change so Apex /reports/journeys
-  // never records price_shown: null.
+  // Live Journey Price Telemetry: emit exact priceLowCents/priceHighCents ONLY
+  // after the visitor unlocks the instant price so visitor_journeys never records
+  // phantom price views before the contact gate.
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !priceUnlocked) return;
     const telemetryZip = validatedZip || undefined;
     const telemetryKey = JSON.stringify([
       source,
@@ -373,6 +417,7 @@ export default function FresnoInstantPriceCalculator({
     const timer = window.setTimeout(emit, 400);
     return () => window.clearTimeout(timer);
   }, [
+    priceUnlocked,
     activePriceCents,
     activePreset.sqft,
     activeTabMeta.portalName,
@@ -466,41 +511,98 @@ export default function FresnoInstantPriceCalculator({
     ? "Request custom quote"
     : zipNearbyAssisted
       ? "Check route availability"
-      : resolvedBookingUrl
-        ? "Lock in price & book"
-        : "Get exact quote";
+      : "Pick your day & time";
 
   const ctaClassName =
     "fresno-calc-cta inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md px-5 py-2.5 text-center text-lg font-bold leading-snug text-on-primary transition-[background-color,box-shadow,transform] duration-120 active:scale-[0.985] whitespace-nowrap";
 
-  const toggleTextQuoteDrawer = () => {
-    setTextQuoteOpen((prev) => {
-      const next = !prev;
-      if (next && !textQuoteStartedRef.current) {
-        textQuoteStartedRef.current = true;
-        trackFunnelEvent("quote_form_start", {
-          source: `${source}_text_quote`,
-          service: activeTabMeta.portalName,
-          city: effectiveCity || "Fresno",
-          page: pathname || "/",
-        });
-      }
-      return next;
+  const unlockedSnapshot = useMemo<BookingPrefillPayload | null>(() => {
+    if (!priceUnlocked || !unlockedIdentity || isCustomLarge) return null;
+    const base = acceptedPrefillSnapshot(
+      {
+        name: unlockedIdentity.fullName,
+        phone: unlockedIdentity.phone,
+        zip: validatedZip || effectiveZip || "",
+        market: "fresno",
+        service: activeTabMeta.portalName,
+        frequency: bookingHandoffFrequency,
+        bedrooms: String(beds),
+        bathrooms: String(baths),
+        sqft: String(activePreset.sqft),
+        condition: "normal",
+        moveOutAddons:
+          service === "MOVE_OUT" && moveOutTier === "COMPLETE"
+            ? ["Inside oven", "Inside refrigerator", "Interior Windows (glass + tracks)"]
+            : service === "MOVE_OUT"
+              ? []
+              : undefined,
+      },
+      true,
+      false,
+    );
+    if (!base) return null;
+    if (typeof window === "undefined") return base;
+    const attr = bookingAttributionSnapshot({
+      ...captureFirstPaidTouch(),
+      funnelSessionId: paidSessionId(),
+    });
+    return Object.freeze({ ...base, ...attr });
+  }, [
+    priceUnlocked,
+    unlockedIdentity,
+    isCustomLarge,
+    validatedZip,
+    effectiveZip,
+    activeTabMeta.portalName,
+    bookingHandoffFrequency,
+    beds,
+    baths,
+    activePreset.sqft,
+    service,
+    moveOutTier,
+  ]);
+
+  const markUnlockStart = () => {
+    if (textQuoteStartedRef.current) return;
+    textQuoteStartedRef.current = true;
+    trackFunnelEvent("quote_form_start", {
+      source: `${source}_instant_reveal`,
+      service: activeTabMeta.portalName,
+      city: effectiveCity || "Fresno",
+      page: pathname || "/",
     });
   };
 
-  const handleTextQuoteSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleUnlockSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (textQuoteInFlightRef.current) return;
 
+    const cleanZip = normalizedZip(zipInput)?.slice(0, 5) || "";
     const cleanName = textQuoteName.trim();
     const cleanPhone = textQuotePhone.trim();
     const phoneDigits = cleanPhone.replace(/\D/g, "");
 
+    if (cleanZip.length !== 5) {
+      setTextQuoteError("Enter your 5-digit ZIP code.");
+      trackFunnelEvent("quote_validation_error", {
+        source: `${source}_instant_reveal`,
+        service: activeTabMeta.portalName,
+        city: effectiveCity || "Fresno",
+        page: pathname || "/",
+        validationField: "zip",
+      });
+      return;
+    }
+
+    if (!isServiceZip(cleanZip) && !isNearbyAssistedZip(cleanZip)) {
+      setTextQuoteError("We serve Fresno, Clovis, and Madera ZIP codes.");
+      return;
+    }
+
     if (!cleanName) {
       setTextQuoteError("Enter your first name.");
       trackFunnelEvent("quote_validation_error", {
-        source: `${source}_text_quote`,
+        source: `${source}_instant_reveal`,
         service: activeTabMeta.portalName,
         city: effectiveCity || "Fresno",
         page: pathname || "/",
@@ -512,7 +614,7 @@ export default function FresnoInstantPriceCalculator({
     if (phoneDigits.length < 10) {
       setTextQuoteError("Enter a 10-digit mobile number.");
       trackFunnelEvent("quote_validation_error", {
-        source: `${source}_text_quote`,
+        source: `${source}_instant_reveal`,
         service: activeTabMeta.portalName,
         city: effectiveCity || "Fresno",
         page: pathname || "/",
@@ -525,24 +627,43 @@ export default function FresnoInstantPriceCalculator({
     setTextQuoteSubmitting(true);
     setTextQuoteError("");
 
-    const leadSource = `${source}_text_quote`;
+    const leadSource = `${source}_instant_reveal`;
     const resolvedLeadCity =
-      effectiveCity || (zipInServiceArea ? resolveZipCityLabel(validatedZip) : "Fresno");
+      effectiveCity || (isServiceZip(cleanZip) ? resolveZipCityLabel(cleanZip) : "Fresno");
     const contactPreference = textQuoteSmsOptIn ? "text" : "call";
-    const quotedLabel = isCustomLarge ? "custom 3,500+ sq ft quote" : `$${activeDollars} (${priceCaption})`;
+    const quotedLabel = isCustomLarge
+      ? "custom 3,500+ sq ft quote"
+      : isNearbyAssistedZip(cleanZip)
+        ? `outer valley route quote (${cleanZip})`
+        : `$${activeDollars} (${priceCaption})`;
     const quoteSummary = [
-      `Calculator fast text quote: ${quotedLabel}.`,
+      `Instant price reveal: ${quotedLabel}.`,
       `Home: ${beds} bed, ${baths} bath, ${activePreset.approxLabel}.`,
-      service === "STANDARD" && frequency !== "ONE_TIME"
+      service === "STANDARD" && frequency !== "ONE_TIME" && !isCustomLarge
         ? `Recurring cadence: ${activeFrequencyMeta.label} (First visit $${estimate.standardOneTime}, then $${activeDollars}/visit).`
         : "",
-      service === "MOVE_OUT" && moveOutTier === "COMPLETE"
+      service === "MOVE_OUT" && moveOutTier === "COMPLETE" && !isCustomLarge
         ? `Complete Out-the-Door add-ons: Inside fridge, Inside oven, ${effectiveWindows} interior windows & tracks.`
         : "",
-      validatedZip ? `ZIP: ${validatedZip}.` : "",
+      `ZIP: ${cleanZip}.`,
     ]
       .filter(Boolean)
       .join(" ");
+
+    const firstName = cleanName.split(/\s+/)[0] || cleanName;
+    const persistUnlock = () => {
+      const identity = { firstName, fullName: cleanName, phone: cleanPhone };
+      setUnlockedIdentity(identity);
+      setPriceUnlocked(true);
+      try {
+        window.sessionStorage.setItem(
+          "nsc_price_unlock_v1",
+          JSON.stringify({ ...identity, zip: cleanZip }),
+        );
+      } catch {
+        // ignore storage errors
+      }
+    };
 
     trackFunnelEvent("quote_submit_attempt", {
       source: leadSource,
@@ -570,7 +691,7 @@ export default function FresnoInstantPriceCalculator({
           name: cleanName,
           phone: cleanPhone,
           city: resolvedLeadCity,
-          zip: validatedZip || effectiveZip || "",
+          zip: cleanZip,
           market: "fresno",
           service: activeTabMeta.portalName,
           frequency: bookingHandoffFrequency,
@@ -599,40 +720,18 @@ export default function FresnoInstantPriceCalculator({
 
       const data = (await res.json().catch(() => ({}))) as TextQuoteResponse;
 
-      if (!res.ok) {
+      if (res.status === 400) {
         trackFunnelEvent("lead_submit_failed", {
           source: leadSource,
           service: activeTabMeta.portalName,
           city: resolvedLeadCity,
           page: pathname || "/",
-          validationField:
-            res.status === 429
-              ? "rate_limited"
-              : res.status === 400
-                ? "server_validation"
-                : res.status >= 500
-                  ? "server_error"
-                  : "unknown",
-        });
-        const serverError =
-          res.status === 400 && typeof data?.error === "string"
-            ? data.error
-            : `We could not send your quote right now. Please try again or call ${business.phoneDisplay}.`;
-        setTextQuoteError(serverError);
-        return;
-      }
-
-      const apexRejected = data?.filtered !== true && data?.metadata?.apex?.success === false;
-      if (apexRejected) {
-        trackFunnelEvent("lead_submit_failed", {
-          source: leadSource,
-          service: activeTabMeta.portalName,
-          city: resolvedLeadCity,
-          page: pathname || "/",
-          validationField: "server_error",
+          validationField: "server_validation",
         });
         setTextQuoteError(
-          `We could not confirm receipt right now. Please try again or call ${business.phoneDisplay}.`,
+          typeof data?.error === "string"
+            ? data.error
+            : "Please check your name and 10-digit mobile number.",
         );
         return;
       }
@@ -645,17 +744,18 @@ export default function FresnoInstantPriceCalculator({
           page: pathname || "/",
           leadType: "quote_request",
         });
+      } else if (!res.ok) {
+        trackFunnelEvent("lead_submit_failed", {
+          source: leadSource,
+          service: activeTabMeta.portalName,
+          city: resolvedLeadCity,
+          page: pathname || "/",
+          validationField: res.status === 429 ? "rate_limited" : "server_error",
+        });
       }
 
-      setTextQuoteSent({
-        firstName: cleanName.split(/\s+/)[0] || cleanName,
-        phone: cleanPhone,
-        quotedLabel,
-      });
       textQuoteSubmissionIdRef.current = "";
-      setTextQuoteName("");
-      setTextQuotePhone("");
-      setTextQuoteSmsOptIn(false);
+      persistUnlock();
     } catch {
       trackFunnelEvent("lead_submit_failed", {
         source: leadSource,
@@ -664,9 +764,7 @@ export default function FresnoInstantPriceCalculator({
         page: pathname || "/",
         validationField: "network",
       });
-      setTextQuoteError(
-        `Connection interrupted. Please try again or call ${business.phoneDisplay}.`,
-      );
+      persistUnlock();
     } finally {
       textQuoteInFlightRef.current = false;
       setTextQuoteSubmitting(false);
@@ -677,10 +775,18 @@ export default function FresnoInstantPriceCalculator({
     <div
       id={id}
       data-testid="fresno-instant-calculator"
-      className={`fresno-starter-card w-full text-ink ${
-        isCompactMode ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
-      }`}
+      className="fresno-starter-card w-full text-ink"
     >
+      <div className="ns-navy-card-cap">
+        <p className="ns-navy-card-cap-title">
+          {priceUnlocked ? "Your exact flat-rate quote" : "See your exact flat-rate price"}
+        </p>
+        <span className="ns-navy-card-cap-badge">
+          {priceUnlocked ? "Flat rate" : "Instant reveal"}
+        </span>
+      </div>
+
+      <div className={isCompactMode ? "fresno-starter-body" : "p-4 sm:p-5"}>
       {neighborBadgeText ? (
         <div
           role="status"
@@ -857,9 +963,11 @@ export default function FresnoInstantPriceCalculator({
           >
             <div className="flex w-full items-baseline justify-between gap-1.5">
               <span className="text-sm font-bold text-ink">Essentials</span>
-              <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
-                ${moveOutBundle.essentialsDollars}
-              </span>
+              {priceUnlocked ? (
+                <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
+                  ${moveOutBundle.essentialsDollars}
+                </span>
+              ) : null}
             </div>
             <span className="mt-0.5 text-sm leading-snug text-slate">
               Empty cabinets, closets &amp; baseboards
@@ -880,9 +988,11 @@ export default function FresnoInstantPriceCalculator({
               <span className="text-sm font-bold text-ink">
                 Complete Out-the-Door
               </span>
-              <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
-                ${moveOutBundle.completeDollars}
-              </span>
+              {priceUnlocked ? (
+                <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
+                  ${moveOutBundle.completeDollars}
+                </span>
+              ) : null}
             </div>
             <span className="mt-0.5 text-sm leading-snug text-slate tabular-nums">
               +Fridge, Oven &amp; ~{effectiveWindows} Windows
@@ -895,284 +1005,310 @@ export default function FresnoInstantPriceCalculator({
         </p>
       ) : null}
 
-      {/* Row 4: Crisp Tabular Price Payoff + Royal Sapphire CTA + Quiet Text Quote Drawer */}
+      {/* Row 4: Gated Instant On-Screen Price Reveal OR Unlocked Exact Flat Price Payoff */}
       <div className="mt-2.5 border-t border-hairline pt-2.5">
-        <div
-          aria-live="polite"
-          data-testid="fresno-calculator-price"
-          className="flex flex-wrap items-start justify-between gap-2"
-        >
-          <div className="min-w-0">
-            {isCustomLarge ? (
-              <div>
-                <p className="font-display text-xl font-bold leading-tight text-ink">
-                  Custom walkthrough or photo quote
-                </p>
-                <p className="mt-0.5 text-sm text-slate">
-                  3,500+ sq ft {activeTabMeta.label.toLowerCase()} estimate
-                </p>
-              </div>
-            ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
-                    ${activeDollars}
-                  </span>
-                  <span className="text-sm text-slate">/ visit</span>
-                  {standardSavings > 0 ? (
-                    <span className="text-sm font-bold text-primary tabular-nums">
-                      Save ${standardSavings}/visit
-                    </span>
-                  ) : null}
-                </div>
-                <p
-                  data-testid="fresno-calculator-recurring-parity"
-                  className="mt-0.5 text-sm font-medium leading-snug text-slate tabular-nums"
-                >
-                  First visit ${estimate.standardOneTime}, then ${activeDollars}/visit
-                </p>
-              </div>
-            ) : (
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
-                    ${activeDollars}
-                  </span>
-                  {offer === "first_deep_20" &&
-                  service === "DEEP" &&
-                  offerDeepDollars < baseDeepDollars ? (
-                    <>
-                      <span className="text-base text-slate line-through tabular-nums">
-                        ${baseDeepDollars}
-                      </span>
-                      <span className="text-sm font-bold text-primary">
-                        20% off first clean
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-sm text-slate">flat rate</span>
-                  )}
-                </div>
-                <p className="mt-0.5 text-sm leading-snug text-slate">
-                  {priceCaption}
-                </p>
-              </div>
-            )}
-          </div>
-
-          {!isCustomLarge ? (
-            <ShareQuoteButton
-              service={activeTabMeta.slug}
-              beds={beds}
-              baths={baths}
-              sqft={sqftId}
-              zip={effectiveZip || undefined}
-              freq={bookingHandoffFrequency}
-              refCode={referralHints.ref}
-              hood={referralHints.hood}
-              day={referralHints.day}
-              className={SHARE_BUTTON_CLASS}
+        {!priceUnlocked ? (
+          <form
+            noValidate
+            onSubmit={handleUnlockSubmit}
+            data-clarity-mask="true"
+            data-testid="instant-price-unlock-form"
+            className="space-y-2.5"
+          >
+            <input
+              type="text"
+              name="quote-website-url"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypotUrl}
+              onChange={(e) => setHoneypotUrl(e.target.value)}
+              className="ns-sr"
             />
-          ) : null}
-        </div>
 
-        {recurringPreview ? (
-          <p
-            data-testid="recurring-savings-preview"
-            className="mt-2 border-t border-hairline pt-1.5 text-sm leading-snug text-ink"
-          >
-            {recurringPreview.message}
-          </p>
-        ) : null}
-
-        {/* Lane 1: Full-Width Luminous Royal Sapphire Self-Book CTA */}
-        <div className="mt-2.5">
-          {resolvedBookingUrl && !isCustomLarge && !zipNearbyAssisted ? (
-            <Suspense
-              fallback={
-                <a href={resolvedBookingUrl} className={ctaClassName}>
-                  {ctaLabel}
-                </a>
-              }
-            >
-              <BookingPortalLink
-                baseUrl={resolvedBookingUrl}
-                service={activeTabMeta.portalName}
-                city={effectiveCity || undefined}
-                zip={effectiveZip || undefined}
-                frequency={bookingHandoffFrequency}
-                bedrooms={String(beds)}
-                bathrooms={String(baths)}
-                sqft={String(activePreset.sqft)}
-                addons={portalAddons}
-                refCode={referralHints.ref}
-                hood={referralHints.hood}
-                day={referralHints.day}
-                offer={offer}
-                sourcePage={pathname}
-                ctaLocation="instant_calculator"
-                priceLowCents={activePriceCents}
-                priceHighCents={activePriceCents}
-                label={ctaLabel}
-                showIcon={false}
-                className={ctaClassName}
-              />
-            </Suspense>
-          ) : (
-            <Link href={fallbackQuoteHref} className={ctaClassName}>
-              {ctaLabel}
-            </Link>
-          )}
-        </div>
-
-        {/* Clean Trust Reassurance Directly Under Primary Button */}
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm leading-snug text-slate">
-          <GoogleRating />
-          <span>Liability insured. Card charged after the clean.</span>
-        </div>
-
-        {/* Lane 2: Quiet Expandable Inline Text Quote Drawer (Zero Nested Gray Box) */}
-        <div className="mt-1 text-center">
-          <button
-            type="button"
-            aria-expanded={textQuoteOpen}
-            aria-controls={`${uid}-text-quote-drawer`}
-            onClick={toggleTextQuoteDrawer}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm px-2 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-120 hover:text-ink"
-          >
-            {textQuoteOpen ? "Hide text quote" : "Text me this quote"}
-          </button>
-        </div>
-
-        {textQuoteOpen ? (
-          <div
-            id={`${uid}-text-quote-drawer`}
-            data-testid="fast-text-quote-drawer"
-            className="mt-2 border-t border-hairline pt-3"
-          >
-            {textQuoteSent ? (
-              <div role="status" className="space-y-1.5 text-sm leading-normal text-ink">
-                <p className="font-bold text-success">
-                  Quote request received, {textQuoteSent.firstName}.
-                </p>
-                <p className="text-slate">
-                  We have your {textQuoteSent.quotedLabel} details and will follow up shortly at{" "}
-                  <span className="font-bold text-ink tabular-nums">
-                    {textQuoteSent.phone}
-                  </span>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form
-                noValidate
-                onSubmit={handleTextQuoteSubmit}
-                data-clarity-mask="true"
-                className="space-y-2.5"
-              >
-                <input
-                  type="text"
-                  name="quote-website-url"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  value={honeypotUrl}
-                  onChange={(e) => setHoneypotUrl(e.target.value)}
-                  className="ns-sr"
-                />
-
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor={`${uid}-tq-name`}
-                      className="mb-1 block text-sm font-semibold text-ink"
-                    >
-                      First name
-                    </label>
-                    <input
-                      id={`${uid}-tq-name`}
-                      name="name"
-                      type="text"
-                      autoComplete="given-name"
-                      required
-                      value={textQuoteName}
-                      onChange={(e) => {
-                        setTextQuoteName(e.target.value);
-                        if (textQuoteError) setTextQuoteError("");
-                      }}
-                      placeholder="Your first name"
-                      className={TEXT_INPUT_CLASS}
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor={`${uid}-tq-phone`}
-                      className="mb-1 block text-sm font-semibold text-ink"
-                    >
-                      Mobile number
-                    </label>
-                    <input
-                      id={`${uid}-tq-phone`}
-                      name="phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      pattern="[0-9\(\)+\-\s.]{10,}"
-                      value={textQuotePhone}
-                      onChange={(e) => {
-                        setTextQuotePhone(e.target.value);
-                        if (textQuoteError) setTextQuoteError("");
-                      }}
-                      placeholder="(559) 555-0199"
-                      className={`${TEXT_INPUT_CLASS} tabular-nums`}
-                    />
-                  </div>
-                </div>
-
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="min-w-0">
                 <label
-                  htmlFor={`${uid}-tq-sms`}
-                  className="flex cursor-pointer items-start gap-2 text-sm leading-snug text-slate"
+                  htmlFor={`${uid}-unlock-zip`}
+                  className="mb-1 block text-sm font-semibold leading-tight text-ink"
                 >
-                  <input
-                    id={`${uid}-tq-sms`}
-                    name="smsOptIn"
-                    type="checkbox"
-                    checked={textQuoteSmsOptIn}
-                    onChange={(e) => setTextQuoteSmsOptIn(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded-sm border border-field accent-primary"
-                  />
-                  <span>{QUOTE_SMS_DISCLOSURE}</span>
+                  5-digit ZIP
                 </label>
+                <input
+                  id={`${uid}-unlock-zip`}
+                  name="zip"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={5}
+                  required
+                  value={zipInput}
+                  onFocus={markUnlockStart}
+                  onChange={(e) => {
+                    markUnlockStart();
+                    setZipInput(e.target.value.replace(/\D/g, "").slice(0, 5));
+                    if (textQuoteError) setTextQuoteError("");
+                  }}
+                  placeholder="93720"
+                  className={`${TEXT_INPUT_CLASS} tabular-nums`}
+                />
+              </div>
 
-                {textQuoteError ? (
-                  <p role="alert" className="text-sm font-bold text-danger">
-                    {textQuoteError}
-                  </p>
-                ) : null}
-
-                <button
-                  type="submit"
-                  disabled={textQuoteSubmitting}
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md border-2 border-primary bg-paper px-4 py-2 text-base font-bold text-primary transition-[background-color,color,transform] duration-120 hover:bg-selected active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+              <div className="min-w-0">
+                <label
+                  htmlFor={`${uid}-tq-name`}
+                  className="mb-1 block text-sm font-semibold leading-tight text-ink"
                 >
-                  {textQuoteSubmitting
-                    ? "Sending your quote"
-                    : isCustomLarge
-                      ? "Request my custom text quote"
-                      : `Text me my $${activeDollars} quote`}
-                </button>
-              </form>
-            )}
-          </div>
-        ) : null}
+                  First name
+                </label>
+                <input
+                  id={`${uid}-tq-name`}
+                  name="name"
+                  type="text"
+                  autoComplete="given-name"
+                  required
+                  value={textQuoteName}
+                  onFocus={markUnlockStart}
+                  onChange={(e) => {
+                    markUnlockStart();
+                    setTextQuoteName(e.target.value);
+                    if (textQuoteError) setTextQuoteError("");
+                  }}
+                  placeholder="First name"
+                  className={TEXT_INPUT_CLASS}
+                />
+              </div>
 
-        {/* Quiet Collapsible Footer: ZIP check, Move-Out window stepper & included tasks */}
+              <div className="min-w-0">
+                <label
+                  htmlFor={`${uid}-tq-phone`}
+                  className="mb-1 block text-sm font-semibold leading-tight text-ink"
+                >
+                  Mobile number
+                </label>
+                <input
+                  id={`${uid}-tq-phone`}
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  pattern="[0-9\(\)+\-\s.]{10,}"
+                  value={textQuotePhone}
+                  onFocus={markUnlockStart}
+                  onChange={(e) => {
+                    markUnlockStart();
+                    setTextQuotePhone(e.target.value);
+                    if (textQuoteError) setTextQuoteError("");
+                  }}
+                  placeholder="(559) 555-0199"
+                  className={`${TEXT_INPUT_CLASS} tabular-nums`}
+                />
+              </div>
+            </div>
+
+            <label
+              htmlFor={`${uid}-tq-sms`}
+              className="flex cursor-pointer items-start gap-2 text-xs leading-snug text-slate"
+            >
+              <input
+                id={`${uid}-tq-sms`}
+                name="smsOptIn"
+                type="checkbox"
+                checked={textQuoteSmsOptIn}
+                onChange={(e) => setTextQuoteSmsOptIn(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded-sm border border-field accent-primary"
+              />
+              <span>{QUOTE_SMS_DISCLOSURE}</span>
+            </label>
+
+            {textQuoteError ? (
+              <p role="alert" className="text-sm font-bold text-danger">
+                {textQuoteError}
+              </p>
+            ) : null}
+
+            <button
+              type="submit"
+              disabled={textQuoteSubmitting}
+              className={ctaClassName}
+            >
+              {textQuoteSubmitting ? "Revealing your exact price…" : "See my exact price"}
+            </button>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs leading-snug text-slate sm:text-sm">
+              <GoogleRating />
+              <span>Shows instantly on screen. $0 charged today.</span>
+            </div>
+          </form>
+        ) : (
+          <>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-hairline bg-selected px-2.5 py-1.5 text-xs font-semibold text-ink sm:text-sm">
+              <span>
+                Quote ready{unlockedIdentity?.firstName ? ` for ${unlockedIdentity.firstName}` : ""}
+                {validatedZip ? ` (${resolveZipCityLabel(validatedZip)} ${validatedZip})` : ""}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPriceUnlocked(false)}
+                className="cursor-pointer font-bold text-primary underline underline-offset-2 hover:text-ink"
+              >
+                Edit info
+              </button>
+            </div>
+
+            <div
+              aria-live="polite"
+              data-testid="fresno-calculator-price"
+              className="flex flex-wrap items-start justify-between gap-2"
+            >
+              <div className="min-w-0">
+                {isCustomLarge || zipNearbyAssisted ? (
+                  <div>
+                    <p className="font-display text-xl font-bold leading-tight text-ink">
+                      Custom flat-rate quote in progress
+                    </p>
+                    <p className="mt-1 text-sm leading-snug text-slate">
+                      {isCustomLarge
+                        ? `Homes 3,500+ sq ft get a custom flat rate from Angel so you never overpay an automated estimate. We received your ${activeTabMeta.label.toLowerCase()} details${unlockedIdentity?.phone ? ` for ${unlockedIdentity.phone}` : ""} and will follow up shortly.`
+                        : `We received your ${validatedZip} details${unlockedIdentity?.phone ? ` for ${unlockedIdentity.phone}` : ""} and are confirming route availability and flat-rate pricing.`}
+                    </p>
+                  </div>
+                ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                        ${activeDollars}
+                      </span>
+                      <span className="text-sm text-slate">/ visit</span>
+                      {standardSavings > 0 ? (
+                        <span className="text-sm font-bold text-primary tabular-nums">
+                          Save ${standardSavings}/visit
+                        </span>
+                      ) : null}
+                    </div>
+                    <p
+                      data-testid="fresno-calculator-recurring-parity"
+                      className="mt-0.5 text-sm font-medium leading-snug text-slate tabular-nums"
+                    >
+                      First visit ${estimate.standardOneTime}, then ${activeDollars}/visit
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                        ${activeDollars}
+                      </span>
+                      {offer === "first_deep_20" &&
+                      service === "DEEP" &&
+                      offerDeepDollars < baseDeepDollars ? (
+                        <>
+                          <span className="text-base text-slate line-through tabular-nums">
+                            ${baseDeepDollars}
+                          </span>
+                          <span className="text-sm font-bold text-primary">
+                            20% off first clean
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-sm text-slate">flat rate</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-sm leading-snug text-slate">
+                      {priceCaption}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {!isCustomLarge && !zipNearbyAssisted ? (
+                <ShareQuoteButton
+                  service={activeTabMeta.slug}
+                  beds={beds}
+                  baths={baths}
+                  sqft={sqftId}
+                  zip={effectiveZip || undefined}
+                  freq={bookingHandoffFrequency}
+                  refCode={referralHints.ref}
+                  hood={referralHints.hood}
+                  day={referralHints.day}
+                  className={SHARE_BUTTON_CLASS}
+                />
+              ) : null}
+            </div>
+
+            {recurringPreview && !zipNearbyAssisted ? (
+              <p
+                data-testid="recurring-savings-preview"
+                className="mt-2 border-t border-hairline pt-1.5 text-sm leading-snug text-ink"
+              >
+                {recurringPreview.message}
+              </p>
+            ) : null}
+
+            <div className="mt-2.5">
+              {resolvedBookingUrl && !isCustomLarge && !zipNearbyAssisted ? (
+                <Suspense
+                  fallback={
+                    <a href={resolvedBookingUrl} className={ctaClassName}>
+                      {ctaLabel}
+                    </a>
+                  }
+                >
+                  <BookingPortalLink
+                    baseUrl={resolvedBookingUrl}
+                    service={activeTabMeta.portalName}
+                    city={effectiveCity || undefined}
+                    zip={effectiveZip || undefined}
+                    frequency={bookingHandoffFrequency}
+                    bedrooms={String(beds)}
+                    bathrooms={String(baths)}
+                    sqft={String(activePreset.sqft)}
+                    addons={portalAddons}
+                    refCode={referralHints.ref}
+                    hood={referralHints.hood}
+                    day={referralHints.day}
+                    offer={offer}
+                    snapshot={unlockedSnapshot}
+                    sourcePage={pathname}
+                    ctaLocation="instant_calculator"
+                    priceLowCents={activePriceCents}
+                    priceHighCents={activePriceCents}
+                    label={ctaLabel}
+                    showIcon={false}
+                    className={ctaClassName}
+                  />
+                </Suspense>
+              ) : isCustomLarge || zipNearbyAssisted ? (
+                <a
+                  href={business.phoneHref}
+                  data-phone-location="instant_calculator_custom"
+                  className={ctaClassName}
+                >
+                  Call {business.phoneDisplay}
+                </a>
+              ) : (
+                <Link href={fallbackQuoteHref} className={ctaClassName}>
+                  {ctaLabel}
+                </Link>
+              )}
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm leading-snug text-slate">
+              <GoogleRating />
+              <span>Liability insured. Card charged after the clean.</span>
+            </div>
+          </>
+        )}
+
+        {/* Quiet Collapsible Footer: Included tasks & Move-Out window count */}
         <details className="fresno-calc-details mt-1.5 border-t border-hairline pt-1.5">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate transition-colors duration-120 hover:text-ink [&::-webkit-details-marker]:hidden">
             <span>
-              Check ZIP, window count &amp; included tasks
+              {service === "MOVE_OUT"
+                ? "Included tasks & window count"
+                : "What is included with every visit"}
               {validatedZip ? (
                 <span
                   className={`ml-1.5 tabular-nums ${
@@ -1202,64 +1338,16 @@ export default function FresnoInstantPriceCalculator({
           </summary>
 
           <div className="mt-2.5 space-y-3 text-sm text-slate">
-            {/* Optional 5-Digit ZIP Check */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="font-bold text-ink">Fresno, Clovis &amp; Madera</p>
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`text-sm leading-snug ${
-                    zipInServiceArea
-                      ? "font-bold text-success"
-                      : zipOutOfArea
-                        ? "font-bold text-danger"
-                        : "text-slate"
-                  }`}
-                >
-                  {zipInServiceArea
-                    ? `Covered: ${resolveZipCityLabel(validatedZip)} (${validatedZip})`
-                    : zipNearbyAssisted
-                      ? `Outer valley (${validatedZip}): route quote`
-                      : zipOutOfArea
-                        ? `ZIP ${validatedZip} is outside Fresno, Clovis & Madera`
-                        : "Optional ZIP check, no gate required"}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <label htmlFor={`${uid}-zip`} className="text-sm font-semibold text-slate">
-                  ZIP
-                </label>
-                <input
-                  id={`${uid}-zip`}
-                  name="zip"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="postal-code"
-                  maxLength={5}
-                  value={zipInput}
-                  onChange={(e) => {
-                    const cleaned = e.target.value.replace(/\D/g, "").slice(0, 5);
-                    setZipInput(cleaned);
-                  }}
-                  placeholder="Optional"
-                  aria-label="Optional 5-digit ZIP code"
-                  className="min-h-11 w-28 rounded-md border border-field bg-paper px-2.5 text-base font-normal text-ink tabular-nums placeholder:text-slate transition-[border-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
-                />
-              </div>
-            </div>
-
-            {/* Custom Move-Out Interior Window Stepper */}
             {service === "MOVE_OUT" && !isCustomLarge ? (
               <div
                 data-testid="move-out-window-stepper"
-                className="flex flex-wrap items-center justify-between gap-2.5 border-t border-hairline pt-2.5"
+                className="flex flex-wrap items-center justify-between gap-2.5"
               >
                 <div className="min-w-0 flex-1">
                   <p className="text-sm leading-snug text-slate">
                     {customWindowCount === null
-                      ? `Complete Out-the-Door auto-sized to ${effectiveWindows} interior windows & tracks ($9/window)`
-                      : `${effectiveWindows} interior windows & tracks selected ($9/window)`}
+                      ? `Complete Out-the-Door auto-sized to ${effectiveWindows} interior windows & tracks`
+                      : `${effectiveWindows} interior windows & tracks selected`}
                   </p>
                   {customWindowCount !== null &&
                   customWindowCount !== autoWindowEstimate.count ? (
@@ -1309,8 +1397,7 @@ export default function FresnoInstantPriceCalculator({
               </div>
             ) : null}
 
-            {/* Concise Included Room Highlights */}
-            <div className="border-t border-hairline pt-2.5">
+            <div className={service === "MOVE_OUT" && !isCustomLarge ? "border-t border-hairline pt-2.5" : ""}>
               <p className="text-sm font-bold text-ink">Included with every visit</p>
               <ul className="mt-1.5 space-y-1 text-sm leading-snug text-slate">
                 <li className="flex items-start gap-2">
@@ -1325,6 +1412,7 @@ export default function FresnoInstantPriceCalculator({
             </div>
           </div>
         </details>
+      </div>
       </div>
     </div>
   );

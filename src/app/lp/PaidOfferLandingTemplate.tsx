@@ -77,19 +77,19 @@ export type PaidOfferLandingProps = {
 const FLAT_TIER_SCOPE_ROWS = [
   {
     tier: "Standard cleaning",
-    floor: "From $165",
+    floor: "Included",
     summary:
       "Kitchens, bathrooms, reachable dusting, empty microwave interior, and vacuumed and mopped floors for maintained homes (save 10% to 20% on recurring visits after your first clean).",
   },
   {
     tier: "Deep cleaning",
-    floor: "From $235",
+    floor: "Included",
     summary:
       "Kitchens, bathrooms, and floors plus shower glass and tile scrubbing, hand-wiped baseboards, door frames, switch plates, vents, window sills, and ceiling fans.",
   },
   {
     tier: "Move-in / move-out",
-    floor: "From $325",
+    floor: "Included",
     summary:
       "Full vacant-home clean including wiped interiors of cleared kitchen cabinets, bathroom vanities, drawers, and closets.",
   },
@@ -117,7 +117,7 @@ const FOCUSED_SCOPE_BY_TIER: Record<
       },
       {
         tier: "Floors & finish",
-        floor: "From $165",
+        floor: "Included",
         summary: "Vacuumed and mopped hard floors and carpeted areas on every visit, supplies included.",
       },
     ],
@@ -137,7 +137,7 @@ const FOCUSED_SCOPE_BY_TIER: Record<
       },
       {
         tier: "Kitchens & floors",
-        floor: "From $235",
+        floor: "Included",
         summary: "Counters, stovetop, sinks, cabinet fronts, appliance exteriors, and edge-to-edge vacuumed and mopped floors.",
       },
     ],
@@ -157,7 +157,7 @@ const FOCUSED_SCOPE_BY_TIER: Record<
       },
       {
         tier: "Baseboards, trim & floors",
-        floor: "From $325",
+        floor: "Included",
         summary: "Hand-wiped baseboards, door frames, vents, reachable fans, light blind dusting, and edge-to-edge floors.",
       },
     ],
@@ -165,7 +165,7 @@ const FOCUSED_SCOPE_BY_TIER: Record<
 };
 
 const ADD_ON_SUMMARY_LINE =
-  "Optional upfront extras: Inside oven +$45, empty refrigerator +$35, reachable interior window glass +$6 (+$9 with tracks), carpet shampooing +$60/room.";
+  "Optional extras available during booking: Inside oven, empty refrigerator, reachable interior windows & tracks, and carpet shampooing.";
 
 const subscribeHydrated = () => () => {};
 const getClientHydrated = () => true;
