@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WorkPhoto from "@/components/WorkPhoto";
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
@@ -579,19 +579,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       >
         <div className="home-wrap">
           <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <figure
-              data-work-photo="detail"
-              className="m-0 min-w-0 lg:col-span-5"
-            >
-              <div className="site-price-band-frame">
-                <Image
-                  src={closingPhoto.src}
-                  alt={closingPhoto.alt}
-                  fill
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                />
-              </div>
-            </figure>
+            <div className="min-w-0 lg:col-span-5">
+              <WorkPhoto photo={closingPhoto} />
+            </div>
             <div className="min-w-0 lg:col-span-7">
               <h2 id="combo-closing-title">
                 See your {cityName} {service.shortName.toLowerCase()} flat rate
