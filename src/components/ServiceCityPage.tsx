@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
@@ -7,10 +8,12 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import SiteHero from "@/components/SiteHero";
 import HowItWorks from "@/components/HowItWorks";
+import Icon from "@/components/Icon";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
+import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import { Suspense } from "react";
@@ -18,6 +21,13 @@ import GoogleRating from "@/components/GoogleRating";
 import { servicePresentation } from "@/lib/servicePresentation";
 import ServiceProof from "@/components/ServiceProof";
 import ServiceCityLocalCopy from "@/components/ServiceCityLocalCopy";
+import {
+  bathroomResultPhotos,
+  cleanBathroomPhoto,
+  emptyHomeResultPhotos,
+  homeResultPhotos,
+  pickUnusedPhoto,
+} from "@/lib/realWorkPhotos";
 
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { getServiceAreaSchema, serviceAreas } from "@/lib/serviceAreas";
@@ -119,6 +129,29 @@ function costGuideFor(
   };
 }
 
+function comboReviewsHeading(citySlug: string, cityName: string): string {
+  switch (citySlug) {
+    case "fresno":
+      return "What Fresno homeowners say";
+    case "clovis":
+      return "What Clovis and Fresno homeowners say";
+    case "madera":
+      return "What Madera, Tesoro Viejo, and Riverstone homeowners say";
+    case "north-fresno":
+      return "What North Fresno homeowners say";
+    case "fig-garden":
+      return "What Fig Garden and Fresno homeowners say";
+    case "woodward-park":
+      return "What Woodward Park and North Fresno homeowners say";
+    case "tower-district":
+      return "What Tower District and Central Fresno homeowners say";
+    default:
+      return cityName.includes("Fresno")
+        ? `What ${cityName} homeowners say`
+        : `What ${cityName} and Fresno homeowners say`;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: RouteParams): Promise<Metadata> {
@@ -175,16 +208,62 @@ export default async function ServiceCityPage({ params }: RouteParams) {
     (id) => googleReviews.find((review) => review.id === id)!,
   );
   const costGuide = costGuideFor(service.slug, citySlug);
+  const heroPhoto = content?.photo ?? presentation.photo;
+  const closingPhoto = pickUnusedPhoto(
+    [
+      presentation.photo,
+      homeResultPhotos[0],
+      bathroomResultPhotos[1],
+      cleanBathroomPhoto,
+      emptyHomeResultPhotos[1],
+    ],
+    [heroPhoto],
+  );
   const heroTitle = (
     content?.heroTitle ?? `${service.shortName} in ${cityName}, CA`
   ).replace(/\.$/, "");
+
+  const includedGroups = getFullIncludedList(service.slug);
+
+  const rawPlanningGuides: Array<{ href: string; label: string }> = [
+    {
+      href: `/services/${service.slug}?city=${encodeURIComponent(cityName)}`,
+      label: `Full ${service.shortName.toLowerCase()} scope`,
+    },
+    {
+      href: `/cleaning-services-${citySlug}?service=${service.slug}`,
+      label: `All ${cityName} house cleaning services`,
+    },
+    { href: "/pricing", label: "2026 flat-rate pricing guide" },
+    { href: "/checklist", label: "Room-by-room cleaning checklist" },
+    costGuide,
+    {
+      href: "/maid-service-fresno",
+      label: "Recurring maid service in Fresno and Clovis",
+    },
+    {
+      href: "/apartment-cleaning-fresno",
+      label: "Apartment cleaning in Fresno and Clovis",
+    },
+    {
+      href: "/airbnb-cleaning-fresno",
+      label: "Airbnb and short-term rental turnover cleaning",
+    },
+    ...(area?.guideLinks ?? []).slice(0, 2),
+  ];
+  const seenPlanningHrefs = new Set<string>();
+  const planningGuides = rawPlanningGuides.filter((item) => {
+    if (seenPlanningHrefs.has(item.href)) return false;
+    seenPlanningHrefs.add(item.href);
+    return true;
+  });
 
   return (
     <div className="site-reference">
       <SiteHero
         title={heroTitle}
         description={content?.heroDescription ?? presentation.summary}
-        photo={content?.photo ?? presentation.photo}
+        photo={heroPhoto}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -212,7 +291,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         <div className="ns-section">
           <div className="ns-section-head">
             <h2 id="combo-reviews-title" className="ns-h2">
-              What {cityName} and Fresno homeowners say
+              {comboReviewsHeading(citySlug, cityName)}
             </h2>
             <GoogleRating prominent />
           </div>
@@ -229,126 +308,151 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         </div>
       </section>
 
-      {content ? <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} /> : null}
+      {content ? (
+        <div className="border-b border-hairline bg-band-subtle">
+          <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} />
+        </div>
+      ) : null}
 
       <section
         id="whats-included"
         className="site-section scroll-mt-24"
         aria-labelledby="combo-included-title"
       >
-        <div className="ns-section-head">
-          <div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
             <h2 id="combo-included-title">
-              What&apos;s included in {cityName} {service.shortName.toLowerCase()}
+              What&apos;s included in {cityName}{" "}
+              {service.shortName.toLowerCase()}
             </h2>
             <p className="site-intro">{presentation.boundary}</p>
-          </div>
-          <Link href="/checklist" className="home-text-link">
-            Full room-by-room checklist
-          </Link>
-        </div>
 
-        <div className="mt-6 rounded-lg border border-hairline bg-band-subtle p-5 sm:p-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <p className="text-sm font-bold text-ink">
-                Supplies and equipment included
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate">
-                Our crew brings professional cleaning products, color-coded
-                microfiber cloths, and HEPA-grade vacuums on every visit.
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-ink">
-                Dry blind and sill dusting included
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate">
-                Reachable window sills and dry blind dusting are part of the
-                visit. Slat-by-slat wet blind washing is strictly optional
-                (+$15/set).
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-ink tabular-nums">
-                {isMove
-                  ? "Essentials vs. Complete Out-the-Door"
-                  : `Upfront flat-rate floor from $${service.startingPrice ?? 165}`}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate">
-                {isMove
-                  ? "Essentials includes empty cabinets, drawers, and closets from $325. Complete adds inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window)."
-                  : "Confirmed before arrival from square footage, bathrooms, and condition. Card is charged only after completion."}
-              </p>
-            </div>
-          </div>
-        </div>
+            <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
+              <div className="py-4">
+                <dt className="text-sm font-bold text-ink">
+                  Supplies and equipment included
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate">
+                  Our crew brings professional cleaning products, color-coded
+                  microfiber cloths, and HEPA-grade vacuums on every visit.
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="text-sm font-bold text-ink">
+                  Dry blind and sill dusting included
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate">
+                  Reachable window sills and dry blind dusting are part of the
+                  visit. Slat-by-slat wet blind washing is strictly optional
+                  (+$15/set).
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="text-sm font-bold text-ink tabular-nums">
+                  {isMove
+                    ? "Essentials vs. Complete Out-the-Door"
+                    : `Upfront flat-rate floor from $${service.startingPrice ?? 165}`}
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate">
+                  {isMove
+                    ? "Essentials includes empty cabinets, drawers, and closets from $325. Complete adds inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window)."
+                    : "Confirmed before arrival from square footage, bathrooms, and condition. Card is charged only after completion."}
+                </dd>
+              </div>
+            </dl>
 
-        <p className="site-note">
-          Your quote depends on size, condition, and requested work. Laundry,
-          dishes, bed making, organizing, packing, and personal household tasks
-          are not included.
-        </p>
+            <p className="site-note">
+              Your quote depends on size, condition, and requested work.
+              Laundry, dishes, bed making, organizing, packing, and personal
+              household tasks are not included.
+            </p>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-          <div>
-            <h3>Included, room by room</h3>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {getFullIncludedList(service.slug).map((group) => (
-                <div
-                  key={group.title}
-                  className="rounded-lg border border-hairline bg-white p-6 last:sm:col-span-2"
+            <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
+              <li>
+                <Link
+                  href="/checklist"
+                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
                 >
-                  <h4 className="text-lg font-bold text-navy">
-                    {group.title}
-                  </h4>
-                  <ul className="site-list">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+                  See the full room-by-room checklist
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pricing"
+                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                >
+                  2026 flat-rate pricing guide
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={costGuide.href}
+                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                >
+                  {costGuide.label}
+                </Link>
+              </li>
+            </ul>
           </div>
-          <div className="space-y-8">
-            <section>
-              <h3>Optional upgrades</h3>
-              <dl className="mt-4 space-y-4">
-                {availableAddOns.map((item) => (
+
+          <div className="min-w-0 lg:col-span-8">
+            <h3>Included, room by room</h3>
+            <div className="mt-5 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {includedGroups.map((group, idx) => {
+                const isLastOdd =
+                  includedGroups.length % 2 === 1 &&
+                  idx === includedGroups.length - 1;
+                return (
                   <div
-                    key={item.title}
-                    className="border-b border-hairline pb-4 last:border-b-0"
+                    key={group.title}
+                    className={`border-t border-hairline pt-5 ${
+                      isLastOdd ? "sm:col-span-2" : ""
+                    }`.trim()}
                   >
-                    <dt className="font-bold text-ink">{item.title}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-slate">
-                      {item.description}
-                    </dd>
+                    <h4 className="text-lg font-bold text-navy">
+                      {group.title}
+                    </h4>
+                    <ul
+                      className={`site-list ${
+                        isLastOdd ? "sm:grid sm:grid-cols-2 sm:gap-x-10" : ""
+                      }`.trim()}
+                    >
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
-              </dl>
-            </section>
-            <section className="border-t border-hairline pt-6">
-              <h3>Not included</h3>
-              <ul className="site-list">
-                {service.notIncluded.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-            <div className="site-links">
-              <Link href="/checklist" className="home-text-link">
-                See the full room-by-room checklist
-              </Link>
-              <Link href="/pricing" className="home-text-link">
-                2026 flat-rate pricing guide
-              </Link>
-              <Link href={costGuide.href} className="home-text-link">
-                {costGuide.label}
-              </Link>
+                );
+              })}
+            </div>
+
+            <div className="mt-10 grid gap-10 border-t border-hairline pt-8 sm:grid-cols-2">
+              <section>
+                <h3>Optional upgrades</h3>
+                <dl className="mt-4 divide-y divide-hairline border-t border-hairline">
+                  {availableAddOns.map((item) => (
+                    <div key={item.title} className="py-4">
+                      <dt className="font-bold text-ink">{item.title}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-slate">
+                        {item.description}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section>
+                <h3>Not included</h3>
+                <ul className="site-list mt-4 border-t border-hairline pt-4">
+                  {service.notIncluded.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
             </div>
           </div>
         </div>
+
         <SectionActionPair
           useDirectBooking
           priceAnchorHref={quoteHref}
@@ -360,133 +464,167 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         />
       </section>
 
-      <section className="border-y border-hairline bg-band-subtle">
-        <div className="site-section">
-          <div className="ns-section-head">
-            <div>
-              <h2>Our {service.shortName.toLowerCase()} work</h2>
-            </div>
-            <Link href="/our-work" className="home-text-link">
-              See more before-and-after work
-            </Link>
-          </div>
-          <ServiceProof service={service} />
-          {isMove ? (
-            <p className="site-note">
-              Choose Essentials for empty cabinets, drawers, and closets, or
-              pick Complete Out-the-Door when you book to include inside fridge,
-              inside oven, and auto-sized interior windows and tracks in one
-              flat rate.
-            </p>
-          ) : null}
-          <SectionActionPair
-            useDirectBooking
-            priceAnchorHref={quoteHref}
-            service={quoteFormService(service)}
-            city={cityName}
-            ctaLocation={`service_city_${service.slug}_${citySlug}_results`}
-            phoneLocation={`service_city_${service.slug}_${citySlug}_results_phone`}
-            note="Real New Star work across Fresno, Clovis, and Madera."
-          />
-        </div>
-      </section>
-
-      <div className="bg-white [&_.site-muted]:bg-white">
+      <div className="border-y border-hairline">
         <HowItWorks />
       </div>
 
-      {area ? (
-        <section
-          className="site-section site-rule"
-          aria-labelledby="city-service-planning-title"
-        >
-          <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
-            <div className="site-copy">
-              <h2 id="city-service-planning-title">
-                Planning your {service.shortName.toLowerCase()} visit in{" "}
-                {cityName}
-              </h2>
-              <p className="site-intro">{area.bookingNote}</p>
-              <p className="site-note">
-                Neighborhoods include {area.neighborhoods.slice(0, 4).join(", ")}
-                . Send your address if you want us to confirm coverage before
-                booking.
-              </p>
-              <div className="site-links">
-                <Link
-                  href={`/services/${service.slug}?city=${encodeURIComponent(cityName)}`}
-                >
-                  Full {service.shortName.toLowerCase()} scope
-                </Link>
-                <Link href={`/cleaning-services-${citySlug}?service=${service.slug}`}>
-                  All {cityName} house cleaning services
-                </Link>
-                <Link href="/pricing">2026 flat-rate pricing guide</Link>
-                <Link href="/checklist">Room-by-room cleaning checklist</Link>
-                <Link href={costGuide.href}>{costGuide.label}</Link>
-                <Link href="/maid-service-fresno">
-                  Recurring maid service in Fresno and Clovis
-                </Link>
-                <Link href="/apartment-cleaning-fresno">
-                  Apartment cleaning in Fresno and Clovis
-                </Link>
-                <Link href="/airbnb-cleaning-fresno">
-                  Airbnb and short-term rental turnover cleaning
-                </Link>
-                {(area.guideLinks ?? []).slice(0, 2).map((guide) => (
-                  <Link key={guide.href} href={guide.href}>
-                    {guide.label}
-                  </Link>
-                ))}
-              </div>
-              <div className="site-actions">
-                {directBookingUrl ? (
-                  <Suspense fallback={null}>
-                    <BookingPortalLink
-                      baseUrl={directBookingUrl}
-                      service={quoteFormService(service)}
-                      city={cityName}
-                      sourcePage={`/${serviceCity}`}
-                      ctaLocation="service_city_planning"
-                      label={`See open times and book in ${cityName}`}
-                      showIcon={false}
-                      className="inline-flex min-h-13 items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
-                    />
-                  </Suspense>
-                ) : null}
-                <Suspense
-                  fallback={
-                    <Link href={quoteHref} className="home-button-secondary">
-                      Check your {cityName} quote
-                    </Link>
-                  }
-                >
-                  <HomeQuoteLink className="home-button-secondary">
-                    Check your {cityName} quote
-                  </HomeQuoteLink>
-                </Suspense>
-              </div>
-            </div>
-            <div className="overflow-hidden rounded-lg border border-hairline bg-white">
-              <GoogleMapEmbed areaName={cityName} />
-            </div>
+      <section className="site-section">
+        <div className="ns-section-head">
+          <div>
+            <h2>Our {service.shortName.toLowerCase()} work</h2>
           </div>
-        </section>
-      ) : null}
-
-      {content ? <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} /> : null}
-
-      <div className="site-section pt-0">
+          <Link href="/our-work" className="home-text-link">
+            See more before-and-after work
+          </Link>
+        </div>
+        <ServiceProof service={service} />
+        {isMove ? (
+          <p className="site-note">
+            Choose Essentials for empty cabinets, drawers, and closets, or pick
+            Complete Out-the-Door when you book to include inside fridge, inside
+            oven, and auto-sized interior windows and tracks in one flat rate.
+          </p>
+        ) : null}
         <SectionActionPair
           useDirectBooking
           priceAnchorHref={quoteHref}
           service={quoteFormService(service)}
           city={cityName}
-          ctaLocation={`service_city_${service.slug}_${citySlug}_local`}
-          phoneLocation={`service_city_${service.slug}_${citySlug}_local_phone`}
-          note={`Serving ${cityName} with upfront flat-rate pricing and $0 charged today.`}
+          ctaLocation={`service_city_${service.slug}_${citySlug}_results`}
+          phoneLocation={`service_city_${service.slug}_${citySlug}_results_phone`}
+          note="Real New Star work across Fresno, Clovis, and Madera."
         />
-      </div>
+      </section>
+
+      {area ? (
+        <section
+          className="border-y border-hairline bg-band-subtle"
+          aria-labelledby="city-service-planning-title"
+        >
+          <div className="site-section">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+              <div className="site-copy lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+                <h2 id="city-service-planning-title">
+                  Planning your {service.shortName.toLowerCase()} visit in{" "}
+                  {cityName}
+                </h2>
+                <p className="site-intro">{area.bookingNote}</p>
+                <p className="site-note">
+                  Neighborhoods include{" "}
+                  {area.neighborhoods.slice(0, 4).join(", ")}. Send your address
+                  if you want us to confirm coverage before booking.
+                </p>
+                <div className="site-actions">
+                  {directBookingUrl ? (
+                    <Suspense fallback={null}>
+                      <BookingPortalLink
+                        baseUrl={directBookingUrl}
+                        service={quoteFormService(service)}
+                        city={cityName}
+                        sourcePage={`/${serviceCity}`}
+                        ctaLocation="service_city_planning"
+                        label={`See open times and book in ${cityName}`}
+                        showIcon={false}
+                        className="home-button"
+                      />
+                    </Suspense>
+                  ) : null}
+                  <Suspense
+                    fallback={
+                      <Link href={quoteHref} className="home-button-secondary">
+                        Check your {cityName} quote
+                      </Link>
+                    }
+                  >
+                    <HomeQuoteLink className="home-button-secondary">
+                      Check your {cityName} quote
+                    </HomeQuoteLink>
+                  </Suspense>
+                </div>
+              </div>
+
+              <div className="min-w-0 lg:col-span-7">
+                <GoogleMapEmbed areaName={cityName} />
+                <div className="mt-8 border-t border-hairline pt-6">
+                  <h3 className="text-base font-bold text-ink">
+                    Local {cityName} scope and pricing guides
+                  </h3>
+                  <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                    {planningGuides.map((guide) => (
+                      <li key={guide.href}>
+                        <Link
+                          href={guide.href}
+                          className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                        >
+                          {guide.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {content ? (
+        <ServiceCityLocalCopy section="faqs" content={content} cityName={cityName} />
+      ) : null}
+
+      <section
+        id="quote"
+        className="ns-moon-haze"
+        aria-labelledby="combo-closing-title"
+      >
+        <div className="home-wrap">
+          <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <figure
+              data-work-photo="detail"
+              className="m-0 min-w-0 lg:col-span-5"
+            >
+              <div className="site-price-band-frame">
+                <Image
+                  src={closingPhoto.src}
+                  alt={closingPhoto.alt}
+                  fill
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                />
+              </div>
+            </figure>
+            <div className="min-w-0 lg:col-span-7">
+              <h2 id="combo-closing-title">
+                See your {cityName} {service.shortName.toLowerCase()} flat rate
+              </h2>
+              <p className="site-intro">
+                Enter your home details in the calculator above for an upfront
+                flat rate with $0 charged today, or call or text our local
+                Fresno dispatch directly.
+              </p>
+              <div className="site-actions">
+                <a href="#price" className="home-button">
+                  See your price &amp; book
+                </a>
+                <a
+                  href={business.phoneHref}
+                  data-phone-location={`service_city_${service.slug}_${citySlug}_closing_phone`}
+                  className="home-button-secondary tabular-nums"
+                >
+                  <Icon name="phone" />
+                  <span>{business.phoneDisplay}</span>
+                </a>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location={`service_city_${service.slug}_${citySlug}_closing_sms`}
+                  className="home-text-link tabular-nums"
+                >
+                  Text {business.phoneDisplay}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <BreadcrumbSchema
         items={[
@@ -551,3 +689,4 @@ export default async function ServiceCityPage({ params }: RouteParams) {
     </div>
   );
 }
+

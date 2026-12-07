@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
@@ -10,13 +9,12 @@ import GoogleRating from "@/components/GoogleRating";
 import HomeServices from "@/components/HomeServices";
 import Icon from "@/components/Icon";
 import LocalNotes from "@/components/LocalNotes";
-import PriceCtaBand from "@/components/PriceCtaBand";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
-import TrustStrip from "@/components/TrustStrip";
+import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import WorkPhoto from "@/components/WorkPhoto";
 import { business } from "@/lib/business";
 import type { ServiceArea } from "@/lib/serviceAreas";
@@ -81,9 +79,34 @@ const FRESNO_NEIGHBORHOODS = new Set([
   "woodward-park",
 ]);
 
+function areaReviewsHeading(area: ServiceArea): string {
+  switch (area.slug) {
+    case "fresno":
+      return "What Fresno homeowners say";
+    case "clovis":
+      return "What Clovis and Fresno homeowners say";
+    case "madera":
+      return "What Madera, Tesoro Viejo, and Riverstone homeowners say";
+    case "north-fresno":
+      return "What North Fresno homeowners say";
+    case "fig-garden":
+      return "What Fig Garden and Fresno homeowners say";
+    case "woodward-park":
+      return "What Woodward Park and North Fresno homeowners say";
+    case "tower-district":
+      return "What Tower District and Central Fresno homeowners say";
+    case "sunnyside":
+      return "What Sunnyside and East Fresno homeowners say";
+    default:
+      return area.name.includes("Fresno")
+        ? `What ${area.name} homeowners say`
+        : `What ${area.name} and Fresno homeowners say`;
+  }
+}
+
 export default function ServiceAreaPage({
   area,
-  comparison,
+  comparison = <WhyNewStarComparison headingId="area-compare-title" />,
 }: {
   area: ServiceArea;
   comparison?: ReactNode;
@@ -170,6 +193,54 @@ export default function ServiceAreaPage({
           label: "2026 Fresno and Clovis house cleaning pricing guide",
         };
 
+  const rawServiceGuides: Array<{ href: string; label: string }> = [
+    ...(isIndexableCity(area.slug)
+      ? [
+          {
+            href: `/standard-cleaning-${area.slug}`,
+            label: `Standard cleaning in ${area.name}`,
+          },
+          {
+            href: `/deep-cleaning-${area.slug}`,
+            label: `Deep cleaning in ${area.name}`,
+          },
+          {
+            href: `/move-out-cleaning-${area.slug}`,
+            label: `Move-out cleaning in ${area.name}`,
+          },
+        ]
+      : []),
+    { href: "/pricing", label: "2026 flat-rate pricing by home size" },
+    primaryCostGuide,
+    {
+      href: "/blog/deep-cleaning-cost-fresno",
+      label: "Deep cleaning cost guide",
+    },
+    {
+      href: "/blog/move-out-cleaning-cost-fresno",
+      label: "Move-out cleaning cost guide",
+    },
+    {
+      href: "/maid-service-fresno",
+      label: "Recurring maid service in Fresno and Clovis",
+    },
+    {
+      href: "/apartment-cleaning-fresno",
+      label: "Apartment cleaning in Fresno and Clovis",
+    },
+    {
+      href: "/airbnb-cleaning-fresno",
+      label: "Airbnb and short-term rental turnover cleaning",
+    },
+    ...(area.guideLinks ?? []),
+  ];
+  const seenGuideHrefs = new Set<string>();
+  const serviceGuides = rawServiceGuides.filter((item) => {
+    if (seenGuideHrefs.has(item.href)) return false;
+    seenGuideHrefs.add(item.href);
+    return true;
+  });
+
   return (
     <div className="site-reference">
       <SiteHero
@@ -196,7 +267,7 @@ export default function ServiceAreaPage({
         <div className="ns-section">
           <div className="ns-section-head">
             <h2 id="area-reviews-title" className="ns-h2">
-              What {area.name} and Fresno-area homeowners say
+              {areaReviewsHeading(area)}
             </h2>
             <GoogleRating prominent />
           </div>
@@ -241,7 +312,7 @@ export default function ServiceAreaPage({
             <h2 id="area-services-title" className="ns-h2">
               Which cleaning fits your {area.name} home?
             </h2>
-            <p className="mt-2 max-w-[66ch] text-base leading-relaxed text-slate">
+            <p className="mt-2 max-w-prose text-base leading-relaxed text-slate">
               Every visit includes professional cleaning supplies, color-coded
               microfiber cloths, HEPA-grade vacuums, and dry dusting of
               reachable blinds and window sills.
@@ -264,76 +335,32 @@ export default function ServiceAreaPage({
           </HomeServices>
         </Suspense>
 
-        {isIndexableCity(area.slug) && (
-          <div
-            className="mt-8 grid gap-4 border-t border-hairline pt-8 sm:grid-cols-3"
-            aria-label={`${area.name} cleaning service guides`}
-          >
-            <Link
-              href={`/standard-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
-            >
-              <span className="text-sm text-slate tabular-nums">
-                From $165 flat rate
-              </span>
-              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
-                Standard house cleaning in {area.name}
-              </span>
-              <span className="mt-2 text-sm leading-relaxed text-slate">
-                Weekly, bi-weekly, monthly, or one-time upkeep for kitchens,
-                baths, reachable blinds, and floors.
-              </span>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-hairline pt-5">
+          <p className="text-sm leading-relaxed text-slate tabular-nums">
+            Flat-rate floors in {area.name} start at $165 for standard upkeep,
+            $235 for deep cleaning, and $325 for empty-home move-in or move-out
+            cleaning.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link href="/pricing" className="home-text-link text-sm">
+              2026 flat-rate pricing
             </Link>
-            <Link
-              href={`/deep-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
-            >
-              <span className="text-sm text-slate tabular-nums">
-                From $235 flat rate
-              </span>
-              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
-                Deep cleaning in {area.name}
-              </span>
-              <span className="mt-2 text-sm leading-relaxed text-slate">
-                Hard-water shower glass, hand-wiped baseboards, door frames,
-                vents, switch plates, and ceiling fans.
-              </span>
-            </Link>
-            <Link
-              href={`/move-out-cleaning-${area.slug}`}
-              className="flex flex-col justify-between rounded-md border border-hairline bg-white p-5 transition-colors hover:border-navy"
-            >
-              <span className="text-sm text-slate tabular-nums">
-                From $325 flat rate
-              </span>
-              <span className="mt-1 text-base font-bold text-navy underline underline-offset-4">
-                Move-out cleaning in {area.name}
-              </span>
-              <span className="mt-2 text-sm leading-relaxed text-slate">
-                Empty cabinets, drawers, and closets included, plus optional
-                Complete fridge, oven, and windows bundle.
-              </span>
+            <Link href="/checklist" className="home-text-link text-sm">
+              Room-by-room checklist
             </Link>
           </div>
-        )}
+        </div>
       </section>
 
-      <TrustStrip />
-
-      {comparison ? (
-        <section
-          id="why-new-star"
-          className="border-t border-hairline bg-white"
-          aria-labelledby="area-compare-title"
-        >
-          <div className="site-section">{comparison}</div>
-        </section>
-      ) : null}
-
       <section
+        id="why-new-star"
         className="border-y border-hairline bg-band-subtle"
-        aria-labelledby="area-local-title"
+        aria-labelledby="area-compare-title"
       >
+        <div className="site-section">{comparison}</div>
+      </section>
+
+      <section aria-labelledby="area-local-title">
         <div className="site-section">
           {area.planCards ? (
             <>
@@ -362,16 +389,16 @@ export default function ServiceAreaPage({
               </div>
             </>
           ) : planPhoto ? (
-            <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-12">
-              <div>
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+              <div className="min-w-0 lg:col-span-7">
                 <h2 id="area-local-title" className="ns-h2">
                   How we clean {area.name} homes
                 </h2>
                 <p className="site-intro">{area.localProof}</p>
-                <p className="mt-4 max-w-[66ch] text-base leading-relaxed text-slate">
+                <p className="mt-4 max-w-prose text-base leading-relaxed text-slate">
                   {area.localContent}
                 </p>
-                <div className="mt-6 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-2">
+                <div className="mt-8 grid gap-8 border-t border-hairline pt-6 sm:grid-cols-2">
                   <div>
                     <h3 className="text-base font-bold text-ink">
                       Homes we clean in {area.name}
@@ -394,7 +421,9 @@ export default function ServiceAreaPage({
                   </div>
                 </div>
               </div>
-              <WorkPhoto photo={planPhoto} caption={planPhoto.caption} />
+              <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+                <WorkPhoto photo={planPhoto} caption={planPhoto.caption} />
+              </div>
             </div>
           ) : null}
           <SectionActionPair
@@ -406,94 +435,96 @@ export default function ServiceAreaPage({
         </div>
       </section>
 
-      <section className="site-section" aria-labelledby="area-nearby-title">
-        <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
-          <div className="site-copy">
-            <p className="text-sm text-slate">
-              Local route coverage in {area.county}
-            </p>
-            <h2 id="area-nearby-title" className="ns-h2 mt-2">
-              Serving {areaDisplay} and nearby neighborhoods
-            </h2>
-            <p className="site-intro">
-              Active routes across {area.neighborhoods.slice(0, 5).join(", ")},
-              and surrounding {area.county} streets.
-            </p>
-            <div className="site-links mt-6">
-              {area.nearbyAreas.map((nearby) => (
-                <Link
-                  key={nearby}
-                  href={`/cleaning-services-${serviceAreaSlug(nearby)}`}
-                  className="home-text-link"
-                >
-                  House cleaning in {nearby}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-6 border-t border-hairline pt-5">
-              <p className="text-sm font-bold text-ink">
-                Local pricing and neighborhood guides
+      <section
+        className="border-y border-hairline bg-band-subtle"
+        aria-labelledby="area-nearby-title"
+      >
+        <div className="site-section">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="min-w-0 lg:col-span-7">
+              <h2 id="area-nearby-title" className="ns-h2">
+                Serving {areaDisplay} and nearby neighborhoods
+              </h2>
+              <p className="site-intro">
+                Active routes across {area.neighborhoods.slice(0, 5).join(", ")},
+                and surrounding {area.county} streets.
               </p>
-              <div className="site-links mt-2">
-                <Link href="/pricing" className="home-text-link">
-                  2026 flat-rate pricing by home size
-                </Link>
-                <Link href={primaryCostGuide.href} className="home-text-link">
-                  {primaryCostGuide.label}
-                </Link>
-                <Link
-                  href="/blog/deep-cleaning-cost-fresno"
-                  className="home-text-link"
-                >
-                  Deep cleaning cost guide
-                </Link>
-                <Link
-                  href="/blog/move-out-cleaning-cost-fresno"
-                  className="home-text-link"
-                >
-                  Move-out cleaning cost guide
-                </Link>
-                <Link href="/maid-service-fresno" className="home-text-link">
-                  Recurring maid service in Fresno and Clovis
-                </Link>
-                <Link
-                  href="/apartment-cleaning-fresno"
-                  className="home-text-link"
-                >
-                  Apartment cleaning in Fresno and Clovis
-                </Link>
-                <Link href="/airbnb-cleaning-fresno" className="home-text-link">
-                  Airbnb and short-term rental turnover cleaning
-                </Link>
-                {(area.guideLinks ?? []).map((guide) => (
-                  <Link
-                    key={guide.href}
-                    href={guide.href}
-                    className="home-text-link"
-                  >
-                    {guide.label}
-                  </Link>
-                ))}
+
+              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                <div>
+                  <h3 className="text-base font-bold text-ink">
+                    Nearby neighborhoods
+                  </h3>
+                  <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                    {area.nearbyAreas.map((nearby) => (
+                      <li key={nearby}>
+                        <Link
+                          href={`/cleaning-services-${serviceAreaSlug(nearby)}`}
+                          className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                        >
+                          House cleaning in {nearby}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link
+                        href="/service-areas"
+                        className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                      >
+                        All Fresno, Clovis and Madera areas
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-base font-bold text-ink">
+                    Service guides in {area.name}
+                  </h3>
+                  <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+                    {serviceGuides.map((guide) => (
+                      <li key={guide.href}>
+                        <Link
+                          href={guide.href}
+                          className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
+                        >
+                          {guide.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="overflow-hidden rounded-lg border border-hairline bg-white">
-            <GoogleMapEmbed areaName={area.name} />
+
+            <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+              <GoogleMapEmbed areaName={area.name} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section
-        className="border-y border-hairline bg-band-subtle"
-        aria-labelledby="area-faq-title"
-      >
+      <section aria-labelledby="area-faq-title">
         <div className="site-section site-split">
-          <div className="site-copy">
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2 id="area-faq-title">Questions about cleaning in {area.name}</h2>
             <p className="site-intro">
               Straight answers on pricing floors, scheduling windows, supplies,
               and local surfaces in {areaDisplay}.
             </p>
+            <div className="site-actions">
+              <a href="#price" className="home-button">
+                See your price
+              </a>
+              <a
+                href={business.phoneHref}
+                data-phone-location={`area_${area.slug}_faq_phone`}
+                className="home-button-secondary tabular-nums"
+              >
+                <Icon name="phone" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
           <div>
             <FaqList faqs={areaFaqs} />
@@ -637,91 +668,60 @@ export default function ServiceAreaPage({
         </div>
       </section>
 
-      <section id="quote" aria-labelledby="area-closing-title">
-        <div className="site-section">
-          <div className="rounded-lg border border-hairline bg-white p-6 sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-center">
-              <div className="site-copy">
-                <p className="text-sm text-slate tabular-nums">
-                  Upfront flat rate, $0 charged today, Mon-Sat 8am-6pm
-                </p>
-                <h2 id="area-closing-title" className="mt-2">
-                  Book your {area.name} cleaning online
-                </h2>
-                <p className="site-intro">
-                  Pick your open arrival window online at your confirmed flat
-                  rate, check your instant price above, or call or text our
-                  local Fresno team directly.
-                </p>
-                {area.slug !== "north-fresno" ? (
-                  <p className="site-note">{area.bookingNote}</p>
-                ) : null}
+      <section
+        id="quote"
+        className="ns-moon-haze"
+        aria-labelledby="area-closing-title"
+      >
+        <div className="home-wrap">
+          <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <figure
+              data-work-photo="detail"
+              className="m-0 min-w-0 lg:col-span-5"
+            >
+              <div className="site-price-band-frame">
+                <Image
+                  src={bandPhoto.src}
+                  alt={bandPhoto.alt}
+                  fill
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                />
               </div>
-              <div className="grid gap-3">
-                {directBookingUrl ? (
-                  <Suspense
-                    fallback={
-                      <a
-                        href="#price"
-                        className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink"
-                      >
-                        Check your instant price
-                      </a>
-                    }
-                  >
-                    <BookingPortalLink
-                      baseUrl={directBookingUrl}
-                      city={area.name}
-                      sourcePage={`/cleaning-services-${area.slug}`}
-                      ctaLocation="area_closing_band"
-                      label="Book online at your price"
-                      showIcon={false}
-                      className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
-                    />
-                  </Suspense>
-                ) : (
-                  <Link
-                    href={`/book-now?city=${encodeURIComponent(area.name)}`}
-                    className="inline-flex min-h-13 w-full items-center justify-center rounded-md bg-gold hover:bg-gold-hover px-5 text-base font-bold text-ink transition-transform duration-150 active:scale-[0.985]"
-                  >
-                    Book online at your price
-                  </Link>
-                )}
-                <a
-                  href="#price"
-                  className="inline-flex min-h-13 w-full items-center justify-center rounded-md border border-navy bg-white px-5 text-base font-bold text-navy"
-                >
-                  Check your instant price above
+            </figure>
+            <div className="min-w-0 lg:col-span-7">
+              <h2 id="area-closing-title">
+                See your {area.name} flat rate before you book
+              </h2>
+              <p className="site-intro">
+                Enter your home details in the calculator above for an upfront
+                flat rate with $0 charged today, or call or text our local
+                Fresno dispatch directly.
+              </p>
+              <p className="site-note">{area.bookingNote}</p>
+              <div className="site-actions">
+                <a href="#price" className="home-button">
+                  See your price &amp; book
                 </a>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 tabular-nums">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link"
-                    data-phone-location="area_quote_text"
-                  >
-                    <Icon name="message" />
-                    <span>Text {business.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={business.phoneHref}
-                    className="home-text-link"
-                    data-phone-location="area_quote"
-                  >
-                    <Icon name="phone" />
-                    <span>Call {business.phoneDisplay}</span>
-                  </a>
-                </div>
+                <a
+                  href={business.phoneHref}
+                  data-phone-location={`area_${area.slug}_closing_phone`}
+                  className="home-button-secondary tabular-nums"
+                >
+                  <Icon name="phone" />
+                  <span>{business.phoneDisplay}</span>
+                </a>
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  data-phone-location={`area_${area.slug}_closing_sms`}
+                  className="home-text-link tabular-nums"
+                >
+                  Text {business.phoneDisplay}
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <PriceCtaBand
-        photo={bandPhoto}
-        line={area.bookingNote}
-        phoneLocation="area_price_band"
-      />
 
       <BreadcrumbSchema
         items={[
@@ -845,3 +845,4 @@ function serviceAreaSlug(value: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
