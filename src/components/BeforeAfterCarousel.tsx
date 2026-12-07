@@ -56,10 +56,10 @@ export default function BeforeAfterCarousel({
   const current = showAfter ? item.after : item.before;
 
   const segmentClass = (active: boolean) =>
-    `min-h-10 flex-1 rounded-[4px] px-3 text-sm font-bold transition-colors ${
+    `min-h-11 flex-1 rounded-sm px-3 text-sm font-bold transition-colors ${
       active
         ? "bg-primary text-white"
-        : "bg-transparent text-ink-soft hover:text-primary"
+        : "bg-transparent text-slate hover:text-primary"
     }`;
 
   return (
@@ -69,13 +69,13 @@ export default function BeforeAfterCarousel({
       role="group"
       aria-roledescription="carousel"
       aria-label={`Before and after comparison, result ${index + 1} of ${count}`}
-      className="overflow-hidden rounded-[8px] border border-line bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      className="overflow-hidden rounded-lg border border-hairline bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <button
         type="button"
         onClick={() => setShowAfter((s) => !s)}
         aria-label={showAfter ? "Show the before photo" : "Show the after photo"}
-        className="relative block aspect-[3/4] w-full cursor-pointer bg-cream-2"
+        className="relative block aspect-[3/4] w-full cursor-pointer bg-band-subtle"
       >
         <Image
           src={current.src}
@@ -84,17 +84,17 @@ export default function BeforeAfterCarousel({
           sizes="(min-width: 768px) 480px, 80vw"
           className="object-cover"
         />
-        <span className="absolute left-3 top-3 rounded-[4px] bg-ink/85 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+        <span className="absolute left-3 top-3 rounded-sm bg-ink/85 px-2.5 py-1 text-sm font-bold text-white">
           {showAfter ? "After" : "Before"}
         </span>
-        <span className="absolute bottom-3 right-3 rounded-[4px] bg-white/94 px-2.5 py-1 text-[0.7rem] font-semibold text-ink-soft">
+        <span className="absolute bottom-3 right-3 rounded-sm bg-paper/95 px-2.5 py-1 text-sm font-bold text-slate">
           Tap photo to compare
         </span>
       </button>
 
       <div className="flex flex-wrap items-center gap-3 px-4 py-3">
         <div
-          className="flex flex-1 gap-1 rounded-[6px] border border-line bg-cream-2 p-[3px]"
+          className="flex flex-1 gap-1 rounded-md border border-hairline bg-band-subtle p-1"
           role="group"
           aria-label="Choose before or after photo"
         >
@@ -122,20 +122,20 @@ export default function BeforeAfterCarousel({
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous result"
-              className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-line text-ink transition-colors hover:border-primary hover:text-primary"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink transition-colors hover:border-primary hover:text-primary"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <span className="min-w-9 text-center text-xs font-semibold text-mute">
+            <span className="min-w-10 text-center text-sm font-bold tabular-nums text-slate">
               {index + 1} / {count}
             </span>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Next result"
-              className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-line text-ink transition-colors hover:border-primary hover:text-primary"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink transition-colors hover:border-primary hover:text-primary"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

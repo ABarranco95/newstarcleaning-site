@@ -62,8 +62,8 @@ export function ServiceCityLocalIntro({
             </Link>
           </div>
         </div>
-        <div className="rounded-[14px] border border-[#E0E4EA] bg-[#F1F3F5] p-6">
-          <h3 className="text-base font-bold text-[#111927]">
+        <div className="rounded-lg border border-hairline bg-band-subtle p-6 lg:sticky lg:top-28">
+          <h3 className="text-base font-bold text-ink">
             Local notes for {cityName} homes
           </h3>
           <ul className="site-list mt-3">
@@ -90,7 +90,7 @@ export function ServiceCityFaqs({
       className="site-section site-split site-rule"
       aria-labelledby="city-service-faq-title"
     >
-      <div className="site-copy">
+      <div className="site-copy lg:sticky lg:top-28 lg:self-start">
         <h2 id="city-service-faq-title">
           {serviceLabels[content.serviceSlug]} questions in {cityName}
         </h2>

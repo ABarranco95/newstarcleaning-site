@@ -31,11 +31,11 @@ export default function QuotePathPanel({
   const href = quoteHref({ city, service, source });
 
   return (
-    <div className="rounded-[8px] border border-line border-t-[3px] border-t-primary bg-white p-6 sm:p-7 lg:p-8">
-      <h2 className="text-2xl leading-tight text-ink lg:text-[1.7rem]">
+    <div className="rounded-lg border border-hairline border-t-2 border-t-primary bg-paper p-6 sm:p-7 lg:p-8">
+      <h2 className="text-2xl leading-tight text-ink">
         {title}
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">{body}</p>
+      <p className="mt-3 text-base leading-relaxed text-slate">{body}</p>
 
       <ol className="mt-6 space-y-3">
         {[
@@ -43,8 +43,8 @@ export default function QuotePathPanel({
           "Leave your name and best phone number.",
           "We confirm scope, pricing, and timing before you book.",
         ].map((item, index) => (
-          <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] bg-selected text-xs font-extrabold text-primary tabular-nums">
+          <li key={item} className="flex gap-3 text-base leading-relaxed text-slate">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-selected text-sm font-bold text-primary tabular-nums">
               0{index + 1}
             </span>
             <span>{item}</span>
@@ -64,7 +64,7 @@ export default function QuotePathPanel({
         </a>
       </div>
 
-      <p className="mt-4 text-center text-xs leading-relaxed text-mute">
+      <p className="mt-4 text-center text-sm leading-relaxed text-slate">
         No long form. No payment required. No repeated popups.
       </p>
     </div>
