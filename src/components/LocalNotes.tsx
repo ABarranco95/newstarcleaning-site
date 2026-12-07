@@ -8,7 +8,7 @@ interface LocalNotesProps {
 export default function LocalNotes({ title, notes }: LocalNotesProps) {
   return (
     <div className="site-local-notes">
-      <h3 className="text-lg font-bold text-[#111927]">{title}</h3>
+      <h3 className="text-lg font-bold text-ink">{title}</h3>
       <div className="site-disclosures">
         {notes.map((note) => (
           <details id={note.id} key={note.id ?? note.summary}>

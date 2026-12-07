@@ -17,14 +17,14 @@ export default function WorkPhoto({
   onDark = false,
 }: WorkPhotoProps) {
   const frameClasses = hero
-    ? "relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-[var(--radius-lg,14px)] border"
-    : "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg,14px)] border";
+    ? "relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-lg border"
+    : "relative aspect-[4/3] overflow-hidden rounded-lg border";
 
   return (
     <figure className="m-0 min-w-0" data-work-photo={hero ? "hero" : "detail"}>
       <div
         className={`${frameClasses} ${
-          onDark ? "border-white/15 bg-[#0E2A4D]" : "border-[#E0E4EA] bg-[#F1F3F5]"
+          onDark ? "border-white/15 bg-navy" : "border-hairline bg-band-subtle"
         }`}
       >
         <Image

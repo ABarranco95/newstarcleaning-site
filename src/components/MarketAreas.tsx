@@ -5,12 +5,29 @@ import { serviceAreas } from "@/lib/serviceAreas";
 
 const CITY_ZIP_NOTES: Record<string, string> = {
   fresno: "93720, 93730, 93711, 93704, 93727, 93728",
-  clovis: "Old Town, Harlan Ranch, Loma Vista, Quail Lake (93611, 93612, 93619)",
-  madera: "Tesoro Viejo, Riverstone, Madera Ranchos (93636, 93637)",
-  "north-fresno": "Copper River, Bullard, Palm Bluffs, Champlain & Perrin",
-  "woodward-park": "Woodward Lake, Friant Road, River Park (93720 & 93730)",
-  "fig-garden": "Old Fig Garden, Van Ness Blvd, Shaw & Palm (93704)",
-  "tower-district": "Olive, Wishon, Echo, Wilson Island bungalows & rentals (93728)",
+  clovis: "93611, 93612, 93619",
+  madera: "93636, 93637",
+  "north-fresno": "93720, 93730, 93711",
+  "woodward-park": "93720, 93730",
+  "fig-garden": "93704, 93711",
+  "tower-district": "93728",
+};
+
+const CITY_CORRIDOR_FOCUS: Record<string, string> = {
+  fresno:
+    "Daily routes from Copper River and Old Fig Garden to Sunnyside and Central Fresno",
+  clovis:
+    "Old Town Clovis, Harlan Ranch, Loma Vista, Quail Lake, and Heritage Grove",
+  madera:
+    "Highway 41 and Avenue 12 corridor: Tesoro Viejo, Riverstone, Madera Ranchos, and Parkwood",
+  "north-fresno":
+    "Copper River, Bullard, Palm Bluffs, Van Ness Extension, and Champlain",
+  "woodward-park":
+    "Woodward Lake, Friant Road corridor, Shepherd Avenue, and River Park",
+  "fig-garden":
+    "Old Fig Garden ranch layouts, Van Ness Boulevard, and Shaw and Palm",
+  "tower-district":
+    "Olive, Wishon, Echo, and Wilson Island historic bungalows and duplexes",
 };
 
 export function ServiceAreasSchema() {
@@ -69,7 +86,10 @@ export function MarketBusinessNote() {
           <Link href="/services/commercial-cleaning" className="home-text-link">
             Commercial cleaning services in Fresno
           </Link>
-          <Link href="/services/post-construction-cleaning" className="home-text-link">
+          <Link
+            href="/services/post-construction-cleaning"
+            className="home-text-link"
+          >
             Post-construction final cleaning
           </Link>
           <Link href="/commercial-quote" className="home-text-link">
@@ -107,7 +127,7 @@ export default function MarketAreas({
           <h2 id={headingId} className="ns-h2">
             {home
               ? "Where our local house cleaners work"
-              : `${business.serviceAreaName} service areas`}
+              : `${business.serviceAreaName} corridor directory`}
           </h2>
           <p className="ns-lead">
             {home ? (
@@ -120,46 +140,52 @@ export default function MarketAreas({
       </div>
 
       {directory ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-hairline border-y border-hairline">
           {serviceAreas.map((area) => (
             <article
               key={area.slug}
-              className="flex flex-col justify-between rounded-[14px] border border-[#E0E4EA] bg-white p-6"
+              className="grid gap-4 py-6 lg:grid-cols-12 lg:items-center lg:gap-8"
             >
-              <div>
-                <p className="text-sm text-[#525D6E]">{area.areaType}</p>
-                <h3 className="mt-1 text-xl font-bold text-[#111927]">
+              <div className="min-w-0 lg:col-span-4">
+                <h3 className="text-xl font-bold text-ink">
                   <Link
                     href={`/cleaning-services-${area.slug}`}
-                    className="text-[#0E2A4D] underline-offset-4 hover:underline"
+                    className="text-navy underline-offset-4 hover:underline"
                   >
                     House cleaning in {area.name}
                   </Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#525D6E] tabular-nums">
-                  {CITY_ZIP_NOTES[area.slug] ?? area.neighborhoods.slice(0, 4).join(", ")}
+                <p className="mt-1 text-sm leading-relaxed text-slate tabular-nums">
+                  {area.areaType} ({CITY_ZIP_NOTES[area.slug] ?? area.county})
                 </p>
               </div>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#E0E4EA] pt-4 text-sm font-bold">
+              <p className="min-w-0 text-sm leading-relaxed text-slate lg:col-span-4">
+                {CITY_CORRIDOR_FOCUS[area.slug] ??
+                  area.neighborhoods.slice(0, 4).join(", ")}
+              </p>
+              <nav
+                aria-label={`${area.name} cleaning tiers`}
+                className="flex flex-wrap items-center gap-x-5 gap-y-1 lg:col-span-4 lg:justify-end"
+              >
                 <Link
                   href={`/standard-cleaning-${area.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
+                  className="home-text-link text-sm"
                 >
-                  Standard ($165+)
+                  Standard cleaning
                 </Link>
                 <Link
                   href={`/deep-cleaning-${area.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
+                  className="home-text-link text-sm"
                 >
-                  Deep ($235+)
+                  Deep cleaning
                 </Link>
                 <Link
                   href={`/move-out-cleaning-${area.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-[#0E2A4D] underline underline-offset-4"
+                  className="home-text-link text-sm"
                 >
-                  Move-out ($325+)
+                  Move-out cleaning
                 </Link>
-              </div>
+              </nav>
             </article>
           ))}
         </div>
@@ -188,33 +214,15 @@ export default function MarketAreas({
         </div>
       )}
 
-      {directory ? (
-        <div className="mt-8 border-t border-[#E0E4EA] pt-6">
-          <p className="text-sm text-[#525D6E]">Core city &amp; neighborhood routes</p>
-          <nav
-            className="ns-city-links mt-3"
-            aria-label={`${business.serviceAreaName} direct city links`}
-          >
-            {business.cities.map((city) => (
-              <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>
-                {city} house cleaning services
-              </Link>
-            ))}
-            {fresnoNeighborhoods.map((city) => (
-              <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>
-                House cleaning in {city}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      ) : null}
-
       {!directory ? (
         <div className="site-links">
           <Link href="/service-areas" className="home-text-link">
             Explore all Fresno, Clovis and Madera service areas
           </Link>
-          <Link href="/blog/house-cleaning-cost-fresno" className="home-text-link">
+          <Link
+            href="/blog/house-cleaning-cost-fresno"
+            className="home-text-link"
+          >
             2026 Fresno and Clovis cleaning price guide
           </Link>
         </div>
@@ -223,3 +231,4 @@ export default function MarketAreas({
     </section>
   );
 }
+
