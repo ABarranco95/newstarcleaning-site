@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { socialMetadata } from "@/lib/socialMeta";
-import { MarketCoverage } from "@/components/MarketAreas";
-
 import BookingPortalLink from "@/components/BookingPortalLink";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
+import GoogleRating from "@/components/GoogleRating";
 import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
-import WhyNewStarComparison from "@/components/WhyNewStarComparison";
+import { MarketCoverage } from "@/components/MarketAreas";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
+import WhyNewStarComparison from "@/components/WhyNewStarComparison";
+import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import { business } from "@/lib/business";
 import { bathroomResultPhotos } from "@/lib/realWorkPhotos";
 
-import { business } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-
 const directBookingUrl = resolveDirectBookingUrl();
-const featuredReview = googleReviews.find((review) => review.id === "merle-f")!;
 
 const bookNowFaqs = [
   {
@@ -82,21 +80,18 @@ export default function BookNow() {
         />
       </SiteHero>
 
-      <div className="bg-white [&_.site-muted]:bg-white">
+      <div className="bg-paper">
         <HowItWorks />
       </div>
 
       <section
         id="whats-included"
-        className="border-t border-[#E0E4EA] bg-[#F1F3F5]"
+        className="border-t border-hairline bg-band-subtle"
         aria-labelledby="book-now-scope-title"
       >
         <div className="site-section">
-          <div className="mb-6 max-w-2xl">
-            <p className="text-sm font-normal text-[#525D6E]">Room-by-room scope</p>
-            <h2 id="book-now-scope-title" className="mt-2">
-              What is included vs. optional add-ons
-            </h2>
+          <div className="mb-8 max-w-2xl">
+            <h2 id="book-now-scope-title">What is included vs. optional add-ons</h2>
             <p className="site-intro">
               Compare Standard, Deep Clean, and Empty Move-Out room by room before choosing a time.
               Every visit includes all cleaning supplies, color-coded microfiber cloths, HEPA-grade
@@ -109,7 +104,7 @@ export default function BookNow() {
 
       <section
         id="why-new-star"
-        className="border-t border-[#E0E4EA] bg-white"
+        className="border-t border-hairline bg-paper"
         aria-labelledby="book-now-compare-title"
       >
         <div className="site-section">
@@ -117,80 +112,26 @@ export default function BookNow() {
         </div>
       </section>
 
-      <section id="quote-form" className="site-muted" aria-labelledby="book-now-closing-title">
+      <section
+        className="border-y border-hairline bg-band-subtle"
+        aria-labelledby="book-now-reviews-title"
+      >
         <div className="site-section">
-          <div className="rounded-[14px] border border-[#E0E4EA] bg-white p-6 sm:p-10">
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div className="site-copy">
-                <p className="text-sm font-normal text-[#525D6E]">Upfront flat rate, $0 charged today</p>
-                <h2 id="book-now-closing-title" className="mt-2">
-                  Book online at your flat rate, or text our team
-                </h2>
-                <p className="site-intro">
-                  Reserve your open arrival window online for $0 today, jump back to the instant
-                  calculator above, or text us your home details. Mon-Sat 8am-6pm.
-                </p>
-                <ul className="site-list">
-                  <li>One-time or recurring: weekly, every other week, or monthly with no contracts.</li>
-                  <li>
-                    Missed something in the agreed scope? Tell us within 24 hours and we return and
-                    make it right at no charge.
-                  </li>
-                </ul>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <a href="#price" className="home-button">
-                          Jump to instant calculator
-                        </a>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        sourcePage="/book-now"
-                        ctaLocation="book_now_closing"
-                        label="Book online at your price"
-                        showIcon={false}
-                        className="home-button"
-                      />
-                    </Suspense>
-                  ) : null}
-                  <a href="#price" className="home-button-secondary">
-                    Jump to instant calculator
-                  </a>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <a
-                    href={business.phoneHref.replace("tel:", "sms:")}
-                    className="home-text-link"
-                    data-phone-location="book_now_closing_text"
-                  >
-                    <Icon name="message" />
-                    <span>Text {business.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={business.phoneHref}
-                    className="home-text-link"
-                    data-phone-location="book_now_hero"
-                  >
-                    <Icon name="phone" />
-                    <span>Call {business.phoneDisplay}</span>
-                  </a>
-                </div>
-              </div>
-              <div className="[&_.ns-reviews]:grid-cols-1">
-                <ReviewCards reviews={[featuredReview]} />
-              </div>
+          <div className="ns-section-head">
+            <div>
+              <h2 id="book-now-reviews-title" className="ns-h2">
+                What Fresno and Clovis homeowners say
+              </h2>
             </div>
+            <GoogleRating prominent />
           </div>
+          <ReviewCards topic="home" />
         </div>
       </section>
 
-      <section className="site-section site-split">
+      <section className="site-section site-split" aria-labelledby="book-now-faq-title">
         <div>
-          <p className="text-sm font-normal text-[#525D6E]">Questions</p>
-          <h2 className="mt-2">Before you book</h2>
+          <h2 id="book-now-faq-title">Before you book</h2>
           <p className="site-intro">
             <MarketCoverage booking />
           </p>
@@ -198,6 +139,79 @@ export default function BookNow() {
         <FaqList faqs={bookNowFaqs.map((faq) => ({ question: faq.q, answer: faq.a }))} />
       </section>
 
+      <section id="quote-form" className="ns-moon-haze" aria-labelledby="book-now-closing-title">
+        <div className="home-wrap">
+          <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <h2 id="book-now-closing-title">
+                Book online at your flat rate, or text our team
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate">
+                Reserve your open arrival window online for $0 today, jump back to the instant
+                calculator above, or text us your home details. Mon-Sat 8am to 6pm.
+              </p>
+              <ul className="site-list">
+                <li>One-time or recurring: weekly, every other week, or monthly with no contracts.</li>
+                <li>
+                  Missed something in the agreed scope? Tell us within 24 hours and we return and
+                  make it right at no charge.
+                </li>
+              </ul>
+            </div>
+
+            <div className="grid gap-4 lg:col-span-5">
+              <div className="flex flex-wrap items-center gap-3">
+                {directBookingUrl ? (
+                  <Suspense
+                    fallback={
+                      <a href="#price" className="home-button">
+                        Jump to instant calculator
+                      </a>
+                    }
+                  >
+                    <BookingPortalLink
+                      baseUrl={directBookingUrl}
+                      sourcePage="/book-now"
+                      ctaLocation="book_now_closing"
+                      label="Book online at your price"
+                      showIcon={false}
+                      className="home-button"
+                    />
+                  </Suspense>
+                ) : null}
+                <a href="#price" className="home-button-secondary">
+                  Jump to instant calculator
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href={business.phoneHref.replace("tel:", "sms:")}
+                  className="home-text-link tabular-nums"
+                  data-phone-location="book_now_closing_text"
+                >
+                  <Icon name="message" />
+                  <span>Text {business.phoneDisplay}</span>
+                </a>
+                <a
+                  href={business.phoneHref}
+                  className="home-text-link tabular-nums"
+                  data-phone-location="book_now_hero"
+                >
+                  <Icon name="phone" />
+                  <span>Call {business.phoneDisplay}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: business.siteUrl },
+          { name: "Book Online", url: `${business.siteUrl}/book-now` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -12,8 +12,8 @@ import {
 } from "@/lib/realWorkPhotos";
 
 export interface FresnoBeforeAfterSliderProps {
-  leadBeforeImage: ReactNode;
-  leadAfterImage: ReactNode;
+  leadBeforeImage?: ReactNode;
+  leadAfterImage?: ReactNode;
 }
 
 type SurfaceTab = {
@@ -22,10 +22,10 @@ type SurfaceTab = {
   title: string;
   scopeLine: string;
   isLead?: boolean;
-  beforeSrc?: string;
-  beforeAlt?: string;
-  afterSrc?: string;
-  afterAlt?: string;
+  beforeSrc: string;
+  beforeAlt: string;
+  afterSrc: string;
+  afterAlt: string;
   summary: string;
 };
 
@@ -36,6 +36,10 @@ const SURFACE_TABS: readonly SurfaceTab[] = [
     title: "Shower glass and tile",
     scopeLine: "Included in Deep and Move-Out",
     isLead: true,
+    beforeSrc: "/photos/before1.jpg",
+    beforeAlt: "Shower before a New Star deep cleaning",
+    afterSrc: "/photos/after1.jpg",
+    afterAlt: "The same shower after a New Star deep cleaning",
     summary:
       "Mineral buildup and soap residue scrubbed from shower glass and surround tile. Permanent hard-water etching on aged glass can remain.",
   },
@@ -113,34 +117,35 @@ export default function FresnoBeforeAfterSlider({
   const [pos, setPos] = useState<number>(50);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragRectRef = useRef<DOMRect | null>(null);
 
   const activeSurface =
     SURFACE_TABS.find((item) => item.id === activeId) ?? SURFACE_TABS[0];
 
-  const updateFromClientX = useCallback((clientX: number) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
+  const updateFromClientX = useCallback((clientX: number, cachedRect?: DOMRect | null) => {
+    const rect = cachedRect ?? stageRef.current?.getBoundingClientRect() ?? null;
+    if (!rect || rect.width <= 0) return;
     const nextPct = ((clientX - rect.left) / rect.width) * 100;
     setPos(clampPosition(nextPct));
   }, []);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
+    dragRectRef.current = event.currentTarget.getBoundingClientRect();
     setIsDragging(true);
-    updateFromClientX(event.clientX);
+    updateFromClientX(event.clientX, dragRectRef.current);
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging) return;
-    updateFromClientX(event.clientX);
+    updateFromClientX(event.clientX, dragRectRef.current);
   };
 
   const stopDragging = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+    dragRectRef.current = null;
     setIsDragging(false);
   };
 
@@ -180,7 +185,7 @@ export default function FresnoBeforeAfterSlider({
       <div
         role="tablist"
         aria-label="Room and surface comparison tabs"
-        className="flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline sm:flex-nowrap sm:gap-8 sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex max-w-full flex-nowrap items-center gap-6 overflow-x-auto border-b border-hairline sm:gap-8"
       >
         {SURFACE_TABS.map((surface) => {
           const selected = surface.id === activeSurface.id;
@@ -191,9 +196,9 @@ export default function FresnoBeforeAfterSlider({
               role="tab"
               aria-selected={selected}
               onClick={() => selectSurface(surface.id)}
-              className={`-mb-px inline-flex min-h-12 shrink-0 cursor-pointer items-center border-b-2 px-1 text-base whitespace-nowrap transition-[border-color,color] duration-120 ${
+              className={`-mb-px inline-flex min-h-12 shrink-0 cursor-pointer items-center border-b-2 px-1 text-base whitespace-nowrap transition-colors duration-150 ${
                 selected
-                  ? "border-navy font-bold text-navy"
+                  ? "border-primary font-bold text-primary"
                   : "border-transparent font-normal text-slate hover:border-slate hover:text-ink"
               }`}
             >
@@ -211,52 +216,54 @@ export default function FresnoBeforeAfterSlider({
             onPointerMove={handlePointerMove}
             onPointerUp={stopDragging}
             onPointerCancel={stopDragging}
-            className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden bg-band-subtle select-none lg:aspect-[16/10]"
+            className="relative aspect-4/3 w-full cursor-ew-resize touch-pan-y overflow-hidden bg-band-subtle select-none lg:aspect-16/10"
           >
-            <div className="pointer-events-none absolute inset-0 h-full w-full select-none [&_img]:pointer-events-none [&_img]:object-cover [&_img]:select-none">
-              {activeSurface.isLead ? (
+            <div className="pointer-events-none absolute inset-0 h-full w-full select-none">
+              {activeSurface.isLead && leadAfterImage ? (
                 leadAfterImage
               ) : (
                 <Image
-                  src={activeSurface.afterSrc!}
-                  alt={activeSurface.afterAlt!}
+                  src={activeSurface.afterSrc}
+                  alt={activeSurface.afterAlt}
                   fill
-                  loading="lazy"
-                  decoding="async"
                   sizes="(min-width: 1024px) 780px, 94vw"
                   className="pointer-events-none object-cover select-none"
+                  {...(activeSurface.isLead
+                    ? { priority: true }
+                    : { loading: "lazy", decoding: "async" })}
                 />
               )}
             </div>
 
             <div
-              className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none [&_img]:pointer-events-none [&_img]:object-cover [&_img]:select-none"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
             >
-              {activeSurface.isLead ? (
+              {activeSurface.isLead && leadBeforeImage ? (
                 leadBeforeImage
               ) : (
                 <Image
-                  src={activeSurface.beforeSrc!}
-                  alt={activeSurface.beforeAlt!}
+                  src={activeSurface.beforeSrc}
+                  alt={activeSurface.beforeAlt}
                   fill
-                  loading="lazy"
-                  decoding="async"
                   sizes="(min-width: 1024px) 780px, 94vw"
                   className="pointer-events-none object-cover select-none"
+                  {...(activeSurface.isLead
+                    ? { priority: true }
+                    : { loading: "lazy", decoding: "async" })}
                 />
               )}
             </div>
 
             <span
-              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-sm bg-navy px-2.5 py-1 text-sm font-bold leading-snug text-on-dark transition-opacity duration-120 ${
+              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-sm bg-navy px-2.5 py-1 text-sm font-bold leading-snug text-on-dark transition-opacity duration-150 ${
                 pos < 14 ? "opacity-0" : "opacity-100"
               }`}
             >
               Before
             </span>
             <span
-              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-sm border border-hairline bg-paper px-2.5 py-1 text-sm font-bold leading-snug text-navy transition-opacity duration-120 ${
+              className={`pointer-events-none absolute top-3 right-3 z-10 rounded-sm border border-hairline bg-paper px-2.5 py-1 text-sm font-bold leading-snug text-primary transition-opacity duration-150 ${
                 pos > 86 ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -275,10 +282,10 @@ export default function FresnoBeforeAfterSlider({
                 aria-valuemax={95}
                 aria-valuenow={Math.round(pos)}
                 onKeyDown={handleSliderKeyDown}
-                className={`absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-md border-2 transition-[transform,background-color,color] duration-120 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                className={`absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 touch-none place-items-center rounded-md border-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isDragging
-                    ? "scale-[0.985] border-paper bg-navy text-on-dark"
-                    : "border-navy bg-paper text-navy"
+                    ? "scale-95 border-paper bg-primary text-on-dark"
+                    : "border-primary bg-paper text-primary"
                 }`}
               >
                 <svg
@@ -299,9 +306,9 @@ export default function FresnoBeforeAfterSlider({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-6 border-t-2 border-navy pt-5 lg:col-span-4">
+        <div className="flex flex-col justify-between gap-6 border-t-2 border-primary pt-5 lg:col-span-4">
           <div>
-            <p className="text-sm font-normal leading-normal text-slate">
+            <p className="text-sm font-bold leading-normal text-primary">
               {activeSurface.scopeLine}
             </p>
             <h3 className="mt-1.5 text-xl font-bold leading-snug text-ink">
@@ -321,9 +328,9 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(95)}
                   aria-pressed={activePreset === "before"}
-                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold transition-[background-color,color] duration-120 ${
+                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold transition-colors duration-150 ${
                     activePreset === "before"
-                      ? "bg-navy text-on-dark"
+                      ? "bg-primary text-on-dark"
                       : "text-ink hover:bg-paper"
                   }`}
                 >
@@ -333,9 +340,9 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(50)}
                   aria-pressed={activePreset === "split"}
-                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold tabular-nums transition-[background-color,color] duration-120 ${
+                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold tabular-nums transition-colors duration-150 ${
                     activePreset === "split"
-                      ? "bg-navy text-on-dark"
+                      ? "bg-primary text-on-dark"
                       : "text-ink hover:bg-paper"
                   }`}
                 >
@@ -345,9 +352,9 @@ export default function FresnoBeforeAfterSlider({
                   type="button"
                   onClick={() => setPos(5)}
                   aria-pressed={activePreset === "after"}
-                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold transition-[background-color,color] duration-120 ${
+                  className={`min-h-12 cursor-pointer rounded-sm px-3 text-sm font-bold transition-colors duration-150 ${
                     activePreset === "after"
-                      ? "bg-navy text-on-dark"
+                      ? "bg-primary text-on-dark"
                       : "text-ink hover:bg-paper"
                   }`}
                 >
@@ -360,7 +367,7 @@ export default function FresnoBeforeAfterSlider({
           <div className="border-t border-hairline pt-4">
             <Link
               href="/our-work"
-              className="inline-flex min-h-12 items-center text-base font-bold text-navy underline underline-offset-4 hover:text-ink"
+              className="inline-flex min-h-12 items-center text-base font-bold text-primary underline underline-offset-4 hover:text-ink"
             >
               See all real job photos
             </Link>

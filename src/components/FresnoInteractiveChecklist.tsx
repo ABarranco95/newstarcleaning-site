@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
+import { useEffect, useRef, useState } from "react";
 
 export type ChecklistTierFilter = "all" | "standard" | "deep" | "move-out";
 
@@ -15,11 +14,14 @@ type ChecklistTask = {
   inclusion: InclusionTier;
 };
 
-type RoomCard = {
+type RoomSection = {
   id: string;
   number: string;
+  spyLabel: string;
   title: string;
   subtitle: string;
+  serviceHref: string;
+  serviceLabel: string;
   tasks: ChecklistTask[];
 };
 
@@ -35,28 +37,31 @@ const FILTER_TABS: {
   },
   {
     key: "standard",
-    label: "Standard ($165+)",
+    label: "Standard",
     quoteHref: "/book-now?service=standard-cleaning",
   },
   {
     key: "deep",
-    label: "Deep Clean ($235+)",
+    label: "Deep Clean",
     quoteHref: "/book-now?service=deep-cleaning",
   },
   {
     key: "move-out",
-    label: "Move-In / Out ($325+)",
+    label: "Move-In / Out",
     quoteHref: "/book-now?service=move-out-cleaning",
   },
 ];
 
-const ROOM_CARDS: RoomCard[] = [
+const ROOM_SECTIONS: RoomSection[] = [
   {
     id: "room-kitchen",
     number: "01",
+    spyLabel: "Kitchen & dining",
     title: "Kitchen and dining",
     subtitle:
       "Accessible counters, sinks, stovetops, appliance exteriors, floors, and empty-cabinet turnover work.",
+    serviceHref: "/services/standard-cleaning",
+    serviceLabel: "Standard cleaning details",
     tasks: [
       {
         id: 1,
@@ -86,7 +91,7 @@ const ROOM_CARDS: RoomCard[] = [
       {
         id: 6,
         task: "Dishwasher, refrigerator, and major appliance exteriors wiped",
-        note: "Inside oven ($45) and inside refrigerator ($35) are optional add-ons or bundled in Complete Out-the-Door",
+        note: "Inside oven and inside refrigerator are optional add-ons or bundled in Complete Out-the-Door",
         inclusion: "all-visits",
       },
       {
@@ -125,9 +130,12 @@ const ROOM_CARDS: RoomCard[] = [
   {
     id: "room-bathrooms",
     number: "02",
+    spyLabel: "Bathrooms & tile",
     title: "Bathrooms and tile",
     subtitle:
       "Toilets, tubs, showers, mirrors, vanities, and reachable tile buildup across every bathroom.",
+    serviceHref: "/services/deep-cleaning",
+    serviceLabel: "Deep cleaning details",
     tasks: [
       {
         id: 13,
@@ -190,9 +198,12 @@ const ROOM_CARDS: RoomCard[] = [
   {
     id: "room-living",
     number: "03",
+    spyLabel: "Bedrooms & living",
     title: "Bedrooms and living areas",
     subtitle:
       "Accessible dusting, reachable blinds and window sills, fans, mirrors, carpets, hardwood, tile, and LVP floor care.",
+    serviceHref: "/services/standard-cleaning",
+    serviceLabel: "Recurring upkeep details",
     tasks: [
       {
         id: 24,
@@ -255,9 +266,12 @@ const ROOM_CARDS: RoomCard[] = [
   {
     id: "room-details",
     number: "04",
+    spyLabel: "Blinds, trim & closets",
     title: "Blinds, trim, doors and closets",
     subtitle:
       "Dry-dusted blinds and window sills on every visit, plus baseboards, vents, switch plates, door frames, and empty closets.",
+    serviceHref: "/services/move-out-cleaning",
+    serviceLabel: "Move-out turnover details",
     tasks: [
       {
         id: 35,
@@ -272,7 +286,7 @@ const ROOM_CARDS: RoomCard[] = [
       {
         id: 37,
         task: "Reachable blinds and window sills dry-dusted where intact and safe to handle",
-        note: "Dry dusting is included on every visit; hand-washing stained or greasy slats is an optional $15/set upgrade",
+        note: "Dry dusting is included on every visit; hand-washing stained or greasy slats is an optional upgrade",
         inclusion: "all-visits",
       },
       {
@@ -324,7 +338,7 @@ const OPTIONAL_ADDONS = [
     title: "Complete Out-the-Door (Move-Out)",
     price: "1-click bundle",
     description:
-      "Pairs Essentials Turnover with Inside Refrigerator ($35), Inside Oven ($45), and Auto-Sized Interior Windows and Tracks ($9/window).",
+      "Pairs Essentials Turnover with Inside Refrigerator, Inside Oven, and Auto-Sized Interior Windows and Tracks.",
   },
   {
     title: "Inside Oven",
@@ -342,7 +356,7 @@ const OPTIONAL_ADDONS = [
     title: "Interior Windows (Glass + Tracks)",
     price: "$9/window",
     description:
-      "Reachable interior window glass ($6) and tracks and sills ($3) cleaned. Auto-sized for Move-Out Complete. Exterior windows and ladder work excluded.",
+      "Reachable interior window glass and tracks and sills cleaned. Auto-sized for Move-Out Complete. Exterior windows and ladder work excluded.",
   },
   {
     title: "Heavy Blind Cleaning",
@@ -354,112 +368,210 @@ const OPTIONAL_ADDONS = [
     title: "Carpet Shampoo",
     price: "$60/room",
     description:
-      "Optional per-room ($60), stairway ($45), or hallway ($30) carpet shampoo refresh when requested before your visit.",
+      "Optional per-room, stairway, or hallway carpet shampoo refresh when requested before your visit.",
   },
 ] as const;
 
-function isTaskIncluded(task: ChecklistTask, tier: Exclude<ChecklistTierFilter, "all">): boolean {
+const SCROLL_SPY_ITEMS = [
+  ...ROOM_SECTIONS.map((room) => ({
+    id: room.id,
+    number: room.number,
+    label: room.spyLabel,
+  })),
+  { id: "optional-addons", number: "05", label: "Optional add-ons" },
+  { id: "scope-boundaries", number: "06", label: "Prep & exclusions" },
+] as const;
+
+function isTaskIncluded(
+  task: ChecklistTask,
+  tier: Exclude<ChecklistTierFilter, "all">,
+): boolean {
   if (tier === "standard") return task.inclusion === "all-visits";
-  if (tier === "deep") return task.inclusion === "all-visits" || task.inclusion === "deep-and-move";
+  if (tier === "deep") {
+    return task.inclusion === "all-visits" || task.inclusion === "deep-and-move";
+  }
   return true;
 }
 
-function badgeForInclusion(inclusion: InclusionTier): { label: string; className: string } {
+function badgeForInclusion(inclusion: InclusionTier): {
+  label: string;
+  className: string;
+} {
   if (inclusion === "all-visits") {
     return { label: "All visits", className: "fcl-tag fcl-tag-all" };
   }
   if (inclusion === "deep-and-move") {
-    return { label: "+ Deep & Move-Out", className: "fcl-tag fcl-tag-deep" };
+    return { label: "Deep & Move-Out", className: "fcl-tag fcl-tag-deep" };
   }
   return { label: "Move-Out empty home", className: "fcl-tag fcl-tag-move" };
 }
 
-const TOTAL_TASKS = ROOM_CARDS.reduce((sum, room) => sum + room.tasks.length, 0);
+const TOTAL_TASKS = ROOM_SECTIONS.reduce((sum, room) => sum + room.tasks.length, 0);
 
 export default function FresnoInteractiveChecklist() {
   const [activeTier, setActiveTier] = useState<ChecklistTierFilter>("all");
+  const [activeSectionId, setActiveSectionId] = useState<string>(ROOM_SECTIONS[0].id);
+  const spyNavRef = useRef<HTMLElement | null>(null);
+  const spyLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  useEffect(() => {
+    const visibleIds = new Set<string>();
+    const orderedIds = SCROLL_SPY_ITEMS.map((item) => item.id);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        }
+        const nextActive = orderedIds.find((id) => visibleIds.has(id));
+        if (nextActive) {
+          setActiveSectionId(nextActive);
+        }
+      },
+      {
+        rootMargin: "-156px 0px -56% 0px",
+        threshold: [0, 0.15],
+      },
+    );
+
+    for (const id of orderedIds) {
+      const target = document.getElementById(id);
+      if (target) observer.observe(target);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const navEl = spyNavRef.current;
+    const activeLinkEl = spyLinkRefs.current[activeSectionId];
+    if (!navEl || !activeLinkEl) return;
+    const targetLeft =
+      activeLinkEl.offsetLeft - navEl.clientWidth / 2 + activeLinkEl.clientWidth / 2;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    navEl.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [activeSectionId]);
 
   const activeTab = FILTER_TABS.find((tab) => tab.key === activeTier) ?? FILTER_TABS[0];
   const includedCount =
     activeTier === "all"
       ? TOTAL_TASKS
-      : ROOM_CARDS.reduce(
-          (sum, room) => sum + room.tasks.filter((t) => isTaskIncluded(t, activeTier)).length,
+      : ROOM_SECTIONS.reduce(
+          (sum, room) =>
+            sum + room.tasks.filter((t) => isTaskIncluded(t, activeTier)).length,
           0,
         );
 
   return (
     <div className="fcl-wrap">
-      {/* Included Across Every Visit Banner */}
       <div className="fcl-standards">
-        <strong>Included across every visit:</strong> All professional cleaning supplies,
-        color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry dusting of reachable
-        blinds and window sills.
+        <strong>Included across every visit:</strong>
+        <span>
+          All professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum
+          equipment, and dry dusting of reachable blinds and window sills.
+        </span>
       </div>
 
-      {/* Sticky Filter Tabs + Live Task Counter */}
       <div className="fcl-sticky-bar">
-        <div className="fcl-tabs" role="tablist" aria-label="Filter room checklist by service tier">
-          {FILTER_TABS.map((tab) => {
-            const selected = activeTier === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveTier(tab.key)}
-                className={`fcl-tab${selected ? " is-active" : ""}`}
-              >
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <div className="fcl-toolbar-top">
+          <div
+            className="fcl-tabs"
+            role="tablist"
+            aria-label="Filter room checklist by service tier"
+          >
+            {FILTER_TABS.map((tab) => {
+              const selected = activeTier === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTier(tab.key)}
+                  className={`fcl-tab${selected ? " is-active" : ""}`}
+                >
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="fcl-meta-row" aria-live="polite">
-          <div className="fcl-counter">
+          <div className="fcl-counter" aria-live="polite">
             <strong>
               {activeTier === "all"
-                ? `${TOTAL_TASKS} tasks`
+                ? `${TOTAL_TASKS} touchpoints`
                 : `${includedCount} of ${TOTAL_TASKS} included`}
             </strong>
             <span>
               {activeTier === "all"
-                ? "Showing all room touchpoints side by side"
-                : `Active scope: ${activeTab.label}`}
+                ? "All 3 tiers side by side"
+                : `${activeTab.label} scope`}
             </span>
           </div>
-
-          <div className="fcl-legend" aria-label="Inclusion key">
-            <span className="fcl-tag fcl-tag-all">All visits</span>
-            <span className="fcl-tag fcl-tag-deep">+ Deep &amp; Move-Out</span>
-            <span className="fcl-tag fcl-tag-move">Move-Out empty home</span>
-          </div>
         </div>
+
+        <nav
+          ref={spyNavRef}
+          className="fcl-spy-nav"
+          aria-label="Jump to room checklist section"
+        >
+          {SCROLL_SPY_ITEMS.map((item) => {
+            const isCurrent = activeSectionId === item.id;
+            return (
+              <a
+                key={item.id}
+                ref={(el) => {
+                  spyLinkRefs.current[item.id] = el;
+                }}
+                href={`#${item.id}`}
+                aria-current={isCurrent ? "location" : undefined}
+                onClick={() => setActiveSectionId(item.id)}
+                className={`fcl-spy-link${isCurrent ? " is-current" : ""}`}
+              >
+                <span className="fcl-spy-num">{item.number}</span>
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* 2x2 Architectural Room Sheets */}
-      <div className="fcl-rooms-grid">
-        {ROOM_CARDS.map((room) => {
+      <div className="fcl-rooms-stack">
+        {ROOM_SECTIONS.map((room) => {
           const roomIncludedCount =
             activeTier === "all"
               ? room.tasks.length
               : room.tasks.filter((t) => isTaskIncluded(t, activeTier)).length;
 
           return (
-            <article key={room.id} id={room.id} className="fcl-room-card">
-              <header className="fcl-room-head">
-                <div>
-                  <span className="fcl-room-kicker">Section {room.number}</span>
-                  <h3>{room.title}</h3>
-                  <p>{room.subtitle}</p>
+            <section
+              key={room.id}
+              id={room.id}
+              tabIndex={-1}
+              className="fcl-room-section"
+              aria-labelledby={`${room.id}-heading`}
+            >
+              <header className="fcl-room-rail">
+                <div className="fcl-room-rail-top">
+                  <span className="fcl-room-kicker">Room {room.number}</span>
+                  <span className="fcl-room-count">
+                    {activeTier === "all"
+                      ? `${room.tasks.length} items`
+                      : `${roomIncludedCount}/${room.tasks.length} included`}
+                  </span>
                 </div>
-                <span className="fcl-room-count">
-                  {activeTier === "all"
-                    ? `${room.tasks.length} items`
-                    : `${roomIncludedCount}/${room.tasks.length} included`}
-                </span>
+                <h3 id={`${room.id}-heading`}>{room.title}</h3>
+                <p>{room.subtitle}</p>
+                <Link href={room.serviceHref} className="fcl-room-service-link">
+                  {room.serviceLabel}
+                </Link>
               </header>
 
               <ul className="fcl-task-list">
@@ -471,8 +583,8 @@ export default function FresnoInteractiveChecklist() {
                     item.inclusion === "deep-and-move" ? "deep" : "move-out";
                   const upgradeText =
                     item.inclusion === "deep-and-move"
-                      ? "Included in Deep ($235+)"
-                      : "Included in Move-Out ($325+)";
+                      ? "Switch to Deep Clean"
+                      : "Switch to Move-Out";
 
                   return (
                     <li
@@ -506,16 +618,20 @@ export default function FresnoInteractiveChecklist() {
                   );
                 })}
               </ul>
-            </article>
+            </section>
           );
         })}
       </div>
 
-      {/* Optional Add-Ons Band */}
-      <section id="optional-addons" className="fcl-addons-box" aria-labelledby="fcl-addons-heading">
+      <section
+        id="optional-addons"
+        tabIndex={-1}
+        className="fcl-addons-section"
+        aria-labelledby="fcl-addons-heading"
+      >
         <div className="fcl-addons-head">
           <div>
-            <h3 id="fcl-addons-heading">Optional add-ons priced upfront</h3>
+            <h2 id="fcl-addons-heading">Optional add-ons priced upfront</h2>
           </div>
           <p>
             Request any add-on before your appointment so your confirmed quote and arrival window
@@ -546,49 +662,6 @@ export default function FresnoInteractiveChecklist() {
           </Link>
         </div>
       </section>
-
-      {/* Side-by-Side Prep vs Honest Boundaries */}
-      <div className="fcl-boundaries-grid">
-        <article className="fcl-boundary-card fcl-boundary-prep">
-          <div>
-            <h3>Five-minute prep before we arrive</h3>
-            <p className="fcl-boundary-lead mt-1">
-              Quick prep keeps counters and floors open so your crew spends the visit cleaning
-              surfaces rather than working around items.
-            </p>
-          </div>
-          <ul className="fcl-boundary-list">
-            {clientPrepChecklist.map((step) => (
-              <li key={step}>
-                <span className="fcl-boundary-icon" aria-hidden="true">
-                  ✓
-                </span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="fcl-boundary-card fcl-boundary-limits">
-          <div>
-            <h3>Honest boundaries (not included)</h3>
-            <p className="fcl-boundary-lead mt-1">
-              Laundry, dishes, bed making, organizing, packing, moving furniture, exterior windows,
-              and biohazards are outside our residential cleaning service.
-            </p>
-          </div>
-          <ul className="fcl-boundary-list">
-            {serviceLimitations.map((limit) => (
-              <li key={limit}>
-                <span className="fcl-boundary-icon" aria-hidden="true">
-                  ✕
-                </span>
-                <span>{limit}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
-      </div>
     </div>
   );
 }

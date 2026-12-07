@@ -21,6 +21,7 @@ export default function OwnerPhoto() {
             height={1200}
             sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
             preload
+            fetchPriority="high"
             className="h-full w-full object-cover"
           />
         ) : (
@@ -31,10 +32,13 @@ export default function OwnerPhoto() {
             preload
             fetchPriority="high"
             sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
+            className="object-cover"
           />
         )}
       </div>
-      <figcaption>{hasPhoto ? "Angel Barranco · Owner" : `${workPhoto.caption} · New Star job`}</figcaption>
+      <figcaption className={hasPhoto ? undefined : "ns-sr"}>
+        {hasPhoto ? "Angel Barranco, Owner" : workPhoto.caption}
+      </figcaption>
     </figure>
   );
 }

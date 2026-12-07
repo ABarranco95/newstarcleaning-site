@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
-import Link from "next/link";
-import HomeBookingLink from "@/components/HomeBookingLink";
-import ProofRow from "@/components/ProofRow";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import PriceCtaBand from "@/components/PriceCtaBand";
-import SectionActionPair from "@/components/SectionActionPair";
-import SiteHero from "@/components/SiteHero";
-
 import { Suspense } from "react";
+import Link from "next/link";
+import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FresnoInteractiveChecklist from "@/components/FresnoInteractiveChecklist";
-import { homeResultPhotos, kitchenSurfacesPhoto } from "@/lib/realWorkPhotos";
+import HomeBookingLink from "@/components/HomeBookingLink";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import Icon from "@/components/Icon";
+import MarketPhone from "@/components/MarketPhone";
+import ProofRow from "@/components/ProofRow";
+import SectionActionPair from "@/components/SectionActionPair";
+import SiteHero from "@/components/SiteHero";
+import { homeResultPhotos } from "@/lib/realWorkPhotos";
+import { clientPrepChecklist, serviceLimitations } from "@/lib/services";
 import "./../fresno-checklist.css";
-import {
-  clientPrepChecklist,
-  getFullIncludedList,
-  serviceLimitations,
-  services,
-} from "@/lib/services";
 
 const siteUrl = "https://newstarcleaning.com";
 
@@ -36,12 +31,6 @@ export const metadata: Metadata = {
     url: `${siteUrl}/checklist`,
   }),
 };
-
-const serviceLinks = {
-  "standard-cleaning": "/services/standard-cleaning",
-  "deep-cleaning": "/services/deep-cleaning",
-  "move-out-cleaning": "/services/move-out-cleaning",
-} as const;
 
 const faqs = [
   {
@@ -86,24 +75,6 @@ const faqs = [
   },
 ];
 
-const comparisonRows = [
-  { label: "Professional supplies, color-coded microfiber, HEPA vacuums", standard: true, deep: true, moveOut: true },
-  { label: "Reachable blinds and window sills dry-dusted", standard: true, deep: true, moveOut: true },
-  { label: "Kitchen counters, sink, stovetop, and range hood exterior", standard: true, deep: true, moveOut: true },
-  { label: "Inside microwave (when empty)", standard: true, deep: true, moveOut: true },
-  { label: "Bathrooms (toilet, tub, shower, vanity, mirrors)", standard: true, deep: true, moveOut: true },
-  { label: "Floors vacuumed and mopped", standard: true, deep: true, moveOut: true },
-  { label: "Dusting of accessible surfaces, light fixtures, and fans", standard: true, deep: true, moveOut: true },
-  { label: "Trash emptied from accessible bins", standard: true, deep: true, moveOut: true },
-  { label: "Baseboards, door frames, switch plates, and vents hand-wiped", standard: false, deep: true, moveOut: true },
-  { label: "Heavy shower-glass descaling and reachable grout detail", standard: false, deep: true, moveOut: true },
-  { label: "Window sills damp-wiped and floor edges detailed", standard: false, deep: true, moveOut: true },
-  { label: "Under accessible furniture vacuumed (furnished homes)", standard: false, deep: true, moveOut: false },
-  { label: "Empty kitchen and bath cabinets, drawers, and pantry shelves", standard: false, deep: false, moveOut: true },
-  { label: "Empty closet shelves, rods, and hallway built-ins wiped", standard: false, deep: false, moveOut: true },
-  { label: "Range hood filter degreased and dishwasher interior checked", standard: false, deep: false, moveOut: true },
-];
-
 export default function ChecklistPage() {
   return (
     <div className="site-reference">
@@ -111,7 +82,7 @@ export default function ChecklistPage() {
         eyebrow="Fresno, Clovis & Madera"
         title="House cleaning checklist for Fresno and Clovis homes"
         description="See every included task across Standard, Deep Clean, and Empty Move-Out, plus supplies and dry blind dusting included on every visit."
-        photo={kitchenSurfacesPhoto}
+        photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
       >
@@ -142,159 +113,61 @@ export default function ChecklistPage() {
         />
       </section>
 
-      <section id="services" className="site-section scroll-mt-24">
-        <div className="ns-section-head">
+      <section
+        id="scope-boundaries"
+        tabIndex={-1}
+        className="border-y border-hairline bg-band-subtle scroll-mt-36"
+        aria-labelledby="scope-boundaries-heading"
+      >
+        <div className="site-section grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
-            <h2>What is included, room by room</h2>
+            <h2>Before we arrive</h2>
             <p className="site-intro">
-              Standard maintains your home week to week. Deep adds baseboards, trim, vents, and
-              shower descaling. Move-out adds empty kitchen and bath cabinets, drawers, pantry
-              shelves, and closets inside and out.
+              Five minutes of quick surface prep keeps counters and floors open so your crew spends
+              the visit cleaning surfaces rather than working around loose items.
             </p>
-          </div>
-          <Link href="/pricing" className="home-text-link">
-            See flat-rate pricing by home size
-          </Link>
-        </div>
-        <div className="site-disclosures">
-          {services.map((service, index) => (
-            <details key={service.slug} open={index === 0}>
-              <summary>
-                <h3>{service.name}</h3>
-              </summary>
-              <p>{service.description}</p>
-              <ul className="site-list">
-                {service.scopeNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-              <div className="my-8 grid gap-6 sm:grid-cols-2">
-                {getFullIncludedList(service.slug).map((group) => (
-                  <div
-                    key={group.title}
-                    className="rounded-lg border border-hairline bg-paper p-6 last:sm:col-span-2"
-                  >
-                    <h4 className="text-lg font-bold text-navy">{group.title}</h4>
-                    <ul className="site-list">
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <Link href={serviceLinks[service.slug]} className="home-text-link">
-                {service.shortName} details
-              </Link>
-            </details>
-          ))}
-        </div>
-        <SectionActionPair
-          useDirectBooking
-          priceAnchorHref="/book-now"
-          ctaLocation="checklist_breakdown"
-          phoneLocation="checklist_breakdown"
-          note="Upfront flat rate confirmed before arrival, $0 charged today."
-        />
-      </section>
-
-      <section className="site-muted">
-        <div className="site-section">
-          <div className="ns-section-head">
-            <div>
-              <h2>Optional add-ons priced before the visit</h2>
-              <p className="site-intro">
-                An add-on is part of your cleaning only when you pick it before the appointment and
-                it appears in your confirmed price.
-              </p>
-            </div>
-          </div>
-          <div className="grid gap-8 lg:grid-cols-3">
-            {services.map((service) => (
-              <article key={service.slug} className="border-t border-hairline pt-5">
-                <h3>{service.name}</h3>
-                <dl className="mt-5 space-y-5">
-                  {service.availableAddOns.map((addOn) => (
-                    <div key={addOn.title}>
-                      <dt className="font-bold text-ink">{addOn.title}</dt>
-                      <dd className="mt-1.5 leading-relaxed text-slate">{addOn.description}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="site-section site-split">
-        <div>
-          <h2>Not part of the job</h2>
-          <p className="site-intro">
-            We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration are not part of it.
-          </p>
-        </div>
-        <div className="site-disclosures">
-          <details open>
-            <summary>Not included</summary>
             <ul className="site-list">
-              {serviceLimitations.map((item) => (
+              {clientPrepChecklist.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </details>
-        </div>
-      </section>
+          </div>
 
-      <section className="site-muted">
-        <div className="site-section">
-          <div className="ns-section-head">
-            <div>
-              <h2>Standard, deep, and move-out side by side</h2>
+          <div>
+            <h2 id="scope-boundaries-heading">Not part of the job</h2>
+            <p className="site-intro">
+              We clean rooms, surfaces, fixtures, and floors. Laundry, dishes, bed making, organizing, packing, moving furniture, and restoration are not part of it.
+            </p>
+            <div className="site-disclosures mt-6">
+              <details open>
+                <summary>Not included</summary>
+                <ul className="site-list">
+                  {serviceLimitations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </div>
-          <div
-            className="overflow-x-auto rounded-lg border border-hairline bg-paper"
-            tabIndex={0}
-            role="region"
-            aria-label="Service comparison table"
-          >
-            <table className="site-comparison">
-              <caption>Included in the base cleaning scope</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Work</th>
-                  <th scope="col">Standard</th>
-                  <th scope="col">Deep</th>
-                  <th scope="col">Move-out</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.standard ? "Included" : "Not included"}</td>
-                    <td>{row.deep ? "Included" : "Not included"}</td>
-                    <td>{row.moveOut ? "Included" : "Not included"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 
-      <section className="site-section site-split">
-        <h2>Before we arrive</h2>
-        <ul className="site-list">
-          {clientPrepChecklist.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="site-section site-split site-rule">
-        <h2>Scope questions</h2>
+      <section className="site-section site-split" aria-labelledby="checklist-faqs-heading">
+        <div>
+          <h2 id="checklist-faqs-heading">Scope questions</h2>
+          <p className="site-intro">
+            Clear answers on supplies, dry blind dusting, optional appliance interiors, and empty
+            move-out turnovers across Fresno, Clovis, and Madera.
+          </p>
+          <div className="site-links">
+            <Link href="/services" className="home-text-link">
+              Compare service tiers
+            </Link>
+            <Link href="/our-work" className="home-text-link">
+              See real job photos
+            </Link>
+          </div>
+        </div>
         <div className="site-disclosures">
           {faqs.map((faq) => (
             <details key={faq.question}>
@@ -305,11 +178,34 @@ export default function ChecklistPage() {
         </div>
       </section>
 
-      <PriceCtaBand
-        photo={homeResultPhotos[0]}
-        line="Pick your cleaning tier and home size to see your confirmed flat rate online, with $0 charged when you book."
-        phoneLocation="checklist_cta"
-      />
+      <section className="ns-moon-haze" aria-labelledby="checklist-closing-heading">
+        <div className="home-wrap">
+          <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <h2 id="checklist-closing-heading">See your flat-rate price before you book</h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate">
+                Pick your cleaning tier and home size to see your confirmed flat rate online in 60
+                seconds, with $0 charged when you reserve your arrival window.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+              <Suspense
+                fallback={
+                  <Link href="/book-now" className="home-button">
+                    See your price
+                  </Link>
+                }
+              >
+                <HomeQuoteLink className="home-button">See your price</HomeQuoteLink>
+              </Suspense>
+              <HomeBookingLink placement="footer" />
+              <MarketPhone className="home-text-link tabular-nums" location="checklist_cta">
+                <Icon name="phone" />{" "}
+              </MarketPhone>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <BreadcrumbSchema
         items={[

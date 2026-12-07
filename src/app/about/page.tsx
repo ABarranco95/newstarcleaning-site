@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { socialMetadata } from "@/lib/socialMeta";
+import { Suspense } from "react";
 import Link from "next/link";
+import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import MarketAreas, { MarketAboutIntro } from "@/components/MarketAreas";
+import GoogleRating from "@/components/GoogleRating";
 import HomeBookingLink from "@/components/HomeBookingLink";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import Icon from "@/components/Icon";
+import MarketAreas, { MarketAboutIntro } from "@/components/MarketAreas";
 import MarketPhone from "@/components/MarketPhone";
+import OwnerPhoto from "@/components/OwnerPhoto";
 import PhotoStrip from "@/components/PhotoStrip";
 import ProofRow from "@/components/ProofRow";
+import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
-import OwnerPhoto from "@/components/OwnerPhoto";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import TrustStrip from "@/components/TrustStrip";
-import { Suspense } from "react";
 import {
-  homeResultPhotos,
   bathroomResultPhotos,
-  kitchenSurfacesPhoto,
+  emptyHomeResultPhotos,
+  homeResultPhotos,
 } from "@/lib/realWorkPhotos";
 
 const pageDescription =
@@ -32,24 +34,34 @@ export const metadata: Metadata = {
   }),
 };
 
-const steps = [
+const operatingStandards = [
   {
-    title: "Written checklist for every visit",
-    note: "Room by room, so you know what is included before we arrive.",
+    number: "01",
+    title: "Written 45-point room checklist on every visit",
+    detail:
+      "Every Standard, Deep Clean, and Empty Move-Out visit follows a clear room-by-room scope so nothing is left to guesswork before our crew arrives.",
+    href: "/checklist",
+    linkLabel: "Inspect the 45-point checklist",
   },
   {
-    title: "Supplies and equipment included",
-    note: "We bring our own cleaning supplies, microfiber cloths, and vacuums.",
+    number: "02",
+    title: "All cleaning supplies, microfiber, and HEPA vacuums included",
+    detail:
+      "Our local 1-2 person crews bring professional cleaning products, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry blind dusting on every visit.",
   },
   {
-    title: "24-hour make-it-right promise",
-    note: "If something in the agreed scope was missed, tell us within 24 hours and we come back at no charge.",
+    number: "03",
+    title: "Liability insured with COI available on request",
+    detail:
+      "New Star Cleaning carries commercial liability insurance for residential, commercial, and post-construction work across Fresno, Clovis, and Madera.",
   },
   {
-    title: "Month-to-month, no contract",
-    note: "You pay cleaning to cleaning, and nothing is charged when you book.",
+    number: "04",
+    title: "24-hour make-it-right re-clean and zero contracts",
+    detail:
+      "You pay cleaning to cleaning with $0 charged when you book. If anything included in your confirmed scope was missed, tell us within 24 hours and we come back at no charge.",
   },
-];
+] as const;
 
 export default function AboutPage() {
   return (
@@ -71,57 +83,73 @@ export default function AboutPage() {
         <MarketPhone className="site-hero-phone mt-4 tabular-nums" location="about_hero" />
       </SiteHero>
 
-      <section className="site-section site-split">
-        <div>
-          <h2>How New Star Cleaning runs every visit</h2>
-        </div>
-        <div className="site-area-prose text-[#111927]">
-          <p>
-            When you book, tell us about the part of the house that bothers you most. A shower with
-            buildup takes more time than a kitchen that just needs keeping up, and the price
-            accounts for that.
-          </p>
-          <p>
-            Every visit follows our written checklist, and we bring our own supplies. We carry
-            liability insurance, and a certificate of insurance (COI) is available on request. If
-            something in the agreed scope gets missed, tell us within 24 hours and we come back and
-            make it right at no charge.
-          </p>
-          <p className="font-bold text-[#111927]">Angel Barranco, Owner</p>
-        </div>
-      </section>
+      <section className="site-section" aria-labelledby="about-founder-heading">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+            <h2 id="about-founder-heading">How New Star Cleaning runs every visit</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate">
+              Direct local communication, upfront flat-rate pricing before anyone steps through your
+              door, and accountable follow-through from our Fresno office.
+            </p>
+            <div className="mt-6 border-t border-hairline pt-5">
+              <p className="text-base font-bold text-ink">Angel Barranco</p>
+              <p className="mt-0.5 text-sm text-slate">Owner, New Star Cleaning LLC (Fresno, CA)</p>
+            </div>
+          </div>
 
-      <TrustStrip />
+          <div className="lg:col-span-7">
+            <div className="site-area-prose text-ink">
+              <p>
+                When you book, tell us about the part of the house that bothers you most. A shower
+                with mineral buildup takes more time than a kitchen that just needs regular upkeep,
+                and an honest upfront flat rate accounts for that difference before we arrive.
+              </p>
+              <p>
+                We built New Star Cleaning for Fresno, Clovis, and Madera homeowners who want clear
+                written scope, reliable arrival windows, and direct communication with a local owner
+                rather than a national call center or unvetted gig listing.
+              </p>
+            </div>
 
-      <section className="site-section">
-        <div className="ns-section-head">
-          <div>
-            <h2>How the work gets done</h2>
+            <dl className="mt-10 divide-y divide-hairline border-y border-hairline">
+              {operatingStandards.map((standard) => (
+                <div
+                  key={standard.number}
+                  className="grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <dt className="flex items-baseline gap-3 sm:col-span-5">
+                    <span className="text-sm font-bold text-primary tabular-nums">
+                      {standard.number}
+                    </span>
+                    <span className="text-base font-bold leading-snug text-ink">
+                      {standard.title}
+                    </span>
+                  </dt>
+                  <dd className="sm:col-span-7">
+                    <p className="text-base leading-relaxed text-slate">{standard.detail}</p>
+                    {"href" in standard && standard.href ? (
+                      <Link href={standard.href} className="home-text-link mt-2">
+                        {standard.linkLabel}
+                      </Link>
+                    ) : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <article key={step.title} className="border-t border-[#E0E4EA] pt-6">
-              <h3 className="text-[18px] font-bold leading-[1.35] text-[#111927]">{step.title}</h3>
-              <p className="mt-3 text-[16px] leading-[1.55] text-[#525D6E]">{step.note}</p>
-              {index === 0 ? (
-                <Link href="/checklist" className="home-text-link mt-4">
-                  See the checklist
-                </Link>
-              ) : null}
-            </article>
-          ))}
-        </div>
       </section>
 
-      <section className="site-muted bg-[#F1F3F5]">
+      <section className="border-y border-hairline bg-band-subtle" aria-labelledby="about-work-heading">
         <div className="ns-section">
           <div className="ns-section-head">
             <div>
-              <h2 className="ns-h2">Rooms we have cleaned</h2>
+              <h2 id="about-work-heading" className="ns-h2">
+                Rooms we have cleaned across Fresno and Clovis
+              </h2>
             </div>
             <Link href="/our-work" className="home-text-link">
-              See all of our work
+              See all real job photos
             </Link>
           </div>
           <PhotoStrip
@@ -129,26 +157,46 @@ export default function AboutPage() {
               homeResultPhotos[0],
               homeResultPhotos[2],
               bathroomResultPhotos[1],
-              kitchenSurfacesPhoto,
+              emptyHomeResultPhotos[5],
             ]}
           />
         </div>
       </section>
 
-      <MarketAreas />
-
-      <section className="site-muted border-t border-[#E0E4EA] bg-[#F1F3F5]">
-        <div className="site-section site-split">
-          <h2>See your upfront price</h2>
+      <section className="site-section" aria-labelledby="about-reviews-heading">
+        <div className="ns-section-head">
           <div>
-            <p className="site-intro">
-              Pick the cleaning and your home size, then book a time online.
-            </p>
-            <div className="site-actions">
+            <h2 id="about-reviews-heading" className="ns-h2">
+              What local homeowners say on Google
+            </h2>
+          </div>
+          <GoogleRating prominent />
+        </div>
+        <ReviewCards topic="home" />
+      </section>
+
+      <div className="border-t border-hairline bg-band-subtle">
+        <MarketAreas />
+      </div>
+
+      <section className="ns-moon-haze" aria-labelledby="about-closing-heading">
+        <div className="home-wrap">
+          <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <h2 id="about-closing-heading">See your upfront flat-rate price</h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate">
+                Pick your cleaning tier and home size to check your flat rate online, with $0
+                charged when you book.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
               <HomeBookingLink placement="footer" />
               <Suspense fallback={null}>
                 <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
               </Suspense>
+              <MarketPhone className="home-text-link tabular-nums" location="about_cta">
+                <Icon name="phone" />{" "}
+              </MarketPhone>
             </div>
           </div>
         </div>
