@@ -1,40 +1,56 @@
 @layer components {
   .fcl-wrap {
     display: grid;
-    gap: 32px;
+    gap: 40px;
   }
 
   .fcl-standards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
     padding: 16px 20px;
-    border-radius: 10px;
-    border: 1px solid #E0E4EA;
-    background: #F1F3F5;
-    color: #111927;
+    border-radius: var(--radius-md, 10px);
+    border: 1px solid var(--color-hairline);
+    border-left: 3px solid var(--color-primary, #1d4ed8);
+    background: var(--color-band-subtle);
+    color: var(--color-ink);
     font-size: 15px;
     line-height: 1.55;
   }
 
   .fcl-standards strong {
-    color: #0E2A4D;
+    color: var(--color-ink);
     font-weight: 700;
   }
 
+  /* Non-flashy sticky workspace bar pinned flush under the site header */
   .fcl-sticky-bar {
     position: sticky;
-    top: 66px;
+    top: var(--header-h, 64px);
     z-index: 30;
     display: grid;
-    gap: 12px;
-    padding: 16px;
-    border-radius: 14px;
-    background: #FFFFFF;
-    border: 1px solid #E0E4EA;
+    gap: 10px;
+    margin-inline: -20px;
+    padding: 12px 20px;
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block: 1px solid var(--color-hairline);
+  }
+
+  .fcl-toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
   }
 
   .fcl-tabs {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -47,160 +63,200 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: 1px solid #E0E4EA;
-    background: #FFFFFF;
-    color: #111927;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-md, 10px);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
-      border-color 120ms cubic-bezier(0.2, 0, 0, 1),
-      color 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition:
+      background-color var(--motion-press),
+      border-color var(--motion-press),
+      color var(--motion-press);
   }
 
   .fcl-tab:hover {
-    border-color: #0E2A4D;
-    background: #F1F3F5;
+    border-color: var(--color-primary, #1d4ed8);
+    background: var(--color-band-subtle);
   }
 
   .fcl-tab.is-active {
-    background: #0E2A4D;
-    border-color: #0E2A4D;
-    color: #FFFFFF;
-  }
-
-  .fcl-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding-top: 12px;
-    border-top: 1px solid #E0E4EA;
+    background: var(--color-primary, #1d4ed8);
+    border-color: var(--color-primary, #1d4ed8);
+    color: var(--color-on-dark, #ffffff);
   }
 
   .fcl-counter {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 8px;
     font-size: 14px;
     font-weight: 400;
-    color: #525D6E;
+    color: var(--color-slate);
     font-variant-numeric: tabular-nums;
   }
 
   .fcl-counter strong {
-    color: #0E2A4D;
+    color: var(--color-primary, #1d4ed8);
     font-size: 14px;
     font-weight: 700;
   }
 
-  .fcl-legend {
+  /* Passive Scroll-Spy Room Navigation Row */
+  .fcl-spy-nav {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 18px;
+    overflow-x: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-hairline);
+    scrollbar-width: none;
   }
 
-  .fcl-tag {
+  .fcl-spy-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fcl-spy-link {
+    position: relative;
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    border-radius: 6px;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 2px;
+    color: var(--color-slate);
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: color var(--motion-press);
+  }
+
+  .fcl-spy-link:hover {
+    color: var(--color-ink);
+  }
+
+  .fcl-spy-num {
     font-size: 12px;
     font-weight: 700;
-    white-space: nowrap;
+    color: var(--color-slate);
   }
 
-  .fcl-tag-all {
-    background: #F1F3F5;
-    color: #166440;
+  .fcl-spy-link.is-current {
+    color: var(--color-primary, #1d4ed8);
+    font-weight: 700;
   }
 
-  .fcl-tag-deep {
-    background: #F1F3F5;
-    color: #0E2A4D;
+  .fcl-spy-link.is-current .fcl-spy-num {
+    color: var(--color-primary, #1d4ed8);
   }
 
-  .fcl-tag-move {
-    background: #F1F3F5;
-    color: #111927;
+  .fcl-spy-link.is-current::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-primary, #1d4ed8);
   }
 
-  .fcl-rooms-grid {
+  /* Architectural Room Ledgers (zero card-in-card nesting) */
+  .fcl-rooms-stack {
     display: grid;
-    gap: 24px;
+    gap: 48px;
   }
 
-  .fcl-room-card {
-    display: flex;
-    flex-direction: column;
-    border-radius: 14px;
-    border: 1px solid #E0E4EA;
-    background: #FFFFFF;
-    overflow: hidden;
-    scroll-margin-top: 150px;
+  .fcl-room-section {
+    display: grid;
+    gap: 20px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-hairline);
+    scroll-margin-top: 152px;
   }
 
-  .fcl-room-head {
+  .fcl-room-section:first-child {
+    padding-top: 8px;
+    border-top: 0;
+  }
+
+  .fcl-room-rail {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+
+  .fcl-room-rail-top {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px 16px;
-    padding: 24px;
-    background: #F1F3F5;
-    border-bottom: 1px solid #E0E4EA;
+    gap: 12px;
   }
 
   .fcl-room-kicker {
-    display: inline-block;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    color: #525D6E;
-    margin-bottom: 4px;
+    color: var(--color-primary, #1d4ed8);
     font-variant-numeric: tabular-nums;
-  }
-
-  .fcl-room-head h3 {
-    font-size: 20px;
-    line-height: 1.25;
-    font-weight: 700;
-    color: #111927;
-  }
-
-  .fcl-room-head p {
-    margin-top: 6px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #525D6E;
-    max-width: 48ch;
   }
 
   .fcl-room-count {
-    flex-shrink: 0;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: #FFFFFF;
-    border: 1px solid #E0E4EA;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-band-subtle);
+    border: 1px solid var(--color-hairline);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fcl-room-rail h3 {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .fcl-room-rail p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-slate);
+    max-width: 44ch;
+  }
+
+  .fcl-room-service-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
     font-size: 14px;
     font-weight: 700;
-    color: #0E2A4D;
-    font-variant-numeric: tabular-nums;
+    color: var(--color-primary, #1d4ed8);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .fcl-room-service-link:hover {
+    color: var(--color-ink);
   }
 
   .fcl-task-list {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: grid;
+    border-top: 1px solid var(--color-hairline);
   }
 
   .fcl-task-row {
@@ -209,23 +265,25 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 16px 24px;
-    border-bottom: 1px solid #E0E4EA;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    transition: background-color var(--motion-press);
   }
 
-  .fcl-task-row:last-child {
-    border-bottom: 0;
+  .fcl-task-row:nth-child(even) {
+    background: color-mix(in oklab, var(--color-band-subtle) 55%, var(--color-paper));
   }
 
   .fcl-task-row.is-locked {
-    background: #F1F3F5;
+    background: var(--color-band-subtle);
   }
 
   .fcl-task-main {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    flex: 1 1 220px;
+    flex: 1 1 240px;
     min-width: 0;
   }
 
@@ -236,17 +294,17 @@
     width: 22px;
     height: 22px;
     margin-top: 2px;
-    border-radius: 6px;
-    background: #F1F3F5;
-    color: #0E2A4D;
+    border-radius: var(--radius-sm, 6px);
+    background: color-mix(in oklab, var(--color-primary, #1d4ed8) 12%, var(--color-paper));
+    color: var(--color-primary, #1d4ed8);
     font-size: 13px;
     font-weight: 700;
   }
 
   .fcl-task-row.is-locked .fcl-task-check {
-    background: #FFFFFF;
-    border: 1px solid #E0E4EA;
-    color: #525D6E;
+    background: var(--color-paper);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-slate);
   }
 
   .fcl-task-copy {
@@ -259,18 +317,18 @@
     font-size: 15px;
     line-height: 1.45;
     font-weight: 700;
-    color: #111927;
+    color: var(--color-ink);
   }
 
   .fcl-task-row.is-locked .fcl-task-copy strong {
     font-weight: 400;
-    color: #525D6E;
+    color: var(--color-slate);
   }
 
   .fcl-task-copy small {
     font-size: 14px;
     line-height: 1.45;
-    color: #525D6E;
+    color: var(--color-slate);
   }
 
   .fcl-task-status {
@@ -281,35 +339,61 @@
     padding-left: 34px;
   }
 
+  .fcl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .fcl-tag-all {
+    background: color-mix(in oklab, var(--color-primary, #1d4ed8) 10%, var(--color-paper));
+    color: var(--color-primary, #1d4ed8);
+  }
+
+  .fcl-tag-deep {
+    background: var(--color-band-subtle);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-navy, #0a162d);
+  }
+
+  .fcl-tag-move {
+    background: var(--color-band-subtle);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink);
+  }
+
   .fcl-upgrade-btn {
     min-height: 44px;
     padding: 6px 12px;
-    border-radius: 10px;
-    border: 1px solid #525D6E;
-    background: #FFFFFF;
-    color: #0E2A4D;
+    border-radius: var(--radius-md, 10px);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+    color: var(--color-primary, #1d4ed8);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    font-variant-numeric: tabular-nums;
-    transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1),
-      background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition:
+      border-color var(--motion-press),
+      background-color var(--motion-press);
   }
 
   .fcl-upgrade-btn:hover {
-    border-color: #0E2A4D;
-    background: #F1F3F5;
+    border-color: var(--color-primary, #1d4ed8);
+    background: var(--color-paper);
   }
 
-  /* Architectural Add-Ons Sheet (Hairline Rows, Zero Nested Cards) */
-  .fcl-addons-box {
+  /* Calm Architectural Optional Add-Ons Ledger (Zero Nested Cards) */
+  .fcl-addons-section {
     display: grid;
     gap: 24px;
-    padding: 24px;
-    border-radius: 14px;
-    background: #FFFFFF;
-    border: 1px solid #E0E4EA;
-    color: #111927;
+    padding-top: 36px;
+    border-top: 2px solid var(--color-ink);
+    scroll-margin-top: 152px;
   }
 
   .fcl-addons-head {
@@ -320,32 +404,29 @@
     gap: 12px 24px;
   }
 
-  .fcl-addons-head h3 {
-    font-size: 22px;
-    line-height: 1.25;
-    font-weight: 700;
-    color: #111927;
+  .fcl-addons-head h2 {
+    color: var(--color-ink);
   }
 
   .fcl-addons-head p {
-    max-width: 58ch;
-    font-size: 15px;
+    max-width: 60ch;
+    font-size: 16px;
     line-height: 1.55;
-    color: #525D6E;
+    color: var(--color-slate);
   }
 
   .fcl-addons-grid {
     display: grid;
-    gap: 0 24px;
-    border-top: 1px solid #E0E4EA;
+    gap: 0 32px;
+    border-top: 1px solid var(--color-hairline);
   }
 
   .fcl-addon-row {
     display: grid;
     align-content: start;
     gap: 6px;
-    padding-block: 16px;
-    border-bottom: 1px solid #E0E4EA;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-hairline);
   }
 
   .fcl-addon-top {
@@ -358,12 +439,12 @@
   .fcl-addon-top strong {
     font-size: 16px;
     font-weight: 700;
-    color: #111927;
+    color: var(--color-ink);
   }
 
   .fcl-addon-price {
     flex-shrink: 0;
-    color: #0E2A4D;
+    color: var(--color-primary, #1d4ed8);
     font-size: 15px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -371,8 +452,8 @@
 
   .fcl-addon-row p {
     font-size: 14px;
-    line-height: 1.5;
-    color: #525D6E;
+    line-height: 1.55;
+    color: var(--color-slate);
   }
 
   .fcl-addons-note {
@@ -381,118 +462,53 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px 24px;
+    padding-top: 8px;
     font-size: 15px;
     line-height: 1.5;
-    color: #525D6E;
-  }
-
-  .fcl-boundaries-grid {
-    display: grid;
-    gap: 24px;
-  }
-
-  .fcl-boundary-card {
-    display: grid;
-    align-content: start;
-    gap: 16px;
-    padding: 24px;
-    border-radius: 14px;
-    border: 1px solid #E0E4EA;
-    background: #FFFFFF;
-  }
-
-  .fcl-boundary-prep {
-    border-top: 2px solid #0E2A4D;
-  }
-
-  .fcl-boundary-limits {
-    border-top: 2px solid #525D6E;
-  }
-
-  .fcl-boundary-card h3 {
-    font-size: 20px;
-    line-height: 1.25;
-    font-weight: 700;
-    color: #111927;
-  }
-
-  .fcl-boundary-lead {
-    font-size: 15px;
-    line-height: 1.55;
-    color: #525D6E;
-  }
-
-  .fcl-boundary-list {
-    display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .fcl-boundary-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 15px;
-    line-height: 1.5;
-    color: #111927;
-  }
-
-  .fcl-boundary-icon {
-    flex-shrink: 0;
-    display: inline-grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    margin-top: 2px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .fcl-boundary-prep .fcl-boundary-icon {
-    background: #F1F3F5;
-    color: #166440;
-  }
-
-  .fcl-boundary-limits .fcl-boundary-icon {
-    background: #F1F3F5;
-    color: #525D6E;
+    color: var(--color-slate);
   }
 
   @media (pointer: coarse) {
     .fcl-tab,
-    .fcl-upgrade-btn {
+    .fcl-upgrade-btn,
+    .fcl-spy-link {
       min-height: 48px;
     }
   }
 
   @media (min-width: 640px) {
     .fcl-sticky-bar {
-      top: 70px;
+      top: 72px;
+      margin-inline: -32px;
+      padding: 12px 32px;
     }
-    .fcl-addons-box {
-      padding: 32px;
-    }
-    .fcl-addons-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .fcl-boundaries-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .fcl-task-row {
+      padding-inline: 16px;
     }
     .fcl-task-status {
       padding-left: 0;
+    }
+    .fcl-addons-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .fcl-sticky-bar {
       top: 74px;
+      margin-inline: 0;
+      padding: 14px 20px;
+      border-inline: 1px solid var(--color-hairline);
+      border-radius: var(--radius-md, 10px);
     }
-    .fcl-rooms-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: stretch;
+    .fcl-room-section {
+      grid-template-columns: minmax(250px, 0.36fr) minmax(0, 0.64fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .fcl-room-rail {
+      position: sticky;
+      top: 196px;
     }
     .fcl-addons-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));

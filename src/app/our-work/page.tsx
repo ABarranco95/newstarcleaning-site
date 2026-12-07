@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
 import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import HomeBookingLink from "@/components/HomeBookingLink";
-import MarketPhone from "@/components/MarketPhone";
-import Link from "next/link";
-import { Suspense } from "react";
-import GoogleRating from "@/components/GoogleRating";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import SiteHero from "@/components/SiteHero";
-import ReviewCards from "@/components/ReviewCards";
-import Icon from "@/components/Icon";
 import FresnoWorkGallery, {
   type FresnoBeforeAfterPair,
   type FresnoGalleryPhoto,
 } from "@/components/FresnoWorkGallery";
+import GoogleRating from "@/components/GoogleRating";
+import HomeBookingLink from "@/components/HomeBookingLink";
+import HomeQuoteLink from "@/components/HomeQuoteLink";
+import Icon from "@/components/Icon";
+import MarketPhone from "@/components/MarketPhone";
+import ProofRow from "@/components/ProofRow";
+import ReviewCards from "@/components/ReviewCards";
+import SiteHero from "@/components/SiteHero";
 import {
   bathroomResultPhotos,
   cooktopGratesPair,
@@ -255,85 +256,83 @@ const galleryPhotos: FresnoGalleryPhoto[] = [
 
 export default function OurWorkPage() {
   return (
-    <div className="site-reference work-page">
-      <SiteHero
-        eyebrow="Fresno, Clovis, and Madera"
-        title="Real cleaning work from local jobs"
-        description="Unedited before-and-after photos from showers, tubs, cooktops, vents, ovens, and refrigerators, plus 14 finished rooms across Fresno, Clovis, and Madera."
-        breadcrumbs={[{ label: "Home", href: "/" }]}
-      >
-        <div className="site-proof-row">
-          <GoogleRating />
-        </div>
-        <nav className="work-category-nav" aria-label="Gallery sections">
-          <a href="#before-after">Before and after</a>
-          <a href="#photo-gallery">Finished rooms (14)</a>
-          <a href="#work-reviews">Customer reviews</a>
-        </nav>
-      </SiteHero>
+    <div className="site-reference">
+      <div className="work-page">
+        <SiteHero
+          eyebrow="Fresno, Clovis, and Madera"
+          title="Real cleaning work from local jobs"
+          description="Unedited before-and-after photos from showers, tubs, cooktops, vents, ovens, and refrigerators, plus 14 finished rooms across Fresno, Clovis, and Madera."
+          proof={<ProofRow tone="light" />}
+          breadcrumbs={[{ label: "Home", href: "/" }]}
+        >
+          <nav className="work-category-nav" aria-label="Gallery sections">
+            <a href="#before-after">Before and after</a>
+            <a href="#photo-gallery">Finished rooms (14)</a>
+            <a href="#work-reviews">Customer reviews</a>
+          </nav>
+        </SiteHero>
 
-      <FresnoWorkGallery pairs={pairs} photos={galleryPhotos} />
+        <FresnoWorkGallery pairs={pairs} photos={galleryPhotos} />
 
-      <section id="work-reviews" className="work-reviews" aria-labelledby="work-reviews-title">
-        <div className="home-wrap">
-          <div className="ns-section-head">
-            <div>
-              <h2 id="work-reviews-title" className="ns-h2">
-                What customers say on Google
-              </h2>
+        <section id="work-reviews" className="work-reviews" aria-labelledby="work-reviews-title">
+          <div className="home-wrap">
+            <div className="ns-section-head">
+              <div>
+                <h2 id="work-reviews-title" className="ns-h2">
+                  What customers say on Google
+                </h2>
+              </div>
+              <GoogleRating prominent />
             </div>
-            <GoogleRating prominent />
+            <ReviewCards topic="home" />
           </div>
-          <ReviewCards topic="home" />
-        </div>
-      </section>
+        </section>
 
-      <section className="work-moon-haze" aria-labelledby="work-closing-title">
-        <div className="home-wrap">
-          <div className="work-closing-sheet">
-            <div className="work-closing-copy">
-              <h2 id="work-closing-title">Need a room or home reset like this</h2>
-              <p>
-                Tell us which rooms or buildup areas need attention. We confirm the scope, optional
-                add-ons, and exact arrival window before you book.
-              </p>
-              <div className="work-closing-links">
-                <Link href="/checklist" className="work-inline-link">
-                  See 45-point checklist
-                </Link>
-                <Link href="/service-areas" className="work-inline-link">
-                  Check Fresno, Clovis, and Madera areas
-                </Link>
+        <section className="ns-moon-haze" aria-labelledby="work-closing-title">
+          <div className="home-wrap">
+            <div className="ns-closing-sheet work-closing-sheet">
+              <div className="work-closing-copy">
+                <h2 id="work-closing-title">Need a room or home reset like this?</h2>
+                <p>
+                  Tell us which rooms or buildup areas need attention. We confirm the scope,
+                  optional add-ons, and exact arrival window before you book.
+                </p>
+                <div className="work-closing-links">
+                  <Link href="/checklist" className="work-inline-link">
+                    See 45-point checklist
+                  </Link>
+                  <Link href="/service-areas" className="work-inline-link">
+                    Check Fresno, Clovis, and Madera areas
+                  </Link>
+                </div>
+              </div>
+
+              <div className="work-closing-actions">
+                <Suspense
+                  fallback={
+                    <Link href="/book-now" className="home-button">
+                      See your price
+                    </Link>
+                  }
+                >
+                  <HomeQuoteLink className="home-button">See your price</HomeQuoteLink>
+                </Suspense>
+                <HomeBookingLink placement="footer" />
+                <MarketPhone className="work-closing-phone" location="our_work_cta">
+                  <Icon name="phone" />{" "}
+                </MarketPhone>
               </div>
             </div>
-
-            <div className="work-closing-actions">
-              <Suspense
-                fallback={
-                  <Link href="/book-now" className="work-gold-cta">
-                    See your price
-                  </Link>
-                }
-              >
-                <HomeQuoteLink className="work-gold-cta">
-                  See your price
-                </HomeQuoteLink>
-              </Suspense>
-              <HomeBookingLink placement="footer" />
-              <MarketPhone className="work-closing-phone" location="our_work_cta">
-                <Icon name="phone" />{" "}
-              </MarketPhone>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <BreadcrumbSchema
-        items={[
-          { name: "Home", url: "https://newstarcleaning.com" },
-          { name: "Our Work", url: "https://newstarcleaning.com/our-work" },
-        ]}
-      />
+        <BreadcrumbSchema
+          items={[
+            { name: "Home", url: "https://newstarcleaning.com" },
+            { name: "Our Work", url: "https://newstarcleaning.com/our-work" },
+          ]}
+        />
+      </div>
     </div>
   );
 }

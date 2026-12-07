@@ -52,9 +52,13 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragRectRef = useRef<DOMRect | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const activePair = pairs[activePairIndex] ?? pairs[0];
+  const isLeadPair = activePairIndex === 0;
 
   const filteredPhotos =
     activeCategory === "all"
@@ -75,11 +79,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
     { id: "empty-homes", label: `Empty homes (${counts["empty-homes"]})` },
   ];
 
-  const updateSliderFromClientX = useCallback((clientX: number) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
+  const updateSliderFromClientX = useCallback((clientX: number, cachedRect?: DOMRect | null) => {
+    const rect = cachedRect ?? stageRef.current?.getBoundingClientRect() ?? null;
+    if (!rect || rect.width <= 0) return;
     const raw = ((clientX - rect.left) / rect.width) * 100;
     const clamped = Math.min(95, Math.max(5, Math.round(raw * 10) / 10));
     setSliderPercent(clamped);
@@ -87,19 +89,21 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
+    dragRectRef.current = event.currentTarget.getBoundingClientRect();
     setIsDragging(true);
-    updateSliderFromClientX(event.clientX);
+    updateSliderFromClientX(event.clientX, dragRectRef.current);
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging) return;
-    updateSliderFromClientX(event.clientX);
+    updateSliderFromClientX(event.clientX, dragRectRef.current);
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+    dragRectRef.current = null;
     setIsDragging(false);
   };
 
@@ -125,7 +129,11 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
     setSliderPercent(50);
     if (scrollToStage) {
       const stageEl = document.getElementById("before-after");
-      stageEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stageEl?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
     }
   };
 
@@ -134,6 +142,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
   const closeLightbox = useCallback(() => {
     setLightboxIndex(null);
+    requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
   }, []);
 
   const showPrevPhoto = useCallback(() => {
@@ -152,8 +163,6 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
   useEffect(() => {
     if (lightboxIndex === null) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -166,12 +175,25 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
         showNextPhoto();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxIndex, closeLightbox, showPrevPhoto, showNextPhoto]);
@@ -230,26 +252,34 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 onPointerCancel={handlePointerUp}
                 className={`work-slider-canvas${isDragging ? " is-dragging" : ""}`}
               >
-                <div
-                  className="work-slider-bg"
-                  role="img"
-                  aria-label={activePair.after.alt}
-                  style={{
-                    backgroundImage: `url(${activePair.after.src})`,
-                  }}
-                />
+                <div className="work-slider-layer">
+                  <Image
+                    key={`${activePair.id}-after`}
+                    src={activePair.after.src}
+                    alt={activePair.after.alt}
+                    fill
+                    sizes="(min-width: 1024px) 760px, 94vw"
+                    className="work-slider-img"
+                    {...(isLeadPair
+                      ? { priority: true }
+                      : { loading: "lazy", decoding: "async" })}
+                  />
+                </div>
 
                 <div
                   className="work-slider-before"
                   style={{ clipPath: `inset(0 ${100 - sliderPercent}% 0 0)` }}
                 >
-                  <div
-                    className="work-slider-bg"
-                    role="img"
-                    aria-label={activePair.before.alt}
-                    style={{
-                      backgroundImage: `url(${activePair.before.src})`,
-                    }}
+                  <Image
+                    key={`${activePair.id}-before`}
+                    src={activePair.before.src}
+                    alt={activePair.before.alt}
+                    fill
+                    sizes="(min-width: 1024px) 760px, 94vw"
+                    className="work-slider-img"
+                    {...(isLeadPair
+                      ? { priority: true }
+                      : { loading: "lazy", decoding: "async" })}
                   />
                 </div>
 
@@ -283,6 +313,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                       strokeLinejoin="round"
                       width="18"
                       height="18"
+                      aria-hidden="true"
                     >
                       <path d="M7.5 6L3.5 10l4 4M12.5 6l4 4-4 4" />
                     </svg>
@@ -328,7 +359,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
               <div className="work-stage-actions">
                 <Link
                   href={`/book-now?service=${activePair.serviceSlug}`}
-                  className="work-gold-cta"
+                  className="home-button"
                 >
                   See your price for this scope
                 </Link>
@@ -462,6 +493,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                       e.preventDefault();
+                      lastTriggerRef.current = e.currentTarget;
                       setLightboxIndex(index);
                     }
                   }}
@@ -495,7 +527,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
             if (event.target === event.currentTarget) closeLightbox();
           }}
         >
-          <div className="work-lightbox-dialog">
+          <div ref={dialogRef} className="work-lightbox-dialog">
             <div className="work-lightbox-topbar">
               <div className="work-lightbox-counter">
                 <span className="work-lightbox-cat">{activeLightboxPhoto.categoryBadge}</span>
@@ -529,6 +561,8 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   src={activeLightboxPhoto.src}
                   alt={activeLightboxPhoto.alt}
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="(min-width: 1024px) 900px, 96vw"
                   className="object-contain"
                 />
@@ -552,7 +586,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
               <Link
                 href={`/book-now?service=${activeLightboxPhoto.serviceSlug}`}
                 onClick={closeLightbox}
-                className="work-gold-cta"
+                className="home-button"
               >
                 See your price
               </Link>

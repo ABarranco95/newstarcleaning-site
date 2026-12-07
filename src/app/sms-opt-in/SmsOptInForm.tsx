@@ -22,22 +22,12 @@ const initialFormState: FormState = {
   company: "",
 };
 
-const fieldClass =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-mute/70 outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10";
-
-function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
-  return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-mute">
-      {children}
-    </label>
-  );
-}
-
 export default function SmsOptInForm() {
   const [formData, setFormData] = useState<FormState>(initialFormState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
+  const submittingLockRef = useRef(false);
   // Reused on retry so Apex can replay-dedupe; regenerated after acceptance.
   const submissionIdRef = useRef("");
 
@@ -47,6 +37,8 @@ export default function SmsOptInForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingLockRef.current) return;
+    submittingLockRef.current = true;
     setIsSubmitting(true);
     setError("");
 
@@ -75,23 +67,33 @@ export default function SmsOptInForm() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Something went wrong. Please try again or call us directly."
+          : "Something went wrong. Please try again or call us directly.",
       );
     } finally {
+      submittingLockRef.current = false;
       setIsSubmitting(false);
     }
   };
 
   if (isSuccess) {
     return (
-      <div className="rounded-2xl border border-accent/15 bg-accent/5 p-6 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+      <div
+        role="status"
+        className="qf-success rounded-lg border border-hairline bg-band-subtle p-6 text-center"
+      >
+        <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-md border border-hairline bg-paper text-primary">
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.25} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 className="text-xl font-extrabold text-ink">You&apos;re opted in</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+        <h2 className="text-xl font-bold text-ink">You&apos;re opted in</h2>
+        <p className="mt-2 text-base leading-relaxed text-slate">
           We received your SMS consent and will use this number for cleaning service updates.
         </p>
       </div>
@@ -99,7 +101,7 @@ export default function SmsOptInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} data-clarity-mask="true" className="space-y-4">
+    <form onSubmit={handleSubmit} data-clarity-mask="true" className="qf-stack">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="sms-company">Company</label>
         <input
@@ -111,106 +113,120 @@ export default function SmsOptInForm() {
           onChange={(event) => updateField("company", event.target.value)}
         />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+
+      <div className="qf-row qf-row-2">
         <div>
-          <FieldLabel htmlFor="firstName">
-            First Name <span className="text-accent">*</span>
-          </FieldLabel>
+          <label htmlFor="firstName" className="qf-label">
+            First name
+          </label>
           <input
             type="text"
             id="firstName"
             name="firstName"
             required
             minLength={2}
+            autoComplete="given-name"
             value={formData.firstName}
             onChange={(event) => updateField("firstName", event.target.value)}
             placeholder="Your first name"
-            className={fieldClass}
+            className="qf-input"
           />
         </div>
         <div>
-          <FieldLabel htmlFor="lastName">
-            Last Name <span className="text-accent">*</span>
-          </FieldLabel>
+          <label htmlFor="lastName" className="qf-label">
+            Last name
+          </label>
           <input
             type="text"
             id="lastName"
             name="lastName"
             required
+            autoComplete="family-name"
             value={formData.lastName}
             onChange={(event) => updateField("lastName", event.target.value)}
             placeholder="Your last name"
-            className={fieldClass}
+            className="qf-input"
           />
         </div>
       </div>
 
       <div>
-        <FieldLabel htmlFor="phone">
-          Phone Number <span className="text-accent">*</span>
-        </FieldLabel>
+        <label htmlFor="phone" className="qf-label">
+          Mobile phone number
+        </label>
         <input
           type="tel"
           id="phone"
           name="phone"
           required
           minLength={10}
+          inputMode="tel"
+          autoComplete="tel"
           value={formData.phone}
           onChange={(event) => updateField("phone", event.target.value)}
-          placeholder="Your mobile number"
-          className={fieldClass}
+          placeholder="(559) 555-0142"
+          className="qf-input tabular-nums"
         />
       </div>
 
       <div>
-        <FieldLabel htmlFor="email">Email Address</FieldLabel>
+        <label htmlFor="email" className="qf-label">
+          Email address <span className="qf-optional">(optional)</span>
+        </label>
         <input
           type="email"
           id="email"
           name="email"
+          inputMode="email"
+          autoComplete="email"
           value={formData.email}
           onChange={(event) => updateField("email", event.target.value)}
           placeholder="you@example.com"
-          className={fieldClass}
+          className="qf-input"
         />
       </div>
 
-      <div className="rounded-xl border border-line bg-cream-2 p-4">
-        <label className="flex cursor-pointer items-start gap-3">
+      <div className="rounded-md border border-hairline bg-band-subtle p-4">
+        <label className="qf-consent">
           <input
             type="checkbox"
             name="smsConsent"
             required
             checked={formData.smsConsent}
             onChange={(event) => updateField("smsConsent", event.target.checked)}
-            className="mt-0.5 h-5 w-5 rounded border-line accent-accent"
+            className="mt-0.5 h-5 w-5 rounded-sm border-slate accent-primary"
           />
-          <span className="text-sm leading-relaxed text-ink-soft">
+          <span className="text-sm leading-relaxed text-slate">
             I agree to receive automated SMS/text messages from{" "}
             <strong className="text-ink">New Star Cleaning LLC</strong> at the phone number
-            provided. Messages may include appointment confirmations, reminders, and service updates.
-            Message frequency varies. Message and data rates may apply.
-            Consent is not a condition of purchase. Reply <strong>STOP</strong> to opt out at any
-            time. Reply <strong>HELP</strong> for assistance. View our{" "}
-            <Link href="/privacy" className="font-semibold text-primary underline">Privacy Policy</Link>{" "}
+            provided. Messages may include appointment confirmations, reminders, and service
+            updates. Message frequency varies. Message and data rates may apply. Consent is not a
+            condition of purchase. Reply <strong className="text-ink">STOP</strong> to opt out at
+            any time. Reply <strong className="text-ink">HELP</strong> for assistance. View our{" "}
+            <Link href="/privacy" className="font-bold text-primary underline">
+              Privacy Policy
+            </Link>{" "}
             and{" "}
-            <Link href="/terms" className="font-semibold text-primary underline">Terms of Service</Link>.
+            <Link href="/terms" className="font-bold text-primary underline">
+              Terms of Service
+            </Link>
+            .
           </span>
         </label>
       </div>
 
-      {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+      {error ? (
+        <div role="alert" className="qf-error">
           {error}
         </div>
-      )}
+      ) : null}
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn btn-accent w-full !text-base disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="home-button w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isSubmitting ? "Submitting…" : "Opt in to text updates"}
+        {isSubmitting ? "Submitting..." : "Opt in to text updates"}
       </button>
     </form>
   );
