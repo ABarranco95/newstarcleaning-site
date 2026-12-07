@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -11,7 +12,6 @@ import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
-import WorkPhoto from "@/components/WorkPhoto";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, businessAreaServed } from "@/lib/business";
 import {
@@ -189,10 +189,11 @@ const internalLinks = [
 
 export default function PricingPage() {
   const directBookingUrl = resolveDirectBookingUrl();
+  const closingPhoto = bathroomResultPhotos[1];
 
   return (
     <div className="site-reference">
-      {/* Section 1: Daylight Hero + Live Flat-Rate Calculator */}
+      {/* Section 1: Architectural Hero + Live Flat-Rate Calculator */}
       <SiteHero
         title="Fresno and Clovis house cleaning prices"
         description="Upfront flat-rate pricing across Fresno, Clovis, and Madera with zero hourly surprises. Every visit includes supplies, HEPA vacuums, dry blind dusting, and liability insurance."
@@ -236,7 +237,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Section 3: Architectural 2026 Flat-Rate Pricing Matrix */}
+      {/* Section 3: Architectural 2026 Flat-Rate Rate & Scope Ledger */}
       <section
         className="border-y border-hairline bg-band-subtle"
         aria-labelledby="pricing-matrix-title"
@@ -254,7 +255,12 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="pricing-matrix-title"
+            className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper"
+          >
             <table className="w-full min-w-180 border-collapse text-left text-base text-ink">
               <caption className="sr-only">
                 2026 flat-rate house cleaning prices in Fresno, Clovis, and Madera by home size
@@ -286,7 +292,7 @@ export default function PricingPage() {
               </thead>
               <tbody className="divide-y divide-hairline tabular-nums">
                 {pricingMatrixRows.map((row) => (
-                  <tr key={row.label} className="hover:bg-band-subtle/50">
+                  <tr key={row.label} className="transition-colors duration-120 hover:bg-band-subtle">
                     <th scope="row" className="px-5 py-4 font-bold text-ink">
                       <div>{row.label}</div>
                       <div className="mt-0.5 text-sm font-normal text-slate">
@@ -294,9 +300,9 @@ export default function PricingPage() {
                       </div>
                     </th>
                     <td className="px-4 py-4 font-bold">{row.standardOneTime}</td>
-                    <td className="px-4 py-4 font-bold text-navy">{row.weekly}</td>
-                    <td className="px-4 py-4 font-bold text-navy">{row.biweekly}</td>
-                    <td className="px-4 py-4 font-bold text-navy">{row.monthly}</td>
+                    <td className="px-4 py-4 font-bold text-primary">{row.weekly}</td>
+                    <td className="px-4 py-4 font-bold text-primary">{row.biweekly}</td>
+                    <td className="px-4 py-4 font-bold text-primary">{row.monthly}</td>
                     <td className="px-4 py-4 font-bold">{row.deep}</td>
                     <td className="px-5 py-4">
                       <div className="font-bold">{row.moveEssentials}</div>
@@ -310,37 +316,10 @@ export default function PricingPage() {
             </table>
           </div>
 
-          <div className="mt-6 grid gap-6 border-t border-hairline pt-6 md:grid-cols-3">
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                Standard upkeep (from $165)
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Kitchen counters, stovetop, microwave interior, bathrooms, dusting, dry-dusted
-                reachable blinds, and vacuumed/mopped floors. Recurring Weekly (-20%), Bi-weekly
-                (-15%), and Monthly (-10%) savings begin after the initial visit.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                Deep Clean reset (from $235)
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Full Standard scope plus hand-wiped baseboards, door frames, switch plates, return
-                vents, ceiling fans, kitchen cabinet fronts, and hard-water shower-glass descaling.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                Empty Move-Out (from $325)
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Built for vacant homes and apartments. Includes cleared kitchen and bath cabinets,
-                drawers, pantry shelves, and closets inside and out. Homes 3,500+ sq ft receive a
-                fast photo or walkthrough quote.
-              </p>
-            </div>
-          </div>
+          <p className="mt-5 max-w-prose text-sm leading-relaxed text-slate">
+            Recurring Weekly (-20%), Bi-weekly (-15%), and Monthly (-10%) rates apply after the
+            initial baseline clean. Homes 3,500+ sq ft receive a fast photo or walkthrough quote.
+          </p>
 
           <SectionActionPair
             ctaLocation="pricing_matrix"
@@ -350,7 +329,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Section 4: Move-Out Tier Breakdown + Transparent Flat Add-On Menu */}
+      {/* Section 4: Asymmetric Move-Out Sheet + Transparent Flat Add-On Ledger */}
       <section aria-labelledby="pricing-addons-title">
         <div className="site-section">
           <div className="site-copy">
@@ -364,69 +343,77 @@ export default function PricingPage() {
             </p>
           </div>
 
-          {/* Move-Out Essentials vs Complete Architectural Split */}
-          <div className="mt-8 grid gap-6 border-y border-hairline py-8 md:grid-cols-2 md:gap-10">
-            <div className="min-w-0">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-xl font-bold text-ink">
-                  Essentials Turnover
-                </h3>
-                <span className="text-lg font-bold text-navy tabular-nums">
-                  From $325
-                </span>
+          {/* Asymmetric 2-Column Move-Out Architectural Sheet on Daylight Sky */}
+          <div className="mt-8 rounded-lg border border-hairline bg-band-subtle p-6 sm:p-8 lg:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="min-w-0 lg:col-span-5">
+                <div className="flex items-baseline justify-between gap-4 border-b border-hairline pb-4">
+                  <h3 className="text-xl font-bold text-ink">
+                    Essentials Turnover
+                  </h3>
+                  <span className="text-lg font-bold text-primary tabular-nums">
+                    From $325
+                  </span>
+                </div>
+                <p className="mt-4 text-base leading-relaxed text-slate">
+                  Example 3 bd / 2 ba (1,500 sq ft) empty house:{" "}
+                  <strong className="font-bold text-ink tabular-nums">
+                    ${sampleThreeBedMove.essentialsDollars}
+                  </strong>
+                  . Built for vacant homes when appliances are already clean or handled separately.
+                </p>
+                <ul className="site-list">
+                  <li>Empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out</li>
+                  <li>Hand-wiped baseboards, doors, trim, switch plates, reachable vents, and ceiling fans</li>
+                  <li>Full bathroom descaling, kitchen counter/sink/stovetop detail, dry blind dusting, and edge-to-edge floors</li>
+                </ul>
               </div>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Example 3 bd / 2 ba (1,500 sq ft) empty house:{" "}
-                <strong className="font-bold text-ink tabular-nums">
-                  ${sampleThreeBedMove.essentialsDollars}
-                </strong>
-                . Ideal when appliances are already clear or handled separately.
-              </p>
-              <ul className="site-list">
-                <li>Empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out</li>
-                <li>Hand-wiped baseboards, doors, trim, switch plates, reachable vents, and ceiling fans</li>
-                <li>Full bathroom descaling, kitchen counter/sink/stovetop detail, dry blind dusting, and edge-to-edge floors</li>
-              </ul>
-            </div>
 
-            <div className="min-w-0 border-t border-hairline pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-xl font-bold text-ink">
-                  Complete Out-the-Door
-                </h3>
-                <span className="text-lg font-bold text-navy tabular-nums">
-                  +${sampleThreeBedMove.completeAddonDeltaDollars} typical 3 bd
-                </span>
+              <div className="min-w-0 border-t border-hairline pt-8 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+                <div className="flex items-baseline justify-between gap-4 border-b border-hairline pb-4">
+                  <h3 className="text-xl font-bold text-ink">
+                    Complete Out-the-Door
+                  </h3>
+                  <span className="text-lg font-bold text-primary tabular-nums">
+                    +${sampleThreeBedMove.completeAddonDeltaDollars} typical 3 bd
+                  </span>
+                </div>
+                <p className="mt-4 text-base leading-relaxed text-slate">
+                  Example 3 bd / 2 ba (1,500 sq ft) empty house:{" "}
+                  <strong className="font-bold text-ink tabular-nums">
+                    ${sampleThreeBedMove.completeDollars}
+                  </strong>{" "}
+                  total. One-click upgrade bundling interior appliances and auto-sized interior
+                  windows for final walkthroughs and closing handoffs.
+                </p>
+                <ul className="site-list">
+                  <li>Everything inside Essentials Turnover, plus Inside Refrigerator (${sampleThreeBedMove.fridgeDollars})</li>
+                  <li>Inside Oven racks, floor, and interior door glass (${sampleThreeBedMove.ovenDollars})</li>
+                  <li>
+                    Auto-sized Interior Windows and Tracks at $9/window (around{" "}
+                    {sampleThreeBedMove.windowCount} windows / ${sampleThreeBedMove.windowsDollars} on
+                    a 3 bd / 2 ba 1,500 sq ft home, adjustable at booking)
+                  </li>
+                </ul>
               </div>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Example 3 bd / 2 ba (1,500 sq ft) empty house:{" "}
-                <strong className="font-bold text-ink tabular-nums">
-                  ${sampleThreeBedMove.completeDollars}
-                </strong>{" "}
-                total. One-click upgrade for final walkthroughs and closing handoffs.
-              </p>
-              <ul className="site-list">
-                <li>Everything inside Essentials Turnover, plus Inside Refrigerator (${sampleThreeBedMove.fridgeDollars})</li>
-                <li>Inside Oven racks, floor, and interior door glass (${sampleThreeBedMove.ovenDollars})</li>
-                <li>
-                  Auto-sized Interior Windows and Tracks at $9/window (around{" "}
-                  {sampleThreeBedMove.windowCount} windows / ${sampleThreeBedMove.windowsDollars} on
-                  a 3 bd / 2 ba 1,500 sq ft home, adjustable at booking)
-                </li>
-              </ul>
             </div>
           </div>
 
           {/* Transparent Flat Add-On Table */}
-          <div className="mt-10">
-            <h3 className="text-xl font-bold text-ink">
+          <div className="mt-12">
+            <h3 id="pricing-addon-table-heading" className="text-xl font-bold text-ink">
               Transparent flat add-on menu
             </h3>
             <p className="mt-2 max-w-prose text-base leading-relaxed text-slate">
               Optional add-ons can be attached to any Standard, Deep, or Move-Out booking online
               with upfront per-unit rates.
             </p>
-            <div className="mt-5 overflow-x-auto rounded-lg border border-hairline bg-paper">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-labelledby="pricing-addon-table-heading"
+              className="mt-5 overflow-x-auto rounded-lg border border-hairline bg-paper"
+            >
               <table className="w-full min-w-156 border-collapse text-left text-base text-ink">
                 <caption className="sr-only">
                   Optional cleaning add-on prices in Fresno, Clovis, and Madera
@@ -449,11 +436,11 @@ export default function PricingPage() {
                 </thead>
                 <tbody className="divide-y divide-hairline tabular-nums">
                   {addonMenuRows.map((addon) => (
-                    <tr key={addon.name}>
+                    <tr key={addon.name} className="transition-colors duration-120 hover:bg-band-subtle">
                       <th scope="row" className="px-5 py-4 font-bold text-ink">
                         {addon.name}
                       </th>
-                      <td className="px-4 py-4 font-bold text-navy whitespace-nowrap">
+                      <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">
                         {addon.price}
                       </td>
                       <td className="px-4 py-4 text-slate whitespace-nowrap">{addon.unit}</td>
@@ -473,13 +460,13 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Section 5: Internal Silo Links + Visible FAQs */}
+      {/* Section 5: Sticky Split Internal Silo Links + Visible FAQs */}
       <section
         className="border-t border-hairline bg-band-subtle"
         aria-labelledby="pricing-faq-title"
       >
         <div className="site-section site-split">
-          <div className="site-copy">
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2 id="pricing-faq-title" className="ns-h2">
               Questions about house cleaning prices
             </h2>
@@ -511,22 +498,19 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Closing Stage: Signature 03 Moon haze framing crisp #FFFFFF sheet */}
+      {/* Closing Stage: Signature Horizon Mat framing crisp #FFFFFF sheet */}
       <section className="ns-moon-haze" aria-labelledby="pricing-closing-title">
         <div className="home-wrap">
           <div className="ns-closing-sheet">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="min-w-0 lg:col-span-7">
-                <p className="text-sm font-bold text-slate tabular-nums">
-                  Flat rates from $165, $0 charged today, Mon-Sat 8am-6pm
-                </p>
-                <h2 id="pricing-closing-title" className="ns-h2 mt-2">
+                <h2 id="pricing-closing-title" className="ns-h2">
                   Lock in your Fresno or Clovis flat rate online
                 </h2>
                 <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate">
-                  Pick your cleaning tier and arrival window online in under two minutes, or call
-                  our local team directly if your home is over 3,500 square feet or needs custom
-                  scheduling.
+                  Pick your cleaning tier and arrival window online in under two minutes with $0
+                  charged today, or call our local team directly if your home is over 3,500 square
+                  feet or needs custom scheduling.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {directBookingUrl ? (
@@ -562,7 +546,20 @@ export default function PricingPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <WorkPhoto photo={bathroomResultPhotos[1]} />
+                <figure className="m-0 min-w-0" data-work-photo="detail">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-band-subtle">
+                    <Image
+                      src={closingPhoto.src}
+                      alt={closingPhoto.alt}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="ns-sr">{closingPhoto.caption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>

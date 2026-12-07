@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -119,13 +120,14 @@ const airbnbLinks = [
 
 export default function AirbnbCleaningFresnoPage() {
   const directBookingUrl = resolveDirectBookingUrl();
+  const closingPhoto = homeResultPhotos[0];
 
   return (
     <div className="site-reference">
       {/* Section 1: Hero + Bedroom Real-Work Photo + PricePicker */}
       <SiteHero
         title="Airbnb and rental turnover cleaning in Fresno and Clovis"
-        description="Dependable turnover cleaning for short-term vacation listings and 30-to-90-day furnished medical rentals from $165. Hair-free bathrooms, sanitized kitchens, staging checks, and honest scope boundaries."
+        description="Dependable turnover cleaning for short-term vacation listings and 30-to-90-day furnished medical rentals across Fresno and Clovis. Hair-free bathrooms, sanitized kitchens, staging checks, and clear scope boundaries."
         photo={homeResultPhotos[2]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -195,7 +197,7 @@ export default function AirbnbCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Section 4: Turnover Protocol & Clear Laundry/Scope Boundaries */}
+      {/* Section 4: Turnover Protocol & Sticky Visual / Add-On Ledger */}
       <section aria-labelledby="airbnb-protocol-title">
         <div className="site-section">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -232,7 +234,7 @@ export default function AirbnbCleaningFresnoPage() {
               </div>
             </div>
 
-            <div className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
               <WorkPhoto photo={bathroomResultPhotos[2]} />
               <div className="border-t border-hairline pt-5">
                 <h3 className="text-lg font-bold text-ink">
@@ -260,13 +262,13 @@ export default function AirbnbCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Section 5: Internal Silo Links + Host FAQs */}
+      {/* Section 5: Sticky Internal Silo Links + Host FAQs */}
       <section
         className="border-t border-hairline bg-band-subtle"
         aria-labelledby="airbnb-faq-title"
       >
         <div className="site-section site-split">
-          <div className="site-copy">
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2 id="airbnb-faq-title" className="ns-h2">
               Questions from Fresno and Clovis rental hosts
             </h2>
@@ -293,21 +295,19 @@ export default function AirbnbCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Closing Stage: Signature 03 Moon haze framing crisp #FFFFFF sheet */}
+      {/* Closing Stage: Signature Horizon Mat framing crisp #FFFFFF sheet */}
       <section className="ns-moon-haze" aria-labelledby="airbnb-closing-title">
         <div className="home-wrap">
           <div className="ns-closing-sheet">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="min-w-0 lg:col-span-7">
-                <p className="text-sm font-bold text-slate tabular-nums">
-                  Short-term &amp; mid-term turnovers from $165, Mon-Sat 8am-6pm
-                </p>
-                <h2 id="airbnb-closing-title" className="ns-h2 mt-2">
+                <h2 id="airbnb-closing-title" className="ns-h2">
                   Schedule your next Fresno or Clovis rental turnover
                 </h2>
                 <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate">
-                  Lock in your flat-rate turnover window online with smart-lock access notes, or
-                  call our local team to coordinate multi-unit or mid-term medical rental schedules.
+                  Lock in your flat-rate turnover window online with smart-lock access notes and $0
+                  charged today, or call our local team to coordinate multi-unit or mid-term medical
+                  rental schedules.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {directBookingUrl ? (
@@ -344,7 +344,20 @@ export default function AirbnbCleaningFresnoPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <WorkPhoto photo={homeResultPhotos[0]} />
+                <figure className="m-0 min-w-0" data-work-photo="detail">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-band-subtle">
+                    <Image
+                      src={closingPhoto.src}
+                      alt={closingPhoto.alt}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="ns-sr">{closingPhoto.caption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>

@@ -1,13 +1,19 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import SiteHero from "@/components/SiteHero";
 import ProofRow from "@/components/ProofRow";
+import GoogleRating from "@/components/GoogleRating";
+import ReviewCards from "@/components/ReviewCards";
 import MarketPhone from "@/components/MarketPhone";
 import Icon from "@/components/Icon";
+import WorkPhoto from "@/components/WorkPhoto";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { business, businessAreaServed } from "@/lib/business";
+import { googleReviews } from "@/lib/googleReviews";
+import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 
 const pageDescription =
   "Month-to-month office and commercial cleaning in Fresno, Clovis & Madera. Written walkthrough scope, insured crews, COI available on request.";
@@ -23,18 +29,25 @@ export const metadata: Metadata = {
   }),
 };
 
+const commercialReviews = ["merle-f", "nicholas-m", "daumdatta"].map(
+  (id) => googleReviews.find((review) => review.id === id)!,
+);
+
 const scopes = [
   {
+    zone: "Zone 01",
     title: "Offices and common areas",
     description:
       "Reception areas, conference rooms, cleared desks, high-touch doors and switches, interior entry glass, and trash removal. Private work materials stay undisturbed.",
   },
   {
+    zone: "Zone 02",
     title: "Restrooms and breakrooms",
     description:
       "Toilets, sinks, counters, mirrors, breakroom tables, appliance exteriors, touchpoints, trash liners, and floors, scheduled around your daily staff and visitor traffic.",
   },
   {
+    zone: "Zone 03",
     title: "Recurring floor care",
     description:
       "Consistent vacuuming, sweeping, and damp mopping suited to tile, LVP, hardwood, and office carpet. Carpet shampooing can be scoped as an add-on; stripping, waxing, and restoration are separate trades.",
@@ -133,54 +146,44 @@ const heroPoints = [
   "Start with one paid cleaning before any recurring plan",
 ];
 
+const commercialFacts = [
+  {
+    term: "Service area",
+    detail: "Fresno, Clovis, Madera, and North Fresno business corridors.",
+  },
+  {
+    term: "Insurance",
+    detail: "Liability insured; certificate of insurance (COI) available on request.",
+  },
+  {
+    term: "Terms",
+    detail: "Month-to-month terms, no long-term locked contracts.",
+  },
+  {
+    term: "Proposals",
+    detail: "On-site walkthrough or photo review followed by a written task list before scheduling.",
+  },
+];
+
 const quoteService = "Office / commercial cleaning";
 const source = "organic_commercial_cleaning_service";
 const pagePath = "/services/commercial-cleaning";
 const quoteHref = `/commercial-quote?service=${encodeURIComponent(quoteService)}&source=${source}`;
 
 export default function CommercialCleaningPage() {
+  const closingPhoto = bathroomResultPhotos[2];
+
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Commercial and office cleaning"
         title="Commercial and office cleaning in Fresno, Clovis, and Madera"
         description="Consistent, walkthrough-scoped commercial cleaning for offices, clinics, behavioral-health and recovery residences, retail spaces, and shared facilities on month-to-month terms with no long contracts."
+        photo={homeResultPhotos[0]}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
         ]}
         proof={<ProofRow tone="light" />}
-        aside={
-          <div className="rounded-[var(--radius-lg,14px)] border border-[#E0E4EA] bg-[#FFFFFF] p-6 text-[#111927]">
-            <p className="text-[14px] font-normal text-[#525D6E]">Commercial walkthrough summary</p>
-            <h2 className="mt-2 text-[22px] font-bold leading-[1.25] text-[#111927]">
-              Built around your facility and schedule
-            </h2>
-            <dl className="mt-5 divide-y divide-[#E0E4EA] text-[15px] leading-[1.55] text-[#525D6E]">
-              <div className="pb-3">
-                <dt className="font-bold text-[#111927]">Service area</dt>
-                <dd className="mt-0.5">Fresno, Clovis, Madera, and North Fresno business corridors.</dd>
-              </div>
-              <div className="py-3">
-                <dt className="font-bold text-[#111927]">Insurance</dt>
-                <dd className="mt-0.5">
-                  Insured with liability insurance. Certificate of insurance (COI) available on
-                  request.
-                </dd>
-              </div>
-              <div className="py-3">
-                <dt className="font-bold text-[#111927]">Terms</dt>
-                <dd className="mt-0.5">Month-to-month terms, no long contracts.</dd>
-              </div>
-              <div className="pt-3">
-                <dt className="font-bold text-[#111927]">Proposals</dt>
-                <dd className="mt-0.5">
-                  On-site walkthrough or photo review followed by a written scope before scheduling.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        }
       >
         <ul className="site-hero-points">
           {heroPoints.map((point) => (
@@ -191,14 +194,11 @@ export default function CommercialCleaningPage() {
           ))}
         </ul>
         <div className="site-actions">
-          <a
-            href="#quote"
-            className="inline-flex min-h-[52px] items-center justify-center rounded-[var(--radius-md,10px)] bg-[#E5A524] px-5 py-3 text-[18px] font-bold text-[#111927] transition-[transform,background-color] duration-120 hover:bg-[#cfa020] active:scale-[0.985]"
-          >
+          <a href="#quote" className="home-button">
             Request a walkthrough
           </a>
           <MarketPhone
-            className="site-hero-phone tabular-nums !text-[#0E2A4D]"
+            className="site-hero-phone tabular-nums"
             location="commercial_service_hero"
           >
             Call{" "}
@@ -207,17 +207,26 @@ export default function CommercialCleaningPage() {
         <p className="site-note">Serving Fresno, Clovis, and Madera.</p>
       </SiteHero>
 
+      {/* Section 2: Sticky Walkthrough Request + Facility Fact Ledger */}
       <section
-        className="site-section site-split site-rule border-t border-[#E0E4EA]"
+        className="site-section site-split site-rule"
         aria-labelledby="commercial-request-title"
       >
-        <div className="site-copy">
+        <div className="site-copy lg:sticky lg:top-28 lg:self-start">
           <h2 id="commercial-request-title">Tell us about your workplace</h2>
           <p className="site-intro">
             We review your space, access, frequency, and priority areas before sending a written
             proposal. We carry liability insurance, provide a certificate of insurance (COI) on
             request, and bring our own cleaning supplies.
           </p>
+          <dl className="mt-6 divide-y divide-hairline border-y border-hairline text-base leading-relaxed text-slate">
+            {commercialFacts.map((fact) => (
+              <div key={fact.term} className="grid gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
+                <dt className="font-bold text-ink sm:col-span-4">{fact.term}</dt>
+                <dd className="sm:col-span-8">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="site-note">
             Month-to-month terms, no long contracts. Start with one paid cleaning to verify our work
             before setting up recurring visits.
@@ -226,7 +235,7 @@ export default function CommercialCleaningPage() {
             <Link href={quoteHref}>Open the standalone request</Link>
           </div>
         </div>
-        <div id="quote" className="site-form-panel">
+        <div id="quote" className="site-form-panel scroll-mt-24">
           <CommercialQuoteForm
             defaultService={quoteService}
             source={source}
@@ -236,9 +245,10 @@ export default function CommercialCleaningPage() {
         </div>
       </section>
 
+      {/* Section 3: Architectural Horizontal Facility Zone Rows (Zero 3-Card SaaS Triplet) */}
       <section
         id="whats-included"
-        className="site-muted border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="site-muted border-y border-hairline bg-band-subtle scroll-mt-24"
         aria-labelledby="commercial-scope-title"
       >
         <div className="site-section">
@@ -249,18 +259,28 @@ export default function CommercialCleaningPage() {
               clients, and operating hours.
             </p>
           </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+
+          <div className="mt-10 divide-y divide-hairline border-y border-hairline">
             {scopes.map((scope) => (
-              <article key={scope.title} className="border-t border-[#E0E4EA] pt-6">
-                <h3 className="text-[20px] font-bold leading-[1.35] text-[#111927]">
-                  {scope.title}
-                </h3>
-                <p className="mt-3 text-[16px] leading-[1.55] text-[#525D6E]">
+              <article
+                key={scope.title}
+                className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-8"
+              >
+                <div className="min-w-0 md:col-span-4">
+                  <span className="block text-sm font-bold text-primary tabular-nums">
+                    {scope.zone}
+                  </span>
+                  <h3 className="mt-1 text-xl font-bold leading-snug text-ink">
+                    {scope.title}
+                  </h3>
+                </div>
+                <p className="min-w-0 max-w-prose text-base leading-relaxed text-slate md:col-span-8">
                   {scope.description}
                 </p>
               </article>
             ))}
           </div>
+
           <div className="mt-10 site-disclosures">
             <details>
               <summary>Service limits and site preparation</summary>
@@ -274,26 +294,36 @@ export default function CommercialCleaningPage() {
         </div>
       </section>
 
+      {/* Section 4: Industries & Facilities + Real Fresno Photography */}
       <section className="site-section" aria-labelledby="commercial-industries-title">
-        <div className="site-copy">
-          <h2 id="commercial-industries-title">Industries and facilities we clean</h2>
-          <p className="site-intro">
-            Locally owned in Fresno and responsive when your facility needs change. We work directly
-            with office managers, clinic directors, and property managers.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          {industries.map((item) => (
-            <article key={item.title} className="border-t border-[#E0E4EA] pt-6">
-              <h3 className="text-[20px] font-bold leading-[1.35] text-[#111927]">{item.title}</h3>
-              <p className="mt-3 text-[16px] leading-[1.55] text-[#525D6E]">{item.description}</p>
-            </article>
-          ))}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="site-copy">
+              <h2 id="commercial-industries-title">Industries and facilities we clean</h2>
+              <p className="site-intro">
+                Locally owned in Fresno and responsive when your facility needs change. We work
+                directly with office managers, clinic directors, and property managers.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-8 border-t border-hairline pt-8 sm:grid-cols-2">
+              {industries.map((item) => (
+                <article key={item.title} className="min-w-0">
+                  <h3 className="text-lg font-bold leading-snug text-ink">{item.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+            <WorkPhoto photo={bathroomResultPhotos[1]} />
+          </div>
         </div>
       </section>
 
+      {/* Section 5: Process Steps */}
       <section
-        className="site-muted border-y border-[#E0E4EA] bg-[#F1F3F5]"
+        className="site-muted border-y border-hairline bg-band-subtle"
         aria-labelledby="commercial-process-title"
       >
         <div className="site-section">
@@ -302,25 +332,39 @@ export default function CommercialCleaningPage() {
           </div>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step) => (
-              <li key={step.title} className="border-t-2 border-[#0E2A4D] pt-5">
-                <span className="block text-[15px] font-bold text-[#0E2A4D] tabular-nums">
+              <li key={step.title} className="border-t-2 border-navy pt-5">
+                <span className="block text-sm font-bold text-primary tabular-nums">
                   {step.number}
                 </span>
-                <h3 className="mt-2 text-[18px] font-bold leading-[1.35] text-[#111927]">
+                <h3 className="mt-2 text-lg font-bold leading-snug text-ink">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-[1.55] text-[#525D6E]">{step.description}</p>
+                <p className="mt-2 text-base leading-relaxed text-slate">{step.description}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
+      {/* Section 6: Verified Fresno & Clovis Trust Proof */}
+      <section className="border-b border-hairline bg-paper" aria-labelledby="commercial-reviews-title">
+        <div className="site-section">
+          <div className="ns-section-head">
+            <h2 id="commercial-reviews-title" className="ns-h2">
+              Trusted across Fresno and Clovis properties
+            </h2>
+            <GoogleRating prominent />
+          </div>
+          <ReviewCards reviews={commercialReviews} lead />
+        </div>
+      </section>
+
+      {/* Section 7: Sticky Split FAQs */}
       <section
         className="site-section site-split"
         aria-labelledby="commercial-faq-title"
       >
-        <div>
+        <div className="site-copy lg:sticky lg:top-28 lg:self-start">
           <h2 id="commercial-faq-title">Questions before the walkthrough</h2>
           <p className="site-note">We serve workplaces across Fresno, Clovis, and Madera:</p>
           <div className="site-links">
@@ -342,6 +386,55 @@ export default function CommercialCleaningPage() {
               <p>{faq.answer}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      {/* Closing Stage: Signature Horizon Mat + .ns-closing-sheet */}
+      <section className="ns-moon-haze" aria-labelledby="commercial-closing-title">
+        <div className="home-wrap">
+          <div className="ns-closing-sheet">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="min-w-0 lg:col-span-7">
+                <h2 id="commercial-closing-title" className="ns-h2">
+                  Request a walkthrough for your Fresno or Clovis workplace
+                </h2>
+                <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate">
+                  Tell us about your offices, restrooms, common areas, and preferred cleaning
+                  schedule. We walk the facility or review photos first and put your written scope
+                  and month-to-month pricing in writing.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a href="#quote" className="btn btn-primary">
+                    Request a walkthrough
+                  </a>
+                  <a
+                    href={business.phoneHref}
+                    data-phone-location="commercial_closing_moon_haze"
+                    className="btn btn-outline tabular-nums"
+                  >
+                    <Icon name="phone" />
+                    <span>{business.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+              <div className="min-w-0 lg:col-span-5">
+                <figure className="m-0 min-w-0" data-work-photo="detail">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-band-subtle">
+                    <Image
+                      src={closingPhoto.src}
+                      alt={closingPhoto.alt}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="ns-sr">{closingPhoto.caption}</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
