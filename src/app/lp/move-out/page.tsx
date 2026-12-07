@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { homeResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
+import { tubSurroundPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/move-out";
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto = pickHeroSafePhoto([homeResultPhotos[0]]);
 
 export default function MoveOutLandingPage() {
   return (
@@ -27,7 +26,6 @@ export default function MoveOutLandingPage() {
       slug="move-out"
       sourceTag="paid_move_out_lp"
       mode="residential"
-      eyebrow="Fresno, Clovis & Madera"
       h1="Empty-home move-out cleaning in Fresno, Clovis & Madera"
       subhead="Vacant-home cleaning for houses, apartments, and escrow closings with kitchens, bathrooms, baseboards, floors, and cleared cabinets wiped inside."
       proofRow={[
@@ -40,7 +38,7 @@ export default function MoveOutLandingPage() {
       defaultCalculatorTier="MOVE_OUT"
       lockService
       directBookingUrl={directBookingUrl}
-      heroPhoto={heroPhoto}
+      beforeAfterPair={tubSurroundPair}
       unabridgedReviewIds={["merle-f", "daumdatta", "joel-s"]}
       faqs={[
         {

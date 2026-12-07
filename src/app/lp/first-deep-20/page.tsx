@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
+import { showerDetailPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/first-deep-20";
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto = pickHeroSafePhoto(bathroomResultPhotos);
 
 export default function FirstDeep20LandingPage() {
   return (
@@ -27,7 +26,6 @@ export default function FirstDeep20LandingPage() {
       slug="first-deep-20"
       sourceTag="meta_paid_lp"
       mode="residential"
-      eyebrow="Fresno, Clovis & Madera house cleaning"
       h1="20% off your first clean in Fresno, Clovis & Madera"
       subhead="Showers, baseboards, vents, kitchens, and floors scrubbed by our insured local crews with all supplies and HEPA vacuums included."
       proofRow={[
@@ -40,8 +38,7 @@ export default function FirstDeep20LandingPage() {
       lockService
       directBookingUrl={directBookingUrl}
       offerKey="first_deep_20"
-      regularFloorsReference="Regular starting rates: Standard $165, Deep $235, Move-Out $325. Optional inside oven (+$45) and empty fridge (+$35)."
-      heroPhoto={heroPhoto}
+      beforeAfterPair={showerDetailPair}
       unabridgedReviewIds={["daumdatta", "nicholas-m", "merle-f"]}
       faqs={[
         {

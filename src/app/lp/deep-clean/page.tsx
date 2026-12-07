@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
-import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
+import { showerDetailPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/deep-clean";
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 };
 
 const directBookingUrl = resolveDirectBookingUrl();
-const heroPhoto = pickHeroSafePhoto(bathroomResultPhotos);
 
 export default function DeepCleanLandingPage() {
   return (
@@ -27,7 +26,6 @@ export default function DeepCleanLandingPage() {
       slug="deep-clean"
       sourceTag="paid_deep_clean_lp"
       mode="residential"
-      eyebrow="Fresno, Clovis & Madera"
       h1="Deep house cleaning in Fresno, Clovis & Madera"
       subhead="Mineral-spotted shower glass, baseboards, door frames, vents, kitchens, and floors detailed by hand with all supplies included."
       proofRow={[
@@ -40,7 +38,7 @@ export default function DeepCleanLandingPage() {
       defaultCalculatorTier="DEEP"
       lockService
       directBookingUrl={directBookingUrl}
-      heroPhoto={heroPhoto}
+      beforeAfterPair={showerDetailPair}
       unabridgedReviewIds={["daumdatta", "joel-s", "nicholas-m"]}
       faqs={[
         {

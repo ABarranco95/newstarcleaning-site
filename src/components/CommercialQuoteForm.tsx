@@ -102,7 +102,7 @@ const PROJECT_SCOPE_CHIPS = [
 ];
 
 const fieldClass =
-  "qf-input !min-h-[48px] !rounded-[var(--radius-md,10px)] !border-[#525D6E] !bg-[#FFFFFF] !text-[16px] lg:!text-[18px] !text-[#111927] !font-normal focus:!border-[#0E2A4D]";
+  "qf-input min-h-12 rounded-md border border-field bg-paper text-base font-normal text-ink focus:border-primary lg:text-lg";
 
 function normalizeServiceParam(value: string | null): string {
   if (!value) return "";
@@ -176,12 +176,12 @@ function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="qf-label !mb-2 !block !text-[15px] !font-bold !leading-[1.35] !text-[#111927]"
+      className="qf-label mb-2 block text-sm font-bold leading-snug text-ink sm:text-base"
     >
       {children}
-      {required ? <span className="text-[#0E2A4D]"> *</span> : null}
+      {required ? <span className="text-primary"> *</span> : null}
       {optional ? (
-        <span className="qf-optional !ml-2 !text-[14px] !font-normal !text-[#525D6E]">
+        <span className="qf-optional ml-2 text-sm font-normal text-slate">
           Optional
         </span>
       ) : null}
@@ -478,9 +478,9 @@ export default function CommercialQuoteForm({
     return (
       <div
         ref={containerRef}
-        className="qf qf-success !rounded-[var(--radius-lg,14px)] !border-[#E0E4EA] !bg-[#FFFFFF] !shadow-none"
+        className="qf qf-success rounded-lg border border-hairline bg-paper shadow-sheet"
       >
-        <div className="qf-success-icon !rounded-[var(--radius-md,10px)] !bg-[#F1F3F5] !text-[#166440]">
+        <div className="qf-success-icon rounded-md border border-success bg-band-subtle text-success">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -503,7 +503,7 @@ export default function CommercialQuoteForm({
         </p>
         <a
           href={BUSINESS.phoneHref}
-          className="qf-success-call tabular-nums !text-[#0E2A4D]"
+          className="qf-success-call min-h-12 text-primary tabular-nums hover:underline"
           data-phone-location="commercial_quote_success"
         >
           Urgent deadline? Call {BUSINESS.phoneDisplay}
@@ -514,7 +514,7 @@ export default function CommercialQuoteForm({
             setSmsOptIn(false);
             setIsSuccess(false);
           }}
-          className="qf-reset !min-h-[48px] !text-[#0E2A4D]"
+          className="qf-reset min-h-12 text-primary"
         >
           Send another request
         </button>
@@ -525,14 +525,14 @@ export default function CommercialQuoteForm({
   return (
     <div
       ref={containerRef}
-      className="qf !rounded-[var(--radius-lg,14px)] !border-[#E0E4EA] !bg-[#FFFFFF] !shadow-none"
+      className="qf rounded-lg border border-hairline bg-paper shadow-sheet"
     >
-      <div className="qf-head mb-4 !border-[#E0E4EA]">
+      <div className="qf-head mb-4 border-b border-hairline">
         <h2>{title}</h2>
-        {subtitle ? <p className="!text-[#525D6E]">{subtitle}</p> : null}
+        {subtitle ? <p className="text-slate">{subtitle}</p> : null}
         <div className="qf-progress" data-steps="2" aria-hidden="true">
-          <span data-done="true" className="!rounded-[var(--radius-sm,6px)]" />
-          <span data-done={step === 2} className="!rounded-[var(--radius-sm,6px)]" />
+          <span data-done="true" className="rounded-sm" />
+          <span data-done={step === 2} className="rounded-sm" />
         </div>
       </div>
 
@@ -574,9 +574,10 @@ export default function CommercialQuoteForm({
           <p
             ref={step === 1 ? stepTitleRef : undefined}
             tabIndex={-1}
-            className="qf-step-title tabular-nums !text-[#525D6E]"
+            className="qf-step-title text-slate tabular-nums"
           >
-            Step 1 of 2, <b className="!font-bold !text-[#111927]">{isProjectService ? "The project" : "The property"}</b>
+            Step 1 of 2,{" "}
+            <b className="font-bold text-ink">{isProjectService ? "The project" : "The property"}</b>
           </p>
           <div className="qf-stack">
             <div className="qf-row qf-row-2">
@@ -726,7 +727,7 @@ export default function CommercialQuoteForm({
                   aria-describedby="commercial-deadline-help"
                   className={fieldClass}
                 />
-                <p id="commercial-deadline-help" className="qf-help !text-[#525D6E]">
+                <p id="commercial-deadline-help" className="qf-help text-slate">
                   Your target handoff or start date, not a confirmed booking. We confirm crew
                   availability with you.
                 </p>
@@ -734,7 +735,7 @@ export default function CommercialQuoteForm({
             ) : null}
 
             {error && step === 1 ? (
-              <div role="alert" className="qf-error !rounded-[var(--radius-md,10px)] !text-[#AD1A2D]">
+              <div role="alert" className="qf-error rounded-md border border-danger bg-paper text-danger">
                 {error}
               </div>
             ) : null}
@@ -743,27 +744,27 @@ export default function CommercialQuoteForm({
           <div className="qf-actions">
             <button
               type="submit"
-              className="qf-submit !min-h-[52px] !rounded-[var(--radius-md,10px)] !bg-[#E5A524] !text-[18px] !font-bold !text-[#111927] !shadow-none transition-[transform,background-color] duration-120 hover:!bg-[#cfa020] active:scale-[0.985]"
+              className="home-button qf-submit min-h-13 w-full rounded-md text-lg font-bold"
             >
               Continue to contact
             </button>
           </div>
-          <p className="qf-fine !text-[#525D6E]">
+          <p className="qf-fine text-slate">
             <span>Next: who to send the walkthrough and written proposal to. No payment required.</span>
           </p>
         </div>
 
         <div data-quote-step="2" hidden={step !== 2}>
-          <div className="nq-summary !rounded-[var(--radius-md,10px)] !border-[#E0E4EA] !bg-[#F1F3F5]">
+          <div className="nq-summary rounded-md border border-hairline bg-band-subtle">
             <div>
-              <p className="nq-summary-line tabular-nums !text-[#111927]">
+              <p className="nq-summary-line text-ink tabular-nums">
                 {formData.service || "Walkthrough"}, {formData.propertyType || "Property"},{" "}
                 {sqftLabels[formData.sqft] || formData.sqft} sq ft, {formData.city}
               </p>
             </div>
             <button
               type="button"
-              className="nq-edit !min-h-[48px] !font-bold !text-[#0E2A4D]"
+              className="nq-edit min-h-12 font-bold text-primary"
               onClick={() => focusStep(1)}
             >
               Change
@@ -773,9 +774,9 @@ export default function CommercialQuoteForm({
           <p
             ref={step === 2 ? stepTitleRef : undefined}
             tabIndex={-1}
-            className="qf-step-title tabular-nums !text-[#525D6E]"
+            className="qf-step-title text-slate tabular-nums"
           >
-            Step 2 of 2, <b className="!font-bold !text-[#111927]">Contact and scope</b>
+            Step 2 of 2, <b className="font-bold text-ink">Contact and scope</b>
           </p>
 
           <div className="qf-stack">
@@ -869,10 +870,10 @@ export default function CommercialQuoteForm({
                       type="button"
                       aria-pressed={pressed}
                       onClick={() => toggleScopeChip(chip)}
-                      className={`inline-flex min-h-[48px] cursor-pointer items-center rounded-[var(--radius-md,10px)] border px-3.5 py-2 text-[14px] font-bold transition-[background-color,border-color,color] duration-120 ${
+                      className={`nq-scope-chip inline-flex min-h-12 cursor-pointer items-center rounded-md border px-3.5 py-2 text-sm font-bold transition-colors duration-150 ${
                         pressed
-                          ? "border-[#0E2A4D] bg-[#0E2A4D] text-[#FFFFFF]"
-                          : "border-[#525D6E] bg-[#FFFFFF] text-[#111927] hover:border-[#0E2A4D] hover:bg-[#F1F3F5]"
+                          ? "border-primary bg-primary text-white"
+                          : "border-hairline bg-paper text-ink hover:border-primary hover:bg-band-subtle"
                       }`}
                     >
                       {pressed ? `✓ ${chip}` : `+ ${chip}`}
@@ -937,13 +938,13 @@ export default function CommercialQuoteForm({
             <div>
               {formData.contactPreference === "text" && !smsOptIn ? (
                 <p
-                  className="nq-sms-callout !rounded-[var(--radius-md,10px)] !border-[#E0E4EA] !bg-[#F1F3F5] !text-[#0E2A4D]"
+                  className="nq-sms-callout rounded-md border border-hairline bg-band-subtle text-primary"
                   role="status"
                 >
                   Check the box below so we can text you, or choose Call or Email instead.
                 </p>
               ) : null}
-              <label className="qf-consent mt-2 !text-[#525D6E]">
+              <label className="qf-consent mt-2 text-slate">
                 <input
                   type="checkbox"
                   name="smsOptIn"
@@ -956,19 +957,19 @@ export default function CommercialQuoteForm({
                     formData.contactPreference === "call" || formData.contactPreference === "email"
                   }
                   onChange={(event) => setSmsOptIn(event.target.checked)}
-                  className="mt-0.5 h-5 w-5 shrink-0 rounded-[var(--radius-sm,6px)] accent-[#0E2A4D]"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded-sm accent-primary"
                 />
                 <span>{QUOTE_SMS_DISCLOSURE}</span>
               </label>
             </div>
 
             {error && step === 2 ? (
-              <div role="alert" className="qf-error !rounded-[var(--radius-md,10px)] !text-[#AD1A2D]">
+              <div role="alert" className="qf-error rounded-md border border-danger bg-paper text-danger">
                 <p>{error}</p>
                 <div className="nq-error-actions">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="qf-error-action !min-h-[48px] !rounded-[var(--radius-md,10px)] !border-[#0E2A4D] !text-[#0E2A4D] tabular-nums"
+                    className="qf-error-action min-h-12 rounded-md border border-primary text-primary tabular-nums"
                     data-phone-location="commercial_quote_error"
                   >
                     Call {BUSINESS.phoneDisplay}
@@ -981,7 +982,7 @@ export default function CommercialQuoteForm({
           <div className="qf-actions">
             <button
               type="button"
-              className="qf-back !min-h-[52px] !text-[#0E2A4D]"
+              className="qf-back min-h-13 text-primary"
               onClick={() => focusStep(1)}
             >
               Back
@@ -989,13 +990,13 @@ export default function CommercialQuoteForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="qf-submit !min-h-[52px] !rounded-[var(--radius-md,10px)] !bg-[#E5A524] !text-[18px] !font-bold !text-[#111927] !shadow-none transition-[transform,background-color] duration-120 hover:!bg-[#cfa020] active:scale-[0.985]"
+              className="home-button qf-submit min-h-13 rounded-md text-lg font-bold"
             >
               {isSubmitting ? "Sending" : "Request a walkthrough"}
             </button>
           </div>
 
-          <p className="qf-fine !text-[#525D6E]">
+          <p className="qf-fine text-slate">
             <span>
               We reply during 8 AM to 8 PM PT using your contact preference. Without text
               permission, we call or email.{" "}

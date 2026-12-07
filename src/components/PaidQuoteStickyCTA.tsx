@@ -106,7 +106,7 @@ export default function PaidQuoteStickyCTA({
       hidden={actionInView}
       role="region"
       aria-label="Quick contact and booking actions"
-      className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-paper data-[action-in-view=true]:hidden md:hidden"
+      className="paid-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-hairline bg-paper/95 backdrop-blur-md md:hidden"
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
         <a
@@ -114,18 +114,18 @@ export default function PaidQuoteStickyCTA({
           onClick={onCallClick}
           aria-label={`Call ${business.phoneDisplay}`}
           data-phone-location="paid_sticky_contact"
-          className="inline-flex h-12 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-navy bg-paper px-3 text-[14px] font-bold text-navy transition-colors hover:bg-band active:scale-[0.985]"
+          className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-md border border-hairline bg-paper px-3.5 text-sm font-bold text-ink transition-colors duration-150 hover:border-primary hover:bg-band-subtle hover:text-primary"
         >
-          <Icon name="phone" className="h-[18px] w-[18px]" />
+          <Icon name="phone" className="h-4.5 w-4.5 shrink-0" />
           <span>Call</span>
         </a>
         <a
           href={business.phoneHref.replace("tel:", "sms:")}
           aria-label={`Text ${business.phoneDisplay}`}
           data-phone-location="paid_sticky_contact"
-          className="inline-flex h-12 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-navy bg-paper px-3 text-[14px] font-bold text-navy transition-colors hover:bg-band active:scale-[0.985]"
+          className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1.5 rounded-md border border-hairline bg-paper px-3.5 text-sm font-bold text-ink transition-colors duration-150 hover:border-primary hover:bg-band-subtle hover:text-primary"
         >
-          <Icon name="message" className="h-[18px] w-[18px]" />
+          <Icon name="message" className="h-4.5 w-4.5 shrink-0" />
           <span>Text</span>
         </a>
         {href ? (
@@ -134,7 +134,7 @@ export default function PaidQuoteStickyCTA({
             onClick={onClick}
             data-cta-location="sticky_paid"
             data-sticky-mode={bookingAvailable ? "book" : "quote"}
-            className="inline-flex h-12 min-w-[44px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-gold bg-gold px-4 text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
+            className="paid-dock-primary inline-flex min-h-12 min-w-12 flex-1 cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-base font-bold text-white transition-colors duration-150 hover:bg-primary-light"
           >
             <span className="truncate">{cleanLabel}</span>
           </a>
@@ -144,7 +144,7 @@ export default function PaidQuoteStickyCTA({
             onClick={onClick}
             data-cta-location="sticky_paid"
             data-sticky-mode={bookingAvailable ? "book" : "quote"}
-            className="inline-flex h-12 min-w-[44px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-gold bg-gold px-4 text-[16px] font-bold text-ink transition-colors hover:border-gold-hover hover:bg-gold-hover active:scale-[0.985]"
+            className="paid-dock-primary inline-flex min-h-12 min-w-12 flex-1 cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-base font-bold text-white transition-colors duration-150 hover:bg-primary-light"
           >
             <span className="truncate">{cleanLabel}</span>
           </button>

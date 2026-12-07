@@ -75,13 +75,22 @@ export default function WebsiteCallTracker() {
 
     const handleClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
-      const source = window.location.pathname === "/google-ads" ? "google-ads" : "website";
+      const pathname = window.location.pathname;
+      const paidLpSource = event.target
+        .closest<HTMLElement>("[data-paid-source]")
+        ?.dataset.paidSource?.trim();
+      const source =
+        pathname === "/google-ads" || pathname.startsWith("/google-ads/")
+          ? "google-ads"
+          : pathname.startsWith("/lp")
+            ? paidLpSource || "paid-lp"
+            : "website";
 
       const phoneLink = event.target.closest<HTMLAnchorElement>('a[href^="tel:"]');
       if (phoneLink) {
         trackWebsitePhoneClick({
           source,
-          page: window.location.pathname,
+          page: pathname,
           phoneLocation: phoneLink.dataset.phoneLocation || "website_link",
         });
         return;
@@ -91,7 +100,7 @@ export default function WebsiteCallTracker() {
       if (textLink) {
         trackWebsiteTextClick({
           source,
-          page: window.location.pathname,
+          page: pathname,
           phoneLocation: textLink.dataset.phoneLocation || "website_link",
         });
       }
