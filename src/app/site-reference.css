@@ -1,5 +1,5 @@
 @layer components {
-  .site-reference { background: var(--color-paper); color: var(--color-ink); }
+  .site-reference { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
   .site-reference h1, .site-form-heading h1 {
     font-family: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: clamp(2.25rem, 1.82rem + 2vw, 3.25rem);

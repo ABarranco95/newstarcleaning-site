@@ -129,6 +129,14 @@
     transition: border-color var(--motion-press), background-color var(--motion-press);
   }
 
+  @media (max-width: 639px) {
+    .fresno-starter-select {
+      padding: 10px 24px 10px 8px;
+      background-position: right 6px center;
+      background-size: 13px;
+    }
+  }
+
   .fresno-starter-select:hover {
     border-color: var(--color-primary);
     background-color: var(--color-paper);
@@ -278,10 +286,13 @@
   .ns-photo-strip img { object-fit: cover; transition: transform var(--motion-media); }
   .ns-photo-strip a:hover img { transform: scale(1.02); }
   .ns-photo-strip figcaption { margin-top: 8px; color: var(--color-slate); font-size: 14px; line-height: 1.45; }
-  .ns-city-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-  .ns-city-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 54px; padding-block: 8px; border-bottom: 1px solid var(--color-hairline); color: var(--color-primary); font-size: 16px; font-weight: 600; line-height: 1.45; }
+  .ns-city-links { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; }
+  @media (min-width: 640px) {
+    .ns-city-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ns-city-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; min-width: 0; padding-block: 8px; border-bottom: 1px solid var(--color-hairline); color: var(--color-primary); font-size: 16px; font-weight: 600; line-height: 1.45; }
   .ns-city-links a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
-  .ns-city-links a span { flex-shrink: 0; }
+  .ns-city-links a span { min-width: 0; }
   .ns-process-note { max-width: 66ch; margin-top: 32px; font-size: 14px; line-height: 1.5; color: var(--color-slate); }
 
   /* Floating hero price calculator sheet (permitted --shadow-sheet, unboxed inner output) */
@@ -535,6 +546,14 @@
     background: var(--color-paper);
     cursor: pointer;
     transition: border-color var(--motion-press), background-color var(--motion-press);
+  }
+
+  @media (max-width: 639px) {
+    .fresno-starter-select {
+      padding: 10px 24px 10px 8px;
+      background-position: right 6px center;
+      background-size: 13px;
+    }
   }
   .qf-tile:hover { border-color: var(--color-primary); background: var(--color-band-subtle); }
   .qf-tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }

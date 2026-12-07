@@ -813,7 +813,7 @@ export default function FresnoInstantPriceCalculator({
         <div
           role="group"
           aria-label="Visit frequency"
-          className="mt-2.5 grid grid-cols-4 gap-1 rounded-md border border-hairline bg-selected p-1"
+          className="mt-2.5 grid grid-cols-2 gap-1 rounded-md border border-hairline bg-selected p-1 sm:grid-cols-4"
         >
           {STANDARD_FREQUENCIES.map((opt) => {
             const selected = frequency === opt.key;
@@ -823,7 +823,7 @@ export default function FresnoInstantPriceCalculator({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setFrequency(opt.key)}
-                className={`flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-sm px-1 py-1 text-center text-sm font-semibold leading-tight tabular-nums transition-[background-color,color,transform] duration-120 active:scale-[0.985] ${
+                className={`flex min-h-10 cursor-pointer flex-row items-center justify-center gap-1 rounded-sm px-2 py-1 text-center text-sm font-semibold leading-tight tabular-nums transition-[background-color,color,transform] duration-120 active:scale-[0.985] sm:min-h-11 sm:flex-col sm:gap-0 sm:px-1 ${
                   selected
                     ? "bg-primary text-on-primary"
                     : "text-slate hover:bg-paper hover:text-ink"

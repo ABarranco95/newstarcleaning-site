@@ -359,11 +359,10 @@ function TrustLine({ commercial = false }: { commercial?: boolean }) {
   return (
     <div className="paid-trust-inline">
       <GoogleRating />
-      <span className="ns-trust-sep" aria-hidden="true">·</span>
       <span className="paid-trust-facts">
         {commercial
-          ? "Liability Insured · Locally Owned"
-          : "Liability Insured · 24-Hr Re-Clean"}
+          ? "Liability Insured, Locally Owned"
+          : "Liability Insured, 24-Hr Re-Clean"}
       </span>
     </div>
   );
@@ -803,7 +802,6 @@ export default function GoogleAdsLandingPageClient({
           <div className="paid-hero-grid">
             <div className="paid-hero-story">
               <div className="paid-hero-copy min-w-0">
-                <p className={compactResidentialHero ? "paid-eyebrow hidden md:block" : "paid-eyebrow"}>{intent.eyebrow}</p>
                 <h1 id="paid-title" className="paid-h1">
                   {headline}
                 </h1>
@@ -893,7 +891,7 @@ export default function GoogleAdsLandingPageClient({
                     <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
                       <div className="paid-decision-meta">
                         <StarRow className="ns-stars paid-stars-sm" />
-                        <span>{decisionReview.author} · Google review</span>
+                        <span>{decisionReview.author}, Google review</span>
                       </div>
                       <blockquote>
                         <p>&ldquo;{decisionReview.excerpt.join(" … ")}&rdquo;</p>

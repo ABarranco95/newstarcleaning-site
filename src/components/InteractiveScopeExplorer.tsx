@@ -271,7 +271,7 @@ export default function InteractiveScopeExplorer({
     <div
       id={id}
       data-testid="interactive-scope-explorer"
-      className={`rounded-lg border border-hairline bg-paper ${compact ? "p-4 sm:p-6" : "p-5 sm:p-8"}`}
+      className={`min-w-0 rounded-lg border border-hairline bg-paper ${compact ? "p-4 sm:p-6" : "p-5 sm:p-8"}`}
     >
       {/* Included-Every-Visit Standards Bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-sm leading-6 text-ink">
@@ -350,7 +350,7 @@ export default function InteractiveScopeExplorer({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border px-3.5 py-2 text-sm whitespace-nowrap transition-colors sm:px-4 ${
+              className={`inline-flex min-h-12 min-w-0 cursor-pointer items-center justify-center rounded-md border px-2.5 py-2 text-center text-sm leading-tight transition-colors sm:px-4 sm:whitespace-nowrap ${
                 selected
                   ? "border-primary bg-selected font-bold text-primary"
                   : "border-hairline bg-paper font-semibold text-slate hover:border-primary hover:text-ink"
