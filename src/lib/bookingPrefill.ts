@@ -171,6 +171,7 @@ export function buildPaidBookingTargetUrl(
     hood?: string;
     day?: string;
     internal?: boolean;
+    unlocked?: boolean;
     attribution?: Readonly<BookingAttribution>;
   },
 ): string {
@@ -186,6 +187,7 @@ export function buildPaidBookingTargetUrl(
     "nsc_baths",
     "nsc_frequency",
     "nsc_addons",
+    "nsc_unlocked",
     "nsinternal",
     "ref",
     "nsc_ref",
@@ -209,6 +211,9 @@ export function buildPaidBookingTargetUrl(
   });
   url.searchParams.set("market", "fresno");
   url.searchParams.set("nsc_market", "fresno");
+  if (input.unlocked) {
+    url.searchParams.set("nsc_unlocked", "1");
+  }
   if (input.service?.trim()) {
     url.searchParams.set("nsc_service", input.service.trim());
   }

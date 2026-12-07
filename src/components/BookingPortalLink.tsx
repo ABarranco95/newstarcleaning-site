@@ -260,6 +260,16 @@ export default function BookingPortalLink({
     });
     url.searchParams.set("market", "fresno");
     url.searchParams.set("nsc_market", "fresno");
+    const hasVerifiedIdentity = Boolean(
+      transferHomeDetails &&
+      snapshot?.name?.trim() &&
+      (snapshot.phone ?? "").replace(/\D/g, "").length >= 10,
+    );
+    if (hasVerifiedIdentity) {
+      url.searchParams.set("nsc_unlocked", "1");
+    } else {
+      url.searchParams.delete("nsc_unlocked");
+    }
     url.searchParams.set(
       "utm_source_page",
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
@@ -309,6 +319,11 @@ export default function BookingPortalLink({
         });
         const resolvedZip = resolveZipWithNeighborhoodHint(knownHome.zip, referral.hood);
         const resolvedService = bookingServiceName(knownHome.service);
+        const hasVerifiedIdentity = Boolean(
+          transferHomeDetails &&
+          snapshot?.name?.trim() &&
+          (snapshot.phone ?? "").replace(/\D/g, "").length >= 10,
+        );
         const targetUrl = buildPaidBookingTargetUrl(`${targetDestination.origin}${targetDestination.pathname}`, {
           service: resolvedService,
           bedrooms: knownHome.bedrooms,
@@ -321,6 +336,7 @@ export default function BookingPortalLink({
           hood: referral.hood,
           day: referral.day,
           internal,
+          unlocked: hasVerifiedIdentity,
           attribution,
         });
         const funnelHome = buildPortalFunnelHome({

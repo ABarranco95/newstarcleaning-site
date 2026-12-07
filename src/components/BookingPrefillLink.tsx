@@ -118,6 +118,10 @@ export default function BookingPrefillLink({
             resolvedZip && resolvedZip !== snapshot.zip
               ? Object.freeze({ ...snapshot, zip: resolvedZip })
               : snapshot;
+          const hasVerifiedIdentity = Boolean(
+            hydratedSnapshot.name?.trim() &&
+            (hydratedSnapshot.phone ?? "").replace(/\D/g, "").length >= 10,
+          );
           const targetUrl = buildPaidBookingTargetUrl(baseUrl, {
             service: hydratedSnapshot.service,
             bedrooms: hydratedSnapshot.bedrooms,
@@ -130,6 +134,7 @@ export default function BookingPrefillLink({
             hood: referral.hood,
             day: referral.day,
             internal: hydratedSnapshot.nsinternal === "1",
+            unlocked: hasVerifiedIdentity,
             attribution,
           });
           if (shouldNavigateSameTabOnMobile(window)) {
