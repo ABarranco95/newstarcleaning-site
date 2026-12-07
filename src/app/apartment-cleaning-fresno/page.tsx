@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -130,13 +131,14 @@ const apartmentLinks = [
 
 export default function ApartmentCleaningFresnoPage() {
   const directBookingUrl = resolveDirectBookingUrl();
+  const closingPhoto = emptyHomeResultPhotos[5];
 
   return (
     <div className="site-reference">
       {/* Section 1: Hero + Real New Star Photo + PricePicker */}
       <SiteHero
         title="Apartment and condo cleaning in Fresno and Clovis"
-        description="Flat-rate apartment, loft, and condo cleaning in Fresno and Clovis from $165, supplies included."
+        description="Upfront flat-rate cleaning for apartments, lofts, and condos across Fresno and Clovis with all supplies, portable HEPA vacuums, and dry blind dusting included."
         photo={bathroomResultPhotos[1]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -199,7 +201,7 @@ export default function ApartmentCleaningFresnoPage() {
           </div>
 
           {/* Access, Equipment Carry & Mineral Buildup */}
-          <div className="mt-10 grid gap-8 border-t border-hairline pt-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-10 grid gap-8 border-t border-hairline pt-8 lg:grid-cols-12 lg:items-start">
             <div className="min-w-0 space-y-5 lg:col-span-7">
               <h3 className="text-xl font-bold text-ink">
                 Upstairs equipment carry and compact kitchen-bath detail
@@ -224,7 +226,7 @@ export default function ApartmentCleaningFresnoPage() {
                 </li>
               </ul>
             </div>
-            <div className="min-w-0 lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
               <WorkPhoto photo={emptyHomeResultPhotos[1]} />
             </div>
           </div>
@@ -237,7 +239,7 @@ export default function ApartmentCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Section 4: Empty-Apartment Move-Out Breakdown + Before/After Pairs */}
+      {/* Section 4: Asymmetric Empty-Apartment Move-Out Sheet + Before/After Pairs */}
       <section aria-labelledby="apt-moveout-title">
         <div className="site-section">
           <div className="site-copy">
@@ -251,42 +253,44 @@ export default function ApartmentCleaningFresnoPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 border-y border-hairline py-8 md:grid-cols-2">
-            <div className="min-w-0">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-xl font-bold text-ink">
-                  Essentials Turnover
-                </h3>
-                <span className="text-lg font-bold text-navy tabular-nums">
-                  From $325
-                </span>
+          <div className="mt-8 rounded-lg border border-hairline bg-band-subtle p-6 sm:p-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="min-w-0 lg:col-span-5">
+                <div className="flex items-baseline justify-between gap-3 border-b border-hairline pb-3">
+                  <h3 className="text-xl font-bold text-ink">
+                    Essentials Turnover
+                  </h3>
+                  <span className="text-lg font-bold text-primary tabular-nums">
+                    From $325
+                  </span>
+                </div>
+                <p className="mt-3 text-base leading-relaxed text-slate">
+                  Example 2 bd / 2 ba (1,050 sq ft) empty apartment:{" "}
+                  <strong className="font-bold text-ink tabular-nums">
+                    ${sampleAptMove.essentialsDollars}
+                  </strong>
+                  . Covers cleared kitchen and bath cabinets, drawers, pantry shelves, and closets
+                  inside and out, baseboards, door frames, bathroom descaling, dry blind dusting, and
+                  edge-to-edge floors.
+                </p>
               </div>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Example 2 bd / 2 ba (1,050 sq ft) empty apartment:{" "}
-                <strong className="font-bold text-ink tabular-nums">
-                  ${sampleAptMove.essentialsDollars}
-                </strong>
-                . Covers cleared kitchen and bath cabinets, drawers, pantry shelves, and closets
-                inside and out, baseboards, door frames, bathroom descaling, dry blind dusting, and
-                edge-to-edge floors.
-              </p>
-            </div>
 
-            <div className="min-w-0 border-t border-hairline pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-xl font-bold text-ink">
-                  Complete Out-the-Door
-                </h3>
-                <span className="text-lg font-bold text-navy tabular-nums">
-                  ${sampleAptMove.completeDollars} typical 2 bd
-                </span>
+              <div className="min-w-0 border-t border-hairline pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                <div className="flex items-baseline justify-between gap-3 border-b border-hairline pb-3">
+                  <h3 className="text-xl font-bold text-ink">
+                    Complete Out-the-Door
+                  </h3>
+                  <span className="text-lg font-bold text-primary tabular-nums">
+                    ${sampleAptMove.completeDollars} typical 2 bd
+                  </span>
+                </div>
+                <p className="mt-3 text-base leading-relaxed text-slate">
+                  Adds Inside Refrigerator (${sampleAptMove.fridgeDollars}), Inside Oven ($
+                  {sampleAptMove.ovenDollars}), and auto-sized Interior Windows and Tracks ($9/window,
+                  typically {sampleAptMove.windowCount} windows / ${sampleAptMove.windowsDollars} for
+                  an apartment layout) to Essentials Turnover.
+                </p>
               </div>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Adds Inside Refrigerator (${sampleAptMove.fridgeDollars}), Inside Oven ($
-                {sampleAptMove.ovenDollars}), and auto-sized Interior Windows and Tracks ($9/window,
-                typically {sampleAptMove.windowCount} windows / ${sampleAptMove.windowsDollars} for
-                an apartment layout) to Essentials Turnover.
-              </p>
             </div>
           </div>
 
@@ -314,13 +318,13 @@ export default function ApartmentCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Section 5: Internal Silo Links + Apartment FAQs */}
+      {/* Section 5: Sticky Internal Silo Links + Apartment FAQs */}
       <section
         className="border-t border-hairline bg-band-subtle"
         aria-labelledby="apt-faq-title"
       >
         <div className="site-section site-split">
-          <div className="site-copy">
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2 id="apt-faq-title" className="ns-h2">
               Apartment and condo cleaning questions
             </h2>
@@ -347,22 +351,19 @@ export default function ApartmentCleaningFresnoPage() {
         </div>
       </section>
 
-      {/* Closing Stage: Signature 03 Moon haze framing crisp #FFFFFF sheet */}
+      {/* Closing Stage: Signature Horizon Mat framing crisp #FFFFFF sheet */}
       <section className="ns-moon-haze" aria-labelledby="apt-closing-title">
         <div className="home-wrap">
           <div className="ns-closing-sheet">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="min-w-0 lg:col-span-7">
-                <p className="text-sm font-bold text-slate tabular-nums">
-                  Apartments, lofts &amp; condos from $165, $0 charged today
-                </p>
-                <h2 id="apt-closing-title" className="ns-h2 mt-2">
+                <h2 id="apt-closing-title" className="ns-h2">
                   Book your Fresno or Clovis apartment clean
                 </h2>
                 <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate">
-                  Check your upfront flat rate above, include your gate or call-box instructions at
-                  checkout, or call our local desk directly if you are coordinating a key-return
-                  deadline.
+                  Check your upfront flat rate above with $0 charged today, include your gate or
+                  call-box instructions at checkout, or call our local desk directly if you are
+                  coordinating a key-return deadline.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {directBookingUrl ? (
@@ -399,7 +400,20 @@ export default function ApartmentCleaningFresnoPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <WorkPhoto photo={emptyHomeResultPhotos[5]} />
+                <figure className="m-0 min-w-0" data-work-photo="detail">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-band-subtle">
+                    <Image
+                      src={closingPhoto.src}
+                      alt={closingPhoto.alt}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="ns-sr">{closingPhoto.caption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,7 +13,6 @@ import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
-import WorkPhoto from "@/components/WorkPhoto";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, businessAreaServed } from "@/lib/business";
 import { calculateFresnoInstantEstimate } from "@/lib/fresnoPricingEngine";
@@ -68,6 +68,24 @@ const cadenceComparison = [
     sampleRate: `$${typicalHome.standardMonthly}/visit`,
     idealFor:
       "Quieter residences, traveling professionals, or tidy households looking for a thorough once-a-month floor, kitchen, and bathroom refresh.",
+  },
+];
+
+const recurringPolicyRows = [
+  {
+    title: "First-visit reset vs. ongoing upkeep",
+    detail:
+      "Homes that have not been professionally detailed in several months start with a Deep Clean or one-time Standard baseline so grease, mineral spotting, and trim dust are cleared first. Ongoing visits then maintain that baseline smoothly at your recurring discount.",
+  },
+  {
+    title: "Zero contracts and post-visit billing",
+    detail:
+      "You pay visit by visit after the crew finishes, never upfront or via locked annual agreements. Need to skip a week for travel or change from bi-weekly to weekly? Give 24 hours' notice and we update your calendar with zero cancellation fee.",
+  },
+  {
+    title: "Equipment brought on every appointment",
+    detail:
+      "Every recurring crew arrives stocked with professional solutions, color-coded microfiber cloths separating bath and kitchen zones, HEPA-filtration vacuums, and reachable dry blind dusting included. Liability insured, with COI available on request.",
   },
 ];
 
@@ -132,13 +150,14 @@ const maidLinks = [
 
 export default function MaidServiceFresnoPage() {
   const directBookingUrl = resolveDirectBookingUrl();
+  const closingPhoto = homeResultPhotos[2];
 
   return (
     <div className="site-reference">
       {/* Section 1: Hero + Real Photo + PricePicker */}
       <SiteHero
         title="Recurring maid service in Fresno and Clovis"
-        description="Weekly (-20%), bi-weekly (-15%), and monthly (-10%) home upkeep across Fresno, Clovis, and Madera from $165. Zero contracts, supplies and HEPA vacuums brought every visit, card charged only after completion."
+        description="Weekly, bi-weekly, and monthly home upkeep across Fresno, Clovis, and Madera with zero contracts, all supplies and HEPA vacuums included, and billing only after completion."
         photo={bathroomResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -176,7 +195,7 @@ export default function MaidServiceFresnoPage() {
         </div>
       </section>
 
-      {/* Section 3: Cadence Comparison + Reset vs Upkeep + Policies */}
+      {/* Section 3: Cadence Comparison + Horizontal Architectural Policy Ledger */}
       <section
         className="border-y border-hairline bg-band-subtle"
         aria-labelledby="maid-cadence-title"
@@ -193,7 +212,12 @@ export default function MaidServiceFresnoPage() {
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="maid-cadence-title"
+            className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper"
+          >
             <table className="w-full min-w-150 border-collapse text-left text-base text-ink">
               <caption className="sr-only">
                 Recurring maid service cadence discounts and sample 3-bedroom home pricing
@@ -216,11 +240,11 @@ export default function MaidServiceFresnoPage() {
               </thead>
               <tbody className="divide-y divide-hairline tabular-nums">
                 {cadenceComparison.map((row) => (
-                  <tr key={row.plan}>
+                  <tr key={row.plan} className="transition-colors duration-120 hover:bg-band-subtle">
                     <th scope="row" className="px-5 py-4 font-bold text-ink">
                       {row.plan}
                     </th>
-                    <td className="px-4 py-4 font-bold text-success whitespace-nowrap">
+                    <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">
                       {row.discount}
                     </td>
                     <td className="px-4 py-4 font-bold text-navy whitespace-nowrap">
@@ -233,39 +257,21 @@ export default function MaidServiceFresnoPage() {
             </table>
           </div>
 
-          <div className="mt-10 grid gap-8 border-t border-hairline pt-8 md:grid-cols-3">
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                First-visit reset vs. ongoing upkeep
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Homes that have not been professionally detailed in several months start with a Deep
-                Clean or one-time Standard baseline so grease, mineral spotting, and trim dust are
-                cleared first. Ongoing visits then maintain that baseline smoothly at your recurring
-                discount.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                Zero contracts and post-visit billing
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                You pay visit by visit after the crew finishes, never upfront or via locked annual
-                agreements. Need to skip a week for travel or change from bi-weekly to weekly? Give
-                24 hours&apos; notice and we update your calendar with zero cancellation fee.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-ink">
-                Equipment brought on every appointment
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-slate">
-                Every recurring crew arrives stocked with professional solutions, color-coded
-                microfiber cloths separating bath and kitchen zones, HEPA-filtration vacuums, and
-                reachable dry blind dusting included. Liability insured, with COI available on
-                request.
-              </p>
-            </div>
+          {/* Sleek Horizontal 2-Column Hairline Policy Ledger (Zero 3-Card SaaS Triplet) */}
+          <div className="mt-10 divide-y divide-hairline border-y border-hairline">
+            {recurringPolicyRows.map((item) => (
+              <div
+                key={item.title}
+                className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-8"
+              >
+                <h3 className="min-w-0 text-lg font-bold text-ink md:col-span-4">
+                  {item.title}
+                </h3>
+                <p className="min-w-0 max-w-prose text-base leading-relaxed text-slate md:col-span-8">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
 
           <SectionActionPair
@@ -277,7 +283,7 @@ export default function MaidServiceFresnoPage() {
         </div>
       </section>
 
-      {/* Section 4: Route Coverage + Interactive Scope Explorer */}
+      {/* Section 4: Horizontal Route Corridor Ledger + Interactive Scope Explorer */}
       <section aria-labelledby="maid-routes-title">
         <div className="site-section">
           <div className="site-copy">
@@ -291,19 +297,27 @@ export default function MaidServiceFresnoPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 border-y border-hairline py-8 md:grid-cols-3">
+          {/* Horizontal Architectural Corridor Ledger (Zero 3-Card SaaS Triplet) */}
+          <div className="mt-8 divide-y divide-hairline border-y border-hairline">
             {routeCorridors.map((corridor) => (
-              <div key={corridor.city} className="min-w-0">
-                <h3 className="text-lg font-bold text-ink">{corridor.city}</h3>
-                <p className="mt-2 text-base font-bold leading-normal text-navy">
+              <div
+                key={corridor.city}
+                className="grid gap-3 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
+              >
+                <h3 className="min-w-0 text-lg font-bold text-ink lg:col-span-3">
+                  {corridor.city}
+                </h3>
+                <p className="min-w-0 text-base font-bold leading-normal text-primary lg:col-span-4">
                   {corridor.areas}
                 </p>
-                <p className="mt-2 text-base leading-relaxed text-slate">{corridor.note}</p>
+                <p className="min-w-0 text-base leading-relaxed text-slate lg:col-span-5">
+                  {corridor.note}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <h3 className="mb-4 text-xl font-bold text-ink">
               Inspect what your recurring crew cleans each visit
             </h3>
@@ -319,13 +333,13 @@ export default function MaidServiceFresnoPage() {
         </div>
       </section>
 
-      {/* Section 5: Internal Silo Links + Recurring FAQs */}
+      {/* Section 5: Sticky Internal Silo Links + Recurring FAQs */}
       <section
         className="border-t border-hairline bg-band-subtle"
         aria-labelledby="maid-faq-title"
       >
         <div className="site-section site-split">
-          <div className="site-copy">
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2 id="maid-faq-title" className="ns-h2">
               Recurring maid service questions
             </h2>
@@ -352,22 +366,19 @@ export default function MaidServiceFresnoPage() {
         </div>
       </section>
 
-      {/* Closing Stage: Signature 03 Moon haze framing crisp #FFFFFF sheet */}
+      {/* Closing Stage: Signature Horizon Mat framing crisp #FFFFFF sheet */}
       <section className="ns-moon-haze" aria-labelledby="maid-closing-title">
         <div className="home-wrap">
           <div className="ns-closing-sheet">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="min-w-0 lg:col-span-7">
-                <p className="text-sm font-bold text-slate tabular-nums">
-                  Weekly, bi-weekly &amp; monthly from $165, no contracts
-                </p>
-                <h2 id="maid-closing-title" className="ns-h2 mt-2">
+                <h2 id="maid-closing-title" className="ns-h2">
                   Start recurring house cleaning on your schedule
                 </h2>
                 <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate">
-                  Pick your preferred recurring cadence online with zero charge at booking, or call
-                  our local office to match a standing route day in your Fresno, Clovis, or Madera
-                  neighborhood.
+                  Pick your preferred recurring cadence online with zero charge at booking and no
+                  long-term contract, or call our local office to match a standing route day in your
+                  Fresno, Clovis, or Madera neighborhood.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {directBookingUrl ? (
@@ -408,7 +419,20 @@ export default function MaidServiceFresnoPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <WorkPhoto photo={homeResultPhotos[1]} />
+                <figure className="m-0 min-w-0" data-work-photo="detail">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-band-subtle">
+                    <Image
+                      src={closingPhoto.src}
+                      alt={closingPhoto.alt}
+                      fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="ns-sr">{closingPhoto.caption}</figcaption>
+                </figure>
               </div>
             </div>
           </div>

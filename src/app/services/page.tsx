@@ -48,12 +48,32 @@ const serviceLinks = {
   "move-out-cleaning": "/services/move-out-cleaning",
 } as const;
 
+const comparisonMatrix = [
+  {
+    tier: "Standard & recurring",
+    floor: "$165",
+    cadence: "One-time, weekly (-20%), bi-weekly (-15%), monthly (-10%)",
+    focus: "Kitchen counters, stovetop, microwave interior, bathrooms, dusting, dry-dusted blinds, and HEPA floors",
+  },
+  {
+    tier: "Deep cleaning",
+    floor: "$235",
+    cadence: "First-visit reset or seasonal overhaul",
+    focus: "All Standard tasks plus shower-glass descaling, hand-wiped baseboards, doors, vents, switch plates, and fans",
+  },
+  {
+    tier: "Move-in / move-out",
+    floor: "$325",
+    cadence: "Vacant homes, condos, and rental handoffs",
+    focus: "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out (Complete adds fridge, oven & windows)",
+  },
+] as const;
+
 const guides = [
   {
     slug: "standard-cleaning",
     short: "Standard",
     name: "Recurring and standard cleaning",
-    startingAt: "$165",
     photo: homeResultPhotos[2],
     fit: "Keep up with the rooms you use every day. Includes kitchens, bathrooms, dusting, dry dusting of reachable blinds and window sills, and HEPA-vacuumed and mopped floors with all supplies brought by our crew.",
     pick: "For an already-maintained home, once or on a weekly, bi-weekly, or monthly schedule with no contracts. If there is heavy buildup, start with a deep clean.",
@@ -62,7 +82,6 @@ const guides = [
     slug: "deep-cleaning",
     short: "Deep",
     name: "Deep cleaning",
-    startingAt: "$235",
     photo: cleanBathroomPhoto,
     fit: "Everything in Standard plus dedicated time for heavy shower-glass mineral descaling, hand-wiped baseboards, door frames, switch plates, vent covers, ceiling fans, and reachable fixtures.",
     pick: "Choose this for a first-time reset or when buildup has settled in. Oven, fridge, cabinet interiors, heavy hand-washed blind slats ($15/set), interior windows, and carpet shampooing are optional add-ons.",
@@ -71,7 +90,6 @@ const guides = [
     slug: "move-out-cleaning",
     short: "Move-out",
     name: "Move-in / move-out cleaning",
-    startingAt: "$325",
     photo: emptyHomeResultPhotos[5],
     fit: "Essentials Turnover cleans the empty home: kitchens, bathrooms, edge-to-edge floors, baseboards, dry-dusted blinds, and empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out.",
     pick: "For moving out, moving in, or rental turnovers. Add Complete Out-the-Door in 1 click to bundle Inside Fridge ($35), Inside Oven ($45), and Auto-Sized Interior Windows and Tracks ($9/window). We cannot promise a deposit return.",
@@ -114,15 +132,15 @@ const serviceSchemaItems = [
 const specialtyRoutes = [
   {
     href: "/maid-service-fresno",
-    meta: "Weekly, bi-weekly, or monthly from $165",
+    meta: "Weekly, bi-weekly, or monthly schedules with zero contracts",
     title: "Recurring maid service in Fresno and Clovis",
     description:
-      "Consistent recurring home upkeep with zero long-term contracts, recurring savings after your first visit, and all supplies, HEPA vacuums, and dry blind dusting included.",
+      "Consistent recurring home upkeep with recurring savings after your baseline first visit and all supplies, HEPA vacuums, and dry blind dusting included.",
     cta: "See recurring maid service",
   },
   {
     href: "/apartment-cleaning-fresno",
-    meta: "Studios, lofts, condos, and move-outs",
+    meta: "Studios, lofts, condos, and vacant lease turnovers",
     title: "Apartment cleaning in Fresno and Clovis",
     description:
       "Routine maintenance, deep resets, and empty apartment move-out turnovers across Downtown Fresno, River Park, Woodward Park, Campus Pointe, and Clovis.",
@@ -130,7 +148,7 @@ const specialtyRoutes = [
   },
   {
     href: "/airbnb-cleaning-fresno",
-    meta: "Short-term and furnished rental turnovers",
+    meta: "Short-term and 30-to-90-day furnished medical rentals",
     title: "Airbnb and short-term rental cleaning",
     description:
       "Checklist-driven guest turnovers between check-out and check-in across Tower District, Fig Garden, Woodward Park, and Old Town Clovis.",
@@ -138,7 +156,7 @@ const specialtyRoutes = [
   },
   {
     href: "/pricing",
-    meta: "Standard $165+, Deep $235+, Move-Out $325+",
+    meta: "Published flat-rate matrix by bedrooms, baths, and sq ft",
     title: "2026 flat-rate pricing guide",
     description:
       "Compare flat-rate cleaning prices by home size, recurring discounts, Move-Out Essentials vs. Complete Out-the-Door, and flat add-on rates before you book.",
@@ -158,9 +176,8 @@ export default function ServicesPage() {
   return (
     <div className="site-reference">
       <SiteHero
-        eyebrow="Fresno, Clovis & Madera"
         title="House cleaning services in Fresno, Clovis, and Madera"
-        description="Standard cleaning from $165, deep cleaning from $235, and move-in/move-out from $325, plus walkthrough-scoped commercial and post-construction cleaning."
+        description="Compare recurring home upkeep, deep-cleaning resets, empty-home move-outs, and walkthrough-scoped commercial or post-construction cleaning across Fresno, Clovis, and Madera."
         photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
@@ -178,14 +195,19 @@ export default function ServicesPage() {
           </Suspense>
         </div>
         <div className="site-actions">
-          <a href="#compare" className="home-text-link">
+          <a href="#price" className="home-text-link">
             Compare services
           </a>
           <MarketPhone className="site-hero-phone" location="services_hero" />
         </div>
       </SiteHero>
 
-      <section id="compare" className="ns-section scroll-mt-24" aria-labelledby="services-compare-title">
+      <section
+        id="price"
+        className="ns-section scroll-mt-24"
+        aria-labelledby="services-compare-title"
+      >
+        <span id="compare" className="sr-only" />
         <div className="ns-section-head">
           <div>
             <h2 id="services-compare-title" className="ns-h2">
@@ -195,6 +217,50 @@ export default function ServicesPage() {
           <Link href="/checklist" className="home-text-link">
             Compare full 45-point checklists
           </Link>
+        </div>
+
+        {/* Single Authoritative Comparison Matrix (replaces 4x repeated price soup) */}
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby="services-compare-title"
+          className="mb-10 overflow-x-auto rounded-lg border border-hairline bg-paper"
+        >
+          <table className="w-full min-w-164 border-collapse text-left text-base text-ink">
+            <caption className="sr-only">
+              Comparison of residential cleaning tiers and starting flat-rate floors
+            </caption>
+            <thead>
+              <tr className="border-b border-hairline bg-band-subtle text-sm font-bold text-navy">
+                <th scope="col" className="px-5 py-3.5">
+                  Service tier
+                </th>
+                <th scope="col" className="px-4 py-3.5">
+                  Starting floor
+                </th>
+                <th scope="col" className="px-4 py-3.5">
+                  Best schedule fit
+                </th>
+                <th scope="col" className="px-5 py-3.5">
+                  Included room scope
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-hairline tabular-nums">
+              {comparisonMatrix.map((row) => (
+                <tr key={row.tier} className="transition-colors duration-120 hover:bg-band-subtle">
+                  <th scope="row" className="px-5 py-4 font-bold text-ink whitespace-nowrap">
+                    {row.tier}
+                  </th>
+                  <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">
+                    From {row.floor}
+                  </td>
+                  <td className="px-4 py-4 text-slate">{row.cadence}</td>
+                  <td className="px-5 py-4 text-slate">{row.focus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="service-editorial">
@@ -216,7 +282,6 @@ export default function ServicesPage() {
 
                 <div className="se-guide-body">
                   <h3>{guide.name}</h3>
-                  <p className="se-guide-price">From {guide.startingAt}</p>
                   <p>{guide.fit}</p>
                   <p>{guide.pick}</p>
                   <div className="se-guide-links">
@@ -300,7 +365,7 @@ export default function ServicesPage() {
       </section>
 
       <section
-        className="border-t border-hairline bg-paper"
+        className="border-t border-hairline bg-band-subtle"
         aria-labelledby="services-specialty-title"
       >
         <div className="ns-section">
@@ -323,10 +388,10 @@ export default function ServicesPage() {
               {specialtyRoutes.map((item) => (
                 <article key={item.href} className="se-specialty-item">
                   <div>
-                    <p className="se-specialty-meta">{item.meta}</p>
                     <h3>
                       <Link href={item.href}>{item.title}</Link>
                     </h3>
+                    <p className="se-specialty-meta mt-1">{item.meta}</p>
                     <p>{item.description}</p>
                   </div>
                   <div>
@@ -341,7 +406,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="site-muted">
+      <section className="border-t border-hairline bg-paper">
         <div className="ns-section" aria-labelledby="services-business-title">
           <div className="ns-section-head">
             <div>
@@ -375,11 +440,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className="bg-paper [&_.site-muted]:bg-paper">
-        <HowItWorks priceHref="/book-now#price" />
-      </div>
+      <HowItWorks priceHref="/book-now#price" />
 
-      <section className="site-muted" aria-labelledby="services-reviews-title">
+      <section className="border-t border-hairline bg-paper" aria-labelledby="services-reviews-title">
         <div className="ns-section">
           <div className="ns-section-head">
             <div>
@@ -400,7 +463,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section aria-labelledby="services-areas-title">
+      <section
+        className="border-t border-hairline bg-band-subtle"
+        aria-labelledby="services-areas-title"
+      >
         <div className="ns-section">
           <div className="ns-section-head">
             <div>
@@ -416,12 +482,12 @@ export default function ServicesPage() {
               All service areas
             </Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="divide-y divide-hairline border-y border-hairline">
             {primaryAreas.map((area) => (
               <Link
                 key={area.slug}
                 href={`/cleaning-services-${area.slug}`}
-                className="flex min-h-20 flex-col justify-center gap-2 border-t border-hairline py-4 text-navy"
+                className="flex min-h-18 flex-wrap items-baseline justify-between gap-2 py-5 text-navy transition-colors duration-120 hover:text-ink"
               >
                 <strong className="text-xl font-bold">{area.name}</strong>
                 <span className="text-sm text-slate">{area.county}</span>

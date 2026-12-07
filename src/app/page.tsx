@@ -14,7 +14,6 @@ import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
-import SectionActionPair from "@/components/SectionActionPair";
 import TrustStrip from "@/components/TrustStrip";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
@@ -81,17 +80,15 @@ const reviews = ["merle-f", "daumdatta", "joel-s"].map(
   (id) => googleReviews.find((review) => review.id === id)!,
 );
 const hero = bathroomResultPhotos[0];
-const heroKitchen = homeResultPhotos[0];
+const closingBedroom = homeResultPhotos[2];
 
 export default function Home() {
   return (
     <div className="home-reference">
-      {/* Section 1: Answer-First Daylight Hero */}
+      {/* Section 1: Sunlit Sky Architectural Hero & Pricing Workbench */}
       <section className="fresno-hero" aria-labelledby="home-title">
         <div className="fresno-container fresno-hero-grid">
           <div className="fresno-hero-copy min-w-0">
-            <p className="fresno-eyebrow">Fresno, Clovis &amp; Madera</p>
-
             <h1 id="home-title">Fresno house cleaning services, priced upfront</h1>
 
             <ProofRow tone="light" />
@@ -158,8 +155,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section 2: Verbatim Google Reviews Immediately Below Hero */}
-      <section id="reviews" className="fresno-band-soft" aria-labelledby="home-reviews-title">
+      {/* Section 2: Verbatim Google Reviews on Crisp Gallery Paper */}
+      <section id="reviews" className="fresno-band" aria-labelledby="home-reviews-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
@@ -170,16 +167,29 @@ export default function Home() {
             <GoogleRating prominent />
           </div>
           <ReviewCards reviews={reviews} lead />
-          <SectionActionPair
-            ctaLocation="home_reviews_pair"
-            phoneLocation="home_reviews_pair_phone"
-            note="Upfront flat rate · $0 charged today"
-          />
+          <div className="fresno-editorial-strip">
+            <p className="fresno-editorial-note">
+              Upfront flat rate confirmed before arrival, $0 charged when you book.
+            </p>
+            <div className="fresno-editorial-actions">
+              <a href="#price" className="fresno-editorial-cta">
+                See your price &amp; book
+              </a>
+              <a
+                href={business.phoneHref}
+                data-phone-location="home_reviews_pair_phone"
+                className="fresno-editorial-phone"
+              >
+                <Icon name="phone" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Section 3: Interactive Room-by-Room Scope Preview right on / */}
-      <section id="whats-included" className="fresno-band" aria-labelledby="home-scope-title">
+      {/* Section 3: Interactive Room-by-Room Scope on Daylight Sky */}
+      <section id="whats-included" className="fresno-band-soft" aria-labelledby="home-scope-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
@@ -198,16 +208,30 @@ export default function Home() {
           </div>
 
           <InteractiveScopeExplorer />
-          <SectionActionPair
-            ctaLocation="home_scope_pair"
-            phoneLocation="home_scope_pair_phone"
-            note="All supplies & HEPA vacuums included"
-          />
+
+          <div className="fresno-editorial-strip">
+            <p className="fresno-editorial-note">
+              All professional supplies, microfiber cloths, and HEPA vacuums included.
+            </p>
+            <div className="fresno-editorial-actions">
+              <a href="#price" className="home-text-link">
+                Check your flat rate
+              </a>
+              <a
+                href={business.phoneHref}
+                data-phone-location="home_scope_pair_phone"
+                className="fresno-editorial-phone"
+              >
+                <Icon name="phone" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Section 4: Before & After Real-Work Stage */}
-      <section id="results" className="fresno-band-soft" aria-labelledby="home-results-title">
+      {/* Section 4: Before & After Real-Work Stage on Crisp Gallery Paper */}
+      <section id="results" className="fresno-band" aria-labelledby="home-results-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
@@ -242,16 +266,30 @@ export default function Home() {
               />
             }
           />
-          <SectionActionPair
-            ctaLocation="home_results_pair"
-            phoneLocation="home_results_pair_phone"
-            note="24-hour make-it-right promise"
-          />
+
+          <div className="fresno-editorial-strip">
+            <p className="fresno-editorial-note">
+              Backed by our 24-hour make-it-right promise on your confirmed scope.
+            </p>
+            <div className="fresno-editorial-actions">
+              <a href="#price" className="fresno-editorial-cta">
+                See your price &amp; book
+              </a>
+              <a
+                href={business.phoneHref}
+                data-phone-location="home_results_pair_phone"
+                className="fresno-editorial-phone"
+              >
+                <Icon name="phone" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Section 5: Stacked Architectural Tier Rows & Commercial Band */}
-      <section id="services" className="fresno-band" aria-labelledby="home-services-title">
+      {/* Section 5: Stacked Architectural Tier Rows & Commercial Sheet on Daylight Sky */}
+      <section id="services" className="fresno-band-soft" aria-labelledby="home-services-title">
         <div className="fresno-container">
           <div className="fresno-section-head">
             <div>
@@ -303,40 +341,68 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Section 6: Three-Step Process on Crisp Gallery Paper + Trust Ledger on Daylight Sky */}
+      <div className="fresno-how-stage">
+        <HowItWorks />
+      </div>
+
       <TrustStrip />
 
-      <HowItWorks />
-
-      {/* Section 6: Service Areas + Crawlable FAQ Accordion + 03 Moon haze Closing Stage */}
+      {/* Section 7: Service Areas on Crisp Gallery Paper */}
       <div className="fresno-areas-band">
         <MarketAreas home />
         <div className="fresno-container fresno-areas-action">
-          <SectionActionPair
-            ctaLocation="home_areas_pair"
-            phoneLocation="home_areas_pair_phone"
-            note="Local Fresno, Clovis & Madera crews"
-            className="mt-0"
-          />
+          <div className="fresno-editorial-strip mt-0">
+            <p className="fresno-editorial-note">
+              Local crews serving Fresno, Clovis, and Madera Monday through Saturday.
+            </p>
+            <div className="fresno-editorial-actions">
+              <Link href="/pricing" className="home-text-link">
+                2026 flat-rate pricing guide
+              </Link>
+              <a
+                href={business.phoneHref}
+                data-phone-location="home_areas_pair_phone"
+                className="fresno-editorial-phone"
+              >
+                <Icon name="phone" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
+      {/* Section 8: Sticky Asymmetric FAQ Split on Daylight Sky */}
       <section className="fresno-band-soft" aria-labelledby="home-faq-title">
-        <div className="fresno-container">
-          <div className="fresno-section-head">
+        <div className="fresno-container grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <h2 id="home-faq-title" className="fresno-h2">
               Questions before your visit
             </h2>
-            <Link href="/checklist" className="home-text-link">
-              See the full checklist
-            </Link>
+            <p className="fresno-sublead">
+              Clear answers on flat-rate estimates, included supplies, move-out boundaries, and how
+              post-visit billing works.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/checklist" className="home-text-link">
+                See the full checklist
+              </Link>
+              <Link href="/pricing" className="home-text-link">
+                View flat-rate matrix
+              </Link>
+            </div>
           </div>
-          <FaqList faqs={faqs} />
+          <div className="min-w-0 lg:col-span-7">
+            <FaqList faqs={faqs} />
+          </div>
         </div>
       </section>
 
+      {/* Section 9: Closing Conversion Stage */}
       <div id="quote">
         <PriceCtaBand
-          photo={heroKitchen}
+          photo={closingBedroom}
           line="Book online at your price in 60 seconds with $0 charged today, backed by our 24-hour make-it-right promise."
           phoneLocation="home_quote"
         />

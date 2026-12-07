@@ -271,7 +271,9 @@ export default function ServiceDetailPage({
                 </>
               )}
             </div>
-            <WorkPhoto photo={contextPhoto} />
+            <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+              <WorkPhoto photo={contextPhoto} />
+            </div>
           </div>
         </section>
       </div>
@@ -286,28 +288,28 @@ export default function ServiceDetailPage({
               Compare full 45-point checklists
             </Link>
           </div>
+
           <InteractiveScopeExplorer
             defaultTier={isDeep ? "DEEP" : isMoveOut ? "MOVE_OUT" : "STANDARD"}
           />
-          <div className="service-editorial mt-8">
-            <div className="site-room-grid">
-              {fullIncluded.map((group) => (
-                <div
-                  key={group.title}
-                  className="se-room rounded-lg border border-hairline bg-white p-6"
-                >
-                  <h3>{group.title}</h3>
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+
+          {/* Calm Unboxed 2-Column Hairline Ledger (Zero Stacked White .se-room SaaS Cards) */}
+          <div className="mt-10 grid gap-x-12 gap-y-8 border-t border-hairline pt-8 md:grid-cols-2">
+            {fullIncluded.map((group) => (
+              <div key={group.title} className="min-w-0 border-b border-hairline pb-8">
+                <h3 className="text-lg font-bold text-ink">{group.title}</h3>
+                <ul className="site-list mt-3">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg border border-hairline bg-white p-6">
+
+          {/* Unboxed 2-Column Scope Notes & Prep Ledger */}
+          <div className="mt-8 grid gap-x-12 gap-y-8 pt-2 md:grid-cols-2">
+            <div className="min-w-0">
               <h3 className="text-base font-bold text-ink">Before your appointment</h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate">
                 {service.scopeNotes.map((note) => (
@@ -315,7 +317,7 @@ export default function ServiceDetailPage({
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-hairline bg-white p-6">
+            <div className="min-w-0">
               <h3 className="text-base font-bold text-ink">Prepare your home</h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate">
                 {clientPrepChecklist.map((item) => (
@@ -324,6 +326,7 @@ export default function ServiceDetailPage({
               </ul>
             </div>
           </div>
+
           <SectionActionPair
             priceAnchorHref="#price"
             ctaLocation={`service_${service.slug}_scope`}
@@ -350,7 +353,7 @@ export default function ServiceDetailPage({
             </div>
           ) : (
             <div className="site-split">
-              <div className="site-copy">
+              <div className="site-copy lg:sticky lg:top-28 lg:self-start">
                 <h2>Apartment move-out cleaning</h2>
                 <p className="site-intro">
                   An apartment receives the same room-by-room move-out scope as a house, including
@@ -386,105 +389,104 @@ export default function ServiceDetailPage({
         </section>
       )}
 
-      <div className="bg-white [&_.site-muted]:bg-white">
-        <HowItWorks />
-      </div>
+      <HowItWorks />
 
       <section className="site-section site-rule">
         <div className="site-split">
-        <div className="site-copy">
-          <h2>Good to know before you book</h2>
+          <div className="site-copy lg:sticky lg:top-28 lg:self-start">
+            <h2>Good to know before you book</h2>
 
-          <div className="site-links">
-            {[
-              { city: "Fresno", href: `/${service.slug}-fresno` },
-              { city: "Clovis", href: `/${service.slug}-clovis` },
-              { city: "Madera", href: `/${service.slug}-madera` },
-              { city: "North Fresno", href: `/${service.slug}-north-fresno` },
-              { city: "Woodward Park", href: `/${service.slug}-woodward-park` },
-              { city: "Fig Garden", href: `/${service.slug}-fig-garden` },
-              { city: "Tower District", href: `/${service.slug}-tower-district` },
-            ].map(({ city, href }) => (
-              <Link key={city} href={href} className="home-text-link">
-                {isDeep
-                  ? `Deep cleaning in ${city}`
-                  : isMoveOut
-                    ? `Move-out cleaning in ${city}`
-                    : `Standard cleaning in ${city}`}
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-col items-start gap-2">
-            <Link href="/pricing" className="home-text-link">
-              2026 flat-rate pricing by home size
-            </Link>
-            <Link href={costGuide.href} className="home-text-link">
-              {costGuide.label}
-            </Link>
-            <Link
-              href={
-                service.slug === "deep-cleaning"
-                  ? "/services/standard-cleaning"
-                  : "/services/deep-cleaning"
-              }
-              className="home-text-link"
-            >
-              Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
-            </Link>
-            <Link href="/maid-service-fresno" className="home-text-link">
-              Recurring maid service in Fresno and Clovis
-            </Link>
-            <Link href="/apartment-cleaning-fresno" className="home-text-link">
-              Apartment cleaning in Fresno and Clovis
-            </Link>
-            <Link href="/airbnb-cleaning-fresno" className="home-text-link">
-              Airbnb and short-term rental turnover cleaning
-            </Link>
-            {isMoveOut && (
-              <Link
-                href="/blog/move-out-cleaning-checklist-before-inspection"
-                className="home-text-link"
-              >
-                Fresno rental turnover guide
-              </Link>
-            )}
-          </div>
-
-          {directBookingUrl ? (
-            <div className="site-actions">
-              <Suspense fallback={null}>
-                <BookingPortalLink
-                  baseUrl={directBookingUrl}
-                  service={quoteFormService(service)}
-                  sourcePage={`/services/${service.slug}`}
-                  ctaLocation="service_details"
-                  label="Book online"
-                  showIcon={false}
-                  className="home-button"
-                />
-              </Suspense>
-            </div>
-          ) : null}
-        </div>
-        <div>
-          {service.faqs && service.faqs.length > 0 && (
-            <div className="site-disclosures">
-              {service.faqs.map((faq) => (
-                <details key={faq.question}>
-                  <summary>
-                    {faq.question}
-                    <span aria-hidden="true">+</span>
-                  </summary>
-                  <p>{faq.answer}</p>
-                </details>
+            <div className="site-links">
+              {[
+                { city: "Fresno", href: `/${service.slug}-fresno` },
+                { city: "Clovis", href: `/${service.slug}-clovis` },
+                { city: "Madera", href: `/${service.slug}-madera` },
+                { city: "North Fresno", href: `/${service.slug}-north-fresno` },
+                { city: "Woodward Park", href: `/${service.slug}-woodward-park` },
+                { city: "Fig Garden", href: `/${service.slug}-fig-garden` },
+                { city: "Tower District", href: `/${service.slug}-tower-district` },
+              ].map(({ city, href }) => (
+                <Link key={city} href={href} className="home-text-link">
+                  {isDeep
+                    ? `Deep cleaning in ${city}`
+                    : isMoveOut
+                      ? `Move-out cleaning in ${city}`
+                      : `Standard cleaning in ${city}`}
+                </Link>
               ))}
             </div>
-          )}
-          <Link href="/contact" className="home-text-link mt-4">
-            Still have questions? Contact us
-          </Link>
-        </div>
+
+            <div className="mt-6 flex flex-col items-start gap-2">
+              <Link href="/pricing" className="home-text-link">
+                2026 flat-rate pricing by home size
+              </Link>
+              <Link href={costGuide.href} className="home-text-link">
+                {costGuide.label}
+              </Link>
+              <Link
+                href={
+                  service.slug === "deep-cleaning"
+                    ? "/services/standard-cleaning"
+                    : "/services/deep-cleaning"
+                }
+                className="home-text-link"
+              >
+                Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
+              </Link>
+              <Link href="/maid-service-fresno" className="home-text-link">
+                Recurring maid service in Fresno and Clovis
+              </Link>
+              <Link href="/apartment-cleaning-fresno" className="home-text-link">
+                Apartment cleaning in Fresno and Clovis
+              </Link>
+              <Link href="/airbnb-cleaning-fresno" className="home-text-link">
+                Airbnb and short-term rental turnover cleaning
+              </Link>
+              {isMoveOut && (
+                <Link
+                  href="/blog/move-out-cleaning-checklist-before-inspection"
+                  className="home-text-link"
+                >
+                  Fresno rental turnover guide
+                </Link>
+              )}
+            </div>
+
+            {directBookingUrl ? (
+              <div className="site-actions">
+                <Suspense fallback={null}>
+                  <BookingPortalLink
+                    baseUrl={directBookingUrl}
+                    service={quoteFormService(service)}
+                    sourcePage={`/services/${service.slug}`}
+                    ctaLocation="service_details"
+                    label="Book online"
+                    showIcon={false}
+                    className="home-button"
+                  />
+                </Suspense>
+              </div>
+            ) : null}
+          </div>
+
+          <div>
+            {service.faqs && service.faqs.length > 0 && (
+              <div className="site-disclosures">
+                {service.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>
+                      {faq.question}
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            )}
+            <Link href="/contact" className="home-text-link mt-4">
+              Still have questions? Contact us
+            </Link>
+          </div>
         </div>
         <SectionActionPair
           priceAnchorHref="#price"
