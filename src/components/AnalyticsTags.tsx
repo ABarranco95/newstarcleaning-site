@@ -26,7 +26,7 @@ export default function AnalyticsTags() {
     <>
       <JourneyPageView />
       {/*
-        Google Consent Mode v2 — default granted (US, no consent banner yet).
+        Google Consent Mode v2: default granted (US, no consent banner yet).
         If a consent banner is added later, set these to 'denied' by default
         and update them when the visitor consents. Runs before the tag scripts
         below so the default state is set first.
