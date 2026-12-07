@@ -19,7 +19,10 @@ export default function PriceCtaBand({ photo, line, phoneLocation }: PriceCtaBan
                 src={photo.src}
                 alt={photo.alt}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(min-width: 1024px) 520px, 100vw"
+                className="object-cover"
               />
             </div>
           </figure>

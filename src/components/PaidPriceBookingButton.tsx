@@ -66,37 +66,54 @@ export default function PaidPriceBookingButton({
   const [destination] = useState<string | null>(() => {
     try {
       const url = new URL(baseUrl);
-      if (allowedPrefillPair(window.location.origin, url.origin) && ["/book", "/book/"].includes(url.pathname) && !url.username && !url.password) {
-        // Discard any untrusted query values; only allowlisted home hints and
-        // non-PII attribution are appended at click time.
+      if (
+        allowedPrefillPair(window.location.origin, url.origin) &&
+        ["/book", "/book/"].includes(url.pathname) &&
+        !url.username &&
+        !url.password
+      ) {
         return `${url.origin}/book`;
       }
-    } catch { /* Unsupported destinations fail closed. */ }
+    } catch {
+      /* Unsupported destinations fail closed. */
+    }
     return null;
   });
   const [status, setStatus] = useState<PrefillSendStatus | null>(null);
   const [fallbackHref, setFallbackHref] = useState<string | null>(null);
   const cancelRef = useRef<(() => void) | null>(null);
-  useEffect(() => () => { cancelRef.current?.(); }, []);
+  useEffect(() => () => {
+    cancelRef.current?.();
+  }, []);
 
   if (!destination) return null;
   const pending = status === "waiting" || status === "sent";
-  const showDirectFallback = Boolean(fallbackHref && (status === "blocked" || status === "unsupported" || status === "unavailable"));
+  const showDirectFallback = Boolean(
+    fallbackHref && (status === "blocked" || status === "unsupported" || status === "unavailable"),
+  );
   return (
     <div className="mt-2" data-paid-booking>
       <button
         type="button"
         disabled={pending}
-        className={primary
-          ? "qf-submit w-full disabled:cursor-wait disabled:opacity-60"
-          : "flex min-h-12 w-full items-center justify-center rounded-lg border border-primary bg-white px-4 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60"}
+        className={
+          primary
+            ? "qf-submit w-full disabled:cursor-wait disabled:opacity-60"
+            : "flex min-h-12 w-full items-center justify-center rounded-md border border-primary bg-paper px-4 py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60"
+        }
         onClick={() => {
           cancelRef.current?.();
-          // Deliberately independent of acceptedPrefillSnapshot: this explicit
-          // click transfers home inputs and attribution, never a lead or consent.
           let internal = new URLSearchParams(window.location.search).get("nsinternal") === "1";
-          try { internal ||= window.localStorage.getItem("ns_internal") === "1"; } catch { /* URL flag still works without storage. */ }
-          const attribution = bookingAttributionSnapshot({ ...captureFirstPaidTouch(), funnelSessionId: paidSessionId(), ...(internal ? { nsinternal: "1" } : {}) });
+          try {
+            internal ||= window.localStorage.getItem("ns_internal") === "1";
+          } catch {
+            /* URL flag still works without storage. */
+          }
+          const attribution = bookingAttributionSnapshot({
+            ...captureFirstPaidTouch(),
+            funnelSessionId: paidSessionId(),
+            ...(internal ? { nsinternal: "1" } : {}),
+          });
           const referral = resolveReferralUrlHints(window.location.search, {
             ref: refCode,
             hood,
@@ -105,8 +122,14 @@ export default function PaidPriceBookingButton({
           });
           const effectiveZip = resolveZipWithNeighborhoodHint(zip, referral.hood);
           const snapshot: BookingPrefillPayload = Object.freeze({
-            service, bedrooms, bathrooms, squareFeet, ...(effectiveZip ? { zip: effectiveZip } : {}), market: "fresno",
-            frequency: frequency || "one-time", condition: "normal",
+            service,
+            bedrooms,
+            bathrooms,
+            squareFeet,
+            ...(effectiveZip ? { zip: effectiveZip } : {}),
+            market: "fresno",
+            frequency: frequency || "one-time",
+            condition: "normal",
             ...(service === "Move-in / move-out cleaning" ? { moveOutAddons: Object.freeze([]) } : {}),
             ...attribution,
           });
@@ -128,38 +151,66 @@ export default function PaidPriceBookingButton({
             const handoffId = navigatePaidBookingSameTab(window, targetUrl);
             try {
               trackFunnelEvent("booking_cta_click", {
-                source, service, page: window.location.pathname,
+                source,
+                service,
+                page: window.location.pathname,
                 ctaLocation,
-                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
+                home: completedHome(
+                  { service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" },
+                  priceLowCents,
+                  priceHighCents,
+                ),
               });
               trackFunnelEvent("booking_handoff_started", {
-                source, service, page: window.location.pathname,
+                source,
+                service,
+                page: window.location.pathname,
                 handoffId: handoffId || undefined,
-                home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
+                home: completedHome(
+                  { service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" },
+                  priceLowCents,
+                  priceHighCents,
+                ),
               });
-            } catch { /* Analytics must not interrupt the synchronous handoff. */ }
+            } catch {
+              /* Analytics must not interrupt the synchronous handoff. */
+            }
             return;
           }
           cancelRef.current = startBookingPrefill(window, targetUrl, snapshot, setStatus);
           try {
             trackFunnelEvent("booking_cta_click", {
-              source, service, page: window.location.pathname,
+              source,
+              service,
+              page: window.location.pathname,
               ctaLocation,
-              home: completedHome({ service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" }, priceLowCents, priceHighCents),
+              home: completedHome(
+                { service, bedrooms, bathrooms, sqft: squareFeet, city: effectiveZip || "" },
+                priceLowCents,
+                priceHighCents,
+              ),
             });
-          } catch { /* Analytics must not interrupt the synchronous handoff. */ }
+          } catch {
+            /* Analytics must not interrupt the synchronous handoff. */
+          }
         }}
       >
-        Pick your day &amp; exact price <span aria-hidden="true">→</span>
+        Pick your day &amp; exact price
       </button>
-      <p className="mt-2.5 text-xs leading-5 text-ink-soft">Choose your open day, exact home size, and optional add-ons next. $0 charged today.</p>
-      {status ? <p role="status" className="mt-1 text-xs leading-4 text-ink-soft">{messages[status]}</p> : null}
+      <p className="mt-2 text-sm leading-5 text-slate">
+        Choose your open day, exact home size, and optional add-ons next. $0 charged today.
+      </p>
+      {status ? (
+        <p role="status" className="mt-1 text-sm leading-5 text-slate">
+          {messages[status]}
+        </p>
+      ) : null}
       {showDirectFallback && fallbackHref ? (
         <a
           href={fallbackHref}
-          className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-primary bg-white px-4 py-2 text-sm font-semibold text-primary hover:bg-slate-50"
+          className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary bg-paper px-4 py-2 text-sm font-semibold text-primary hover:bg-selected"
         >
-          Continue to online booking <span aria-hidden="true" className="ml-1">→</span>
+          Continue to online booking
         </a>
       ) : null}
     </div>

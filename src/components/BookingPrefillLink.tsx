@@ -53,18 +53,22 @@ function extractNonPiiHints(snapshot: BookingPrefillPayload | null): NonPiiBooki
   });
 }
 
-export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
+export default function BookingPrefillLink({
+  baseUrl,
+  snapshot,
+  onRelease,
+}: {
   baseUrl: string;
   snapshot: BookingPrefillPayload | null;
   onRelease: () => void;
 }) {
-  // Retain strictly non-PII home hints so the fallback BookingPortalLink still
-  // pre-populates home size/ZIP/service/add-ons after onRelease() clears PII.
   const [nonPiiHints] = useState<NonPiiBookingHints>(() => extractNonPiiHints(snapshot));
   const activeHints = snapshot ? extractNonPiiHints(snapshot) : nonPiiHints;
   const [status, setStatus] = useState<PrefillSendStatus | null>(null);
   const cancelRef = useRef<(() => void) | null>(null);
-  useEffect(() => () => { cancelRef.current?.(); }, []);
+  useEffect(() => () => {
+    cancelRef.current?.();
+  }, []);
   const pending = status === "waiting" || status === "sent";
   const sourcePage = typeof window !== "undefined" ? window.location.pathname : undefined;
   const ctaLocation =
@@ -72,8 +76,6 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
       ? "paid_success_card"
       : "quote_success";
 
-  // Private detail carryover needs the Apex booking-tab receiver. When disabled,
-  // offer the attributed booking link carrying non-PII home hints.
   if (process.env.NEXT_PUBLIC_BOOKING_PREFILL_ENABLED !== "true") {
     return (
       <div className="mt-5">
@@ -135,21 +137,39 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
             navigatePaidBookingSameTab(window, targetUrl);
             return;
           }
-          // Synchronous user activation opens the tab; targetUrl carries non-PII
-          // nsc_* fallback hints in case Referer/opener is stripped by the browser.
           cancelRef.current = startBookingPrefill(window, targetUrl, hydratedSnapshot, (next) => {
             setStatus(next);
             if (["sent", "applied", "review", "rejected", "cancelled"].includes(next)) onRelease();
           });
         }}
-        className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="home-button w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
         Continue booking with my details
       </button>
-      <p className="mt-2 text-xs leading-relaxed text-ink-soft">Review your home details and price before booking. $0 charged today.</p>
-      {status ? <p role="status" className="mt-3 text-sm leading-relaxed text-ink-soft">{messages[status]}</p> : null}
-      {pending ? <button type="button" onClick={() => cancelRef.current?.()} className="mt-3 min-h-10 text-sm font-semibold text-primary underline">Stop detail carryover</button> : null}
-      <Suspense fallback={<a href={baseUrl} className="mt-3 block min-h-10 text-sm font-semibold text-primary underline">Book without transferring personal details</a>}>
+      <p className="mt-2 text-sm leading-relaxed text-slate">
+        Review your home details and price before booking. $0 charged today.
+      </p>
+      {status ? (
+        <p role="status" className="mt-3 text-sm leading-relaxed text-slate">
+          {messages[status]}
+        </p>
+      ) : null}
+      {pending ? (
+        <button
+          type="button"
+          onClick={() => cancelRef.current?.()}
+          className="mt-3 min-h-11 text-sm font-semibold text-primary underline"
+        >
+          Stop detail carryover
+        </button>
+      ) : null}
+      <Suspense
+        fallback={
+          <a href={baseUrl} className="mt-3 block min-h-11 text-sm font-semibold text-primary underline">
+            Book without transferring personal details
+          </a>
+        }
+      >
         <BookingPortalLink
           baseUrl={baseUrl}
           service={activeHints.service}
@@ -164,7 +184,7 @@ export default function BookingPrefillLink({ baseUrl, snapshot, onRelease }: {
           transferHomeDetails={false}
           label="Book without transferring personal details"
           showIcon={false}
-          className="mt-3 block min-h-10 text-sm font-semibold text-primary underline"
+          className="mt-3 block min-h-11 text-sm font-semibold text-primary underline"
         />
       </Suspense>
     </div>

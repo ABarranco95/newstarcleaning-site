@@ -21,7 +21,6 @@ export default function SiteHero({
   title,
   description,
   descriptionBeforeProof = false,
-  eyebrow,
   photo,
   visual,
   breadcrumbs,
@@ -35,11 +34,7 @@ export default function SiteHero({
 
   return (
     <section
-      className={`site-hero-band${
-        isDark
-          ? " site-hero-band-dark ns-on-dark !bg-navy !border-white/15"
-          : " !bg-paper !bg-none !border-hairline"
-      }`}
+      className={`site-hero-band${isDark ? " site-hero-band-dark ns-on-dark" : ""}`}
     >
       <div className={`site-hero${hasRightVisual || aside ? " site-hero-visual" : ""}`}>
         <div className="site-hero-copy">
@@ -51,15 +46,6 @@ export default function SiteHero({
                 </Link>
               ))}
             </nav>
-          ) : null}
-          {eyebrow ? (
-            <p
-              className={`site-eyebrow !text-sm !font-normal !normal-case !tracking-normal ${
-                isDark ? "!text-white/80" : "!text-slate"
-              }`}
-            >
-              {eyebrow}
-            </p>
           ) : null}
           <h1>{title}</h1>
           {descriptionBeforeProof && description ? (
@@ -74,13 +60,7 @@ export default function SiteHero({
         {visual ??
           (photo ? (
             <figure className="site-hero-photo" data-work-photo="hero">
-              <div
-                className={`site-hero-photo-frame !rounded-lg overflow-hidden ${
-                  isDark
-                    ? "!border-white/15 !bg-navy"
-                    : "!border-hairline !bg-band-subtle"
-                }`}
-              >
+              <div className="site-hero-photo-frame">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -95,7 +75,7 @@ export default function SiteHero({
             </figure>
           ) : null)}
         {aside ? (
-          <div className={hasRightVisual ? "site-hero-aside" : "site-hero-aside lg:[grid-area:photo]"}>
+          <div className={hasRightVisual ? "site-hero-aside" : "site-hero-aside site-hero-aside-photo"}>
             {aside}
           </div>
         ) : null}

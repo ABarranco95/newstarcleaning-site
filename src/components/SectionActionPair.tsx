@@ -18,10 +18,10 @@ export interface SectionActionPairProps {
 }
 
 const PRIMARY_CLASS =
-  "inline-flex min-h-12 items-center justify-center rounded-md bg-gold px-5 py-2.5 text-base font-bold leading-snug text-on-gold transition-[background-color,transform] duration-120 hover:bg-gold-hover active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "home-button min-h-12 px-5 py-2.5 text-base font-bold leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const PHONE_CLASS =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-hairline bg-paper px-4 py-2.5 text-base font-bold leading-snug text-navy tabular-nums transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-hairline bg-paper px-4 py-2.5 text-base font-bold leading-snug text-primary tabular-nums transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export default function SectionActionPair({
   primaryLabel = "See your price & book",
@@ -55,6 +55,7 @@ export default function SectionActionPair({
               city={city}
               ctaLocation={ctaLocation}
               label={primaryLabel}
+              showIcon={false}
               className={PRIMARY_CLASS}
             />
           </Suspense>
@@ -75,9 +76,7 @@ export default function SectionActionPair({
       </div>
 
       {note ? (
-        <p className="text-sm font-normal leading-normal text-slate">
-          {note}
-        </p>
+        <p className="text-sm font-normal leading-normal text-slate">{note}</p>
       ) : null}
     </div>
   );

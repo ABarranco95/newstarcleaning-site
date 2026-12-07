@@ -146,7 +146,7 @@ function PositiveCheckIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 h-4 w-4 shrink-0 text-[#166440]"
+      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
     >
       <path d="M16.5 5.5 8.25 13.75 4 9.5" />
     </svg>
@@ -163,7 +163,7 @@ function TradeoffCrossIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 h-4 w-4 shrink-0 text-[#525D6E]"
+      className="mt-0.5 h-4 w-4 shrink-0 text-slate"
     >
       <circle cx="10" cy="10" r="7" />
       <path d="m7.5 7.5 5 5m0-5-5 5" />
@@ -220,8 +220,7 @@ export default function WhyNewStarComparison({
     <div id={id} data-testid="why-new-star-comparison">
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-normal text-[#525D6E]">Homeowner decision guide</p>
-          <h2 id={resolvedHeadingId} className="mt-2">
+          <h2 id={resolvedHeadingId}>
             New Star vs. national franchises vs. solo listings
           </h2>
           <p className="site-intro">
@@ -233,7 +232,7 @@ export default function WhyNewStarComparison({
         <div
           role="group"
           aria-label="Comparison view"
-          className="grid grid-cols-1 gap-1 rounded-[10px] border border-[#E0E4EA] bg-[#F1F3F5] p-1 sm:grid-cols-3 lg:shrink-0"
+          className="grid grid-cols-1 gap-1 rounded-md border border-hairline bg-selected p-1 sm:grid-cols-3 lg:shrink-0"
         >
           {COMPARISON_LENS_OPTIONS.map((option) => {
             const selected = lens === option.key;
@@ -243,10 +242,10 @@ export default function WhyNewStarComparison({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setLens(option.key)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[6px] px-3 py-2 text-sm whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                   selected
-                    ? "bg-[#0E2A4D] font-bold text-white"
-                    : "bg-transparent font-normal text-[#111927] hover:bg-white"
+                    ? "bg-primary font-bold text-on-primary"
+                    : "bg-transparent font-medium text-ink hover:bg-paper"
                 }`}
               >
                 {option.label}
@@ -257,12 +256,12 @@ export default function WhyNewStarComparison({
       </div>
 
       <div
-        className={`rounded-[14px] border border-[#E0E4EA] bg-white ${
+        className={`rounded-lg border border-hairline bg-paper ${
           compact ? "p-4 sm:p-6" : "p-5 sm:p-8"
         }`}
       >
         {/* Interactive Priority Filter Tablist */}
-        <div className="flex flex-col gap-3 border-b border-[#E0E4EA] pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             aria-label="Filter homeowner decision factors"
@@ -284,10 +283,10 @@ export default function WhyNewStarComparison({
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActivePriority(tab.key)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[10px] border px-3.5 py-2 text-sm transition-colors ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border px-3.5 py-2 text-sm transition-colors ${
                     selected
-                      ? "border-[#0E2A4D] bg-[#0E2A4D] font-bold text-white"
-                      : "border-[#E0E4EA] bg-white font-bold text-[#111927] hover:border-[#0E2A4D] hover:bg-[#F1F3F5]"
+                      ? "border-primary bg-selected font-bold text-primary"
+                      : "border-hairline bg-paper font-semibold text-slate hover:border-primary hover:text-ink"
                   }`}
                 >
                   {tab.label}
@@ -295,7 +294,7 @@ export default function WhyNewStarComparison({
               );
             })}
           </div>
-          <p className="text-sm font-normal text-[#525D6E]">
+          <p className="text-sm font-normal text-slate">
             Select any priority to focus
           </p>
         </div>
@@ -305,9 +304,9 @@ export default function WhyNewStarComparison({
           <div
             aria-live="polite"
             data-testid="comparison-priority-takeaway"
-            className="mt-4 border-l-2 border-[#0E2A4D] bg-[#F1F3F5] px-4 py-3 text-sm leading-6 text-[#111927]"
+            className="mt-4 rounded-r-sm border-l-2 border-primary bg-selected px-4 py-3 text-sm leading-6 text-ink"
           >
-            <span className="font-bold text-[#0E2A4D]">
+            <span className="font-bold text-primary">
               Why {focusedRow.label.toLowerCase()} matters locally:{" "}
             </span>
             <span>{focusedRow.localTakeaway}</span>
@@ -323,35 +322,35 @@ export default function WhyNewStarComparison({
         >
           {/* Desktop Column Headers */}
           <div
-            className={`hidden border-b border-[#E0E4EA] pb-3.5 lg:grid lg:gap-4 ${desktopGridCols}`}
+            className={`hidden border-b border-hairline pb-3.5 lg:grid lg:gap-4 ${desktopGridCols}`}
           >
-            <div className="self-end text-sm font-bold text-[#525D6E]">
+            <div className="self-end text-sm font-bold text-slate">
               What matters
             </div>
-            <div className="rounded-[10px] bg-[#0E2A4D] px-4 py-3 text-white">
-              <p className="text-sm font-bold text-white">
+            <div className="rounded-md border-t-2 border-primary-bright bg-navy px-4 py-3 text-on-dark">
+              <p className="text-sm font-bold text-on-dark">
                 {COMPARISON_COLUMNS[0].title}
               </p>
-              <p className="mt-0.5 text-xs font-normal text-white/80">
+              <p className="mt-0.5 text-sm font-normal text-white/80">
                 {COMPARISON_COLUMNS[0].subtitle}
               </p>
             </div>
             {showFranchises ? (
-              <div className="rounded-[10px] bg-[#F1F3F5] px-4 py-3">
-                <p className="text-sm font-bold text-[#111927]">
+              <div className="rounded-md bg-band-subtle px-4 py-3">
+                <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[1].title}
                 </p>
-                <p className="mt-0.5 text-xs text-[#525D6E]">
+                <p className="mt-0.5 text-sm text-slate">
                   {COMPARISON_COLUMNS[1].subtitle}
                 </p>
               </div>
             ) : null}
             {showSolo ? (
-              <div className="rounded-[10px] bg-[#F1F3F5] px-4 py-3">
-                <p className="text-sm font-bold text-[#111927]">
+              <div className="rounded-md bg-band-subtle px-4 py-3">
+                <p className="text-sm font-bold text-ink">
                   {COMPARISON_COLUMNS[2].title}
                 </p>
-                <p className="mt-0.5 text-xs text-[#525D6E]">
+                <p className="mt-0.5 text-sm text-slate">
                   {COMPARISON_COLUMNS[2].subtitle}
                 </p>
               </div>
@@ -359,7 +358,7 @@ export default function WhyNewStarComparison({
           </div>
 
           {/* Comparison Rows */}
-          <div className="divide-y divide-[#E0E4EA]">
+          <div className="divide-y divide-hairline">
             {visibleRows.map((row) => (
               <article
                 key={row.key}
@@ -368,14 +367,14 @@ export default function WhyNewStarComparison({
               >
                 {/* Row Heading */}
                 <div className="flex items-center justify-between lg:items-start lg:pt-2">
-                  <h3 className="text-base font-bold text-[#111927]">
+                  <h3 className="text-base font-bold text-ink">
                     {row.label}
                   </h3>
                   {activePriority === "all" ? (
                     <button
                       type="button"
                       onClick={() => setActivePriority(row.key)}
-                      className="cursor-pointer text-sm font-bold text-[#0E2A4D] underline underline-offset-4 lg:hidden"
+                      className="min-h-11 cursor-pointer text-sm font-bold text-primary underline underline-offset-4 lg:hidden"
                     >
                       Details
                     </button>
@@ -383,17 +382,17 @@ export default function WhyNewStarComparison({
                 </div>
 
                 {/* Column 1: New Star Cleaning */}
-                <div className="rounded-[10px] bg-[#F1F3F5] p-4">
-                  <p className="mb-1 text-xs font-bold text-[#0E2A4D] lg:hidden">
+                <div className="rounded-md bg-band-subtle p-4">
+                  <p className="mb-1 text-sm font-bold text-primary lg:hidden">
                     New Star Cleaning
                   </p>
                   <div className="flex items-start gap-2.5">
                     <PositiveCheckIcon />
                     <div className="min-w-0">
-                      <p className="text-sm font-bold leading-5 text-[#111927]">
+                      <p className="text-sm font-bold leading-5 text-ink">
                         {row.newStarLead}
                       </p>
-                      <p className="mt-1 text-sm leading-5 text-[#525D6E]">
+                      <p className="mt-1 text-sm leading-5 text-slate">
                         {row.newStarDetail}
                       </p>
                     </div>
@@ -403,16 +402,16 @@ export default function WhyNewStarComparison({
                 {/* Column 2: National Franchises */}
                 {showFranchises ? (
                   <div className="p-3 lg:p-4">
-                    <p className="mb-1 text-xs font-bold text-[#525D6E] lg:hidden">
+                    <p className="mb-1 text-sm font-bold text-slate lg:hidden">
                       National Franchises
                     </p>
                     <div className="flex items-start gap-2.5">
                       <TradeoffCrossIcon />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold leading-5 text-[#111927]">
+                        <p className="text-sm font-bold leading-5 text-ink">
                           {row.franchisesLead}
                         </p>
-                        <p className="mt-1 text-sm leading-5 text-[#525D6E]">
+                        <p className="mt-1 text-sm leading-5 text-slate">
                           {row.franchisesDetail}
                         </p>
                       </div>
@@ -423,16 +422,16 @@ export default function WhyNewStarComparison({
                 {/* Column 3: Random Solo Apps / Listings */}
                 {showSolo ? (
                   <div className="p-3 lg:p-4">
-                    <p className="mb-1 text-xs font-bold text-[#525D6E] lg:hidden">
+                    <p className="mb-1 text-sm font-bold text-slate lg:hidden">
                       Random Solo Apps / Listings
                     </p>
                     <div className="flex items-start gap-2.5">
                       <TradeoffCrossIcon />
                       <div className="min-w-0">
-                        <p className="text-sm font-bold leading-5 text-[#111927]">
+                        <p className="text-sm font-bold leading-5 text-ink">
                           {row.soloLead}
                         </p>
-                        <p className="mt-1 text-sm leading-5 text-[#525D6E]">
+                        <p className="mt-1 text-sm leading-5 text-slate">
                           {row.soloDetail}
                         </p>
                       </div>
@@ -445,22 +444,22 @@ export default function WhyNewStarComparison({
         </div>
 
         {/* Grounded Footer Reassurance Bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E0E4EA] pt-4 text-sm leading-5 text-[#525D6E]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 text-sm leading-5 text-slate">
           <span className="tabular-nums">
-            Serving <strong className="font-bold text-[#111927]">Fresno, Clovis, and Madera</strong> only. Standard from ${FRESNO_RATE_CARD.STANDARD.floor}, Deep from ${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from ${FRESNO_RATE_CARD.MOVE_OUT.floor}.
+            Serving <strong className="font-bold text-ink">Fresno, Clovis, and Madera</strong> only. Standard from ${FRESNO_RATE_CARD.STANDARD.floor}, Deep from ${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from ${FRESNO_RATE_CARD.MOVE_OUT.floor}.
           </span>
           {activePriority !== "all" ? (
             <button
               type="button"
               onClick={() => setActivePriority("all")}
-              className="min-h-[44px] shrink-0 cursor-pointer font-bold text-[#0E2A4D] underline underline-offset-4"
+              className="min-h-11 shrink-0 cursor-pointer font-bold text-primary underline underline-offset-4"
             >
               Show all 4 comparison rows
             </button>
           ) : (
             <a
               href="#price"
-              className="min-h-[44px] inline-flex items-center shrink-0 font-bold text-[#0E2A4D] underline underline-offset-4"
+              className="inline-flex min-h-11 shrink-0 items-center font-bold text-primary underline underline-offset-4"
             >
               Check your exact flat rate
             </a>

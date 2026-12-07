@@ -11,8 +11,8 @@ export default function GoogleMapEmbed({
   className?: string;
 }) {
   return (
-    <figure className={`min-w-0 w-full ${className}`.trim()}>
-      <div className="h-[280px] w-full max-w-full overflow-hidden rounded-[var(--radius-card)] border border-line bg-white sm:h-[360px]">
+    <div className={`min-w-0 w-full ${className}`.trim()}>
+      <div className="h-72 w-full max-w-full overflow-hidden rounded-lg border border-hairline bg-paper sm:h-90">
         <iframe
           src={CANONICAL_GBP_PIN_EMBED_URL}
           title={`New Star Cleaning service coverage in ${areaName}, CA`}
@@ -23,7 +23,7 @@ export default function GoogleMapEmbed({
           className="h-full w-full border-0"
         />
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-slate">
         <span>
           Serving Fresno, Clovis, Madera, North Fresno, Woodward Park, Fig Garden &amp; Tower District.
         </span>
@@ -33,10 +33,9 @@ export default function GoogleMapEmbed({
           rel="noopener noreferrer"
           className="home-text-link"
         >
-          View our Google Maps profile{" "}
-          <span aria-hidden="true">↗</span>
+          View our Google Maps profile
         </a>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }

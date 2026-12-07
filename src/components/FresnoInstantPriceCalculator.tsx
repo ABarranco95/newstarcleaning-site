@@ -134,7 +134,7 @@ function CheckMark() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
     >
       <path d="M13.25 4.5 6.5 11.25 3 7.75" />
     </svg>
@@ -142,13 +142,13 @@ function CheckMark() {
 }
 
 const SELECT_CLASS =
-  "fresno-starter-select block w-full max-w-full min-w-0 min-h-12 cursor-pointer appearance-none overflow-hidden text-ellipsis rounded-md border border-field/45 bg-paper py-2 pr-7 pl-2 sm:pr-8 sm:pl-3 text-base font-normal leading-snug text-ink tabular-nums transition-[border-color,background-color] duration-120 hover:border-navy focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20";
+  "fresno-starter-select block w-full max-w-full min-w-0 min-h-12 cursor-pointer appearance-none overflow-hidden text-ellipsis rounded-md border border-field bg-paper py-2 pr-7 pl-2.5 sm:pr-8 sm:pl-3 text-base font-medium leading-snug text-ink tabular-nums transition-[border-color,background-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20";
 
 const TEXT_INPUT_CLASS =
-  "block w-full min-w-0 min-h-12 rounded-md border border-field/45 bg-paper px-3 py-2 text-base font-normal leading-snug text-ink placeholder:text-slate transition-[border-color] duration-120 hover:border-navy focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20";
+  "block w-full min-w-0 min-h-12 rounded-md border border-field bg-paper px-3 py-2 text-base font-normal leading-snug text-ink placeholder:text-slate transition-[border-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20";
 
 const SHARE_BUTTON_CLASS =
-  "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-paper px-2.5 py-1.5 text-xs sm:text-sm font-bold text-navy transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985]";
+  "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-paper px-3 py-1.5 text-sm font-semibold text-primary transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985]";
 
 export default function FresnoInstantPriceCalculator({
   id,
@@ -471,7 +471,7 @@ export default function FresnoInstantPriceCalculator({
         : "Get exact quote";
 
   const ctaClassName =
-    "fresno-calc-cta inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md bg-gold px-5 py-2.5 text-center text-lg font-bold leading-snug text-on-gold transition-[background-color,transform] duration-120 hover:bg-gold-hover active:scale-[0.985] whitespace-nowrap";
+    "fresno-calc-cta inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md px-5 py-2.5 text-center text-lg font-bold leading-snug text-on-primary transition-[background-color,box-shadow,transform] duration-120 active:scale-[0.985] whitespace-nowrap";
 
   const toggleTextQuoteDrawer = () => {
     setTextQuoteOpen((prev) => {
@@ -677,15 +677,15 @@ export default function FresnoInstantPriceCalculator({
     <div
       id={id}
       data-testid="fresno-instant-calculator"
-      className={`fresno-starter-card w-full scroll-mt-24 rounded-lg border border-hairline bg-paper text-ink shadow-sheet ${
-        isCompactMode ? "p-3 sm:p-4" : "p-4 sm:p-5"
+      className={`fresno-starter-card w-full text-ink ${
+        isCompactMode ? "p-3.5 sm:p-4" : "p-4 sm:p-5"
       }`}
     >
       {neighborBadgeText ? (
         <div
           role="status"
           data-testid="neighbor-invite-badge"
-          className="mb-2.5 flex items-start gap-2 rounded-md border border-gold/60 bg-band-subtle px-3 py-2 text-sm leading-snug text-ink"
+          className="mb-2.5 flex items-start gap-2 rounded-md border border-primary/35 bg-selected px-3 py-2 text-sm leading-snug text-ink"
         >
           <svg
             viewBox="0 0 20 20"
@@ -695,7 +695,7 @@ export default function FresnoInstantPriceCalculator({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
           >
             <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
           </svg>
@@ -710,12 +710,12 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : null}
 
-      {/* Row 1: 3-Tab Service Type Segmented Control */}
+      {/* Row 1: 3-Tab Service Type Connected Sapphire Pill-Track */}
       {!lockService ? (
         <div
           role="group"
           aria-label="Cleaning service type"
-          className="grid grid-cols-3 gap-1 rounded-md border border-hairline bg-band-subtle p-1"
+          className="grid grid-cols-3 gap-1 rounded-md border border-hairline bg-selected p-1"
         >
           {SERVICE_TABS.map((tab) => {
             const selected = service === tab.key;
@@ -727,8 +727,8 @@ export default function FresnoInstantPriceCalculator({
                 onClick={() => setService(tab.key)}
                 className={`flex min-h-11 cursor-pointer items-center justify-center rounded-sm px-2 py-1.5 text-center text-sm font-bold transition-[background-color,color,transform] duration-120 active:scale-[0.985] sm:text-base ${
                   selected
-                    ? "bg-navy text-white"
-                    : "bg-transparent text-slate hover:text-ink"
+                    ? "bg-primary text-on-primary"
+                    : "bg-transparent text-slate hover:bg-paper hover:text-ink"
                 }`}
               >
                 {tab.label}
@@ -738,7 +738,7 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : null}
 
-      {/* Row 2: Single Horizontal 3-Column Row (Beds | Baths | Sq ft) on Mobile & Desktop */}
+      {/* Row 2: Single Horizontal 3-Column Row (Beds | Baths | Sq ft) */}
       <div
         className={`${
           lockService ? "" : "mt-2.5"
@@ -747,7 +747,7 @@ export default function FresnoInstantPriceCalculator({
         <div className="min-w-0">
           <label
             htmlFor={`${uid}-beds`}
-            className="mb-1 block text-xs font-bold leading-tight text-slate sm:text-sm"
+            className="mb-1 block text-sm font-semibold leading-tight text-slate"
           >
             Beds
           </label>
@@ -768,7 +768,7 @@ export default function FresnoInstantPriceCalculator({
         <div className="min-w-0">
           <label
             htmlFor={`${uid}-baths`}
-            className="mb-1 block text-xs font-bold leading-tight text-slate sm:text-sm"
+            className="mb-1 block text-sm font-semibold leading-tight text-slate"
           >
             Baths
           </label>
@@ -789,7 +789,7 @@ export default function FresnoInstantPriceCalculator({
         <div className="min-w-0">
           <label
             htmlFor={`${uid}-sqft`}
-            className="mb-1 block text-xs font-bold leading-tight text-slate sm:text-sm"
+            className="mb-1 block text-sm font-semibold leading-tight text-slate"
           >
             Sq ft
           </label>
@@ -808,12 +808,12 @@ export default function FresnoInstantPriceCalculator({
         </div>
       </div>
 
-      {/* Row 3: Compact Context Strip */}
+      {/* Row 3: Subtle Cadence / Package Selector */}
       {service === "STANDARD" ? (
         <div
           role="group"
           aria-label="Visit frequency"
-          className="mt-2.5 grid grid-cols-4 gap-1 rounded-md border border-hairline bg-band-subtle p-1"
+          className="mt-2.5 grid grid-cols-4 gap-1 rounded-md border border-hairline bg-selected p-1"
         >
           {STANDARD_FREQUENCIES.map((opt) => {
             const selected = frequency === opt.key;
@@ -823,15 +823,15 @@ export default function FresnoInstantPriceCalculator({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setFrequency(opt.key)}
-                className={`flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-sm px-1 py-1 text-center text-xs font-bold leading-tight tabular-nums transition-[background-color,color,transform] duration-120 active:scale-[0.985] sm:text-sm ${
+                className={`flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-sm px-1 py-1 text-center text-sm font-semibold leading-tight tabular-nums transition-[background-color,color,transform] duration-120 active:scale-[0.985] ${
                   selected
-                    ? "bg-navy text-white"
+                    ? "bg-primary text-on-primary"
                     : "text-slate hover:bg-paper hover:text-ink"
                 }`}
               >
                 <span className="whitespace-nowrap">{opt.label}</span>
                 {opt.shortTag ? (
-                  <span className={selected ? "text-gold" : "text-success"}>
+                  <span className={selected ? "text-white/90" : "text-primary"}>
                     {opt.shortTag}
                   </span>
                 ) : null}
@@ -851,19 +851,17 @@ export default function FresnoInstantPriceCalculator({
             onClick={() => setMoveOutTier("ESSENTIALS")}
             className={`flex min-h-13 cursor-pointer flex-col justify-between rounded-md border px-2.5 py-2 text-left transition-[border-color,background-color,transform] duration-120 active:scale-[0.985] ${
               moveOutTier === "ESSENTIALS"
-                ? "border-navy bg-band-subtle ring-1 ring-navy"
-                : "border-hairline bg-paper hover:border-slate"
+                ? "border-primary bg-selected ring-1 ring-primary"
+                : "border-hairline bg-paper hover:border-primary"
             }`}
           >
             <div className="flex w-full items-baseline justify-between gap-1.5">
-              <span className="text-xs font-bold text-ink sm:text-sm">
-                Essentials
-              </span>
-              <span className="text-sm font-bold text-navy tabular-nums sm:text-base">
+              <span className="text-sm font-bold text-ink">Essentials</span>
+              <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
                 ${moveOutBundle.essentialsDollars}
               </span>
             </div>
-            <span className="mt-0.5 text-xs leading-snug text-slate">
+            <span className="mt-0.5 text-sm leading-snug text-slate">
               Empty cabinets, closets &amp; baseboards
             </span>
           </button>
@@ -874,19 +872,19 @@ export default function FresnoInstantPriceCalculator({
             onClick={() => setMoveOutTier("COMPLETE")}
             className={`flex min-h-13 cursor-pointer flex-col justify-between rounded-md border px-2.5 py-2 text-left transition-[border-color,background-color,transform] duration-120 active:scale-[0.985] ${
               moveOutTier === "COMPLETE"
-                ? "border-navy bg-band-subtle ring-1 ring-navy"
-                : "border-hairline bg-paper hover:border-slate"
+                ? "border-primary bg-selected ring-1 ring-primary"
+                : "border-hairline bg-paper hover:border-primary"
             }`}
           >
             <div className="flex w-full items-baseline justify-between gap-1.5">
-              <span className="text-xs font-bold text-ink sm:text-sm">
+              <span className="text-sm font-bold text-ink">
                 Complete Out-the-Door
               </span>
-              <span className="text-sm font-bold text-navy tabular-nums sm:text-base">
+              <span className="text-sm font-bold text-primary tabular-nums sm:text-base">
                 ${moveOutBundle.completeDollars}
               </span>
             </div>
-            <span className="mt-0.5 text-xs leading-snug text-slate tabular-nums">
+            <span className="mt-0.5 text-sm leading-snug text-slate tabular-nums">
               +Fridge, Oven &amp; ~{effectiveWindows} Windows
             </span>
           </button>
@@ -897,8 +895,8 @@ export default function FresnoInstantPriceCalculator({
         </p>
       ) : null}
 
-      {/* Row 4: High-Impact Payoff + Two-Lane Action + Arbor Trail Trust Clincher */}
-      <div className="mt-2.5 border-t border-hairline pt-2">
+      {/* Row 4: Crisp Tabular Price Payoff + Royal Sapphire CTA + Quiet Text Quote Drawer */}
+      <div className="mt-2.5 border-t border-hairline pt-2.5">
         <div
           aria-live="polite"
           data-testid="fresno-calculator-price"
@@ -907,7 +905,7 @@ export default function FresnoInstantPriceCalculator({
           <div className="min-w-0">
             {isCustomLarge ? (
               <div>
-                <p className="text-xl font-bold leading-tight text-navy">
+                <p className="font-display text-xl font-bold leading-tight text-ink">
                   Custom walkthrough or photo quote
                 </p>
                 <p className="mt-0.5 text-sm text-slate">
@@ -917,27 +915,27 @@ export default function FresnoInstantPriceCalculator({
             ) : service === "STANDARD" && frequency !== "ONE_TIME" ? (
               <div>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                  <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
                     ${activeDollars}
                   </span>
                   <span className="text-sm text-slate">/ visit</span>
                   {standardSavings > 0 ? (
-                    <span className="text-sm font-bold text-success tabular-nums">
+                    <span className="text-sm font-bold text-primary tabular-nums">
                       Save ${standardSavings}/visit
                     </span>
                   ) : null}
                 </div>
                 <p
                   data-testid="fresno-calculator-recurring-parity"
-                  className="mt-0.5 text-sm font-bold leading-snug text-slate tabular-nums"
+                  className="mt-0.5 text-sm font-medium leading-snug text-slate tabular-nums"
                 >
-                  First visit: ${estimate.standardOneTime} · Then ${activeDollars}/visit
+                  First visit ${estimate.standardOneTime}, then ${activeDollars}/visit
                 </p>
               </div>
             ) : (
               <div>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
+                  <span className="font-display text-4xl font-bold leading-none tracking-tight text-ink tabular-nums">
                     ${activeDollars}
                   </span>
                   {offer === "first_deep_20" &&
@@ -947,7 +945,7 @@ export default function FresnoInstantPriceCalculator({
                       <span className="text-base text-slate line-through tabular-nums">
                         ${baseDeepDollars}
                       </span>
-                      <span className="text-sm font-bold text-success">
+                      <span className="text-sm font-bold text-primary">
                         20% off first clean
                       </span>
                     </>
@@ -987,7 +985,7 @@ export default function FresnoInstantPriceCalculator({
           </p>
         ) : null}
 
-        {/* Lane 1: Full-Width Tactile Gold Self-Book CTA */}
+        {/* Lane 1: Full-Width Luminous Royal Sapphire Self-Book CTA */}
         <div className="mt-2.5">
           {resolvedBookingUrl && !isCustomLarge && !zipNearbyAssisted ? (
             <Suspense
@@ -1027,33 +1025,22 @@ export default function FresnoInstantPriceCalculator({
           )}
         </div>
 
-        {/* Arbor Trail Trust Strip Directly Under Primary Button */}
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs leading-snug text-slate sm:text-sm">
-          <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-sm bg-navy px-1 text-xs font-bold text-white">
-              MF
-            </span>
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-sm border border-hairline bg-band-subtle px-1 text-xs font-bold text-navy">
-              D
-            </span>
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-sm bg-navy px-1 text-xs font-bold text-white">
-              JS
-            </span>
-          </span>
+        {/* Clean Trust Reassurance Directly Under Primary Button */}
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm leading-snug text-slate">
           <GoogleRating />
-          <span>· Insured · Charged after clean</span>
+          <span>Liability insured. Card charged after the clean.</span>
         </div>
 
-        {/* Lane 2: Fast 60-Sec Inline Text Quote Switch */}
+        {/* Lane 2: Quiet Expandable Inline Text Quote Drawer (Zero Nested Gray Box) */}
         <div className="mt-1 text-center">
           <button
             type="button"
             aria-expanded={textQuoteOpen}
             aria-controls={`${uid}-text-quote-drawer`}
             onClick={toggleTextQuoteDrawer}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm px-2 text-sm font-bold text-navy underline underline-offset-4 transition-colors duration-120 hover:text-ink"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm px-2 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-120 hover:text-ink"
           >
-            {textQuoteOpen ? "Hide fast text quote" : "Prefer a fast text quote instead?"}
+            {textQuoteOpen ? "Hide text quote" : "Text me this quote"}
           </button>
         </div>
 
@@ -1061,7 +1048,7 @@ export default function FresnoInstantPriceCalculator({
           <div
             id={`${uid}-text-quote-drawer`}
             data-testid="fast-text-quote-drawer"
-            className="mt-2 rounded-md border border-hairline bg-band-subtle p-3"
+            className="mt-2 border-t border-hairline pt-3"
           >
             {textQuoteSent ? (
               <div role="status" className="space-y-1.5 text-sm leading-normal text-ink">
@@ -1098,7 +1085,7 @@ export default function FresnoInstantPriceCalculator({
                   <div>
                     <label
                       htmlFor={`${uid}-tq-name`}
-                      className="mb-1 block text-sm font-bold text-ink"
+                      className="mb-1 block text-sm font-semibold text-ink"
                     >
                       First name
                     </label>
@@ -1121,7 +1108,7 @@ export default function FresnoInstantPriceCalculator({
                   <div>
                     <label
                       htmlFor={`${uid}-tq-phone`}
-                      className="mb-1 block text-sm font-bold text-ink"
+                      className="mb-1 block text-sm font-semibold text-ink"
                     >
                       Mobile number
                     </label>
@@ -1146,7 +1133,7 @@ export default function FresnoInstantPriceCalculator({
 
                 <label
                   htmlFor={`${uid}-tq-sms`}
-                  className="flex cursor-pointer items-start gap-2 text-xs leading-snug text-slate"
+                  className="flex cursor-pointer items-start gap-2 text-sm leading-snug text-slate"
                 >
                   <input
                     id={`${uid}-tq-sms`}
@@ -1154,7 +1141,7 @@ export default function FresnoInstantPriceCalculator({
                     type="checkbox"
                     checked={textQuoteSmsOptIn}
                     onChange={(e) => setTextQuoteSmsOptIn(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded-sm border border-field accent-navy"
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded-sm border border-field accent-primary"
                   />
                   <span>{QUOTE_SMS_DISCLOSURE}</span>
                 </label>
@@ -1168,7 +1155,7 @@ export default function FresnoInstantPriceCalculator({
                 <button
                   type="submit"
                   disabled={textQuoteSubmitting}
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md bg-navy px-4 py-2 text-base font-bold text-white transition-[background-color,transform] duration-120 hover:bg-primary-light active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md border-2 border-primary bg-paper px-4 py-2 text-base font-bold text-primary transition-[background-color,color,transform] duration-120 hover:bg-selected active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {textQuoteSubmitting
                     ? "Sending your quote"
@@ -1183,20 +1170,20 @@ export default function FresnoInstantPriceCalculator({
 
         {/* Quiet Collapsible Footer: ZIP check, Move-Out window stepper & included tasks */}
         <details className="fresno-calc-details mt-1.5 border-t border-hairline pt-1.5">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-slate transition-colors duration-120 hover:text-ink [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate transition-colors duration-120 hover:text-ink [&::-webkit-details-marker]:hidden">
             <span>
               Check ZIP, window count &amp; included tasks
               {validatedZip ? (
                 <span
-                  className={`ml-1.5 ${
+                  className={`ml-1.5 tabular-nums ${
                     zipInServiceArea
                       ? "text-success"
                       : zipOutOfArea
                         ? "text-danger"
-                        : "text-navy"
+                        : "text-primary"
                   }`}
                 >
-                  · {validatedZip}
+                  ({validatedZip})
                 </span>
               ) : null}
             </span>
@@ -1208,7 +1195,7 @@ export default function FresnoInstantPriceCalculator({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="fresno-calc-details-caret h-4 w-4 shrink-0 text-navy transition-transform duration-180"
+              className="fresno-calc-details-caret h-4 w-4 shrink-0 text-primary transition-transform duration-180"
             >
               <path d="m6 8 4 4 4-4" />
             </svg>
@@ -1240,7 +1227,7 @@ export default function FresnoInstantPriceCalculator({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <label htmlFor={`${uid}-zip`} className="text-sm font-bold text-slate">
+                <label htmlFor={`${uid}-zip`} className="text-sm font-semibold text-slate">
                   ZIP
                 </label>
                 <input
@@ -1257,7 +1244,7 @@ export default function FresnoInstantPriceCalculator({
                   }}
                   placeholder="Optional"
                   aria-label="Optional 5-digit ZIP code"
-                  className="min-h-11 w-28 rounded-md border border-field/45 bg-paper px-2.5 text-base font-normal text-ink tabular-nums placeholder:text-slate transition-[border-color] duration-120 hover:border-navy focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
+                  className="min-h-11 w-28 rounded-md border border-field bg-paper px-2.5 text-base font-normal text-ink tabular-nums placeholder:text-slate transition-[border-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                 />
               </div>
             </div>
@@ -1279,7 +1266,7 @@ export default function FresnoInstantPriceCalculator({
                     <button
                       type="button"
                       onClick={() => setCustomWindowCount(null)}
-                      className="mt-1 inline-flex min-h-11 cursor-pointer items-center text-sm font-bold text-navy underline underline-offset-4 hover:text-ink"
+                      className="mt-1 inline-flex min-h-11 cursor-pointer items-center text-sm font-bold text-primary underline underline-offset-4 hover:text-ink"
                     >
                       Reset to typical {autoWindowEstimate.count} windows
                     </button>
@@ -1299,7 +1286,7 @@ export default function FresnoInstantPriceCalculator({
                       setMoveOutTier("COMPLETE");
                       setCustomWindowCount(Math.max(1, effectiveWindows - 1));
                     }}
-                    className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper text-lg font-bold text-navy transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper text-lg font-bold text-primary transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     -
                   </button>
@@ -1314,7 +1301,7 @@ export default function FresnoInstantPriceCalculator({
                       setMoveOutTier("COMPLETE");
                       setCustomWindowCount(Math.min(40, effectiveWindows + 1));
                     }}
-                    className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper text-lg font-bold text-navy transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper text-lg font-bold text-primary transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     +
                   </button>

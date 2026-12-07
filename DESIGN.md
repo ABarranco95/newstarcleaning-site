@@ -1,81 +1,93 @@
 ---
 version: alpha
-name: New Star Cleaning Public Design System v2
-description: Daylight editorial residential trust system (Newsreader 700 + Source Sans 3 + Navy/Gold + 03 Moon haze) for newstarcleaning.com and public customer flows.
+name: "New Star Studio v5: Sunlit Sapphire & Architectural Slate"
+description: Luminous modern residential studio design system (Plus Jakarta Sans + DM Sans + Royal Sapphire + Sunlit Daylight Sky + Sapphire Dawn Horizon) for newstarcleaning.com, unified with Apex v5.
 colors:
-  primary: "#0E2A4D"
+  primary: "#1D4ED8"
   on-primary: "#FFFFFF"
-  gold: "#E5A524"
-  on-gold: "#111927"
+  primary-bright: "#2563EB"
+  primary-light: "#1E40AF"
+  primary-dark: "#0A162D"
+  navy: "#0A162D"
+  gold: "#1D4ED8"
+  on-gold: "#FFFFFF"
+  gold-hover: "#1E40AF"
+  star: "#F59E0B"
   paper: "#FFFFFF"
-  slate: "#525D6E"
-  ink: "#111927"
   surface: "#FFFFFF"
-  on-surface: "#111927"
-  muted-foreground: "#525D6E"
-  band-subtle: "#F1F3F5"
-  hairline: "#E0E4EA"
-  success: "#166440"
-  error: "#AD1A2D"
+  on-surface: "#0B1528"
+  ink: "#0B1528"
+  slate: "#475872"
+  muted-foreground: "#475872"
+  band-subtle: "#F3F7FC"
+  band-tint: "#E7F0FC"
+  selected: "#EEF4FD"
+  hairline: "#D9E3F0"
+  line-strong: "#8FA3BF"
+  success: "#0F766E"
+  error: "#BE123C"
 typography:
   display-lg:
-    fontFamily: Newsreader
+    fontFamily: Plus Jakarta Sans
     fontSize: 52px
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: -0.015em
-    fontVariation: "'opsz' 60"
+    lineHeight: 1.06
+    letterSpacing: -0.03em
   display-sm:
-    fontFamily: Newsreader
+    fontFamily: Plus Jakarta Sans
     fontSize: 36px
     fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: -0.015em
-    fontVariation: "'opsz' 36"
+    lineHeight: 1.08
+    letterSpacing: -0.028em
   h2-lg:
-    fontFamily: Newsreader
-    fontSize: 32px
+    fontFamily: Plus Jakarta Sans
+    fontSize: 34px
     fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: -0.01em
-    fontVariation: "'opsz' 36"
+    lineHeight: 1.14
+    letterSpacing: -0.022em
   h2-sm:
-    fontFamily: Newsreader
-    fontSize: 24px
+    fontFamily: Plus Jakarta Sans
+    fontSize: 25px
     fontWeight: 700
-    lineHeight: 1.18
-    letterSpacing: -0.01em
-    fontVariation: "'opsz' 36"
+    lineHeight: 1.16
+    letterSpacing: -0.02em
+  h3-title:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.28
+    letterSpacing: -0.014em
   price-figure:
-    fontFamily: Source Sans 3
-    fontSize: 36px
+    fontFamily: Plus Jakarta Sans
+    fontSize: 38px
     fontWeight: 700
-    lineHeight: 1.1
+    lineHeight: 1.06
+    letterSpacing: -0.025em
     fontFeature: "'tnum' 1"
   body-lg:
-    fontFamily: Source Sans 3
+    fontFamily: DM Sans
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.6
   body-md:
-    fontFamily: Source Sans 3
+    fontFamily: DM Sans
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.55
   control-cta:
-    fontFamily: Source Sans 3
-    fontSize: 18px
+    fontFamily: DM Sans
+    fontSize: 17px
     fontWeight: 700
     lineHeight: 1.35
   meta:
-    fontFamily: Source Sans 3
+    fontFamily: DM Sans
     fontSize: 14px
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.45
 rounded:
-  sm: 6px
-  md: 10px
-  lg: 14px
+  sm: 8px
+  md: 12px
+  lg: 16px
 spacing:
   space-1: 4px
   space-2: 8px
@@ -93,14 +105,18 @@ motion:
     duration: 180ms
     delay: 0ms
     timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
+  reveal:
+    duration: 280ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
   media:
     duration: 240ms
     delay: 0ms
     timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
 components:
   button-primary:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.on-gold}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
     typography: "{typography.control-cta}"
     rounded: "{rounded.md}"
     height: 52px
@@ -119,83 +135,78 @@ components:
     padding: 24px
 ---
 
-# New Star Cleaning Public Design System (`DESIGN.md` - v2 Standard)
+# New Star Studio v5: Sunlit Sapphire & Architectural Slate (`DESIGN.md`)
 
-Canonical machine-readable + editorial specification for `newstarcleaning.com` (`newstarcleaning-site`) and public customer routes on `book.newstarcleaning.com` (`/`, `/book`, `/quote/[token]`, `/update-card`). Governed by `vault/wiki/rules/Website-Design-Standard.md` and `Google-AI-Era-and-WebDev-Foundations.md`.
-
-> **Migration Guard:** Legacy v1 routes still rendering `Plus Jakarta Sans` (`brand-system.css` / `home-reference.css` / `site-reference.css`) must not mix v1 and v2 tokens on the same page. Every newly rebuilt or migrated v2 template enforces the YAML tokens above exclusively.
+Canonical machine-readable and editorial design system for `newstarcleaning.com` (`newstarcleaning-site`), unifying the public homeowner experience with the Apex v5 (`#2563EB` / `#F3F7FC`) operations suite.
 
 ## Overview
 
-- **Governing Outcome**: Let a Fresno, Clovis, or Madera homeowner see an accurate scope and price calmly, trust real New Star job photography and verbatim 5-star Google reviews, and book or call `(559) 785-2822` within 15 seconds while defending Map Pack and organic rankings.
-- **Google AI-Era Calm Canvas + Single Energy Moment**: Pure `#FFFFFF` daylight paper holds copy, tables, and configurators; executive `#0E2A4D` navy anchors brand structure; `#E5A524` gold (`#111927` ink) fires only on the primary conversion CTA; and **`03 Moon haze`** appears at most once per organic page as the closing conversion mat above the footer.
-- **Reference Triad**: `tetra.com` (daylight configurator + horizontal tier rows, zero 3-card SaaS boxes) + `blockrenovation.com` (`Newsreader 700` + `Source Sans 3` + uncaptioned `4:3`/`16:10` real work photos) + `brightleafcleaning.com` (answer-first local SEO sequence + verbatim Google reviews directly below hero).
+- **Governing Outcome**: Let a Fresno, Clovis, or Madera homeowner inspect exact room-by-room cleaning scope, check a calm upfront flat rate, verify real New Star job photography and verbatim 5-star Google reviews, and book online or call `(559) 785-2822` in under 15 seconds.
+- **Luminous Studio Aesthetic**: Pure Gallery White (`#FFFFFF`) and Sunlit Daylight Sky (`#F3F7FC`) replace dated heavy dark-navy blocks, school-bus yellow buttons, newspaper serifs, and muddy brown-taupe washes. Chromatic energy concentrates in Luminous Royal Sapphire (`#2563EB` to `#1D4ED8`) primary actions and the single **Sapphire Dawn Horizon** closing stage above the `#0A162D` Twilight Sapphire footer.
 
 ## Colors
 
-Collapse legacy multi-shade blues and creams into 5 exact tokens:
+Perceptually tuned cool-daylight palette with WCAG AA and AAA contrast across every text pair:
 
-- **Brand Navy (`#0E2A4D`, `primary`)**: Header/footer authority, active segmented fills, links, secondary action stroke/ink (`#FFFFFF` on `#0E2A4D` = `14.4:1` AAA).
-- **Conversion Gold (`#E5A524`, `gold`)**: Primary CTA fill (`Book online`, `See your price & book`), `5.0` star fill. Always paired with `#111927` ink (`8.17:1` AAA, never white). Hover derived perceptually via `color-mix(in oklab, var(--color-gold) 88%, var(--color-ink))`.
-- **Daylight Paper (`#FFFFFF`, `paper`)**: Main page canvas, input backgrounds, and framed conversion sheets. Zero warm beige (`#F4F1EA`).
-- **Architectural Slate (`#525D6E`, `slate`)**: Secondary metadata (`6.65:1` AA on white) and `1px` input borders (`3.1:1` WCAG 1.4.11). Subtle section bands use `#F1F3F5` (`8%` mix); structural hairlines use `#E0E4EA` (`18%` mix).
-- **Deep Ink (`#111927`, `ink`)**: All headings, body copy, and gold-button label text (`17.6:1` AAA on white).
-- **Validation-Only Semantics**: `#166440` (`success`) and `#AD1A2D` (`error`) on live form field states only, never decorative pills.
-- **Signature Texture (`03 Moon haze`)**: `linear-gradient(180deg, #3A404E 0%, #A19D98 25%, #E2D8C7 50%, #747883 75%, #232836 100%)` + `0.05` static SVG `feTurbulence` grain. Used at most once per organic page framing a `#FFFFFF` closing conversion sheet above the `#0E2A4D` footer (never raw text across `Moon haze`, never in hero, never on `/google-ads` or `/book` steps).
+- **Gallery White (`#FFFFFF`, `paper` / `surface`)**: Primary canvas, elevated pricing workbench, and crisp closing sheet. Zero warm beige or cream tint.
+- **Sunlit Daylight Sky (`#F3F7FC`, `band-subtle`) & Glacier Mist (`#E7F0FC`, `band-tint` / `#EEF4FD`, `selected`)**: Cool OKLCH daylight washes for alternating editorial bands, segmented control tracks, and active tab selections.
+- **Architectural Hairline (`#D9E3F0`, `hairline`) & Control Border (`#8FA3BF`, `line-strong`)**: Sky-tinted structural dividers and resting input borders that upgrade to `#1D4ED8` on hover and focus.
+- **Midnight Ink (`#0B1528`, `ink` / `on-surface`)**: Primary headlines, figures, and body copy (`18.1:1` WCAG AAA on white).
+- **Architectural Cool Slate (`#475872`, `slate` / `muted-foreground`)**: Supporting copy, labels, and calm metadata (`7.18:1` WCAG AAA on white).
+- **Royal Sapphire (`#1D4ED8`, `primary`) & Friendly Sapphire (`#2563EB`, `primary-bright`)**: Primary conversion CTA (`linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%)` with `#FFFFFF` text at `6.70:1` WCAG AA+, hovering to `#1E40AF` Deep Cobalt with `0 10px 24px -10px rgb(29 78 216 / 0.38)` elevation), focus rings, active segmented controls, and vector brand lockup facets. Legacy `--color-gold` and `--color-on-gold` aliases map directly to `#1D4ED8` and `#FFFFFF` so zero yellow buttons exist anywhere.
+- **Twilight Sapphire (`#0A162D`, `navy` / `primary-dark`)**: Rich dark architectural stage for the site footer, paid search topbar, and reverse `#60A5FA` / `#FFFFFF` vector lockup.
+- **Authentic Star Amber (`#F59E0B`, `star`)**: Reserved strictly for `.ns-stars` 5.0 Google review stars, never buttons, borders, or badges.
+- **Validation-Only Semantics**: `#0F766E` (`success`) and `#BE123C` (`error`) for live form and ZIP coverage states only, never decorative pills.
+- **Signature Closing Stage (`Sapphire Dawn Horizon`, `.ns-moon-haze`)**: `radial-gradient(880px circle at 85% 18%, rgb(59 130 246 / 0.34), transparent 62%), radial-gradient(640px circle at 12% 88%, rgb(37 99 235 / 0.24), transparent 58%), linear-gradient(135deg, #0A162D 0%, #10264E 50%, #1D4ED8 100%)` framing a borderless `#FFFFFF` `.ns-closing-sheet` (`0 28px 64px -20px rgb(6 12 26 / 0.45)`) above the `#0A162D` footer.
 
 ## Typography
 
-Two font families (`next/font/google`, `display: "swap"`), weights `400` and `700` ONLY (zero `500`/`600`/`800`):
+Two geometric-humanist studio families loaded via `next/font/google` (`display: "swap"`):
 
-- **Display (`h1`, `h2` only): `Newsreader` 700 upright Roman** (`opsz 60` desktop `h1`, `opsz 36` `h2` & mobile `h1`, `text-wrap: balance`, max `18ch` `h1` / `26ch` `h2`). Zero italic headlines.
-- **Body, `h3`, Controls & Figures: `Source Sans 3` 400 & 700** (`tabular-nums` on every price, sq ft band, phone number, and step count; `text-wrap: pretty`, `max-inline-size: 66ch`, unitless `line-height: 1.55-1.60`).
-- **Fluid & Zoom-Safe**: Scale via `clamp(rem, rem + vw, rem)` (never bare `vw`); every `<input>`, `<select>`, and `<textarea>` computes `>= 16px` on `< 1024px` (`18px` desktop) to prevent iOS Safari focus zoom; layouts survive `200%-400%` text zoom.
+- **Display & Headings (`h1`, `h2`, `h3`, price figures): `Plus Jakarta Sans` (`600`, `700`)**: Tight architectural tracking (`-0.03em` on `h1` at `1.06` line-height; `-0.022em` on `h2` at `1.14` line-height; `-0.014em` on `h3`), `text-wrap: balance`, upright Roman only.
+- **Body, Controls, Tables & Metadata: `DM Sans` (`400`, `500`, `700`)**: Clean open counters (`16px` mobile / `18px` desktop body at `1.55-1.60` line-height, `14px` text floor), `text-wrap: pretty`, and `font-variant-numeric: tabular-nums` on all prices, home sizes, phone numbers, and tables.
+- **Zoom & iOS Focus Safety**: Fluid `clamp(rem, rem + vw, rem)` sizing across display tiers; every `<input>`, `<select>`, and `<textarea>` renders at `>= 16px` on mobile to prevent iOS Safari focus zoom.
 
 ## Layout
 
-- **Container & Rhythm**: Max content width `1200px` (`padding-inline: 20px` at `390px`, `32px` at `768px`, `40px` at `>= 1024px`). Section rhythm `64px` mobile / `96px` desktop (`min-h-dvh` where viewport height is used, never `h-screen` / `100vh`).
-- **Heading Proximity & Silhouette**: Every `h2` and `h3` keeps `>= 2x` more vertical space above than below (`96px` above / `24px` below `h2`; `32px` above / `12px` below `h3`). Pages must pass a grayscale silhouette check without relying on color alone.
-- **Macro Grid + `@container` Micro Components**: Page shells use CSS Grid; embedded calculators, tier matrices, and review ledgers adapt to container inline-size with zero horizontal overflow at `390px`, `768px`, `1024px`, and `1440px`.
-- **Above-the-Fold Two-Lane Hero Closer (`1440x900` Desktop & `390x844` Mobile)**: Never stack a multi-row calculator beneath hero copy in the same column so the live dollar price and primary gold CTA fall below `y = 840px`. Desktop (`>= 1024px`) uses Left = `H1` + single-line unboxed `5.0★` proof + 2-line answer-first lead + `16:10` real Fresno work photo + phone bar, and Right = Compact Closer Sheet (Service tabs + single-row `Beds / Baths / Sq Ft` + compact cadence/tier + live tabular `$Price` + `#E5A524` gold `Lock in price & book` CTA + 2-field *"Text me this quote"* fast lane + customer monogram/star proof directly beneath the button, all `<= 840px`). Mobile (`390x844`) keeps `H1` + proof FIRST (never form-before-H1) -> compact closer on Screen 1.
-- **Nav Slot #1 & Repeated Dual-CTA Cadence**: Keep `What's Included` (`/checklist`) in Nav Slot #1, Verbatim Google Reviews in Section 2 right below the hero, and a clean `[See your price & book] + [(559) 785-2822]` action pair (`SectionActionPair`) beneath major proof sections.
+- **Container & Rhythm**: `1200px` max container (`20px` mobile, `32px` tablet, `40px` desktop inline padding), `64px` mobile / `96px` desktop vertical section cadence, `min-h-dvh` root main landmark (never `h-screen` / `100vh`), and `[id] { scroll-margin-top: calc(var(--header-h, 74px) + 22px); }`.
+- **Sunlit Daylight Sky Hero Wash**: `.site-hero-band` opens every internal route with a subtle architectural sky wash (`radial-gradient(680px circle at 85% 10%, rgb(37 99 235 / 0.09), transparent 68%), linear-gradient(180deg, #EAF2FD 0%, #F4F8FD 54%, #FFFFFF 100%)`), crisp breadcrumbs, and direct `<h1>` entry without ALL-CAPS or pre-heading eyebrow clutter.
+- **Above-the-Fold Two-Lane Hero Closer**: Desktop (`>= 1024px`) pairs `H1` + inline `5.0` Google proof + concise lead + real Fresno/Clovis work photo on the left with the elevated Sapphire Pricing Workbench on the right. Mobile (`390x844`) keeps `H1` + proof first, followed immediately by the compact pricing workbench.
+- **Horizontal Architectural Ledgers**: Service tiers (`.home-service-rows`), room checklists (`InteractiveScopeExplorer`), competitor matrices (`WhyNewStarComparison`), trust facts (`TrustStrip`), and verbatim Google pull-quotes (`ReviewCards`) render as hairline-separated architectural rows and columns, never 3-card SaaS triplets or cards nested inside cards.
 
 ## Elevation & Depth
 
-Static content uses whitespace and top `1px` hairlines (`#E0E4EA`) with `box-shadow: none` (**border OR shadow, never both on grid items**). Only the hero calculator sheet and open header dropdown may use `--shadow-sheet: 0 16px 36px -16px rgb(17 25 39 / 0.14)`.
+Static grid items and editorial rows use whitespace and `1px` `#D9E3F0` hairlines with `box-shadow: none` (never combine static `border` and diffuse `box-shadow`). Soft studio elevation (`--shadow-sheet`) belongs exclusively to the hero pricing workbench, sticky scrolled glass header, navigation dropdown panels, and the Sapphire Dawn Horizon closing sheet.
 
 ## Shapes
 
-Strictly 3 corner radii (`9999px` pills are banned everywhere):
-- `sm: 6px` (active segmented thumb, checkboxes, focus rings)
-- `md: 10px` (all buttons, inputs, selects, radio choice rows)
-- `lg: 14px` (calculator sheet, real-work photo frames, before/after stage, map frame)
+Three crisp modern studio corner radii (`9999px` pills are banned):
 
-## Motion & Micro-interaction
+- `sm: 8px` (segmented control thumbs, checkboxes, compact tags, monograms)
+- `md: 12px` (all buttons, inputs, selects, choice tiles, navigation triggers)
+- `lg: 16px` (pricing workbench sheet, real-work photo frames, comparison matrix, map frames)
 
-Animate `transform` and `opacity` only (plus `120ms` color/border states; never `transition-all`):
-- `press` (`120ms cubic-bezier(0.2, 0, 0, 1)`): tactile `active:scale-[0.985]` and menu exit.
-- `ui` (`180ms cubic-bezier(0.16, 1, 0.3, 1)`): trigger-anchored drawer/dropdown entrance and price crossfade.
-- `media` (`240ms cubic-bezier(0.16, 1, 0.3, 1)`): subtle `scale(1.02)` on clickable gallery photos.
-- Honor `@media (prefers-reduced-motion: reduce)` globally; zero scroll-triggered `fade-up` or auto-advancing carousels.
+## Motion & Scroll Choreography
+
+- **Compositor-Only Transitions**: Animate `transform` and `opacity` (plus `120ms` color/border states; never `transition-all`). Tactile `active:scale-[0.985]` on buttons (`120ms cubic-bezier(0.2, 0, 0, 1)`).
+- **Non-Flashy Scroll Choreography**:
+  - Passive `IntersectionObserver` (`ScrollRevealObserver`) reveals below-the-fold sections once (`280ms cubic-bezier(0.22, 1, 0.36, 1)`, `opacity: 0.01 -> 1`, `translate3d(0, 12px, 0) -> 0`) while keeping all above-the-fold content 100% static for instant LCP.
+  - Sticky translucent glass header (`rgb(255 255 255 / 88%)` + `backdrop-filter: blur(14px)` when scrolled) carries a `2px` `#2563EB` GPU CSS `animation-timeline: scroll(root)` progress hairline.
+  - `@media (prefers-reduced-motion: no-preference)` gates all scroll-linked and spatial reveal motion so reduced-motion users receive instant static rendering.
 
 ## Voice & Content Strategy
 
-- **Service Area &NAP Lock**: Fresno, Clovis, Madera (and approved local neighborhoods) ONLY; never San Jose. Keep canonical GBP (`CID 17160713985942079636`, `(559) 785-2822`, `https://g.page/r/CZTIJ-hyGifuEBM/review`) frozen until review transfer completes and Angel approves.
-- **Standing Copy Rules**:
-  - Show 5 stars + `"hundreds of happy clients"` + uncut verbatim Google reviews (never show an exact review count anywhere in copy or JSON-LD; omit `AggregateRating`/`reviewCount`).
-  - Insurance: `"Insured"` and `"certificate of insurance (COI) available on request"` (never `"bonded"`, `"licensed"`, or carrier/dollar amounts).
-  - Pricing calmness: calm floors (`Standard $165`, `Deep $235`, `Move-In/Move-Out $325`), never plastered price soup in heroes; `"20% off your first clean"` shown as a dollar discount only for an exact quoted input set, never as a `"from"` price below floor.
-  - Zero em dashes, zero `"->"` / `"→"` link arrows, zero `"X. Y."` period-fragment headlines, zero ALL-CAPS eyebrows, zero AI cliches (`spotless`, `sparkling`, `pristine`, `seamless`, `elevate`, `tailored`, `bespoke`), and zero uncaptioned fake/AI clean photos.
+- **Territory & Canonical GBP Lock**: Fresno, Clovis, Madera, and approved local neighborhoods only (never San Jose). Canonical GBP CID `17160713985942079636`, `(559) 785-2822`, `https://g.page/r/CZTIJ-hyGifuEBM/review`.
+- **Calm Pricing & Copy Integrity**: Preserve hard floors (`Standard $165`, `Deep $235`, `Move-In/Move-Out $325`). Organic `PricePicker` prompts calmly for a 5-digit ZIP before displaying a flat-rate range, while header dropdowns stay free of plastered price tags. Zero numerical review-count claims in public copy, zero unverified `"bonded"`/`"licensed"` claims (`"Liability insured"` and COI available on request only), zero em dashes, zero `"->"` / `"→"` link arrows, and real New Star work photos only.
 
 ## Components
 
-- **Server-Rendered Primary Chrome**: Header lockup (`eager`, explicit `width`/`height`), tap-to-call `(559) 785-2822`, single-node `"Book online"` CTA, single `H1` (`Service + City`), and lead copy render in initial SSR HTML.
-- **Coarse-Pointer & Form Precision (`web.dev/learn/design`)**: `>= 48x48dp` (`44px` floor, `52px` primary buttons/inputs) hit areas under `@media (pointer: coarse)`, explicit `<label htmlFor>`, escaped HTML `v`-mode phone regex `[0-9\(\)+\-\s.]{10,}`, `inputmode` + `autocomplete`, synchronous in-flight submit ref lock, and fail-closed `/api/lead` + `/api/google-ads-lead` routing.
-- **Responsive Real-Work Media**: AVIF/WebP `<picture>` / `next/image` with explicit `width`/`height`, `aspect-ratio` (`4:3` / `16:10`) + `object-fit: cover`, `fetchpriority="high"` ONLY on the single hero LCP image (`LCP <= 2.2s`, `CLS <= 0.05`, `INP <= 100ms`), and `loading="lazy" decoding="async"` below the fold.
+- **Single-Line Uncluttered Header (`HomeHeader`)**: Faceted Sapphire horizontal lockup, `What's Included` (`/checklist`) in Nav Slot #1, quiet tap-to-call phone action, and a single Royal Sapphire `Book online` CTA (secondary quote link lives in the mobile drawer).
+- **Sapphire Pricing Workbench (`FresnoInstantPriceCalculator` & `PriceLeadForm`)**: Connected Sapphire segmented tabs, single-row `Beds / Baths / Sq ft` selects with `#1D4ED8` SVG chevrons, tabular `$Price` payoff, Royal Sapphire primary CTA, unboxed inline fast text-quote drawer with outlined secondary submit, and fail-closed Apex CRM lead routing.
+- **Mobile Contact Dock (`MobileContactActions`)**: `48x48px` Call and Text buttons beside the Royal Sapphire `Book online` action on `< 768px`, automatically hidden on `/google-ads`, `/lp/*`, while editing inputs, or while an in-page quote form is in view.
 
 ## Do's and Don'ts
 
-- Do start sections directly with `<h1>` or `<h2>` and use horizontal architectural rows/tables instead of 3-card SaaS triplets
-- Do keep `>= 70%` genuinely local copy (`< 25%` 5-gram overlap) on indexable `service x area` routes and preserve `gclid`/`utm_*`/`apex_session_id` attribution on `/google-ads`
-- Do verify every UI/SEO change with `C:\Users\abarr\AppData\Local\hermes\scripts\verify-design-foundations.cmd`, `npm run lint`, `npm run verify:lead-routing`, `npm run verify:seo-readiness`, `npm run verify:service-scope`, `npm run verify:lead-ux`, `npm run build`, and `390px`/`768px`/`1024px`/`1440px` browser renders
-- Don't use `9999px` pills, nested cards, static `border` + `box-shadow`, `h-screen`, `transition-all`, `Inter`/`Geist`/`Instrument Serif`, captions under job photos, or exact review counts
+- Do use semantic Studio v5 tokens (`bg-paper`, `bg-band-subtle`, `bg-selected`, `text-ink`, `text-slate`, `text-primary`, `border-hairline`) instead of arbitrary Tailwind hex/pixel brackets
+- Do keep `>= 48px` coarse-pointer touch targets, explicit `<label htmlFor>`, and single above-the-fold `fetchPriority="high"` LCP media
+- Don't use school-bus yellow buttons, muddy brown gradients, `9999px` pills, 3-card SaaS triplets, nested gray boxes, `h-screen`, `transition-all`, em dashes, or link arrows

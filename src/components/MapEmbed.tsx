@@ -13,20 +13,22 @@ export default function MapEmbed({
 }) {
   return (
     <div className={className}>
-      <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+      <div className="overflow-hidden rounded-lg border border-hairline bg-paper">
         <iframe
           src={CANONICAL_GBP_EMBED_URL}
           title="New Star Cleaning service area map covering Fresno, Clovis, and Madera"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="h-[300px] w-full border-0 sm:h-[360px]"
+          className="h-75 w-full border-0 sm:h-90"
         />
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
-        <p>{business.serviceAreaDescription}, including North Fresno, Woodward Park, Fig Garden, and Tower District.</p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-slate">
+        <p>
+          {business.serviceAreaDescription}, including North Fresno, Woodward Park, Fig Garden, and Tower District.
+        </p>
         {showAreasLink ? (
           <Link href="/service-areas" className="home-text-link">
-            Check your service area <span aria-hidden="true">→</span>
+            Check your service area
           </Link>
         ) : null}
       </div>

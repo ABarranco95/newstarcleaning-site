@@ -43,15 +43,15 @@ export default function BeforeAfterPairs({
           const addon = /optional add-ons/i.test(pair.label);
           return (
             <article
-              className="min-w-0 border-t border-[#E0E4EA] pt-4"
+              className="min-w-0 border-t border-hairline pt-4"
               key={pair.before.src}
             >
               <div className="mb-3 flex items-baseline justify-between gap-3">
-                <Title className="text-[16px] font-bold leading-[1.35] text-[#111927]">
+                <Title className="text-base font-bold leading-snug text-ink">
                   {title}
                 </Title>
                 {addon ? (
-                  <span className="shrink-0 text-[14px] font-normal text-[#525D6E]">
+                  <span className="shrink-0 text-sm font-normal text-slate">
                     Optional add-on
                   </span>
                 ) : null}
@@ -59,7 +59,7 @@ export default function BeforeAfterPairs({
               <div className="grid grid-cols-2 gap-2">
                 {(["before", "after"] as const).map((stage) => (
                   <div
-                    className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg,14px)] border border-[#E0E4EA] bg-[#F1F3F5]"
+                    className="relative aspect-4/3 overflow-hidden rounded-lg border border-hairline bg-band-subtle"
                     key={stage}
                   >
                     <Image
@@ -72,10 +72,10 @@ export default function BeforeAfterPairs({
                       className="object-cover"
                     />
                     <span
-                      className={`pointer-events-none absolute top-2 left-2 z-10 rounded-[var(--radius-sm,6px)] px-2 py-0.5 text-[12px] font-bold leading-[1.3] ${
+                      className={`pointer-events-none absolute top-2 left-2 z-10 rounded-sm px-2.5 py-0.5 text-xs font-bold leading-tight ${
                         stage === "before"
-                          ? "bg-[#0E2A4D] text-[#FFFFFF]"
-                          : "border border-[#E0E4EA] bg-[#FFFFFF] text-[#0E2A4D]"
+                          ? "bg-navy text-on-dark"
+                          : "border border-hairline bg-paper text-primary"
                       }`}
                     >
                       {stage === "before" ? "Before" : "After"}
@@ -88,7 +88,7 @@ export default function BeforeAfterPairs({
         })}
         {children}
       </div>
-      <p id={`${rowId}-note`} className="mt-4 text-[14px] leading-[1.45] text-[#525D6E]">
+      <p id={`${rowId}-note`} className="mt-4 text-sm leading-normal text-slate">
         Wear, hard-water etching, and deep staining on aged surfaces can remain.
       </p>
     </div>

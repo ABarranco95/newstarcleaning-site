@@ -16,7 +16,9 @@ export default function MobileContactActions() {
   const [quoteInView, setQuoteInView] = useState<string | null>(null);
 
   useEffect(() => {
-    const targets = document.querySelectorAll("#quote, #quote-form, main form, [data-price-picker], [data-testid='fresno-instant-calculator']");
+    const targets = document.querySelectorAll(
+      "#quote, #quote-form, main form, [data-price-picker], [data-testid='fresno-instant-calculator']",
+    );
     const visible = new Set<Element>();
     const syncInitial = () => {
       const vh = window.innerHeight || 0;
@@ -40,10 +42,12 @@ export default function MobileContactActions() {
 
   useEffect(() => {
     const viewport = window.visualViewport;
-    const update = () => setEditing(
-      Boolean(document.activeElement?.matches("input, textarea, select, [contenteditable='true']")) ||
-      Boolean(viewport && window.innerHeight - viewport.height > 150)
-    );
+    const update = () =>
+      setEditing(
+        Boolean(
+          document.activeElement?.matches("input, textarea, select, [contenteditable='true']"),
+        ) || Boolean(viewport && window.innerHeight - viewport.height > 150),
+      );
     update();
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", update);
@@ -55,8 +59,8 @@ export default function MobileContactActions() {
     };
   }, []);
 
-  // Paid pages own their submit bar. Do not layer two fixed bars together.
-  if (pathname.startsWith("/google-ads")) return null;
+  // Paid & dedicated landing pages own their conversion chrome; never stack two fixed bars.
+  if (pathname.startsWith("/google-ads") || pathname.startsWith("/lp")) return null;
 
   return (
     <>
@@ -86,7 +90,11 @@ export default function MobileContactActions() {
             <Icon name="message" />
             <span className="ns-sr">Text {business.phoneDisplay}</span>
           </a>
-          {directBookingUrl ? <HomeBookingLink placement="mobile" /> : <HomeQuoteLink className="mobile-contact-link">Get a quote</HomeQuoteLink>}
+          {directBookingUrl ? (
+            <HomeBookingLink placement="mobile" />
+          ) : (
+            <HomeQuoteLink className="mobile-contact-link">Get a quote</HomeQuoteLink>
+          )}
         </div>
       </nav>
     </>

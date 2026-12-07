@@ -240,7 +240,7 @@ function ShareQuoteAction({
       type="button"
       data-testid="share-quote-button"
       onClick={onShare}
-      className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-hairline bg-paper px-3.5 py-2 text-sm font-bold text-navy transition-[border-color,background-color,transform] duration-120 hover:border-navy hover:bg-band-subtle active:scale-[0.985]"
+      className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-hairline bg-paper px-3.5 py-2 text-sm font-semibold text-primary transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985]"
     >
       <svg
         viewBox="0 0 20 20"
@@ -312,6 +312,7 @@ export type PriceLeadFormProps = {
   onStickyPaidClick?: () => void;
   directBookingUrl?: string | null;
   expanded?: boolean;
+  offer?: "first_deep_20";
 };
 
 export default function PriceLeadForm(props: PriceLeadFormProps) {
@@ -335,6 +336,7 @@ function PriceLeadFormContent({
   onStickyPaidClick,
   directBookingUrl,
   expanded = false,
+  offer,
   pathname,
 }: PriceLeadFormProps & { pathname: string }) {
   // A page that pins a cleaning type (service pages, paid variants) has to
@@ -370,6 +372,7 @@ function PriceLeadFormContent({
   const [prefillFrequency, setPrefillFrequency] = useState("");
   const [quoteLinkCopied, setQuoteLinkCopied] = useState(false);
   const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
+  const [zipGateNotice, setZipGateNotice] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -419,6 +422,7 @@ function PriceLeadFormContent({
 
   const instantPreview = (() => {
     if (
+      !paidSearch ||
       walkthrough ||
       postal ||
       unsureSize ||
@@ -852,7 +856,7 @@ function PriceLeadFormContent({
 
       const summaryLine = walkthrough
         ? ""
-        : `${serviceCaption(draft.service)} · ${draft.bedrooms} bed · ${draft.bathrooms} bath · ${sizeSummary}${postedZip ? ` · ${postedZip}` : ""}`;
+        : `${serviceCaption(draft.service)}, ${draft.bedrooms} bed, ${draft.bathrooms} bath, ${sizeSummary}${postedZip ? `, ${postedZip}` : ""}`;
       setSent({
         firstWord: contact.name.trim().split(/\s+/)[0] || "",
         phone: contact.phone.trim(),
@@ -1154,7 +1158,12 @@ function PriceLeadFormContent({
         <>
           <p className="ns-price-label">Your price</p>
           <p className="ns-price-value">{ready.range ?? ready.low}</p>
-          <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+          <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
+          {offer === "first_deep_20" && draft.service === "Deep cleaning" ? (
+            <p className="ns-price-recurring">
+              20% off your first deep clean applied at booking ($235 minimum respected).
+            </p>
+          ) : null}
           {recurringPreview ? (
             <p
               data-testid="recurring-savings-preview"
@@ -1200,18 +1209,32 @@ function PriceLeadFormContent({
     if (instantPreview) {
       return (
         <>
-          <p className="ns-price-label">Estimated price · Fresno, Clovis &amp; Madera</p>
+          <p className="ns-price-label">Estimated price for Fresno, Clovis &amp; Madera</p>
           <p className="ns-price-value">{instantPreview.range}</p>
+          {offer === "first_deep_20" && draft.service === "Deep cleaning" ? (
+            <p className="ns-price-recurring">
+              20% off your first deep clean applied at booking ($235 minimum respected).
+            </p>
+          ) : null}
           {instantPreview.biweekly ? (
-            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit · No contracts</p>
+            <p className="ns-price-recurring">Bi-weekly upkeep: <strong>{instantPreview.biweekly}</strong>/visit, no contracts</p>
           ) : (
-            <p className="ns-price-caption">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</p>
+            <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           )}
           <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
         </>
       );
     }
-    return <p className="ns-price-prompt">Enter your ZIP to see your price.</p>;
+    return (
+      <>
+        <p className="ns-price-prompt">
+          {paidSearch ? "Enter your ZIP to see your price." : "Enter your 5-digit ZIP to see your flat-rate range"}
+        </p>
+        {zipGateNotice && !postal ? (
+          <p className="nq-field-error">Enter a valid 5-digit ZIP code above to view your flat-rate range.</p>
+        ) : null}
+      </>
+    );
   };
 
   const renderActions = () => {
@@ -1382,7 +1405,7 @@ function PriceLeadFormContent({
             <textarea className="qf-input" id={field("walkthrough-message")} name="message" required rows={2} placeholder="Areas to clean, frequency or handoff date, access notes" value={contact.message} onChange={(event) => setContactField("message", event.target.value)} />
           </div>
           <div>
-            <p className="nq-consent-lead">Want it by text? Tick this box.</p>
+            <p className="nq-consent-lead">Want it by text? Check this box.</p>
             <label className="qf-consent">
               <input type="checkbox" name="smsOptIn" checked={smsOptIn} onChange={(event) => setSmsOptIn(event.target.checked)} />
               <span>{QUOTE_SMS_DISCLOSURE}</span>
@@ -1398,14 +1421,14 @@ function PriceLeadFormContent({
             <div
               role="status"
               data-testid="neighbor-invite-badge"
-              className="mb-3 rounded-md border border-gold/60 bg-band-subtle px-3 py-2 text-sm font-bold leading-snug text-ink"
+              className="mb-3 rounded-md border border-primary/35 bg-selected px-3 py-2 text-sm font-bold leading-snug text-ink"
             >
               {neighborBadgeText}
             </div>
           ) : null}
           <div className="nq-summary">
             <div>
-              <p className="nq-summary-line">{serviceName} · {draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}{postal ? ` · ${postal}` : ""}</p>
+              <p className="nq-summary-line">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}{postal ? `, ${postal}` : ""}</p>
               <p className="nq-summary-price">{summaryPrice}</p>
             </div>
             <button type="button" className="nq-edit" onClick={returnToPrice}>Change</button>
@@ -1429,7 +1452,7 @@ function PriceLeadFormContent({
               <input className="qf-input" id={field("email")} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={(event) => { setContactField("email", event.target.value); clearInvalid(event.target); }} />
             </div>
             <div>
-              <p className="nq-consent-lead">{ready ? "Tick the box so we can text it to you." : "Want it by text? Tick this box."}</p>
+              <p className="nq-consent-lead">{ready ? "Check the box so we can text it to you." : "Want it by text? Check this box."}</p>
               <label className="qf-consent">
                 <input
                   ref={smsConsentRef}
@@ -1683,7 +1706,13 @@ function PriceLeadFormContent({
   );
 
   const handlePreZipAction = () => {
+    if (!paidSearch && (!postal || !/^\d{5}$/.test(postal))) {
+      setZipGateNotice(true);
+      zipRef.current?.focus({ preventScroll: true });
+      return;
+    }
     if (!showPreZipBooking || !resolvedBookingUrl || !preZipBookableSqft) {
+      setZipGateNotice(true);
       zipRef.current?.focus({ preventScroll: true });
       return;
     }
@@ -1823,7 +1852,7 @@ function PriceLeadFormContent({
           <div
             role="status"
             data-testid="neighbor-invite-badge"
-            className="mb-3 flex items-start gap-2.5 rounded-md border border-gold/60 bg-band-subtle px-3 py-2.5 text-sm leading-snug text-ink"
+            className="mb-3 flex items-start gap-2.5 rounded-md border border-primary/35 bg-selected px-3 py-2.5 text-sm leading-snug text-ink"
           >
             <svg
               viewBox="0 0 20 20"
@@ -1833,7 +1862,7 @@ function PriceLeadFormContent({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+              className="mt-0.5 h-4 w-4 shrink-0 text-primary"
             >
               <path d="M10 2.5 3 8v9a1 1 0 0 0 1 1h4.5v-5h3v5H16a1 1 0 0 0 1-1V8l-7-5.5Z" />
             </svg>
@@ -1892,7 +1921,7 @@ function PriceLeadFormContent({
                   autoComplete="postal-code"
                   maxLength={10}
                   value={draft.zip}
-                  onChange={(event) => { trackFormStart(); updateQuoteDraft({ zip: event.target.value }); }}
+                  onChange={(event) => { trackFormStart(); if (zipGateNotice) setZipGateNotice(false); updateQuoteDraft({ zip: event.target.value }); }}
                   placeholder="5-digit ZIP"
                   aria-describedby={field("output")}
                 />
@@ -1910,13 +1939,13 @@ function PriceLeadFormContent({
                   autoComplete="postal-code"
                   maxLength={10}
                   value={draft.zip}
-                  onChange={(event) => { trackFormStart(); updateQuoteDraft({ zip: event.target.value }); }}
+                  onChange={(event) => { trackFormStart(); if (zipGateNotice) setZipGateNotice(false); updateQuoteDraft({ zip: event.target.value }); }}
                   placeholder="5-digit ZIP"
                   aria-describedby={field("output")}
                 />
               </div>
               <div className="ns-price-home-summary">
-                <span id={field("summary")}>{draft.bedrooms} bed · {draft.bathrooms} bath · {sizeSummary}</span>
+                <span id={field("summary")}>{draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</span>
                 <button type="button" aria-expanded={homeExpanded} aria-controls={field("home")} aria-describedby={field("summary")} onClick={() => setHomeExpanded(!homeExpanded)}>Change</button>
               </div>
               <div id={field("home")} className="ns-price-home" data-collapsed={homeExpanded ? undefined : ""}>
@@ -1973,7 +2002,7 @@ function PriceLeadFormContent({
           >
             <span className="inline-flex items-center gap-1 font-bold text-ink">
               <span className="tabular-nums">5.0</span>
-              <span className="inline-flex items-center gap-0.5 text-gold" aria-hidden="true">
+              <span className="ns-stars items-center gap-0.5" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((index) => (
                   <svg key={index} viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 shrink-0">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z" />
@@ -1981,7 +2010,7 @@ function PriceLeadFormContent({
                 ))}
               </span>
             </span>
-            <span>Rated on Google · Liability Insured · Charged after clean</span>
+            <span>Rated on Google, Liability Insured, Charged after clean</span>
           </div>
         ) : null}
         {placement === "page" && !paidSearch ? (

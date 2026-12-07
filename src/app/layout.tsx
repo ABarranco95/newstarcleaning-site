@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./home-reference.css";
 import "./site-reference.css";
@@ -12,20 +12,20 @@ import PageViewTracker from "@/components/PageViewTracker";
 import WebsiteCallTracker from "@/components/WebsiteCallTracker";
 import PaidAttributionTracker from "@/components/PaidAttributionTracker";
 import MobileContactActions from "@/components/MobileContactActions";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import { Suspense } from "react";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
 
-const newsreader = Newsreader({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "700",
-  style: "normal",
+  weight: ["600", "700"],
   display: "swap",
   variable: "--font-display",
 });
 
-const sourceSans = Source_Sans_3({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
   variable: "--font-sans",
 });
@@ -38,7 +38,17 @@ export const metadata: Metadata = {
   },
   description:
     "Fresno house cleaning services from local house cleaners serving Fresno, Clovis, and Madera. Upfront flat-rate pricing for recurring, deep, and move-out cleaning.",
-  keywords: ["house cleaning Fresno", "fresno house cleaning services", "cleaning service Fresno CA", "house cleaners in Clovis CA", "recurring house cleaning Clovis", "house cleaning Madera", "deep cleaning Fresno", "move out cleaning Fresno", "commercial cleaning Fresno"],
+  keywords: [
+    "house cleaning Fresno",
+    "fresno house cleaning services",
+    "cleaning service Fresno CA",
+    "house cleaners in Clovis CA",
+    "recurring house cleaning Clovis",
+    "house cleaning Madera",
+    "deep cleaning Fresno",
+    "move out cleaning Fresno",
+    "commercial cleaning Fresno",
+  ],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -78,8 +88,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${sourceSans.variable}`}>
-      <body className="font-sans antialiased text-ink bg-cream">
+    <html lang="en" className={`${plusJakartaSans.variable} ${dmSans.variable}`}>
+      <body className="font-sans antialiased text-ink bg-paper">
         <AnalyticsTags />
         <PageViewTracker />
         <PaidAttributionTracker />
@@ -88,7 +98,10 @@ export default function RootLayout({
         <Header />
         <main className="min-h-dvh">{children}</main>
         <Footer />
-        <Suspense fallback={null}><MobileContactActions /></Suspense>
+        <ScrollRevealObserver />
+        <Suspense fallback={null}>
+          <MobileContactActions />
+        </Suspense>
       </body>
     </html>
   );

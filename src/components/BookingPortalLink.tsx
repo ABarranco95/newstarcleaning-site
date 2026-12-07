@@ -184,9 +184,8 @@ export default function BookingPortalLink({
   priceLowCents,
   priceHighCents,
   label = "Start my booking",
-  className =
-    "home-button",
-  showIcon = true,
+  className = "home-button",
+  showIcon = false,
   snapshot,
   transferHomeDetails = true,
 }: BookingPortalLinkProps) {
@@ -472,7 +471,7 @@ export default function BookingPortalLink({
   return (
     <>
       {anchor}
-      <span role="status" className={failed ? "block text-xs leading-relaxed" : "ns-sr"}>
+      <span role="status" className={failed ? "block text-sm leading-relaxed text-slate" : "ns-sr"}>
         {notice}
         {failed ? <> <a href={href} className="underline">Continue to online booking</a></> : null}
       </span>
