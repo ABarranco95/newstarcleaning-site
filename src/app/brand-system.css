@@ -55,9 +55,9 @@
   .ns-trust-strip .ns-rating-badge { font-size: 14px; }
   .ns-trust-divider { width: 1px; height: 14px; background: var(--color-hairline); flex-shrink: 0; }
   .ns-proof-row-dark .ns-trust-divider { background: var(--color-on-dark-line); }
-  .ns-trust-item-inline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--color-ink); font-weight: 600; }
+  .ns-trust-item-inline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--color-navy); font-weight: 600; }
   .ns-proof-row-dark .ns-trust-item-inline { color: var(--color-on-dark); }
-  .ns-trust-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--color-primary); }
+  .ns-trust-icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--color-primary-bright); }
   .ns-proof-row-dark .ns-trust-icon { color: #60a5fa; }
   .ns-market-chip { min-height: 1lh; margin-bottom: 14px; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--color-slate); }
   .ns-on-dark .ns-market-chip { color: var(--color-on-dark-soft); }

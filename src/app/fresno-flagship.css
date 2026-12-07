@@ -257,26 +257,28 @@
     min-height: 48px;
     padding: 8px 14px;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-hairline);
+    border: 1px solid rgb(14 42 77 / 24%);
     background: var(--color-paper);
-    color: var(--color-primary, var(--color-navy));
+    color: var(--color-navy);
     font-size: 16px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     transition:
       border-color var(--motion-press),
-      background-color var(--motion-press);
+      background-color var(--motion-press),
+      color var(--motion-press);
   }
 
   .home-reference .fresno-hero-phone:hover {
-    border-color: var(--color-primary, var(--color-navy));
+    border-color: var(--color-primary);
+    color: var(--color-primary);
     background: var(--color-band-subtle);
   }
 
   .home-reference .fresno-hero-phone .ns-icon {
     width: 16px;
     height: 16px;
-    color: var(--color-primary, var(--color-navy));
+    color: var(--color-primary-bright);
   }
 
   .home-reference .fresno-hero-hours {

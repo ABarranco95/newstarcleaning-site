@@ -8,7 +8,7 @@
   .paid-reference .paid-wordmark { width: 156px; height: auto; }
 
   .paid-topbar {
-    background: #0a162d;
+    background: #0e2a4d;
     color: #ffffff;
     border-bottom: 1px solid rgb(255 255 255 / 14%);
   }
@@ -776,9 +776,9 @@
     color: #1d4ed8;
   }
 
-  /* Calm Grounding Twilight Sapphire Legal Footer with Safe-Area Clearance for Mobile Dock */
+  /* Calm Grounding Brand Navy Legal Footer with Safe-Area Clearance for Mobile Dock */
   .paid-legal-footer {
-    background: #0a162d;
+    background: #0e2a4d;
     color: #ffffff;
     padding: 24px 0 calc(88px + env(safe-area-inset-bottom, 0px));
   }
