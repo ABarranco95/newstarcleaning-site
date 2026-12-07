@@ -142,7 +142,7 @@ function CheckMark() {
 }
 
 const SELECT_CLASS =
-  "fresno-starter-select block w-full max-w-full min-w-0 min-h-12 cursor-pointer appearance-none overflow-hidden text-ellipsis rounded-md border border-field bg-paper py-2 pr-7 pl-2.5 sm:pr-8 sm:pl-3 text-base font-medium leading-snug text-ink tabular-nums transition-[border-color,background-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20";
+  "fresno-starter-select block w-full max-w-full min-w-0 min-h-12 cursor-pointer appearance-none overflow-hidden text-ellipsis rounded-md border border-field bg-paper text-base font-medium leading-snug text-ink tabular-nums transition-[border-color,background-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20";
 
 const TEXT_INPUT_CLASS =
   "block w-full min-w-0 min-h-12 rounded-md border border-field bg-paper px-3 py-2 text-base font-normal leading-snug text-ink placeholder:text-slate transition-[border-color] duration-120 hover:border-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20";
@@ -742,7 +742,7 @@ export default function FresnoInstantPriceCalculator({
       <div
         className={`${
           lockService ? "" : "mt-2.5"
-        } grid grid-cols-[minmax(0,0.88fr)_minmax(0,0.92fr)_minmax(0,1.2fr)] gap-1.5 sm:grid-cols-3 sm:gap-2`}
+        } grid grid-cols-[minmax(0,0.68fr)_minmax(0,0.72fr)_minmax(0,1.6fr)] gap-1.5 sm:grid-cols-3 sm:gap-2`}
       >
         <div className="min-w-0">
           <label
@@ -759,7 +759,7 @@ export default function FresnoInstantPriceCalculator({
           >
             {BEDROOM_OPTIONS.map((count) => (
               <option key={count} value={count}>
-                {count} {count === 1 ? "Bed" : "Beds"}
+                {count}
               </option>
             ))}
           </select>
@@ -780,7 +780,7 @@ export default function FresnoInstantPriceCalculator({
           >
             {BATHROOM_OPTIONS.map((count) => (
               <option key={count} value={count}>
-                {count} {count === 1 ? "Bath" : "Baths"}
+                {count}
               </option>
             ))}
           </select>

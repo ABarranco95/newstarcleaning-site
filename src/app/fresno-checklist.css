@@ -191,7 +191,7 @@
     gap: 20px;
     padding-top: 28px;
     border-top: 1px solid var(--color-hairline);
-    scroll-margin-top: 152px;
+    scroll-margin-top: 196px;
   }
 
   .fcl-room-section:first-child {
@@ -403,7 +403,7 @@
     gap: 24px;
     padding-top: 36px;
     border-top: 2px solid var(--color-ink);
-    scroll-margin-top: 152px;
+    scroll-margin-top: 196px;
   }
 
   .fcl-addons-head {
@@ -515,10 +515,14 @@
       grid-template-columns: minmax(250px, 0.36fr) minmax(0, 0.64fr);
       gap: 40px;
       align-items: start;
+      scroll-margin-top: 224px;
+    }
+    .fcl-addons-section {
+      scroll-margin-top: 224px;
     }
     .fcl-room-rail {
       position: sticky;
-      top: 196px;
+      top: 224px;
     }
     .fcl-addons-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
