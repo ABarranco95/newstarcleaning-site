@@ -5,15 +5,20 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "rea
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
-import ProofRow from "@/components/ProofRow";
 import BookingPortalLink from "@/components/BookingPortalLink";
 import ReviewCards from "@/components/ReviewCards";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
-import Icon from "@/components/Icon";
+import Icon, { StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
-import { type RealWorkPhoto } from "@/lib/realWorkPhotos";
+import {
+  showerDetailPair,
+  tubSurroundPair,
+  ventDetailPair,
+  type RealWorkPair,
+  type RealWorkPhoto,
+} from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
 import { usePaidDropOffTracking } from "../google-ads/usePaidDropOffTracking";
 import "../google-ads/paid-reference.css";
@@ -23,12 +28,35 @@ export type PaidOfferFaq = {
   readonly answer: string;
 };
 
+export type PaidOfferSlug = "deep-clean" | "move-out" | "first-deep-20" | "post-construction";
+export type CanonicalPaidIntent = "house" | "move" | "deep" | "recurring" | "postConstruction" | "commercial";
+
+const SLUG_TO_PAID_INTENT: Record<PaidOfferSlug, CanonicalPaidIntent> = {
+  "deep-clean": "deep",
+  "move-out": "move",
+  "first-deep-20": "deep",
+  "post-construction": "postConstruction",
+};
+
+function resolvePaidIntent(slug: string, mode: "residential" | "commercial"): CanonicalPaidIntent {
+  if (Object.prototype.hasOwnProperty.call(SLUG_TO_PAID_INTENT, slug)) {
+    return SLUG_TO_PAID_INTENT[slug as PaidOfferSlug];
+  }
+  return mode === "commercial" ? "commercial" : "deep";
+}
+
+function defaultBeforeAfterPair(slug: string, mode: "residential" | "commercial"): RealWorkPair {
+  if (mode === "commercial" || slug === "post-construction") return ventDetailPair;
+  if (slug === "move-out") return tubSurroundPair;
+  return showerDetailPair;
+}
+
 export type PaidOfferLandingProps = {
   route: string;
   slug: string;
   sourceTag: string;
   mode: "residential" | "commercial";
-  eyebrow: string;
+  eyebrow?: string;
   h1: string;
   subhead: string;
   proofRow: readonly string[];
@@ -41,8 +69,8 @@ export type PaidOfferLandingProps = {
   defaultCommercialService?: string;
   offerKey?: "first_deep_20";
   lockService?: boolean;
-  regularFloorsReference?: string;
   heroPhoto?: RealWorkPhoto | null;
+  beforeAfterPair?: RealWorkPair | null;
   scopeRows?: readonly (readonly [string, string])[];
 };
 
@@ -178,7 +206,7 @@ function LpFaqAccordion({ faqs }: { faqs: readonly PaidOfferFaq[] }) {
             id={`paid-faq-trigger-${index}`}
             type="button"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-bold text-ink transition-colors hover:text-navy lg:text-lg"
+            className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base font-bold text-ink transition-colors duration-150 hover:text-primary lg:text-lg"
             aria-expanded={openIndex === index}
             aria-controls={`paid-faq-panel-${index}`}
           >
@@ -206,7 +234,6 @@ export default function PaidOfferLandingTemplate({
   slug,
   sourceTag,
   mode,
-  eyebrow,
   h1,
   subhead,
   proofRow,
@@ -219,8 +246,7 @@ export default function PaidOfferLandingTemplate({
   defaultCommercialService = "Post-construction cleaning",
   offerKey,
   lockService = false,
-  regularFloorsReference,
-  heroPhoto = null,
+  beforeAfterPair,
   scopeRows,
 }: PaidOfferLandingProps) {
   const hasTrackedLandingView = useRef(false);
@@ -228,9 +254,12 @@ export default function PaidOfferLandingTemplate({
   const hydrated = useSyncExternalStore(subscribeHydrated, getClientHydrated, getServerHydrated);
 
   const isCommercial = mode === "commercial";
+  const paidIntent = resolvePaidIntent(slug, mode);
   const serviceLabel = isCommercial ? defaultCommercialService : portalServiceForTier(defaultCalculatorTier);
   const resolvedBookingUrl = isCommercial ? null : appendOfferToBookingUrl(directBookingUrl, offerKey);
   const reviews = reviewsByIds(unabridgedReviewIds);
+  const heroReview = reviews[0] ?? null;
+  const activePair = beforeAfterPair ?? defaultBeforeAfterPair(slug, mode);
 
   useEffect(() => {
     captureFirstPaidTouch({
@@ -245,15 +274,15 @@ export default function PaidOfferLandingTemplate({
         service: serviceLabel,
         city: "Fresno",
         page: route,
-        intent: slug,
+        intent: paidIntent,
       });
     }
-  }, [route, serviceLabel, slug, sourceTag]);
+  }, [paidIntent, route, serviceLabel, slug, sourceTag]);
 
   usePaidDropOffTracking({
     service: serviceLabel,
     city: "Fresno",
-    intent: slug,
+    intent: paidIntent,
     source: sourceTag,
     page: route,
   });
@@ -264,7 +293,7 @@ export default function PaidOfferLandingTemplate({
       service: serviceLabel,
       city: "Fresno",
       page: route,
-      intent: slug,
+      intent: paidIntent,
       ctaLocation,
     });
   };
@@ -275,7 +304,7 @@ export default function PaidOfferLandingTemplate({
       service: serviceLabel,
       city: "Fresno",
       page: route,
-      intent: slug,
+      intent: paidIntent,
       ctaLocation,
     });
     if (quote) trackQuoteCta(ctaLocation);
@@ -302,6 +331,7 @@ export default function PaidOfferLandingTemplate({
   return (
     <div
       data-paid-lp={slug}
+      data-paid-source={sourceTag}
       data-offer={offerKey}
       className={
         isCommercial
@@ -319,7 +349,9 @@ export default function PaidOfferLandingTemplate({
               height={150}
               className="paid-wordmark"
             />
-            <span className="paid-topbar-area hidden text-sm text-white/80 whitespace-nowrap md:inline">{business.serviceAreaName}</span>
+            <span className="paid-topbar-area hidden text-sm whitespace-nowrap text-white/80 md:inline">
+              {business.serviceAreaName}
+            </span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <a
@@ -341,43 +373,73 @@ export default function PaidOfferLandingTemplate({
         </div>
       </header>
 
-      <section className="paid-hero-band" aria-labelledby="paid-title">
-        <div className="home-wrap py-2.5 sm:py-5 lg:py-6">
-          <div className="paid-hero-grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,516px)] lg:items-start lg:gap-10">
-            <div className="paid-hero-story lg:gap-4">
+      <section className="paid-hero paid-hero-band" aria-labelledby="paid-title">
+        <div className="home-wrap py-5 sm:py-8 lg:py-11">
+          <div className="paid-hero-grid paid-lp-hero-grid">
+            <div className="paid-hero-story lg:gap-5">
               <div className="paid-hero-copy min-w-0">
-                <p className="paid-eyebrow mb-0">{eyebrow}</p>
-                <h1 id="paid-title" className="paid-h1 mt-1 sm:mt-2">
+                <h1 id="paid-title" className="paid-h1">
                   {h1}
                 </h1>
-                <div className="mt-2 sm:mt-3 [&_.ns-proof-row]:mt-0">
-                  <ProofRow tone="light" />
+
+                {/* Unboxed inline 5.0 Google / Insured / 24-Hr ledger on clean air */}
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate">
+                  <GoogleRating />
+                  <span aria-hidden="true" className="h-3.5 w-px bg-hairline" />
+                  <span className="font-bold text-ink">
+                    {isCommercial ? "Liability Insured, COI on Request" : "Liability Insured"}
+                  </span>
+                  <span aria-hidden="true" className="h-3.5 w-px bg-hairline" />
+                  <span className="font-bold text-ink">
+                    {isCommercial ? "Month-to-Month" : "24-Hr Re-Clean"}
+                  </span>
                 </div>
-                <p className="paid-subhead mt-1.5 text-base leading-snug text-slate sm:mt-2.5 sm:leading-6">{subhead}</p>
-                <ul className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-bold text-ink lg:flex">
+
+                <p className="paid-subhead mt-3 text-base leading-relaxed text-slate">{subhead}</p>
+
+                <ul className="mt-3.5 grid gap-1.5 text-sm font-bold text-ink sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
                   {proofRow.map((point) => (
-                    <li key={point} className="inline-flex items-center gap-1.5">
-                      <Icon name="check" className="h-4 w-4 shrink-0 text-navy" />
+                    <li key={point} className="inline-flex items-center gap-2">
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-primary" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="paid-hero-media gap-3">
-                {!isCommercial && heroPhoto ? (
-                  <div className="paid-job-photo">
-                    <div className="relative aspect-video max-h-[260px] w-full overflow-hidden rounded-lg border border-hairline bg-band-subtle">
-                      <Image
-                        src={heroPhoto.src}
-                        alt={heroPhoto.alt}
-                        fill
-                        priority
-                        fetchPriority="high"
-                        sizes="(min-width: 1024px) 560px, 350px"
-                        className="object-cover"
-                      />
+              <div className="paid-hero-media gap-4">
+                {/* Real Fresno before-and-after WebP visual pair on clean air */}
+                {activePair ? (
+                  <div className="grid gap-2">
+                    <div className="grid grid-cols-2 gap-3">
+                      <figure className="paid-lp-pair-frame m-0">
+                        <Image
+                          src={activePair.before.src}
+                          alt={activePair.before.alt}
+                          fill
+                          sizes="(min-width: 1024px) 270px, 46vw"
+                          className="object-cover"
+                        />
+                        <figcaption className="paid-proof-badge paid-proof-badge-before">
+                          Before
+                        </figcaption>
+                      </figure>
+                      <figure className="paid-lp-pair-frame m-0">
+                        <Image
+                          src={activePair.after.src}
+                          alt={activePair.after.alt}
+                          fill
+                          priority
+                          fetchPriority="high"
+                          sizes="(min-width: 1024px) 270px, 46vw"
+                          className="object-cover"
+                        />
+                        <figcaption className="paid-proof-badge paid-proof-badge-after">
+                          After
+                        </figcaption>
+                      </figure>
                     </div>
+                    <p className="text-sm leading-snug text-slate">{activePair.label}</p>
                   </div>
                 ) : null}
 
@@ -395,26 +457,27 @@ export default function PaidOfferLandingTemplate({
                   </div>
                 ) : null}
 
-                {isCommercial && heroPhoto ? (
-                  <div className="paid-job-photo">
-                    <div className="relative aspect-video max-h-[260px] w-full overflow-hidden rounded-lg border border-hairline bg-band-subtle">
-                      <Image
-                        src={heroPhoto.src}
-                        alt={heroPhoto.alt}
-                        fill
-                        sizes="(min-width: 1024px) 560px, 350px"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
+                {/* Verbatim customer quote on clean air (zero nested card borders) */}
+                {heroReview ? (
+                  <figure className="m-0 border-t border-hairline pt-4" data-review-id={heroReview.id}>
+                    <blockquote className="m-0 text-base leading-relaxed text-ink">
+                      <p>&ldquo;{heroReview.excerpt.join(" … ")}&rdquo;</p>
+                    </blockquote>
+                    <figcaption className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate">
+                      <StarRow className="ns-stars paid-stars-sm" />
+                      <strong className="font-bold text-ink">{heroReview.author}</strong>
+                      <span>on Google</span>
+                    </figcaption>
+                  </figure>
                 ) : null}
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-hairline bg-paper px-3.5 py-2">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {/* Unboxed direct Call / Text contact line on open air */}
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-hairline pt-3">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <a
                       href={business.phoneHref}
                       data-phone-location="paid_hero_call_bar"
-                      className="inline-flex min-h-11 items-center gap-2 text-base font-bold text-navy tabular-nums underline-offset-4 hover:underline"
+                      className="inline-flex min-h-12 items-center gap-2 text-base font-bold text-primary tabular-nums underline-offset-4 hover:underline"
                     >
                       <Icon name="phone" className="h-4 w-4 shrink-0" />
                       <span>Call {business.phoneDisplay}</span>
@@ -422,7 +485,7 @@ export default function PaidOfferLandingTemplate({
                     <a
                       href={business.phoneHref.replace("tel:", "sms:")}
                       data-phone-location="paid_hero_text_bar"
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-navy underline underline-offset-4 hover:text-ink"
+                      className="inline-flex min-h-12 items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4 hover:text-ink"
                     >
                       <Icon name="message" className="h-4 w-4 shrink-0" />
                       <span>Text us</span>
@@ -433,7 +496,12 @@ export default function PaidOfferLandingTemplate({
               </div>
             </div>
 
-            <div id="lp-conversion-card" ref={conversionCardRef} className="paid-hero-form site-form-panel min-w-0 scroll-mt-4">
+            {/* Right Column: ONLY #lp-conversion-card sits in an elevated #FFFFFF shadow-sheet workbench */}
+            <div
+              id="lp-conversion-card"
+              ref={conversionCardRef}
+              className="paid-hero-form site-form-panel min-w-0 scroll-mt-4"
+            >
               {isCommercial ? (
                 <div data-quote-next="">
                   <CommercialQuoteForm
@@ -460,21 +528,7 @@ export default function PaidOfferLandingTemplate({
                 </div>
               )}
 
-              {isCommercial ? (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-sm text-slate">
-                  <div className="inline-flex flex-wrap items-center gap-2">
-                    <GoogleRating />
-                    <span className="font-bold text-ink">Hundreds of happy clients</span>
-                  </div>
-                  <span>Insured, COI available on request</span>
-                </div>
-              ) : null}
-
-              {isCommercial ? (
-                <p className="mt-2 text-sm leading-5 text-slate">{lateCancelDisclosure}</p>
-              ) : regularFloorsReference ? (
-                <p className="mt-2 text-sm leading-5 text-slate">{regularFloorsReference}</p>
-              ) : null}
+              <p className="mt-2.5 text-sm leading-5 text-slate">{lateCancelDisclosure}</p>
             </div>
           </div>
         </div>
@@ -493,10 +547,10 @@ export default function PaidOfferLandingTemplate({
                 ? FOCUSED_SCOPE_BY_TIER[defaultCalculatorTier].rows
                 : FLAT_TIER_SCOPE_ROWS
               ).map((row) => (
-                <div key={row.tier} className="grid gap-1.5 py-4 sm:grid-cols-[240px_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                <div key={row.tier} className="paid-lp-scope-row">
                   <div className="flex items-baseline justify-between gap-3 sm:block">
                     <span className="block text-base font-bold text-ink lg:text-lg">{row.tier}</span>
-                    <span className="text-sm font-bold text-navy tabular-nums">{row.floor}</span>
+                    <span className="text-sm font-bold text-primary tabular-nums">{row.floor}</span>
                   </div>
                   <p className="text-base leading-6 text-slate">{row.summary}</p>
                 </div>
@@ -516,7 +570,7 @@ export default function PaidOfferLandingTemplate({
               </h2>
               {isCommercial ? (
                 <p className="mt-1 text-sm text-slate">
-                  Verified Google reviews from Fresno, Clovis, and Madera clients.
+                  Verified Google feedback from Fresno, Clovis, and Madera clients.
                 </p>
               ) : null}
             </div>
@@ -548,7 +602,7 @@ export default function PaidOfferLandingTemplate({
       </section>
 
       <section className="bg-paper">
-        <div className="site-section grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-14">
+        <div className="site-section paid-closing-grid">
           <div>
             <h2 className="type-h2 text-ink">
               {isCommercial ? "Before we propose the work" : "Before you book"}
@@ -623,7 +677,7 @@ export default function PaidOfferLandingTemplate({
             </span>
             <a
               href={business.phoneHref}
-              className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap underline underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap tabular-nums underline underline-offset-4 hover:text-white"
             >
               {business.phoneDisplay}
             </a>

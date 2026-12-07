@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { bathroomResultPhotos, pickHeroSafePhoto } from "@/lib/realWorkPhotos";
+import { ventDetailPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/post-construction";
@@ -23,7 +23,6 @@ export default function PostConstructionLandingPage() {
       slug="post-construction"
       sourceTag="paid_post_construction_lp"
       mode="commercial"
-      eyebrow="Fresno, Clovis & Madera builders & remodels"
       h1="Post-construction and remodel final cleaning in Fresno, Clovis & Madera"
       subhead="Final interior dust removal for general contractors, custom builders, tenant improvements, and home remodels once trades finish. We quote from your square footage, scope, and photos, or a quick site walk."
       proofRow={[
@@ -34,7 +33,7 @@ export default function PostConstructionLandingPage() {
       lateCancelDisclosure="No card needed to request a written commercial quote. Call or text (559) 785-2822 for tight handoff dates."
       primaryCtaLabel="Get a written commercial quote"
       defaultCommercialService="Post-construction cleaning"
-      heroPhoto={pickHeroSafePhoto(bathroomResultPhotos)}
+      beforeAfterPair={ventDetailPair}
       scopeRows={[
         [
           "Fine drywall dust",

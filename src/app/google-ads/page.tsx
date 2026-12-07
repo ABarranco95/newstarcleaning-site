@@ -67,7 +67,7 @@ export async function generateMetadata({ searchParams }: PaidPageProps): Promise
 export default async function GoogleAdsLandingPage({ searchParams }: PaidPageProps) {
   const params = await searchParams;
   return (
-    <div data-paid-layout-version="photo-led-v5-continuity">
+    <div data-paid-layout-version="photo-led-v5-continuity" className="bg-paper text-ink">
       <GoogleAdsLandingPageClient
         directBookingUrl={directBookingUrl}
         lane={firstParam(params.lane)}
