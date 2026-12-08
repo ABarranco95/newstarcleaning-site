@@ -7,8 +7,8 @@ colors:
   on-primary: "#FFFFFF"
   primary-bright: "#2563EB"
   primary-light: "#1E40AF"
-  primary-dark: "#0E2A4D"
-  navy: "#0E2A4D"
+  primary-dark: "#0B1528"
+  navy: "#0B1528"
   gold: "#1D4ED8"
   on-gold: "#FFFFFF"
   gold-hover: "#1E40AF"
@@ -142,7 +142,7 @@ Canonical machine-readable and editorial design system for `newstarcleaning.com`
 ## Overview
 
 - **Governing Outcome**: Let a Fresno, Clovis, or Madera homeowner inspect exact room-by-room cleaning scope, check a calm upfront flat rate, verify real New Star job photography and verbatim 5-star Google reviews, and book online or call `(559) 785-2822` in under 15 seconds.
-- **Luminous Studio Aesthetic**: Pure Gallery White (`#FFFFFF`) and Sunlit Daylight Sky (`#F3F7FC`) replace dated heavy dark-navy blocks, school-bus yellow buttons, newspaper serifs, and muddy brown-taupe washes. Chromatic energy concentrates in Luminous Royal Sapphire (`#2563EB` to `#1D4ED8`) primary actions and the single **Sapphire Dawn Horizon** closing stage above the `#0A162D` Twilight Sapphire footer.
+- **Luminous Studio Aesthetic**: Pure Gallery White (`#FFFFFF`) and Sunlit Daylight Sky (`#F3F7FC`) replace heavy dark-navy stripes, forced dark card headers, school-bus yellow buttons, newspaper serifs, and muddy brown-taupe washes. Chromatic energy concentrates in Luminous Royal Sapphire (`#2563EB` to `#1D4ED8`) primary actions, soft sunlit atmospheric sky washes for the closing stage, and grounded Midnight Ink (`#0B1528`) typography and footer.
 
 ## Colors
 
@@ -154,10 +154,10 @@ Perceptually tuned cool-daylight palette with WCAG AA and AAA contrast across ev
 - **Midnight Ink (`#0B1528`, `ink` / `on-surface`)**: Primary headlines, figures, and body copy (`18.1:1` WCAG AAA on white).
 - **Architectural Cool Slate (`#475872`, `slate` / `muted-foreground`)**: Supporting copy, labels, and calm metadata (`7.18:1` WCAG AAA on white).
 - **Royal Sapphire (`#1D4ED8`, `primary`) & Friendly Sapphire (`#2563EB`, `primary-bright`)**: Primary conversion CTA (`linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%)` with `#FFFFFF` text at `6.70:1` WCAG AA+, hovering to `#1E40AF` Deep Cobalt with `0 10px 24px -10px rgb(29 78 216 / 0.38)` elevation), focus rings, active segmented controls, and vector brand lockup facets. Legacy `--color-gold` and `--color-on-gold` aliases map directly to `#1D4ED8` and `#FFFFFF` so zero yellow buttons exist anywhere.
-- **Twilight Sapphire (`#0A162D`, `navy` / `primary-dark`)**: Rich dark architectural stage for the site footer, paid search topbar, and reverse `#60A5FA` / `#FFFFFF` vector lockup.
+- **Midnight Ink (`#0B1528`, `navy` / `primary-dark`)**: Unified deep architectural ink for headings, grounded site footer, and reverse `#60A5FA` / `#FFFFFF` vector lockup (eliminates forced separate `#0E2A4D` navy stripes and heavy dark card headers).
 - **Authentic Star Amber (`#F59E0B`, `star`)**: Reserved strictly for `.ns-stars` 5.0 Google review stars, never buttons, borders, or badges.
 - **Validation-Only Semantics**: `#0F766E` (`success`) and `#BE123C` (`error`) for live form and ZIP coverage states only, never decorative pills.
-- **Signature Closing Stage (`Sapphire Dawn Horizon`, `.ns-moon-haze`)**: `radial-gradient(880px circle at 85% 18%, rgb(59 130 246 / 0.34), transparent 62%), radial-gradient(640px circle at 12% 88%, rgb(37 99 235 / 0.24), transparent 58%), linear-gradient(135deg, #0A162D 0%, #10264E 50%, #1D4ED8 100%)` framing a borderless `#FFFFFF` `.ns-closing-sheet` (`0 28px 64px -20px rgb(6 12 26 / 0.45)`) above the `#0A162D` footer.
+- **Signature Closing Stage (`Sunlit Sapphire Mist`, `.ns-moon-haze`)**: `radial-gradient(840px circle at 86% 14%, rgb(37 99 235 / 0.14), transparent 62%), radial-gradient(640px circle at 14% 88%, rgb(96 165 250 / 0.16), transparent 58%), linear-gradient(180deg, #eaf2fd 0%, #dfecfc 52%, #eef4fd 100%)` framing a pure `#FFFFFF` elevated `.ns-closing-sheet` above the `#0B1528` Midnight Ink footer.
 
 ## Typography
 
@@ -189,9 +189,9 @@ Three crisp modern studio corner radii (`9999px` pills are banned):
 ## Motion & Scroll Choreography
 
 - **Compositor-Only Transitions**: Animate `transform` and `opacity` (plus `120ms` color/border states; never `transition-all`). Tactile `active:scale-[0.985]` on buttons (`120ms cubic-bezier(0.2, 0, 0, 1)`).
-- **Non-Flashy Scroll Choreography**:
-  - Passive `IntersectionObserver` (`ScrollRevealObserver`) reveals below-the-fold sections once (`280ms cubic-bezier(0.22, 1, 0.36, 1)`, `opacity: 0.01 -> 1`, `translate3d(0, 12px, 0) -> 0`) while keeping all above-the-fold content 100% static for instant LCP.
-  - Sticky translucent glass header (`rgb(255 255 255 / 88%)` + `backdrop-filter: blur(14px)` when scrolled) carries a `2px` `#2563EB` GPU CSS `animation-timeline: scroll(root)` progress hairline.
+- **Calibrated Scroll Choreography**:
+  - Passive `IntersectionObserver` (`ScrollRevealObserver`) reveals below-the-fold headings, cards, and staggered item groups (`520ms cubic-bezier(0.22, 1, 0.36, 1)`, `opacity: 0 -> 1`, `translate3d(0, 20px, 0) -> 0`, `60ms` stagger cadence) while keeping all above-the-fold hero content 100% static for instant LCP.
+  - Native GPU CSS `animation-timeline: view()` provides subtle image zoom-settle (`scale 1.07 -> 1`), inline horizontal snap-card focus on mobile carousels, and a `2px` `#2563EB` `animation-timeline: scroll(root)` progress hairline on the frosted scrolled header.
   - `@media (prefers-reduced-motion: no-preference)` gates all scroll-linked and spatial reveal motion so reduced-motion users receive instant static rendering.
 
 ## Voice & Content Strategy

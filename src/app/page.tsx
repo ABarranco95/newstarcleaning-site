@@ -14,6 +14,7 @@ import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import TrustStrip from "@/components/TrustStrip";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
@@ -166,8 +167,10 @@ export default function Home() {
             </div>
             <GoogleRating prominent />
           </div>
-          <ReviewCards reviews={reviews} lead />
-          <div className="fresno-editorial-strip">
+          <ReviewCarouselShell count={reviews.length}>
+            <ReviewCards reviews={reviews} lead />
+          </ReviewCarouselShell>
+          <div className="fresno-editorial-strip fresno-editorial-strip--seamless">
             <p className="fresno-editorial-note">
               Exact flat-rate quote confirmed before arrival, $0 charged when you book.
             </p>
@@ -197,9 +200,9 @@ export default function Home() {
                 What is included in every room
               </h2>
               <p className="fresno-sublead">
-                Inspect kitchen, bathroom, bedroom, and move-out tasks before you book. Every visit
-                brings all supplies, color-coded microfiber cloths, HEPA vacuums, and dry dusting of
-                reachable blinds and window sills.
+                Switch tiers and rooms below to check exact tasks. Every visit includes all
+                supplies, color-coded microfiber cloths, HEPA vacuums, and dry dusting of
+                reachable blinds and sills.
               </p>
             </div>
             <Link href="/checklist" className="home-text-link">
@@ -211,7 +214,7 @@ export default function Home() {
 
           <div className="fresno-editorial-strip">
             <p className="fresno-editorial-note">
-              All professional supplies, microfiber cloths, and HEPA vacuums included.
+              Have a custom request or bigger home? Call or text for an exact walkthrough scope.
             </p>
             <div className="fresno-editorial-actions">
               <a href="#price" className="home-text-link">
@@ -249,6 +252,7 @@ export default function Home() {
           </div>
 
           <FresnoBeforeAfterSlider
+            showFooterLink={false}
             leadBeforeImage={
               <Image
                 src="/photos/before1.jpg"
@@ -352,14 +356,14 @@ export default function Home() {
       <div className="fresno-areas-band">
         <MarketAreas home />
         <div className="fresno-container fresno-areas-action">
-          <div className="fresno-editorial-strip mt-0">
+          <div className="fresno-editorial-strip fresno-editorial-strip--seamless mt-0">
             <p className="fresno-editorial-note">
               Local crews serving Fresno, Clovis, and Madera Monday through Saturday.
             </p>
             <div className="fresno-editorial-actions">
-              <Link href="/pricing" className="home-text-link">
-                2026 flat-rate pricing guide
-              </Link>
+              <a href="#price" className="home-text-link">
+                Check your ZIP &amp; rate
+              </a>
               <a
                 href={business.phoneHref}
                 data-phone-location="home_areas_pair_phone"

@@ -31,14 +31,14 @@
   --color-ring: #2563eb;
   --color-primary-light: #1e40af;
   --color-accent-hover: #1e40af;
-  --color-navy: #0e2a4d;
-  --color-primary-dark: #0e2a4d;
+  --color-navy: #0b1528;
+  --color-primary-dark: #0b1528;
 
   /* CTA token remap: ZERO school-bus yellow buttons anywhere */
   --color-gold: #1d4ed8;
   --color-on-gold: #ffffff;
   --color-gold-hover: #1e40af;
-  --color-gold-deep: #0e2a4d;
+  --color-gold-deep: #0b1528;
 
   /* Authentic warm amber reserved strictly for 5.0 Google review stars */
   --color-star: #f59e0b;
@@ -70,9 +70,9 @@
 
   /* Motion timings */
   --motion-press: 120ms cubic-bezier(0.2, 0, 0, 1);
-  --motion-ui: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-reveal: 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-media: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ui: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-reveal: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-media: 280ms cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Elevation: zero shadows on static blocks; studio elevation for floating surfaces & CTAs */
   --shadow-soft: none;
@@ -226,12 +226,11 @@
     }
   }
 
-  /* Passive, non-flashy below-the-fold reveal choreography (opt-in for motion-tolerant users only) */
+  /* Calibrated scroll choreography: element-level reveals, staggers, and GPU CSS view timelines */
   @media (prefers-reduced-motion: no-preference) {
     [data-sr="ready"] {
-      opacity: 0.01;
-      transform: translate3d(0, 12px, 0);
-      will-change: opacity, transform;
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
     }
 
     [data-sr="in"] {
@@ -240,6 +239,77 @@
       transition:
         opacity var(--motion-reveal),
         transform var(--motion-reveal);
+    }
+
+    [data-sr-stagger="ready"] > * {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+
+    [data-sr-stagger="in"] > * {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-sr-stagger="in"] > :nth-child(2) {
+      transition-delay: 65ms;
+    }
+    [data-sr-stagger="in"] > :nth-child(3) {
+      transition-delay: 130ms;
+    }
+    [data-sr-stagger="in"] > :nth-child(4) {
+      transition-delay: 195ms;
+    }
+    [data-sr-stagger="in"] > :nth-child(5) {
+      transition-delay: 240ms;
+    }
+    [data-sr-stagger="in"] > :nth-child(n + 6) {
+      transition-delay: 280ms;
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes ns-media-settle {
+        from {
+          transform: scale(1.075) translate3d(0, 8px, 0);
+        }
+        to {
+          transform: scale(1) translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes ns-step-rail-grow {
+        from {
+          transform: scaleY(0.12);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      @keyframes ns-snap-card-focus {
+        entry 0% {
+          opacity: 0.78;
+          transform: scale(0.965);
+        }
+        entry 100%,
+        exit 0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        exit 100% {
+          opacity: 0.78;
+          transform: scale(0.965);
+        }
+      }
+
+      .ns-scroll-media img {
+        animation: ns-media-settle auto linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% cover 42%;
+      }
     }
   }
 
@@ -342,8 +412,8 @@
 
   .btn-outline {
     background-color: var(--color-paper);
-    color: var(--color-navy);
-    border: 1.5px solid var(--color-navy);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-line-strong);
   }
 
   .btn-outline:hover {
@@ -375,15 +445,16 @@
     color: var(--color-slate);
   }
 
-  /* Signature "Sapphire-Navy Dawn Horizon" Closing Conversion Stage */
+  /* Signature Sunlit Sapphire-Mist Closing Conversion Stage (harmonized without harsh navy wall) */
   .ns-moon-haze {
     position: relative;
     overflow: hidden;
+    border-top: 1px solid var(--color-hairline);
     background:
-      radial-gradient(880px circle at 85% 18%, rgb(59 130 246 / 0.34), transparent 62%),
-      radial-gradient(640px circle at 12% 88%, rgb(37 99 235 / 0.24), transparent 58%),
-      linear-gradient(135deg, #0e2a4d 0%, #13386d 50%, #1d4ed8 100%);
-    padding-block: 64px;
+      radial-gradient(820px circle at 88% 12%, rgb(37 99 235 / 0.14), transparent 62%),
+      radial-gradient(620px circle at 10% 90%, rgb(96 165 250 / 0.16), transparent 58%),
+      linear-gradient(180deg, #eaf2fd 0%, #dfecfc 52%, #eef4fd 100%);
+    padding-block: 52px;
   }
 
   .ns-closing-sheet {
@@ -391,13 +462,18 @@
     z-index: 1;
     background: var(--color-paper);
     color: var(--color-ink);
-    border: 0;
+    border: 1px solid color-mix(in oklab, var(--color-hairline) 85%, var(--color-primary));
     border-radius: var(--radius-lg);
-    box-shadow: 0 28px 64px -20px rgb(6 12 26 / 0.45);
-    padding: 24px 20px;
+    box-shadow:
+      0 24px 60px -24px rgb(11 21 40 / 0.14),
+      0 4px 16px -6px rgb(29 78 216 / 0.08);
+    padding: 20px 18px;
   }
 
   @media (min-width: 640px) {
+    .ns-moon-haze {
+      padding-block: 64px;
+    }
     .ns-closing-sheet {
       padding: 36px;
     }
@@ -408,10 +484,10 @@
       padding-block: 96px;
     }
     .ns-moon-haze {
-      padding-block: 88px;
+      padding-block: 84px;
     }
     .ns-closing-sheet {
-      padding: 48px;
+      padding: 44px;
     }
   }
 }

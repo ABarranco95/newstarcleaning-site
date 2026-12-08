@@ -794,12 +794,12 @@ export default function FresnoInstantPriceCalculator({
       data-testid="fresno-instant-calculator"
       className="fresno-starter-card w-full text-ink"
     >
-      <div className="ns-navy-card-cap">
-        <p className="ns-navy-card-cap-title">
-          {priceUnlocked ? "Your exact flat-rate quote" : "See your exact flat-rate price"}
+      <div className="ns-sheet-head">
+        <p className="ns-sheet-head-title">
+          {priceUnlocked ? "Your exact flat-rate quote" : "Exact flat-rate price"}
         </p>
-        <span className="ns-navy-card-cap-badge">
-          {priceUnlocked ? "Flat rate" : "Instant reveal"}
+        <span className="ns-sheet-head-meta">
+          {priceUnlocked ? "Flat rate" : "$0 charged today"}
         </span>
       </div>
 
@@ -1043,8 +1043,8 @@ export default function FresnoInstantPriceCalculator({
               className="ns-sr"
             />
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="min-w-0">
+            <div className="grid grid-cols-12 gap-2 sm:grid-cols-3">
+              <div className="col-span-5 min-w-0 sm:col-span-1">
                 <label
                   htmlFor={`${uid}-unlock-zip`}
                   className="mb-1 block text-sm font-semibold leading-tight text-ink"
@@ -1071,7 +1071,7 @@ export default function FresnoInstantPriceCalculator({
                 />
               </div>
 
-              <div className="min-w-0">
+              <div className="col-span-7 min-w-0 sm:col-span-1">
                 <label
                   htmlFor={`${uid}-tq-name`}
                   className="mb-1 block text-sm font-semibold leading-tight text-ink"
@@ -1096,7 +1096,7 @@ export default function FresnoInstantPriceCalculator({
                 />
               </div>
 
-              <div className="min-w-0">
+              <div className="col-span-12 min-w-0 sm:col-span-1">
                 <label
                   htmlFor={`${uid}-tq-phone`}
                   className="mb-1 block text-sm font-semibold leading-tight text-ink"

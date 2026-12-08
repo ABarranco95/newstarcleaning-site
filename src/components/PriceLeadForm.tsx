@@ -1794,9 +1794,9 @@ function PriceLeadFormContent({
       data-market-price="fresno"
     >
       {placement === "hero" && !walkthrough ? (
-        <div className="ns-navy-card-cap">
-          <p className="ns-navy-card-cap-title">See your exact flat-rate price</p>
-          <span className="ns-navy-card-cap-badge">Instant reveal</span>
+        <div className="ns-sheet-head">
+          <p className="ns-sheet-head-title">See your exact flat-rate price</p>
+          <span className="ns-sheet-head-meta">$0 charged today</span>
         </div>
       ) : null}
       {walkthrough ? null : <div data-quote-step="1" hidden={step !== "price"}>

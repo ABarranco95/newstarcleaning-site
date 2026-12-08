@@ -12,6 +12,7 @@ import LocalNotes from "@/components/LocalNotes";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import SectionActionPair from "@/components/SectionActionPair";
 import SiteHero from "@/components/SiteHero";
 import WhyNewStarComparison from "@/components/WhyNewStarComparison";
@@ -271,7 +272,9 @@ export default function ServiceAreaPage({
             </h2>
             <GoogleRating prominent />
           </div>
-          <ReviewCards topic="home" reviews={reviews} lead />
+          <ReviewCarouselShell count={reviews.length}>
+            <ReviewCards topic="home" reviews={reviews} lead />
+          </ReviewCarouselShell>
           <SectionActionPair
             priceAnchorHref="#price"
             ctaLocation={`area_${area.slug}_reviews`}

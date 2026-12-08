@@ -14,7 +14,7 @@ export default function PriceCtaBand({ photo, line, phoneLocation }: PriceCtaBan
       <div className="home-wrap">
         <div className="ns-closing-sheet site-price-band-inner">
           <figure data-work-photo="detail" className="site-price-band-photo">
-            <div className="site-price-band-frame">
+            <div className="site-price-band-frame ns-scroll-media">
               <Image
                 src={photo.src}
                 alt={photo.alt}

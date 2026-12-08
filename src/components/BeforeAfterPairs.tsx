@@ -74,7 +74,7 @@ export default function BeforeAfterPairs({
                     <span
                       className={`pointer-events-none absolute top-2 left-2 z-10 rounded-sm px-2.5 py-0.5 text-xs font-bold leading-tight ${
                         stage === "before"
-                          ? "bg-navy text-on-dark"
+                          ? "bg-ink/80 text-on-dark backdrop-blur-sm"
                           : "border border-hairline bg-paper text-primary"
                       }`}
                     >

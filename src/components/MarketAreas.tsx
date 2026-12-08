@@ -197,18 +197,25 @@ export default function MarketAreas({
           >
             {business.cities.map((city) => {
               const slug = citySlug(city);
+              const zips = CITY_ZIP_NOTES[slug];
               return (
                 <Link key={city} href={`/cleaning-services-${slug}`}>
-                  <span>{city} house cleaning services</span>
+                  <span>{city}</span>
+                  {zips ? <small>{zips.split(",").slice(0, 3).join(",")}</small> : null}
                 </Link>
               );
             })}
             {home
-              ? fresnoNeighborhoods.map((city) => (
-                  <Link key={city} href={`/cleaning-services-${citySlug(city)}`}>
-                    <span>House cleaning in {city}</span>
-                  </Link>
-                ))
+              ? fresnoNeighborhoods.map((city) => {
+                  const slug = citySlug(city);
+                  const zips = CITY_ZIP_NOTES[slug];
+                  return (
+                    <Link key={city} href={`/cleaning-services-${slug}`}>
+                      <span>{city}</span>
+                      {zips ? <small>{zips}</small> : null}
+                    </Link>
+                  );
+                })
               : null}
           </nav>
         </div>

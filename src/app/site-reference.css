@@ -97,15 +97,31 @@
   .site-scope-visual img { width: 100%; height: auto; }
   .site-local-intro { padding-block: 32px; border-block: 1px solid var(--color-hairline); }
   .site-local-intro p { max-width: 66ch; font-size: 17px; line-height: 1.6; color: var(--color-slate); }
+  /* Smooth progressive-enhancement accordions (Modern Web Guidance ::details-content) */
   .site-disclosures { border-top: 1px solid var(--color-hairline); }
-  .site-disclosures details { border-bottom: 1px solid var(--color-hairline); }
-  .site-disclosures summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 56px; padding-block: 16px; cursor: pointer; list-style: none; font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--color-ink); }
+  .site-disclosures details { border-bottom: 1px solid var(--color-hairline); transition: background-color var(--motion-press); }
+  .site-disclosures details[open] { background: color-mix(in oklab, var(--color-selected) 45%, transparent); }
+  .site-disclosures summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 56px; padding: 15px 6px; cursor: pointer; list-style: none; font-size: 16px; line-height: 1.45; font-weight: 700; color: var(--color-ink); transition: color var(--motion-press); }
+  .site-disclosures summary:hover { color: var(--color-primary); }
   .site-disclosures summary::-webkit-details-marker { display: none; }
-  .site-disclosures summary::after { content: "+"; flex-shrink: 0; color: var(--color-primary); font-size: 22px; font-weight: 400; transition: transform var(--motion-ui); }
-  .site-disclosures details[open] > summary::after { transform: rotate(45deg); }
+  .site-disclosures summary::after { content: "+"; flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--color-selected); color: var(--color-primary); font-size: 20px; font-weight: 400; line-height: 1; transition: transform var(--motion-ui), background-color var(--motion-ui), color var(--motion-ui); }
+  .site-disclosures details[open] > summary::after { transform: rotate(45deg); background: var(--color-primary); color: var(--color-on-primary); }
   .site-disclosures summary > span[aria-hidden="true"] { display: none; }
-  .site-disclosures details > :last-child { padding-bottom: 24px; }
-  .site-disclosures details p, .site-disclosures details ul, .site-disclosures details dl, .site-disclosures details ol { max-width: 66ch; margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--color-slate); }
+  .site-disclosures details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .site-disclosures details:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-disclosures details::details-content {
+      transition: block-size 240ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 240ms allow-discrete;
+    }
+  }
+  .site-disclosures details > :last-child { padding: 0 6px 20px; }
+  .site-disclosures details p, .site-disclosures details ul, .site-disclosures details dl, .site-disclosures details ol { max-width: 66ch; margin-top: 4px; font-size: 15.5px; line-height: 1.6; color: var(--color-slate); }
   .site-disclosures ul, .site-disclosures ol { padding-left: 20px; list-style: disc; }
   .site-disclosures li + li { margin-top: 8px; }
   .site-disclosures dt { font-weight: 700; color: var(--color-ink); }
@@ -202,7 +218,7 @@
   .site-scope-disclosures { display: grid; gap: 16px; margin-top: 24px; }
 
   @media (max-width: 639px) {
-    .home-reference .ns-section, .site-reference .ns-section, .site-reference .site-section { padding-block: 64px; }
+    .home-reference .ns-section, .site-reference .ns-section, .site-reference .site-section { padding-block: 52px; }
     .site-hero { gap: 14px; padding: 16px 20px 28px; }
     .site-breadcrumbs { margin-bottom: 4px; }
     .site-hero-description { margin-top: 8px; font-size: 16px; line-height: 1.5; }

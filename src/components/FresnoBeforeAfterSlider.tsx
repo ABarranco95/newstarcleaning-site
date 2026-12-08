@@ -14,6 +14,7 @@ import {
 export interface FresnoBeforeAfterSliderProps {
   leadBeforeImage?: ReactNode;
   leadAfterImage?: ReactNode;
+  showFooterLink?: boolean;
 }
 
 type SurfaceTab = {
@@ -112,6 +113,7 @@ function clampPosition(value: number): number {
 export default function FresnoBeforeAfterSlider({
   leadBeforeImage,
   leadAfterImage,
+  showFooterLink = true,
 }: FresnoBeforeAfterSliderProps) {
   const [activeId, setActiveId] = useState<string>(SURFACE_TABS[0].id);
   const [pos, setPos] = useState<number>(50);
@@ -185,7 +187,7 @@ export default function FresnoBeforeAfterSlider({
       <div
         role="tablist"
         aria-label="Room and surface comparison tabs"
-        className="flex max-w-full flex-nowrap items-center gap-6 overflow-x-auto border-b border-hairline sm:gap-8"
+        className="ns-scroll-tabs flex max-w-full flex-nowrap items-center gap-6 overflow-x-auto border-b border-hairline sm:gap-8"
       >
         {SURFACE_TABS.map((surface) => {
           const selected = surface.id === activeSurface.id;
@@ -256,7 +258,7 @@ export default function FresnoBeforeAfterSlider({
             </div>
 
             <span
-              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-sm bg-navy px-2.5 py-1 text-sm font-bold leading-snug text-on-dark transition-opacity duration-150 ${
+              className={`pointer-events-none absolute top-3 left-3 z-10 rounded-sm bg-ink/80 px-2.5 py-1 text-sm font-bold leading-snug text-on-dark backdrop-blur-sm transition-opacity duration-150 ${
                 pos < 14 ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -364,14 +366,16 @@ export default function FresnoBeforeAfterSlider({
             </div>
           </div>
 
-          <div className="border-t border-hairline pt-4">
-            <Link
-              href="/our-work"
-              className="inline-flex min-h-12 items-center text-base font-bold text-primary underline underline-offset-4 hover:text-ink"
-            >
-              See all real job photos
-            </Link>
-          </div>
+          {showFooterLink ? (
+            <div className="border-t border-hairline pt-4">
+              <Link
+                href="/our-work"
+                className="inline-flex min-h-12 items-center text-base font-bold text-primary underline underline-offset-4 hover:text-ink"
+              >
+                See all real job photos
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

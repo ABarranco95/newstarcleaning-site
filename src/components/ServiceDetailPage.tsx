@@ -11,6 +11,7 @@ import PricePicker from "@/components/PricePicker";
 import PriceCtaBand from "@/components/PriceCtaBand";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import SectionActionPair from "@/components/SectionActionPair";
 import WorkPhoto from "@/components/WorkPhoto";
 import { bathroomResultPhotos, homeResultPhotos, pickUnusedPhoto } from "@/lib/realWorkPhotos";
@@ -157,7 +158,9 @@ export default function ServiceDetailPage({
             </div>
             <GoogleRating prominent />
           </div>
-          <ReviewCards topic={reviewTopics[service.slug]} lead />
+          <ReviewCarouselShell count={3}>
+            <ReviewCards topic={reviewTopics[service.slug]} lead />
+          </ReviewCarouselShell>
           <SectionActionPair
             priceAnchorHref="#price"
             ctaLocation={`service_${service.slug}_reviews`}
@@ -395,62 +398,10 @@ export default function ServiceDetailPage({
         <div className="site-split">
           <div className="site-copy lg:sticky lg:top-28 lg:self-start">
             <h2>Good to know before you book</h2>
-
-            <div className="site-links">
-              {[
-                { city: "Fresno", href: `/${service.slug}-fresno` },
-                { city: "Clovis", href: `/${service.slug}-clovis` },
-                { city: "Madera", href: `/${service.slug}-madera` },
-                { city: "North Fresno", href: `/${service.slug}-north-fresno` },
-                { city: "Woodward Park", href: `/${service.slug}-woodward-park` },
-                { city: "Fig Garden", href: `/${service.slug}-fig-garden` },
-                { city: "Tower District", href: `/${service.slug}-tower-district` },
-              ].map(({ city, href }) => (
-                <Link key={city} href={href} className="home-text-link">
-                  {isDeep
-                    ? `Deep cleaning in ${city}`
-                    : isMoveOut
-                      ? `Move-out cleaning in ${city}`
-                      : `Standard cleaning in ${city}`}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-col items-start gap-2">
-              <Link href="/pricing" className="home-text-link">
-                2026 flat-rate pricing by home size
-              </Link>
-              <Link href={costGuide.href} className="home-text-link">
-                {costGuide.label}
-              </Link>
-              <Link
-                href={
-                  service.slug === "deep-cleaning"
-                    ? "/services/standard-cleaning"
-                    : "/services/deep-cleaning"
-                }
-                className="home-text-link"
-              >
-                Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
-              </Link>
-              <Link href="/maid-service-fresno" className="home-text-link">
-                Recurring maid service in Fresno and Clovis
-              </Link>
-              <Link href="/apartment-cleaning-fresno" className="home-text-link">
-                Apartment cleaning in Fresno and Clovis
-              </Link>
-              <Link href="/airbnb-cleaning-fresno" className="home-text-link">
-                Airbnb and short-term rental turnover cleaning
-              </Link>
-              {isMoveOut && (
-                <Link
-                  href="/blog/move-out-cleaning-checklist-before-inspection"
-                  className="home-text-link"
-                >
-                  Fresno rental turnover guide
-                </Link>
-              )}
-            </div>
+            <p className="site-intro">
+              Straight answers on flat-rate pricing, what crews bring, scheduling windows, and our
+              24-hour re-clean policy for {service.name.toLowerCase()}.
+            </p>
 
             {directBookingUrl ? (
               <div className="site-actions">
@@ -465,11 +416,20 @@ export default function ServiceDetailPage({
                     className="home-button"
                   />
                 </Suspense>
+                <Link href="/contact" className="home-text-link">
+                  Still have questions? Contact us
+                </Link>
               </div>
-            ) : null}
+            ) : (
+              <div className="site-actions">
+                <Link href="/contact" className="home-text-link">
+                  Still have questions? Contact us
+                </Link>
+              </div>
+            )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             {service.faqs && service.faqs.length > 0 && (
               <div className="site-disclosures">
                 {service.faqs.map((faq) => (
@@ -483,11 +443,81 @@ export default function ServiceDetailPage({
                 ))}
               </div>
             )}
-            <Link href="/contact" className="home-text-link mt-4">
-              Still have questions? Contact us
-            </Link>
           </div>
         </div>
+
+        <div className="se-book-resources">
+          <div className="se-resource-group">
+            <h3 className="se-resource-title">
+              {isDeep
+                ? "Deep cleaning by city and neighborhood"
+                : isMoveOut
+                  ? "Move-out cleaning by city and neighborhood"
+                  : "Standard cleaning by city and neighborhood"}
+            </h3>
+            <div className="se-city-grid">
+              {[
+                { city: "Fresno", href: `/${service.slug}-fresno` },
+                { city: "Clovis", href: `/${service.slug}-clovis` },
+                { city: "Madera", href: `/${service.slug}-madera` },
+                { city: "North Fresno", href: `/${service.slug}-north-fresno` },
+                { city: "Woodward Park", href: `/${service.slug}-woodward-park` },
+                { city: "Fig Garden", href: `/${service.slug}-fig-garden` },
+                { city: "Tower District", href: `/${service.slug}-tower-district` },
+              ].map(({ city, href }) => (
+                <Link key={city} href={href} className="se-city-tile">
+                  <span>{city}</span>
+                  <small>
+                    {isDeep ? "Deep clean" : isMoveOut ? "Move-out" : "Standard"}
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <details className="se-guides-disclosure">
+            <summary className="se-guides-summary">
+              <span>Pricing guides &amp; related cleaning services</span>
+              <span className="se-guides-caret" aria-hidden="true">+</span>
+            </summary>
+            <div className="se-guides-grid">
+              <Link href="/pricing" className="se-guide-chip">
+                2026 flat-rate pricing by home size
+              </Link>
+              <Link href={costGuide.href} className="se-guide-chip">
+                {costGuide.label}
+              </Link>
+              <Link
+                href={
+                  service.slug === "deep-cleaning"
+                    ? "/services/standard-cleaning"
+                    : "/services/deep-cleaning"
+                }
+                className="se-guide-chip"
+              >
+                Compare {service.slug === "deep-cleaning" ? "standard" : "deep"} cleaning
+              </Link>
+              <Link href="/maid-service-fresno" className="se-guide-chip">
+                Recurring maid service in Fresno and Clovis
+              </Link>
+              <Link href="/apartment-cleaning-fresno" className="se-guide-chip">
+                Apartment cleaning in Fresno and Clovis
+              </Link>
+              <Link href="/airbnb-cleaning-fresno" className="se-guide-chip">
+                Airbnb and short-term rental turnover cleaning
+              </Link>
+              {isMoveOut && (
+                <Link
+                  href="/blog/move-out-cleaning-checklist-before-inspection"
+                  className="se-guide-chip"
+                >
+                  Fresno rental turnover guide
+                </Link>
+              )}
+            </div>
+          </details>
+        </div>
+
         <SectionActionPair
           priceAnchorHref="#price"
           ctaLocation={`service_${service.slug}_local`}
