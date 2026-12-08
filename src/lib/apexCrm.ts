@@ -40,6 +40,7 @@ type LeadPayload = {
 
 type LeadRoutingResult = {
   success: boolean;
+  handoffToken?: string;
   metadata: {
     apex: {
       configured: boolean;
@@ -201,8 +202,18 @@ export async function submitLeadToApex(
 
     const receipt: unknown = response.ok ? await response.json().catch(() => null) : null;
     if (response.ok && isAcceptedLeadReceipt(receipt)) {
+      const rawHandoffToken =
+        receipt && typeof receipt === "object" && !Array.isArray(receipt)
+          ? (receipt as Record<string, unknown>).handoffToken
+          : undefined;
+      const handoffToken =
+        typeof rawHandoffToken === "string" &&
+        /^[A-Za-z0-9._-]{20,1024}$/.test(rawHandoffToken.trim())
+          ? rawHandoffToken.trim()
+          : undefined;
       const result: LeadRoutingResult = {
         success: true,
+        ...(handoffToken ? { handoffToken } : {}),
         metadata: {
           apex: {
             configured: true,
