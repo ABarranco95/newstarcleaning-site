@@ -119,9 +119,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "We could not confirm receipt. Please retry or call us." }, { status: 502 });
     }
 
+    const rawHandoffToken =
+      receipt && typeof receipt === "object" && !Array.isArray(receipt)
+        ? (receipt as Record<string, unknown>).handoffToken
+        : undefined;
+    const handoffToken =
+      typeof rawHandoffToken === "string" && /^[A-Za-z0-9._-]{20,1024}$/.test(rawHandoffToken)
+        ? rawHandoffToken
+        : undefined;
+
     return NextResponse.json(
       {
         success: true,
+        ...(handoffToken ? { handoffToken } : {}),
         metadata: { apex: { configured: true, success: true, status: apexRes.status } },
       },
       { status: 201 }

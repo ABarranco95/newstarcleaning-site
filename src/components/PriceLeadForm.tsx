@@ -20,6 +20,7 @@ import {
   navigatePaidBookingSameTab,
   shouldNavigateSameTabOnMobile,
   startBookingPrefill,
+  validHandoffToken,
   type BookingPrefillPayload,
 } from "@/lib/bookingPrefill";
 import { business as BUSINESS } from "@/lib/business";
@@ -178,6 +179,7 @@ type SentState = {
   ready: boolean;
   market: "fresno";
   acceptedSnapshot: BookingPrefillPayload | null;
+  handoffToken?: string;
   accepted: boolean;
   commercial: boolean;
 };
@@ -186,6 +188,7 @@ type LeadResponse = {
   error?: string;
   details?: unknown;
   filtered?: boolean;
+  handoffToken?: string;
   metadata?: { apex?: { success?: boolean } };
 };
 
@@ -793,6 +796,11 @@ function PriceLeadFormContent({
         trackLeadConversion({ source, service: leadService, city: postal || contact.city, page: page(), leadType: "quote_request" });
       }
 
+      const handoffToken =
+        apexAccepted && validHandoffToken(data.handoffToken)
+          ? data.handoffToken
+          : undefined;
+
       const summaryLine = walkthrough
         ? ""
         : `${serviceCaption(draft.service)}, ${draft.bedrooms} bed, ${draft.bathrooms} bath, ${sizeSummary}${postedZip ? `, ${postedZip}` : ""}`;
@@ -808,6 +816,7 @@ function PriceLeadFormContent({
         ready: Boolean(ready && !ready.onlineBookingBlocked),
         market: marketId,
         acceptedSnapshot: apexAccepted ? submittedSnapshot : null,
+        ...(handoffToken ? { handoffToken } : {}),
         accepted: apexAccepted && submittedSnapshot !== null,
         commercial: walkthrough,
       });
@@ -1272,7 +1281,7 @@ function PriceLeadFormContent({
           </p>
           {resolvedBookingUrl && sent.accepted && !sent.commercial && sent.ready ? (
             <div className="nq-sent-book">
-              <BookingPrefillLink baseUrl={resolvedBookingUrl} snapshot={sent.acceptedSnapshot} onRelease={() => setSent((current) => current ? { ...current, acceptedSnapshot: null } : current)} />
+              <BookingPrefillLink baseUrl={resolvedBookingUrl} snapshot={sent.acceptedSnapshot} handoffToken={sent.handoffToken} onRelease={() => setSent((current) => current ? { ...current, acceptedSnapshot: null } : current)} />
               <p className="nq-note">Rather not wait? Pick your day and time now. You review the price before you confirm.</p>
             </div>
           ) : null}

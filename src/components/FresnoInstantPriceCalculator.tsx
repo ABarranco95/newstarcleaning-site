@@ -13,6 +13,7 @@ import {
 import {
   acceptedPrefillSnapshot,
   bookingAttributionSnapshot,
+  validHandoffToken,
   type BookingPrefillPayload,
 } from "@/lib/bookingPrefill";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
@@ -68,6 +69,7 @@ type TextQuoteResponse = {
   error?: string;
   details?: unknown;
   filtered?: boolean;
+  handoffToken?: string;
   metadata?: { apex?: { success?: boolean } };
 };
 
@@ -192,6 +194,7 @@ export default function FresnoInstantPriceCalculator({
     fullName: string;
     phone: string;
   } | null>(null);
+  const [unlockedHandoffToken, setUnlockedHandoffToken] = useState<string>("");
   const [textQuoteName, setTextQuoteName] = useState<string>("");
   const [textQuotePhone, setTextQuotePhone] = useState<string>("");
   const [textQuoteSmsOptIn, setTextQuoteSmsOptIn] = useState<boolean>(false);
@@ -256,6 +259,7 @@ export default function FresnoInstantPriceCalculator({
           fullName?: string;
           phone?: string;
           zip?: string;
+          handoffToken?: string;
         };
         if (
           saved &&
@@ -275,6 +279,9 @@ export default function FresnoInstantPriceCalculator({
             fullName: (saved.fullName || saved.firstName).trim(),
             phone: saved.phone.trim(),
           });
+          setUnlockedHandoffToken(
+            validHandoffToken(saved.handoffToken) ? saved.handoffToken : "",
+          );
           if (effectiveInitialZip || savedZip) {
             setPriceUnlocked(true);
           }
@@ -651,14 +658,20 @@ export default function FresnoInstantPriceCalculator({
       .join(" ");
 
     const firstName = cleanName.split(/\s+/)[0] || cleanName;
-    const persistUnlock = () => {
+    const persistUnlock = (handoffToken?: string) => {
       const identity = { firstName, fullName: cleanName, phone: cleanPhone };
+      const validToken = validHandoffToken(handoffToken) ? handoffToken : "";
       setUnlockedIdentity(identity);
+      setUnlockedHandoffToken(validToken);
       setPriceUnlocked(true);
       try {
         window.sessionStorage.setItem(
           "nsc_price_unlock_v1",
-          JSON.stringify({ ...identity, zip: cleanZip }),
+          JSON.stringify({
+            ...identity,
+            zip: cleanZip,
+            ...(validToken ? { handoffToken: validToken } : {}),
+          }),
         );
       } catch {
         // ignore storage errors
@@ -754,8 +767,12 @@ export default function FresnoInstantPriceCalculator({
         });
       }
 
+      const responseToken =
+        res.ok && data?.filtered !== true && validHandoffToken(data?.handoffToken)
+          ? data.handoffToken
+          : undefined;
       textQuoteSubmissionIdRef.current = "";
-      persistUnlock();
+      persistUnlock(responseToken);
     } catch {
       trackFunnelEvent("lead_submit_failed", {
         source: leadSource,
@@ -1266,6 +1283,14 @@ export default function FresnoInstantPriceCalculator({
                     bathrooms={String(baths)}
                     sqft={String(activePreset.sqft)}
                     addons={portalAddons}
+                    tier={
+                      service === "MOVE_OUT"
+                        ? moveOutTier === "COMPLETE"
+                          ? "complete"
+                          : "essentials"
+                        : undefined
+                    }
+                    handoffToken={unlockedHandoffToken || undefined}
                     refCode={referralHints.ref}
                     hood={referralHints.hood}
                     day={referralHints.day}

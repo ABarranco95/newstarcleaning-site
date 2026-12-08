@@ -13,8 +13,10 @@ import {
   bookingAttributionSnapshot,
   buildPaidBookingTargetUrl,
   navigatePaidBookingSameTab,
+  normalizeBookingTier,
   shouldNavigateSameTabOnMobile,
   startBookingPrefill,
+  validHandoffToken,
   type BookingPrefillPayload,
   type PrefillSendStatus,
 } from "@/lib/bookingPrefill";
@@ -53,6 +55,8 @@ type BookingPortalLinkProps = {
   bedrooms?: string;
   bathrooms?: string;
   addons?: readonly string[] | string;
+  tier?: string;
+  handoffToken?: string;
   refCode?: string;
   hood?: string;
   day?: string;
@@ -175,6 +179,8 @@ export default function BookingPortalLink({
   bedrooms,
   bathrooms,
   addons,
+  tier,
+  handoffToken,
   refCode,
   hood,
   day,
@@ -270,12 +276,21 @@ export default function BookingPortalLink({
     } else {
       url.searchParams.delete("nsc_unlocked");
     }
+    url.searchParams.delete("nsc_ht");
+    if (transferHomeDetails && validHandoffToken(handoffToken)) {
+      url.searchParams.set("nsc_ht", handoffToken);
+    }
+    url.searchParams.delete("nsc_tier");
+    const resolvedTier = normalizeBookingTier(tier);
+    if (resolvedTier) {
+      url.searchParams.set("nsc_tier", resolvedTier);
+    }
     url.searchParams.set(
       "utm_source_page",
       sourcePage ? `newstarcleaning.com${sourcePage}` : "newstarcleaning.com"
     );
     return url.toString();
-  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, refCode, hood, day, offer, home, snapshot, transferHomeDetails]);
+  }, [baseUrl, searchParams, service, city, frequency, sourcePage, zip, sqft, bedrooms, bathrooms, addons, tier, handoffToken, refCode, hood, day, offer, home, snapshot, transferHomeDetails]);
 
   // The correlation ID is minted at click time and stamped onto the anchor
   // before navigation, so the analytics event and the booking URL carry
@@ -332,6 +347,8 @@ export default function BookingPortalLink({
           zip: resolvedZip,
           frequency: knownHome.frequency,
           moveOutAddons: knownHome.moveOutAddons,
+          tier,
+          handoffToken: transferHomeDetails ? handoffToken : undefined,
           ref: referral.ref,
           hood: referral.hood,
           day: referral.day,

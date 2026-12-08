@@ -157,6 +157,21 @@ export function bookableUrlSqft(value?: string): string | undefined {
   return undefined;
 }
 
+const HANDOFF_TOKEN_PATTERN = /^[A-Za-z0-9._-]{20,1024}$/;
+
+export function validHandoffToken(value: unknown): value is string {
+  return typeof value === "string" && HANDOFF_TOKEN_PATTERN.test(value);
+}
+
+export function normalizeBookingTier(value: unknown): "complete" | "essentials" | undefined {
+  if (typeof value !== "string") return undefined;
+  const normalized = value.trim().toLowerCase();
+  if (normalized === "complete" || normalized === "essentials") {
+    return normalized;
+  }
+  return undefined;
+}
+
 export function buildPaidBookingTargetUrl(
   destination: string,
   input: {
@@ -167,6 +182,8 @@ export function buildPaidBookingTargetUrl(
     zip?: string;
     frequency?: string;
     moveOutAddons?: readonly string[];
+    tier?: string;
+    handoffToken?: string;
     ref?: string;
     hood?: string;
     day?: string;
@@ -187,6 +204,8 @@ export function buildPaidBookingTargetUrl(
     "nsc_baths",
     "nsc_frequency",
     "nsc_addons",
+    "nsc_tier",
+    "nsc_ht",
     "nsc_unlocked",
     "nsinternal",
     "ref",
@@ -213,6 +232,15 @@ export function buildPaidBookingTargetUrl(
   url.searchParams.set("nsc_market", "fresno");
   if (input.unlocked) {
     url.searchParams.set("nsc_unlocked", "1");
+  }
+  if (validHandoffToken(input.handoffToken)) {
+    url.searchParams.set("nsc_ht", input.handoffToken);
+  } else {
+    url.searchParams.delete("nsc_ht");
+  }
+  const normalizedTier = normalizeBookingTier(input.tier);
+  if (normalizedTier) {
+    url.searchParams.set("nsc_tier", normalizedTier);
   }
   if (input.service?.trim()) {
     url.searchParams.set("nsc_service", input.service.trim());

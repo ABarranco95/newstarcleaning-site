@@ -56,10 +56,14 @@ function extractNonPiiHints(snapshot: BookingPrefillPayload | null): NonPiiBooki
 export default function BookingPrefillLink({
   baseUrl,
   snapshot,
+  handoffToken,
+  tier,
   onRelease,
 }: {
   baseUrl: string;
   snapshot: BookingPrefillPayload | null;
+  handoffToken?: string;
+  tier?: string;
   onRelease: () => void;
 }) {
   const [nonPiiHints] = useState<NonPiiBookingHints>(() => extractNonPiiHints(snapshot));
@@ -89,6 +93,8 @@ export default function BookingPrefillLink({
             bedrooms={activeHints.bedrooms}
             bathrooms={activeHints.bathrooms}
             addons={activeHints.addons}
+            tier={tier}
+            handoffToken={handoffToken}
             snapshot={snapshot}
             sourcePage={sourcePage}
             ctaLocation={ctaLocation}
@@ -130,6 +136,8 @@ export default function BookingPrefillLink({
             zip: resolvedZip,
             frequency: hydratedSnapshot.frequency,
             moveOutAddons: hydratedSnapshot.moveOutAddons,
+            tier,
+            handoffToken,
             ref: referral.ref,
             hood: referral.hood,
             day: referral.day,
@@ -184,6 +192,7 @@ export default function BookingPrefillLink({
           bedrooms={activeHints.bedrooms}
           bathrooms={activeHints.bathrooms}
           addons={activeHints.addons}
+          tier={tier}
           sourcePage={sourcePage}
           ctaLocation={ctaLocation}
           transferHomeDetails={false}
