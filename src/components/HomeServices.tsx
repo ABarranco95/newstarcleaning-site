@@ -18,7 +18,7 @@ const choices = [
     includes: [
       "Kitchen counters, sink, stovetop, range hood, and empty microwave interior",
       "Bathrooms scrubbed and sanitized, mirrors polished, and floors vacuumed and mopped",
-      "All supplies, HEPA vacuums, and dry dusting of reachable blinds and window sills included",
+      "All cleaning supplies and equipment included, plus dusting of reachable blinds and window sills",
     ],
     photo: "kitchen-island-clean-new-star.webp",
     alt: "Kitchen island, cooktop and pendant lights",

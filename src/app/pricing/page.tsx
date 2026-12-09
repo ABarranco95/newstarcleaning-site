@@ -154,9 +154,9 @@ const pricingFaqs = [
       "Your first visit is priced at the one-time baseline (or a Deep Clean if the home needs a heavier initial reset) so the crew has time to bring every room up to standard. Your Weekly (-20%), Bi-weekly (-15%), or Monthly (-10%) savings apply on every ongoing visit after that, subject to the $165 minimum.",
   },
   {
-    question: "Are cleaning supplies, vacuums, and blind dusting extra?",
+    question: "Are cleaning supplies and equipment extra?",
     answer:
-      "No. Every visit includes all cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills at no extra supply fee. Heavy hand-washing of greasy or stained blind slats is optional at $15 per set.",
+      "No. All cleaning supplies and equipment are included at no extra supply fee. Heavy hand-washing of greasy or stained blind slats is optional at $15 per set.",
   },
   {
     question: "What is the difference between Move-Out Essentials Turnover and Complete Out-the-Door?",
@@ -196,7 +196,7 @@ export default function PricingPage() {
       {/* Section 1: Architectural Hero + Live Flat-Rate Calculator */}
       <SiteHero
         title="Fresno and Clovis house cleaning prices"
-        description="Upfront flat-rate pricing across Fresno, Clovis, and Madera with zero hourly surprises. Every visit includes supplies, HEPA vacuums, dry blind dusting, and liability insurance."
+        description="Upfront flat-rate pricing across Fresno, Clovis, and Madera with zero hourly surprises. All cleaning supplies and equipment included, plus liability insurance."
         photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -259,7 +259,7 @@ export default function PricingPage() {
             tabIndex={0}
             role="region"
             aria-labelledby="pricing-matrix-title"
-            className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper"
+            className="mt-8 overflow-x-auto rounded-lg border-[1.5px] border-[#cbd5e1] bg-paper"
           >
             <table className="w-full min-w-180 border-collapse text-left text-base text-ink">
               <caption className="sr-only">
@@ -267,25 +267,25 @@ export default function PricingPage() {
               </caption>
               <thead>
                 <tr className="border-b border-hairline bg-band-subtle text-sm font-bold text-navy">
-                  <th scope="col" className="px-5 py-4">
+                  <th scope="col" className="px-5 py-4 whitespace-nowrap">
                     Home size
                   </th>
-                  <th scope="col" className="px-4 py-4">
+                  <th scope="col" className="px-4 py-4 whitespace-nowrap">
                     Standard (one-time)
                   </th>
-                  <th scope="col" className="px-4 py-4">
+                  <th scope="col" className="px-4 py-4 whitespace-nowrap">
                     Weekly (-20%)
                   </th>
-                  <th scope="col" className="px-4 py-4">
+                  <th scope="col" className="px-4 py-4 whitespace-nowrap">
                     Bi-weekly (-15%)
                   </th>
-                  <th scope="col" className="px-4 py-4">
+                  <th scope="col" className="px-4 py-4 whitespace-nowrap">
                     Monthly (-10%)
                   </th>
-                  <th scope="col" className="px-4 py-4">
+                  <th scope="col" className="px-4 py-4 whitespace-nowrap">
                     Deep Clean
                   </th>
-                  <th scope="col" className="px-5 py-4">
+                  <th scope="col" className="px-5 py-4 whitespace-nowrap">
                     Move-In / Move-Out
                   </th>
                 </tr>
@@ -337,8 +337,7 @@ export default function PricingPage() {
               Move-out packages and flat add-on menu
             </h2>
             <p className="site-intro">
-              Every appointment includes professional cleaning supplies, color-coded microfiber
-              cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills. Add
+              All cleaning supplies and equipment included. Add
               only the interior appliance, window, or carpet work your home needs.
             </p>
           </div>
@@ -365,7 +364,7 @@ export default function PricingPage() {
                 <ul className="site-list">
                   <li>Empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out</li>
                   <li>Hand-wiped baseboards, doors, trim, switch plates, reachable vents, and ceiling fans</li>
-                  <li>Full bathroom descaling, kitchen counter/sink/stovetop detail, dry blind dusting, and edge-to-edge floors</li>
+                  <li>Full bathroom descaling, kitchen counter/sink/stovetop detail, and edge-to-edge floors</li>
                 </ul>
               </div>
 
@@ -412,7 +411,7 @@ export default function PricingPage() {
               tabIndex={0}
               role="region"
               aria-labelledby="pricing-addon-table-heading"
-              className="mt-5 overflow-x-auto rounded-lg border border-hairline bg-paper"
+              className="mt-5 overflow-x-auto rounded-lg border-[1.5px] border-[#cbd5e1] bg-paper"
             >
               <table className="w-full min-w-156 border-collapse text-left text-base text-ink">
                 <caption className="sr-only">
@@ -455,7 +454,7 @@ export default function PricingPage() {
           <SectionActionPair
             ctaLocation="pricing_addons"
             phoneLocation="pricing_addons"
-            note="Dry blind dusting, HEPA vacuums, color-coded cloths, and all supplies included on every visit."
+            note="All cleaning supplies and equipment included."
           />
         </div>
       </section>

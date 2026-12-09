@@ -20,23 +20,23 @@ const siteUrl = "https://newstarcleaning.com";
 export const metadata: Metadata = {
   title: { absolute: "45-Point House Cleaning Checklist | New Star Cleaning" },
   description:
-    "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. Supplies and dry blind dusting included.",
+    "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. All cleaning supplies and equipment included.",
   alternates: {
     canonical: "/checklist",
   },
   ...socialMetadata({
     title: "45-Point House Cleaning Checklist | New Star Cleaning",
     description:
-      "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. Supplies and dry blind dusting included.",
+      "Compare our room-by-room Standard, Deep, and Move-Out cleaning checklists for Fresno, Clovis & Madera homes. All cleaning supplies and equipment included.",
     url: `${siteUrl}/checklist`,
   }),
 };
 
 const faqs = [
   {
-    question: "Do you bring cleaning supplies and dust blinds?",
+    question: "Do you bring cleaning supplies and equipment?",
     answer:
-      "Yes. Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry dusting of reachable blinds and window sills. Hand-washing stained or grease-coated blind slats is an optional $15/set upgrade.",
+      "Yes. All cleaning supplies and equipment are included on every visit, so there is nothing for you to buy or set out. Hand-washing stained or grease-coated blind slats is an optional $15/set upgrade.",
   },
   {
     question: "Do you do laundry, dishes, organizing, or bed making?",
@@ -81,7 +81,7 @@ export default function ChecklistPage() {
       <SiteHero
         eyebrow="Fresno, Clovis & Madera"
         title="House cleaning checklist for Fresno and Clovis homes"
-        description="See every included task across Standard, Deep Clean, and Empty Move-Out, plus supplies and dry blind dusting included on every visit."
+        description="See every included task across Standard, Deep Clean, and Empty Move-Out. All cleaning supplies and equipment included."
         photo={homeResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
@@ -109,7 +109,7 @@ export default function ChecklistPage() {
           priceAnchorHref="/book-now"
           ctaLocation="checklist_hero"
           phoneLocation="checklist_hero"
-          note="All supplies, HEPA vacuums, and dry blind dusting included."
+          note="All cleaning supplies and equipment included."
         />
       </section>
 
@@ -156,7 +156,7 @@ export default function ChecklistPage() {
         <div>
           <h2 id="checklist-faqs-heading">Scope questions</h2>
           <p className="site-intro">
-            Clear answers on supplies, dry blind dusting, optional appliance interiors, and empty
+            Clear answers on supplies, optional appliance interiors, and empty
             move-out turnovers across Fresno, Clovis, and Madera.
           </p>
           <div className="site-links">

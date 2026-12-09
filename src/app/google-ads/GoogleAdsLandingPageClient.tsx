@@ -360,7 +360,7 @@ function PaidBrand() {
   return (
     <div aria-label="New Star Cleaning">
       <Image
-        src="/brand/nsc-lockup-horizontal-reverse.svg"
+        src="/brand/nsc-lockup-horizontal.svg"
         alt="New Star Cleaning"
         width={640}
         height={150}
@@ -427,8 +427,7 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
       <div className="site-section">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm leading-normal text-slate">Real New Star work</p>
-            <h2 id="paid-proof-title" className="mt-1.5 text-ink">
+            <h2 id="paid-proof-title" className="text-ink">
               Six real before-and-after results
             </h2>
           </div>
@@ -547,8 +546,7 @@ function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeR
       <div className="site-section">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm leading-normal text-slate">Customer feedback</p>
-            <h2 id="paid-reviews-title" className="mt-1.5 text-ink">What customers say on Google</h2>
+            <h2 id="paid-reviews-title" className="text-ink">What customers say on Google</h2>
           </div>
           <div className="paid-review-kicker">
             <GoogleGMark className="paid-google-g" />
@@ -725,6 +723,19 @@ export default function GoogleAdsLandingPageClient({
   const bookingFrequency = intentKey === "recurring" && (requestedFrequency === "weekly" || requestedFrequency === "biweekly" || requestedFrequency === "monthly") ? requestedFrequency : undefined;
   const heroPhoto = isBusinessRequest ? null : intentKey === "deep" ? PAID_HERO_PHOTOS.deep : intentKey === "move" ? PAID_HERO_PHOTOS.move : PAID_HERO_PHOTOS.house;
   const proofPoints = isBusinessRequest ? BUSINESS_POINTS : HOME_POINTS;
+  // Verbatim Google review shown as a bordered card beneath the hero photo (left column).
+  // The same node is also handed to PaidSearchQuoteForm as `decisionProof`, which no longer renders it.
+  const decisionProofNode = decisionReview ? (
+    <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
+      <div className="paid-decision-meta">
+        <StarRow className="ns-stars paid-stars-sm" />
+        <span>{decisionReview.author}, Google review</span>
+      </div>
+      <blockquote>
+        <p>&ldquo;{decisionReview.excerpt.join(" … ")}&rdquo;</p>
+      </blockquote>
+    </figure>
+  ) : null;
 
   useEffect(() => {
     captureFirstPaidTouch({
@@ -854,6 +865,7 @@ export default function GoogleAdsLandingPageClient({
                       <figcaption className="ns-sr">{heroPhoto.caption} · Real New Star work</figcaption>
                     </figure>
                   ) : null}
+                  {decisionProofNode}
                 </div>
               ) : null}
             </div>
@@ -894,17 +906,6 @@ export default function GoogleAdsLandingPageClient({
                   defaultFrequency={bookingFrequency}
                   isRecurringLane={intentKey === "recurring"}
                   directBookingUrl={residentialBookingUrl}
-                  decisionProof={decisionReview ? (
-                    <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
-                      <div className="paid-decision-meta">
-                        <StarRow className="ns-stars paid-stars-sm" />
-                        <span>{decisionReview.author}, Google review</span>
-                      </div>
-                      <blockquote>
-                        <p>&ldquo;{decisionReview.excerpt.join(" … ")}&rdquo;</p>
-                      </blockquote>
-                    </figure>
-                  ) : null}
                 />
               )}
               <div className="paid-under-form">
@@ -978,28 +979,28 @@ export default function GoogleAdsLandingPageClient({
                   />
                 </Suspense>
               ) : null}
-              <div className="paid-closing-links">
-                <a href={business.phoneHref} className="paid-closing-chip" aria-label={`Call ${business.phoneDisplay}`}>
-                  <Icon name="phone" className="h-4 w-4" />
-                  <span>Call {business.phoneDisplay}</span>
-                </a>
-                <a
-                  href={business.phoneHref.replace("tel:", "sms:")}
-                  data-phone-location="paid_closing_text"
-                  className="paid-closing-chip"
-                  aria-label={`Text ${business.phoneDisplay}`}
-                >
-                  <Icon name="message" className="h-4 w-4" />
-                  <span>Text</span>
-                </a>
-              </div>
+              <a
+                href={business.phoneHref}
+                data-phone-location="paid_closing_call"
+                className="paid-closing-phone"
+                aria-label={`Call ${business.phoneDisplay}`}
+              >
+                Or call {business.phoneDisplay}
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       <footer className="paid-legal-footer">
-        <div className="home-wrap flex flex-col gap-2 text-sm text-white/85 sm:flex-row sm:items-center sm:justify-between">
+        <div className="home-wrap flex flex-col gap-3 text-sm text-white/85 sm:flex-row sm:items-center sm:justify-between">
+          <Image
+            src="/brand/nsc-lockup-horizontal-reverse.svg"
+            alt="New Star Cleaning"
+            width={640}
+            height={150}
+            className="paid-footer-mark"
+          />
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>
               <strong className="font-bold text-white">New Star Cleaning LLC</strong> · Fresno, Clovis &amp; Madera, CA ·

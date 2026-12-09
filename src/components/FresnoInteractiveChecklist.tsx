@@ -101,7 +101,7 @@ const ROOM_SECTIONS: RoomSection[] = [
       },
       {
         id: 8,
-        task: "Kitchen and dining floors vacuumed with HEPA equipment and mopped",
+        task: "Kitchen and dining floors vacuumed and mopped",
         inclusion: "all-visits",
       },
       {
@@ -228,7 +228,7 @@ const ROOM_SECTIONS: RoomSection[] = [
       },
       {
         id: 28,
-        task: "Carpeted rooms, stairs, and area rugs vacuumed with HEPA-grade equipment",
+        task: "Carpeted rooms, stairs, and area rugs vacuumed",
         inclusion: "all-visits",
       },
       {
@@ -473,10 +473,7 @@ export default function FresnoInteractiveChecklist() {
     <div className="fcl-wrap">
       <div className="fcl-standards">
         <strong>Included across every visit:</strong>
-        <span>
-          All professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum
-          equipment, and dry dusting of reachable blinds and window sills.
-        </span>
+        <span>All cleaning supplies and equipment, so there is nothing for you to buy or set out.</span>
       </div>
 
       <div className="fcl-sticky-bar">
@@ -601,10 +598,13 @@ export default function FresnoInteractiveChecklist() {
                         </div>
                       </div>
 
-                      <div className="fcl-task-status">
-                        {included ? (
+                      {included && item.inclusion !== "all-visits" ? (
+                        <div className="fcl-task-status">
                           <span className={badge.className}>{badge.label}</span>
-                        ) : (
+                        </div>
+                      ) : null}
+                      {!included ? (
+                        <div className="fcl-task-status">
                           <button
                             type="button"
                             onClick={() => setActiveTier(upgradeTier)}
@@ -612,8 +612,8 @@ export default function FresnoInteractiveChecklist() {
                           >
                             {upgradeText}
                           </button>
-                        )}
-                      </div>
+                        </div>
+                      ) : null}
                     </li>
                   );
                 })}

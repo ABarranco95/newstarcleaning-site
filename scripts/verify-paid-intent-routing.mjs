@@ -184,10 +184,10 @@ for (const intent of residentialIntents) {
   assert(result.text.includes("Text (559) 785-2822") && result.text.includes("Mon-Sat 8am-6pm · $0 today"), `${intent}: visible hero SMS action and hours + $0 today reassurance`);
   assert(result.text.includes("We bring all cleaning supplies and equipment") && result.text.includes("+$45") && result.text.includes("+$35") && result.text.includes("24-hour re-clean promise"), `${intent}: plain-English scope summary and 24-hour re-clean promise render above FAQ`);
   assert(result.text.includes("Request a quick quote or book online") && result.text.includes("Pay only after the clean is done"), `${intent}: process strip reflects honest two-path flow`);
-  const proof = form.props.decisionProof;
+  const proof = result.nodes.find((node) => node.type === "figure" && node.props?.["data-review-id"]);
   const reviewId = expectedDecisionReviews[intent];
   const existingReview = reviewsModule.exports.googleReviews.find((review) => review.id === reviewId);
-  assert(proof?.type === "figure" && proof.props["data-review-id"] === reviewId && existingReview?.excerpt.every((part) => existingReview.text.includes(part)), `${intent}: decision proof comes from a verbatim review in googleReviews`);
+  assert(proof?.type === "figure" && proof.props["data-review-id"] === reviewId && existingReview?.excerpt.every((part) => existingReview.text.includes(part)), `${intent}: decision proof renders a verbatim review in googleReviews`);
   const remaining = result.nodes.find((node) => node.props?.["data-boundary"] === "ReviewCards")?.props.reviews;
   assert(remaining?.length === 2 && remaining.every((review) => review.id !== reviewId && review.id !== "merle-f"), `${intent}: lower review strip has 2 unique reviews and excludes decision review and merle-f`);
 }

@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: "We clean, you inspect",
-    body: "Our crew brings all supplies and HEPA equipment. If something in the agreed scope was missed, tell us within 24 hours and we return at no charge.",
+    body: "Our crew brings all cleaning supplies and equipment. If something in the agreed scope was missed, tell us within 24 hours and we return at no charge.",
   },
 ];
 

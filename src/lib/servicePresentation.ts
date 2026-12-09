@@ -39,10 +39,10 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
   "standard-cleaning": {
     photo: homeResultPhotos[2],
     summary:
-      "For an already maintained home. Kitchens, bathrooms, reachable blinds and window sills, dusting, and floors on a weekly, bi-weekly, or monthly schedule, with all supplies and HEPA vacuums included.",
+      "For an already maintained home. Kitchens, bathrooms, reachable blinds and window sills, dusting, and floors on a weekly, bi-weekly, or monthly schedule, with all cleaning supplies and equipment included.",
     boundary:
       "Heavy buildup may need a deep clean first. Oven, fridge, cabinet interiors, interior windows, heavy hand-washed blind slats ($15/set), and carpet shampooing are optional add-ons.",
-    lead: "For a home that needs steady upkeep. We scrub the sinks, sanitize the bathrooms, wipe the kitchen surfaces, dry-dust reachable blinds and window sills, and vacuum and mop the floors with our own supplies and HEPA equipment.",
+    lead: "For a home that needs steady upkeep. We scrub the sinks, sanitize the bathrooms, wipe the kitchen surfaces, dust reachable blinds and window sills, and vacuum and mop the floors with our own supplies and equipment.",
     proofLayout: "cadence",
     proofPhotos: [
       homeResultPhotos[0],
@@ -57,7 +57,7 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
       "Everything in Standard plus dedicated time for heavy shower-glass mineral descaling, hand-wiped baseboards, door frames, switch plates, vent covers, ceiling fans, and reachable fixtures.",
     boundary:
       "Oven, fridge, cabinet interiors, interior windows, heavy hand-washed blind slats ($15/set), and carpet shampooing are optional add-ons.",
-    lead: "For the buildup you notice every time you walk past it. We bring all supplies and HEPA equipment, clean the kitchen, bathrooms, reachable blinds, and floors, then spend extra time on shower glass, baseboards, door frames, and fixtures.",
+    lead: "For the buildup you notice every time you walk past it. We bring all cleaning supplies and equipment, clean the kitchen, bathrooms, reachable blinds, and floors, then spend extra time on shower glass, baseboards, door frames, and fixtures.",
     proofLayout: "reveal",
     proofPhotos: [
       bathroomResultPhotos[1],
@@ -72,7 +72,7 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
   "move-out-cleaning": {
     photo: emptyHomeResultPhotos[5],
     summary:
-      "Essentials Turnover covers the full empty home: kitchens, bathrooms, edge-to-edge floors, baseboards, dry-dusted blinds, and empty kitchen/bath cabinets, drawers, pantry shelves, and closets inside and out.",
+      "Essentials Turnover covers the full empty home: kitchens, bathrooms, edge-to-edge floors, baseboards, dusted blinds, and empty kitchen/bath cabinets, drawers, pantry shelves, and closets inside and out.",
     boundary:
       "Oven and refrigerator interiors, interior window glass and tracks, heavy hand-washed blind slats ($15/set), and carpet shampooing are optional add-ons (or bundle fridge, oven, and auto-sized windows in 1 click with Complete Out-the-Door). Deposit returns are not guaranteed.",
     lead: "Moving out or getting the keys? Essentials Turnover cleans the empty home's kitchen, bathrooms, baseboards, reachable blinds, and floors, with empty cabinets, drawers, pantry shelves, and closets included inside and out.",

@@ -96,7 +96,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "When is my card charged and do your Fresno cleaners bring supplies?",
         answer:
-          "Yes. Our cleaners bring all professional supplies, color-coded microfiber cloths, and HEPA vacuums, and dry dusting of reachable blinds and sills is included. We carry general liability insurance with a COI available on request. Nothing is charged at booking: a temporary hold is placed within 24 hours of arrival and captured only after completion.",
+          "Yes. Our cleaners bring all cleaning supplies and equipment, and dusting of reachable blinds and sills is included. We carry general liability insurance with a COI available on request. Nothing is charged at booking: a temporary hold is placed within 24 hours of arrival and captured only after completion.",
       },
     ],
     guideLinks: [
@@ -165,7 +165,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "Do your Clovis house cleaners bring their own supplies?",
         answer:
-          "Yes. We bring professional supplies, separate color-coded microfiber cloths for kitchens and bathrooms, and HEPA vacuums, with dry dusting of reachable blinds and sills included. We carry general liability insurance (COI available on request). Let us know ahead of time if your stone counters or hardwood floors need a specific product.",
+          "Yes. We bring all cleaning supplies and equipment, with dusting of reachable blinds and sills included. We carry general liability insurance (COI available on request). Let us know ahead of time if your stone counters or hardwood floors need a specific product.",
       },
     ],
     guideLinks: [

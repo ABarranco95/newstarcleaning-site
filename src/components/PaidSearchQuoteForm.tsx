@@ -17,9 +17,9 @@ type PaidServiceValue =
   | "Standard recurring cleaning";
 
 const SERVICE_OPTIONS: ReadonlyArray<{ value: PaidServiceValue; label: string }> = [
-  { value: "Move-in / move-out cleaning", label: "Move-In / Move-Out" },
-  { value: "Deep cleaning", label: "Deep Clean" },
-  { value: "Standard recurring cleaning", label: "Standard Clean" },
+  { value: "Move-in / move-out cleaning", label: "Move-Out" },
+  { value: "Deep cleaning", label: "Deep" },
+  { value: "Standard recurring cleaning", label: "Standard" },
 ];
 
 const FREQUENCY_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
@@ -123,7 +123,6 @@ export default function PaidSearchQuoteForm({
   directBookingUrl = null,
   title = "Get Your Free Quote",
   subtitle = "Share a few quick details about your home and we'll call or text you shortly to get your quote dialed in.",
-  decisionProof,
 }: PaidSearchQuoteFormProps) {
   const uid = useId();
   const field = (name: string) => `${uid}-${name}`;
@@ -477,34 +476,6 @@ export default function PaidSearchQuoteForm({
         <p>{subtitle}</p>
       </div>
 
-      {directBookingUrl ? (
-        <div className="paid-top-selfbook-strip">
-          <span>Want your exact price now?</span>
-          <Suspense
-            fallback={
-              <a href={directBookingUrl} className="paid-top-selfbook-link">
-                See Your Price &amp; Book Online
-              </a>
-            }
-          >
-            <BookingPortalLink
-              baseUrl={directBookingUrl}
-              sourcePage="/google-ads"
-              ctaLocation="paid_hero_top_book_online"
-              service={service}
-              bedrooms={bedrooms}
-              bathrooms={bathrooms}
-              zip={extractedZip}
-              city={!extractedZip ? bookingCity : undefined}
-              frequency={activeFrequency || undefined}
-              label="See Your Price & Book Online"
-              className="paid-top-selfbook-link"
-              showIcon={true}
-            />
-          </Suspense>
-        </div>
-      ) : null}
-
       <form
         ref={formRef}
         onSubmit={handleSubmit}
@@ -825,8 +796,6 @@ export default function PaidSearchQuoteForm({
           </p>
         </div>
       ) : null}
-
-      {decisionProof}
     </div>
   );
 }

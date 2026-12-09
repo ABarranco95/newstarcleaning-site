@@ -7,10 +7,11 @@
   }
   .paid-reference .paid-wordmark { width: 156px; height: auto; }
 
+  /* Daylight Studio v5 chrome: crisp gallery-white bar, matches HomeHeader */
   .paid-topbar {
-    background: #0e2a4d;
-    color: #ffffff;
-    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    background: #ffffff;
+    color: #0b1528;
+    border-bottom: 1px solid #cbd5e1;
   }
 
   /* Header actions (10px architectural radius, >= 48px coarse touch target, tabular phone) */
@@ -24,16 +25,17 @@
     padding-inline: 0;
     gap: 6px;
     border-radius: 10px;
-    border: 1px solid rgb(255 255 255 / 24%);
-    background: rgb(255 255 255 / 8%);
-    color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0b1528;
     font-size: 14px;
     font-weight: 700;
-    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
   .paid-header-icon-btn:hover {
-    background: rgb(255 255 255 / 16%);
-    border-color: rgb(255 255 255 / 46%);
+    background: #f3f7fc;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
   }
   .paid-header-icon-btn:active { transform: scale(0.985); }
   .paid-header-icon-btn .ns-icon { width: 18px; height: 18px; }
@@ -45,20 +47,22 @@
     min-height: 44px;
     padding: 8px 14px;
     border-radius: 10px;
-    border: 1px solid rgb(255 255 255 / 26%);
-    background: rgb(255 255 255 / 10%);
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
     white-space: nowrap;
     font-size: 15px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: #ffffff;
+    color: #0b1528;
     text-decoration: none;
-    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1);
   }
   .paid-reference .home-header-quote:hover {
-    background: rgb(255 255 255 / 18%);
-    border-color: rgb(255 255 255 / 50%);
+    background: #f3f7fc;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
   }
+  .paid-reference .home-header-quote .ns-icon { color: #1d4ed8; }
   .paid-reference .home-header-quote:active { transform: scale(0.985); }
   .paid-reference .home-header-quote .ns-icon { width: 16px; height: 16px; flex-shrink: 0; }
 
@@ -106,14 +110,14 @@
     color: #1d4ed8;
   }
   .paid-h1 {
-    max-width: 19ch;
+    max-width: 22ch;
     font-family: var(--font-display, "Plus Jakarta Sans", system-ui, sans-serif);
     font-size: clamp(2.15rem, 1.75rem + 1.9vw, 3.15rem);
     font-weight: 700;
     font-style: normal;
     letter-spacing: -0.025em;
     line-height: 1.08;
-    text-wrap: balance;
+    text-wrap: pretty;
     color: #0b1528;
   }
   .paid-reference h2 {
@@ -157,8 +161,8 @@
     gap: 5px;
   }
   .paid-google-g { width: 15px; height: 15px; flex-shrink: 0; }
-  .paid-stars svg { width: 14px; height: 14px; color: #2563eb; }
-  .paid-stars-sm svg { width: 14px; height: 14px; color: #2563eb; }
+  .paid-stars svg { width: 14px; height: 14px; color: #f59e0b; fill: #f59e0b; }
+  .paid-stars-sm svg { width: 14px; height: 14px; color: #f59e0b; fill: #f59e0b; }
   .paid-trust-facts { font-weight: 700; color: #0b1528; }
 
   /* Real-work hero photograph & /lp before-after pair (14px architectural frame, border only, zero shadow combo) */
@@ -212,10 +216,10 @@
   .paid-reference .qf {
     padding: 20px;
     overflow: hidden;
-    border: 1px solid rgb(14 42 77 / 0.18);
+    border: 1.5px solid #cbd5e1;
     border-radius: 14px;
     background: #ffffff;
-    box-shadow: 0 24px 56px -20px rgb(11 21 40 / 0.15);
+    box-shadow: var(--shadow-sheet);
     color: #0b1528;
   }
   .paid-reference .fresno-starter-card {
@@ -230,8 +234,8 @@
   .paid-flow-form .qf-head {
     margin: -20px -20px 16px;
     padding: 14px 20px;
-    background: linear-gradient(135deg, #0e2a4d 0%, #13386d 100%);
-    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
   }
   .paid-flow-form .qf-head h2 {
     font-family: var(--font-display, "Plus Jakarta Sans", system-ui, sans-serif);
@@ -239,7 +243,7 @@
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.018em;
-    color: #ffffff;
+    color: #0b1528;
   }
   .paid-flow-form .qf-head p {
     display: block;
@@ -247,7 +251,7 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 1.45;
-    color: #dbeafe;
+    color: #475872;
   }
 
   /* Single-screen paid quote form controls + Path B self-booking divider */
@@ -255,6 +259,7 @@
     padding-inline: 6px;
     text-align: center;
     line-height: 1.2;
+    white-space: nowrap;
   }
   .paid-freq-segments {
     display: grid;
@@ -262,7 +267,7 @@
     gap: 4px;
     padding: 4px;
     border-radius: 10px;
-    border: 1px solid #d9e3f0;
+    border: 1.5px solid #cbd5e1;
     background: #f3f7fc;
   }
   .paid-freq-segments label { position: relative; min-width: 0; margin: 0; }
@@ -294,35 +299,6 @@
   }
   .paid-sms-consent input {
     margin-top: 2px;
-  }
-  .paid-top-selfbook-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 12px;
-    margin: -16px -20px 14px;
-    padding: 4px 20px;
-    border-bottom: 1px solid #d9e3f0;
-    background: #f3f7fc;
-    font-size: 14px;
-    line-height: 1.35;
-    color: #334155;
-  }
-  .paid-top-selfbook-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 44px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #1d4ed8;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .paid-top-selfbook-link:hover {
-    color: #0b1528;
   }
   .paid-note-toggle {
     display: inline-flex;
@@ -469,17 +445,18 @@
     color: #0b1528;
   }
 
-  /* Recessed Segmented Control (10px outer -> 6px active Twilight Sapphire thumb) */
+  /* Recessed Segmented Control (10px outer to 6px active Twilight Sapphire thumb) */
   .paid-flow-form .ns-price-segments {
     gap: 4px;
     padding: 4px;
     border-radius: 10px;
-    border: 1px solid #d9e3f0;
+    border: 1.5px solid #cbd5e1;
     background: #f3f7fc;
   }
   .paid-flow-form .ns-price-segments span {
     min-height: 44px;
     border-radius: 6px;
+    white-space: nowrap;
     font-size: 14px;
     font-weight: 700;
     color: #475872;
@@ -518,7 +495,7 @@
   .paid-reference .qf-input {
     min-height: 48px;
     padding: 8px 12px;
-    border: 1px solid rgb(71 88 114 / 45%);
+    border: 1.5px solid #8fa3bf;
     border-radius: 10px;
     font-size: 16px;
     font-weight: 400;
@@ -532,7 +509,7 @@
   .paid-flow-form .ns-price-fields input:hover,
   .paid-flow-form .ns-price-fields select:hover,
   .paid-reference .qf-input:hover {
-    border-color: #1d4ed8;
+    border-color: #475872;
     background-color: #ffffff;
   }
   .paid-flow-form .ns-price-fields input:focus,
@@ -568,7 +545,7 @@
   .paid-flow-form .nq-form:not([data-has-zip]) .nq-out:not([data-instant-preview]) { padding-block: 8px 0; }
   .paid-flow-form .nq-form:not([data-has-zip]) .ns-price-prompt { font-size: 14px; color: #475872; }
 
-  /* Primary Royal Sapphire CTA (#1D4ED8 -> #2563EB + #FFFFFF bold text, 6.70:1 AAA/AA, 10px radius) */
+  /* Primary Royal Sapphire CTA (#1D4ED8 to #2563EB + #FFFFFF bold text, 6.70:1 AAA/AA, 10px radius) */
   .paid-flow-form .ns-price-start,
   .paid-flow-form .home-button,
   .paid-reference .qf-submit,
@@ -630,14 +607,13 @@
     background: #f3f7fc;
   }
 
-  /* Unboxed Flat Hairline Decision Proof inside Form Sheet (Zero Nested Card Box) */
+  /* Bordered Google review card beneath the hero photo (left column) */
   .paid-decision-proof {
-    margin: 16px 0 0;
-    padding: 14px 0 0;
-    border: 0;
-    border-top: 1px solid #d9e3f0;
-    border-radius: 0;
-    background: transparent;
+    margin: 0;
+    padding: 16px 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
     box-shadow: none;
   }
   .paid-decision-meta {
@@ -649,8 +625,8 @@
     color: #475872;
   }
   .paid-decision-proof blockquote {
-    margin: 6px 0 0;
-    font-size: 14px;
+    margin: 8px 0 0;
+    font-size: 15px;
     font-weight: 400;
     line-height: 1.55;
     color: #0b1528;
@@ -723,11 +699,19 @@
   }
   .paid-reference .ns-review {
     padding: 20px;
-    border: 1px solid #d9e3f0;
+    border: 1.5px solid #cbd5e1;
     border-radius: 14px;
     background: #ffffff;
     box-shadow: none;
   }
+  /* No stray accent tick on review card edges */
+  .paid-reference .ns-review::before { display: none; }
+  .paid-reference .ns-stars,
+  .paid-reference .ns-review .ns-stars,
+  .paid-reference .ns-rating-stars { color: #f59e0b; }
+  .paid-reference .ns-stars svg,
+  .paid-reference .ns-review .ns-stars svg,
+  .paid-reference .ns-rating-stars svg { color: #f59e0b; fill: #f59e0b; }
   .paid-reference .ns-review-avatar {
     width: 36px;
     height: 36px;
@@ -824,7 +808,7 @@
     height: 30px;
     flex-shrink: 0;
     border-radius: 6px;
-    background: #0a162d;
+    background: #1d4ed8;
     border: 0;
     font-size: 14px;
     font-weight: 700;
@@ -864,7 +848,7 @@
     gap: 32px;
   }
   .paid-reference #paid-footer {
-    border: 1px solid #d9e3f0;
+    border: 1.5px solid #cbd5e1;
     border-radius: 14px;
     background: #f3f7fc;
     padding: 24px;
@@ -940,33 +924,19 @@
   .paid-dock-icon:active {
     transform: scale(0.985);
   }
-  .paid-closing-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .paid-closing-chip {
+  .paid-closing-phone {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 48px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    border: 1px solid #d9e3f0;
-    background: #ffffff;
+    min-height: 44px;
     font-size: 15px;
     font-weight: 700;
-    color: #0b1528;
-    text-decoration: none;
-    transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1), background-color 120ms cubic-bezier(0.2, 0, 0, 1), color 120ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .paid-closing-chip:hover {
-    border-color: #1d4ed8;
-    background: #ffffff;
+    font-variant-numeric: tabular-nums;
     color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
   }
+  .paid-closing-phone:hover { color: #0b1528; }
 
   /* Calm Grounding Brand Navy Legal Footer with Safe-Area Clearance for Mobile Dock */
   .paid-legal-footer {
@@ -974,6 +944,7 @@
     color: #ffffff;
     padding: 24px 0 calc(88px + env(safe-area-inset-bottom, 0px));
   }
+  .paid-footer-mark { width: 132px; height: auto; flex-shrink: 0; }
 
   .paid-sticky-cta { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .paid-sticky-cta[hidden],
@@ -1024,8 +995,8 @@
     .paid-reference .qf { padding: 24px; }
     .paid-reference .fresno-starter-card { padding: 0; }
     .paid-flow-form .qf-head { margin: -24px -24px 18px; padding: 15px 24px; }
-    .paid-flow-form .qf-head h2 { font-size: 20px; color: #ffffff; }
-    .paid-flow-form .qf-head p { display: block; font-size: 13.5px; color: #dbeafe; }
+    .paid-flow-form .qf-head h2 { font-size: 20px; color: #0b1528; }
+    .paid-flow-form .qf-head p { display: block; font-size: 13.5px; color: #475872; }
     .paid-flow-form .ns-price-fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
@@ -1035,14 +1006,18 @@
     .paid-flow-form .ns-price-fields select { min-height: 48px; }
     .paid-flow .ns-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .paid-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .paid-process-step > span:last-child { text-wrap: balance; }
     .paid-review-kicker { align-self: auto; }
-    .paid-closing-primary,
-    .paid-closing-secondary { width: fit-content; }
   }
 
   @media (min-width: 768px) {
     .paid-proof-card { min-width: 0; }
     .paid-legal-footer { padding-block: 26px; }
+  }
+
+  @media (min-width: 1200px) {
+    .paid-process-step { gap: 10px; padding-inline: 14px; }
+    .paid-process-step > span:last-child { font-size: 15px; white-space: nowrap; }
   }
 
   @media (min-width: 1024px) {

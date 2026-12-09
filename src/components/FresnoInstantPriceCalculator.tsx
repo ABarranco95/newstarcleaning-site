@@ -509,7 +509,7 @@ export default function FresnoInstantPriceCalculator({
     service === "STANDARD"
       ? "Kitchen, bathrooms, dusting & floors"
       : service === "DEEP"
-        ? "Shower descaling, baseboards, vents & dry blind dusting"
+        ? "Shower descaling, baseboards, vents & blind dusting"
         : moveOutTier === "COMPLETE"
           ? `Empty cabinets/closets + fridge, oven & ${effectiveWindows} windows`
           : "Empty cabinets, drawers, closets & baseboards";
@@ -1018,7 +1018,7 @@ export default function FresnoInstantPriceCalculator({
         </div>
       ) : service === "DEEP" ? (
         <p className="mt-2 text-sm leading-snug text-slate">
-          Includes shower descaling, baseboards, vents &amp; dry blind dusting
+          Includes shower descaling, baseboards, vents &amp; blind dusting
         </p>
       ) : null}
 
@@ -1427,7 +1427,7 @@ export default function FresnoInstantPriceCalculator({
               <ul className="mt-1.5 space-y-1 text-sm leading-snug text-slate">
                 <li className="flex items-start gap-2">
                   <CheckMark />
-                  <span>Supplies, HEPA vacuum &amp; dry blind dusting included</span>
+                  <span>All cleaning supplies and equipment included</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckMark />

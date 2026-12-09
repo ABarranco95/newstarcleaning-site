@@ -262,9 +262,16 @@ export default function OurWorkPage() {
           eyebrow="Fresno, Clovis, and Madera"
           title="Real cleaning work from local jobs"
           description="Unedited before-and-after photos from showers, tubs, cooktops, vents, ovens, and refrigerators, plus 14 finished rooms across Fresno, Clovis, and Madera."
+          photo={bathroomResultPhotos[1]}
           proof={<ProofRow tone="light" />}
           breadcrumbs={[{ label: "Home", href: "/" }]}
         >
+          <div className="site-actions">
+            <HomeBookingLink />
+            <Suspense fallback={null}>
+              <HomeQuoteLink className="home-button-secondary">See your price</HomeQuoteLink>
+            </Suspense>
+          </div>
           <nav className="work-category-nav" aria-label="Gallery sections">
             <a href="#before-after">Before and after</a>
             <a href="#photo-gallery">Finished rooms (14)</a>

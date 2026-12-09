@@ -28,7 +28,7 @@ const siteUrl = "https://newstarcleaning.com";
 
 const heroDescriptions = {
   "standard-cleaning":
-    "Kitchen, bathrooms, dry-dusted blinds and window sills, dusting, and floors. One visit, or weekly, every other week, or monthly with all supplies included.",
+    "Kitchen, bathrooms, dusted blinds and window sills, dusting, and floors. One visit, or weekly, every other week, or monthly with all supplies included.",
   "deep-cleaning":
     "Everything in Standard plus heavy shower-glass descaling, hand-wiped baseboards, door frames, switch plates, vents, and reachable fixtures.",
   "move-out-cleaning":
@@ -80,7 +80,7 @@ const cadenceRows = [
 ];
 
 const deepTargets = [
-  "All supplies, color-coded microfiber cloths, HEPA vacuums, and dry blind dusting included",
+  "All cleaning supplies and equipment included",
   "Heavy shower-glass mineral descaling, tub scrub, tile, and reachable grout detail",
   "Baseboards, door frames, door fronts, switch plates, and vent covers hand-wiped",
   "Ceiling fan blades, light fixtures, window sills, and floor edges detailed within normal reach",
@@ -90,7 +90,7 @@ const handoffRows = [
   {
     term: "Essentials",
     tagClass: "se-tag-included",
-    note: "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets wiped inside and out, plus full kitchen, bath, baseboard, dry blind dusting, and edge-to-edge floor detail.",
+    note: "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets wiped inside and out, plus full kitchen, bath, baseboard, blind dusting, and edge-to-edge floor detail.",
   },
   {
     term: "Complete",
@@ -188,7 +188,7 @@ export default function ServiceDetailPage({
             priceAnchorHref="#price"
             ctaLocation={`service_${service.slug}_results`}
             phoneLocation={`service_${service.slug}_results_phone`}
-            note="All supplies, HEPA vacuums, and dry blind dusting included."
+            note="All cleaning supplies and equipment included."
           />
         </div>
       </section>
@@ -238,9 +238,9 @@ export default function ServiceDetailPage({
                     ))}
                   </div>
                   <p className="se-note">
-                    Every visit brings all supplies, color-coded microfiber cloths, HEPA vacuums,
-                    and dry dusting of reachable blinds and window sills. If a first visit needs a
-                    deeper reset, we say so before you commit.
+                    Our team brings all cleaning supplies and equipment to every visit and dusts
+                    reachable blinds and window sills. If a first visit needs a deeper reset, we
+                    say so before you commit.
                   </p>
                 </>
               )}

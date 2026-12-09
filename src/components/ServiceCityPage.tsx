@@ -333,16 +333,16 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                   Supplies and equipment included
                 </dt>
                 <dd className="mt-1 text-sm leading-relaxed text-slate">
-                  Our crew brings professional cleaning products, color-coded
-                  microfiber cloths, and HEPA-grade vacuums on every visit.
+                  Our team brings all cleaning supplies and equipment to every
+                  visit.
                 </dd>
               </div>
               <div className="py-4">
                 <dt className="text-sm font-bold text-ink">
-                  Dry blind and sill dusting included
+                  Blind and sill dusting included
                 </dt>
                 <dd className="mt-1 text-sm leading-relaxed text-slate">
-                  Reachable window sills and dry blind dusting are part of the
+                  Reachable window sills and blind dusting are part of the
                   visit. Slat-by-slat wet blind washing is strictly optional
                   (+$15/set).
                 </dd>
@@ -414,7 +414,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                     </h4>
                     <ul
                       className={`site-list ${
-                        isLastOdd ? "sm:grid sm:grid-cols-2 sm:gap-x-10" : ""
+                        isLastOdd ? "sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:[&>li]:mt-0!" : ""
                       }`.trim()}
                     >
                       {group.items.map((item) => (
@@ -426,12 +426,12 @@ export default async function ServiceCityPage({ params }: RouteParams) {
               })}
             </div>
 
-            <div className="mt-10 grid gap-10 border-t border-hairline pt-8 sm:grid-cols-2">
+            <div className="mt-10 grid gap-10 border-t border-hairline pt-8">
               <section>
                 <h3>Optional upgrades</h3>
-                <dl className="mt-4 divide-y divide-hairline border-t border-hairline">
+                <dl className="mt-2 grid gap-x-10 sm:grid-cols-2">
                   {availableAddOns.map((item) => (
-                    <div key={item.title} className="py-4">
+                    <div key={item.title} className="border-t border-hairline py-4">
                       <dt className="font-bold text-ink">{item.title}</dt>
                       <dd className="mt-1 text-sm leading-relaxed text-slate">
                         {item.description}
@@ -443,7 +443,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
 
               <section>
                 <h3>Not included</h3>
-                <ul className="site-list mt-4 border-t border-hairline pt-4">
+                <ul className="site-list mt-4 border-t border-hairline pt-4 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:[&>li]:mt-0!">
                   {service.notIncluded.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -460,7 +460,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           city={cityName}
           ctaLocation={`service_city_${service.slug}_${citySlug}_scope`}
           phoneLocation={`service_city_${service.slug}_${citySlug}_scope_phone`}
-          note="All supplies, HEPA vacuums, and dry blind dusting included."
+          note="All cleaning supplies and equipment included."
         />
       </section>
 

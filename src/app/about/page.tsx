@@ -45,9 +45,9 @@ const operatingStandards = [
   },
   {
     number: "02",
-    title: "All cleaning supplies, microfiber, and HEPA vacuums included",
+    title: "All cleaning supplies and equipment included",
     detail:
-      "Our local 1-2 person crews bring professional cleaning products, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry blind dusting on every visit.",
+      "Our local 1-2 person crews bring all cleaning supplies and equipment to every visit, so you never have to buy or lend a thing.",
   },
   {
     number: "03",

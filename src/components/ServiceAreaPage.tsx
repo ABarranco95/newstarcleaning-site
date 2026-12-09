@@ -304,7 +304,7 @@ export default function ServiceAreaPage({
             priceAnchorHref="#price"
             ctaLocation={`area_${area.slug}_results`}
             phoneLocation={`area_${area.slug}_results_phone`}
-            note="All supplies, HEPA vacuums, and dry blind dusting included."
+            note="All cleaning supplies and equipment included."
           />
         </div>
       </section>
@@ -316,9 +316,8 @@ export default function ServiceAreaPage({
               Which cleaning fits your {area.name} home?
             </h2>
             <p className="mt-2 max-w-prose text-base leading-relaxed text-slate">
-              Every visit includes professional cleaning supplies, color-coded
-              microfiber cloths, HEPA-grade vacuums, and dry dusting of
-              reachable blinds and window sills.
+              Our team brings all cleaning supplies and equipment to every visit,
+              and dusts reachable blinds and window sills.
             </p>
           </div>
           <Link href="/checklist" className="home-text-link">
@@ -329,7 +328,7 @@ export default function ServiceAreaPage({
         <Suspense fallback={null}>
           <HomeServices defaultCity={area.name} photos={servicePhotos}>
             <p className="home-service-notes">
-              Supplies, HEPA vacuums, and dry blind dusting are included on
+              All cleaning supplies and equipment are included on
               every visit. Move-in and move-out cleaning includes empty cabinet,
               drawer, and closet interiors (Essentials), with Complete
               Out-the-Door available to bundle inside fridge, inside oven, and

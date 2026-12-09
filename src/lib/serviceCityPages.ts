@@ -420,7 +420,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much is move-out cleaning in Fresno?",
         answer:
-          "Essentials empty-home turnover starts at $325 and includes cleared cabinets, drawers, and closets plus dry blind dusting. For a full handoff, Complete Out-the-Door bundles inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window).",
+          "Essentials empty-home turnover starts at $325 and includes cleared cabinets, drawers, and closets plus blind dusting. For a full handoff, Complete Out-the-Door bundles inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window).",
       },
       {
         question: "Can you clean after the movers leave on the same day?",

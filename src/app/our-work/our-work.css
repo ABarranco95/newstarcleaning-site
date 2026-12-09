@@ -739,6 +739,15 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
     }
+    /* Close the last row with no empty cells: a lone trailing pair spans 2 columns each. */
+    .work-photo-grid > .work-photo-card:last-child:nth-child(4n + 2),
+    .work-photo-grid > .work-photo-card:nth-last-child(2):nth-child(4n + 1) {
+      grid-column: span 2;
+    }
+    .work-photo-grid > .work-photo-card:last-child:nth-child(4n + 2) .work-card-image,
+    .work-photo-grid > .work-photo-card:nth-last-child(2):nth-child(4n + 1) .work-card-image {
+      aspect-ratio: 8 / 3;
+    }
     .work-reviews {
       padding-block: 88px;
     }

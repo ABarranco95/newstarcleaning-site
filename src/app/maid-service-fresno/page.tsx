@@ -85,7 +85,7 @@ const recurringPolicyRows = [
   {
     title: "Equipment brought on every appointment",
     detail:
-      "Every recurring crew arrives stocked with professional solutions, color-coded microfiber cloths separating bath and kitchen zones, HEPA-filtration vacuums, and reachable dry blind dusting included. Liability insured, with COI available on request.",
+      "Our team brings all cleaning supplies and equipment to every recurring visit, including dusting of reachable blinds. Liability insured, with COI available on request.",
   },
 ];
 
@@ -122,7 +122,7 @@ const maidFaqs = [
   {
     question: "Do I need to supply vacuums, mops, or cleaning products?",
     answer:
-      "No. Your crew arrives with commercial-grade cleaning solutions, color-coded microfiber cloths to keep kitchen and bathroom surfaces separate, HEPA-filtration vacuums, and dry dusters for reachable blinds and window sills.",
+      "No. Our team brings all cleaning supplies and equipment, including vacuums and mops, and dusts reachable blinds and window sills.",
   },
   {
     question: "How does billing work for recurring visits?",
@@ -157,7 +157,7 @@ export default function MaidServiceFresnoPage() {
       {/* Section 1: Hero + Real Photo + PricePicker */}
       <SiteHero
         title="Recurring maid service in Fresno and Clovis"
-        description="Weekly, bi-weekly, and monthly home upkeep across Fresno, Clovis, and Madera with zero contracts, all supplies and HEPA vacuums included, and billing only after completion."
+        description="Weekly, bi-weekly, and monthly home upkeep across Fresno, Clovis, and Madera with zero contracts, all cleaning supplies and equipment included, and billing only after completion."
         photo={bathroomResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -216,14 +216,14 @@ export default function MaidServiceFresnoPage() {
             tabIndex={0}
             role="region"
             aria-labelledby="maid-cadence-title"
-            className="mt-8 overflow-x-auto rounded-lg border border-hairline bg-paper"
+            className="mt-8 overflow-x-auto rounded-lg border-[1.5px] border-[#cbd5e1] bg-paper"
           >
             <table className="w-full min-w-150 border-collapse text-left text-base text-ink">
               <caption className="sr-only">
                 Recurring maid service cadence discounts and sample 3-bedroom home pricing
               </caption>
               <thead>
-                <tr className="border-b border-hairline bg-band-subtle text-sm font-bold text-navy">
+                <tr className="border-b border-[#cbd5e1] bg-band-subtle text-sm font-bold text-navy">
                   <th scope="col" className="px-5 py-4">
                     Schedule
                   </th>
@@ -238,10 +238,10 @@ export default function MaidServiceFresnoPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-hairline tabular-nums">
+              <tbody className="divide-y divide-[#cbd5e1] tabular-nums">
                 {cadenceComparison.map((row) => (
                   <tr key={row.plan} className="transition-colors duration-120 hover:bg-band-subtle">
-                    <th scope="row" className="px-5 py-4 font-bold text-ink">
+                    <th scope="row" className="whitespace-nowrap px-5 py-4 font-bold text-ink">
                       {row.plan}
                     </th>
                     <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">

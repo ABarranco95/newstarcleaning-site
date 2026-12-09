@@ -217,6 +217,10 @@ export default function MarketAreas({
                   );
                 })
               : null}
+            <Link href="/service-areas" className="ns-city-link-all">
+              <span>All service areas</span>
+              <small>Fresno County &amp; Madera</small>
+            </Link>
           </nav>
         </div>
       )}
