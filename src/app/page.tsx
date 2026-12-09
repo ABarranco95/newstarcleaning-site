@@ -48,7 +48,7 @@ const faqs = [
   {
     question: "What is included in move-out vs regular cleaning?",
     answer:
-      "Every visit follows our room-by-room checklist and includes all cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, heavy hand-washed blind slats, and carpet shampooing are optional add-ons (or bundle fridge, oven, and auto-sized windows in Complete Out-the-Door). We do not haul trash, repair damage, or guarantee a deposit return.",
+      "Every visit follows our room-by-room checklist with all cleaning supplies and equipment included. Empty cabinet, drawer, and closet interiors are included in move-in / move-out cleaning. Oven and refrigerator interiors, interior window glass, heavy hand-washed blind slats, and carpet shampooing are optional add-ons (or bundle fridge, oven, and auto-sized windows in Complete Out-the-Door). We do not haul trash, repair damage, or guarantee a deposit return.",
   },
   {
     question: "What isn't included?",
@@ -58,7 +58,7 @@ const faqs = [
   {
     question: "Do I need to supply anything?",
     answer:
-      "No. We bring all professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuum equipment.",
+      "No. We bring all cleaning supplies and equipment.",
   },
   {
     question: "When am I charged?",
@@ -200,9 +200,8 @@ export default function Home() {
                 What is included in every room
               </h2>
               <p className="fresno-sublead">
-                Switch tiers and rooms below to check exact tasks. Every visit includes all
-                supplies, color-coded microfiber cloths, HEPA vacuums, and dry dusting of
-                reachable blinds and sills.
+                Switch tiers and rooms below to check what is included. Every visit includes all
+                cleaning supplies and equipment.
               </p>
             </div>
             <Link href="/checklist" className="home-text-link">

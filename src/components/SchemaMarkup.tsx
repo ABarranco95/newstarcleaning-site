@@ -21,7 +21,7 @@ const services = [
     serviceType: "HouseCleaning",
     startingPrice: 165,
     description:
-      "Weekly, bi-weekly, monthly, or one-time standard house cleaning across Fresno, Clovis, and Madera. Includes professional supplies, HEPA vacuums, and dry dusting of reachable blinds and sills.",
+      "Weekly, bi-weekly, monthly, or one-time standard house cleaning across Fresno, Clovis, and Madera, with all cleaning supplies and equipment included.",
   },
   {
     name: "Deep Cleaning",
@@ -29,7 +29,7 @@ const services = [
     serviceType: "HouseCleaning",
     startingPrice: 235,
     description:
-      "Detailed first-time and seasonal deep house cleaning covering shower buildup, hand-wiped baseboards, door frames, vents, switch plates, ceiling fans, and floors, with supplies, HEPA vacuums, and dry blind dusting included.",
+      "Detailed first-time and seasonal deep house cleaning covering shower buildup, hand-wiped baseboards, door frames, vents, switch plates, ceiling fans, and floors, with all cleaning supplies and equipment included.",
   },
   {
     name: "Move-In/Move-Out Cleaning",

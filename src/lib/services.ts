@@ -17,10 +17,10 @@ export interface ServiceDefinition {
 }
 
 export const includedEveryVisitStandards = [
-  "All professional cleaning supplies and solutions brought by our crew",
-  "Color-coded microfiber cloths to prevent kitchen and bath cross-contamination",
-  "HEPA-grade vacuum equipment for carpets, rugs, hardwood, tile, and LVP",
-  "Dry dusting of reachable blinds and window sills on every visit",
+  "All cleaning supplies and equipment brought by our crew",
+  "Color-coded microfiber cloths to keep kitchen and bathroom surfaces separate",
+  "Vacuuming and floor care for carpets, rugs, hardwood, tile, and LVP",
+  "Reachable blinds and window sills dusted on every visit",
 ] as const;
 
 export const moveOutConditionNote =
@@ -54,7 +54,7 @@ export const services: ServiceDefinition[] = [
     tagline:
       "Recurring weekly, bi-weekly, or monthly cleaning to keep your home consistently fresh.",
     description:
-      "Standard cleaning keeps an already maintained home comfortable week to week. Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry dusting of reachable blinds and window sills across kitchens, bathrooms, bedrooms, living areas, and floors.",
+      "Standard cleaning keeps an already maintained home comfortable week to week across kitchens, bathrooms, bedrooms, living areas, and floors, with all cleaning supplies and equipment included.",
     whatsIncluded: [
       {
         title: "Kitchen",
@@ -65,7 +65,7 @@ export const services: ServiceDefinition[] = [
           "Dishwasher, refrigerator, and major appliance exteriors wiped",
           "Sink basin scrubbed and faucet fixtures polished",
           "Cabinet fronts spot-cleaned around pulls and high-touch edges",
-          "Floors vacuumed with HEPA-grade equipment or swept and mopped",
+          "Floors vacuumed or swept and mopped",
           "Trash emptied from accessible bins",
         ],
       },
@@ -83,8 +83,8 @@ export const services: ServiceDefinition[] = [
       {
         title: "Bedrooms, living areas and whole-home standards",
         items: [
-          "All professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuums included",
-          "Reachable blinds and window sills dry-dusted",
+          "All cleaning supplies and equipment included",
+          "Reachable blinds and window sills dusted",
           "Accessible dressers, tables, shelves, and surfaces dusted",
           "Light fixtures and ceiling fans dusted within normal reach",
           "Mirrors and reachable interior glass cleaned",
@@ -118,7 +118,7 @@ export const services: ServiceDefinition[] = [
       {
         title: "Heavy blind cleaning ($15/set)",
         description:
-          "Optional hand-washing for stained or grease-coated blind slats. Dry dusting of reachable blinds and window sills is already included on every visit.",
+          "Optional hand-washing for stained or grease-coated blind slats. Regular dusting of reachable blinds and window sills is already included on every visit.",
       },
       {
         title: "Extra pet hair detail",
@@ -133,7 +133,7 @@ export const services: ServiceDefinition[] = [
     ],
     notIncluded: serviceLimitations,
     scopeNotes: [
-      "Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills.",
+      "Every visit includes all cleaning supplies and equipment, plus dusting of reachable blinds and window sills.",
       "Standard cleaning is priced for visible, accessible surfaces.",
       "Add-ons must be requested before the appointment so time and pricing are accurate.",
       "Heavy buildup, neglected areas, or a first-time reset may require deep cleaning instead of standard cleaning.",
@@ -153,7 +153,7 @@ export const services: ServiceDefinition[] = [
       {
         title: "Crew arrives ready",
         description:
-          "Your crew brings all professional supplies, color-coded microfiber cloths, and HEPA-grade vacuum equipment, confirms priorities, and starts the agreed scope.",
+          "Your crew brings all cleaning supplies and equipment, confirms priorities, and starts the agreed scope.",
       },
       {
         title: "Room-by-room clean",
@@ -175,7 +175,7 @@ export const services: ServiceDefinition[] = [
       {
         question: "Do you bring cleaning supplies and dust blinds?",
         answer:
-          "Yes. Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuum equipment, and dry dusting of reachable blinds and window sills. Hand-washing stained or grease-coated blind slats is a separate $15/set upgrade.",
+          "Yes. Every visit includes all cleaning supplies and equipment, along with dusting of reachable blinds and window sills. Hand-washing stained or grease-coated blind slats is a separate $15/set upgrade.",
       },
       {
         question: "Do you wash dishes, do laundry, or make beds?",
@@ -209,7 +209,7 @@ export const services: ServiceDefinition[] = [
     tagline:
       "A detailed reset for accessible surfaces, buildup, baseboards, fixtures, and first-time cleans.",
     description:
-      "Deep cleaning is a thorough reset for first-time visits, seasonal refreshes, and homes with visible buildup. It includes everything in Standard cleaning (all supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills) plus hand-wiped baseboards, door frames, switch plates, vent covers, ceiling fan blades, cabinet fronts, and heavy shower and grout detail.",
+      "Deep cleaning is a thorough reset for first-time visits, seasonal refreshes, and homes with visible buildup. It includes everything in Standard cleaning with all cleaning supplies and equipment included, plus hand-wiped baseboards, door frames, switch plates, vent covers, ceiling fan blades, cabinet fronts, and heavy shower and grout detail.",
     whatsIncluded: [
       {
         title: "Kitchen",
@@ -219,7 +219,7 @@ export const services: ServiceDefinition[] = [
           "Microwave interior wiped clean when empty and accessible",
           "Cabinet fronts, pulls, and reachable small-appliance exteriors hand-wiped",
           "Kitchen baseboards, door frames, switch plates, and floor edges detailed",
-          "Floors vacuumed with HEPA-grade equipment or swept and mopped; accessible trash emptied",
+          "Floors vacuumed or swept and mopped; accessible trash emptied",
         ],
       },
       {
@@ -236,8 +236,8 @@ export const services: ServiceDefinition[] = [
       {
         title: "Bedrooms, living areas and whole-home detail",
         items: [
-          "All professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuums included",
-          "Reachable blinds dry-dusted and accessible window sills damp-wiped",
+          "All cleaning supplies and equipment included",
+          "Reachable blinds dusted and accessible window sills damp-wiped",
           "Accessible surfaces, reachable high ledges, and shelf tops dusted",
           "Baseboards, vent covers, switch plates, door frames, door fronts, and trim hand-wiped",
           "Ceiling fan blades and light fixtures detailed within normal reach",
@@ -270,7 +270,7 @@ export const services: ServiceDefinition[] = [
       {
         title: "Heavy blind cleaning ($15/set)",
         description:
-          "Optional hand-washing for stained or grease-coated blind slats. Dry dusting of reachable blinds is already included.",
+          "Optional hand-washing for stained or grease-coated blind slats. Regular dusting of reachable blinds is already included.",
       },
       {
         title: "Heavy pet hair detail",
@@ -285,7 +285,7 @@ export const services: ServiceDefinition[] = [
     ],
     notIncluded: serviceLimitations,
     scopeNotes: [
-      "Every deep clean includes all professional supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills.",
+      "Every deep clean includes all cleaning supplies and equipment, plus dusting of reachable blinds and window sills.",
       "Deep cleaning is not restoration cleaning. Heavy grease, hard-water damage, mold, paint, or permanent staining may not fully come off.",
       "Inside the oven, refrigerator, cabinets, heavy hand-washed blind slats, and interior window glass are add-ons unless the quote specifically includes them.",
       "The home still needs to be picked up enough for surfaces to be accessible.",
@@ -315,14 +315,14 @@ export const services: ServiceDefinition[] = [
       {
         title: "Floors and final check",
         description:
-          "Floors are vacuumed with HEPA-grade equipment or swept and mopped, then the crew does a final check against the agreed scope.",
+          "Floors are vacuumed or swept and mopped, then the crew does a final check against the agreed scope.",
       },
     ],
     faqs: [
       {
         question: "Does deep cleaning include inside the oven, fridge, and cabinets?",
         answer:
-          "Not automatically. Deep cleaning includes more detail than standard cleaning, such as baseboards, vents, switch plates, door frames, shower glass descaling, and dry blind dusting, while inside oven ($45), inside refrigerator ($35), inside cabinets, heavy hand-washed blind slats ($15/set), and interior windows are optional add-ons unless your quote specifically includes them.",
+          "Not automatically. Deep cleaning includes more detail than standard cleaning, such as baseboards, vents, switch plates, door frames, shower glass descaling, and reachable blinds and sills, while inside oven ($45), inside refrigerator ($35), inside cabinets, heavy hand-washed blind slats ($15/set), and interior windows are optional add-ons unless your quote specifically includes them.",
       },
       {
         question: "Is deep cleaning good for cluttered homes?",
@@ -361,7 +361,7 @@ export const services: ServiceDefinition[] = [
     tagline:
       "Empty-home cleaning for move-outs, move-ins, sellers, landlords, and property turnovers.",
     description:
-      "Move-out cleaning is a detailed empty-home service for tenants, owners, buyers, sellers, and property turnovers. Essentials Turnover covers the full empty home, including empty kitchen and bath cabinets, drawers, pantry shelves, and closets cleaned inside and out, plus all supplies, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills. Need appliances and windows too? Select the 1-click Complete Out-the-Door option to bundle Inside Fridge, Inside Oven, and Auto-Sized Interior Windows and Tracks.",
+      "Move-out cleaning is a detailed empty-home service for tenants, owners, buyers, sellers, and property turnovers. Essentials Turnover covers the full empty home, including empty kitchen and bath cabinets, drawers, pantry shelves, and closets cleaned inside and out, with all cleaning supplies and equipment included. Need appliances and windows too? Select the 1-click Complete Out-the-Door option to bundle Inside Fridge, Inside Oven, and Auto-Sized Interior Windows and Tracks.",
     whatsIncluded: [
       {
         title: "Kitchen (Essentials Turnover)",
@@ -371,7 +371,7 @@ export const services: ServiceDefinition[] = [
           "Range hood filter degreased and dishwasher interior and filter checked where accessible",
           "Empty microwave interior cleaned and all major appliance exteriors wiped",
           "Kitchen baseboards, door frames, switch plates, and vents hand-wiped",
-          "Floors vacuumed edge to edge with HEPA-grade equipment and mopped; accessible trash emptied",
+          "Floors vacuumed edge to edge and mopped; accessible trash emptied",
         ],
       },
       {
@@ -388,9 +388,9 @@ export const services: ServiceDefinition[] = [
       {
         title: "Bedrooms, closets and empty-home detail",
         items: [
-          "All professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuums included",
+          "All cleaning supplies and equipment included",
           "Empty bedroom, linen, and hallway closet shelves, hanging rods, and built-in drawers wiped",
-          "Reachable blinds dry-dusted and interior window sills wiped clean",
+          "Reachable blinds dusted and interior window sills wiped clean",
           "Baseboards, door frames, door fronts, switch plates, vent covers, and trim hand-wiped",
           "Ceiling fans and light fixtures detailed within normal reach; visible cobwebs removed",
           "Mirrors and reachable interior glass cleaned",
@@ -422,7 +422,7 @@ export const services: ServiceDefinition[] = [
       {
         title: "Heavy blind cleaning ($15/set)",
         description:
-          "Optional hand-washing for stained or grease-coated blind slats. Dry dusting of reachable blinds and window sills is already included.",
+          "Optional hand-washing for stained or grease-coated blind slats. Regular dusting of reachable blinds and window sills is already included.",
       },
       {
         title: "Garage sweeping",
@@ -448,7 +448,7 @@ export const services: ServiceDefinition[] = [
     notIncluded: serviceLimitations,
     scopeNotes: [
       "Move-out cleaning assumes the home is empty or mostly empty before we arrive.",
-      "Every visit brings all professional supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills.",
+      "Every visit brings all cleaning supplies and equipment.",
       "We do not haul trash, move furniture, pack belongings, repair damage, or guarantee a landlord deposit decision.",
       "Empty cabinet, drawer, pantry shelf, and closet interiors are included in Essentials Turnover. Oven and refrigerator interiors and interior window glass and tracks are optional add-ons or bundled in 1 click with Complete Out-the-Door; all interiors must be emptied before cleaning.",
     ],
@@ -468,7 +468,7 @@ export const services: ServiceDefinition[] = [
       {
         title: "Access and priorities",
         description:
-          "Your crew arrives with all supplies and HEPA equipment, confirms entry access, walkthrough timing, and any bundled or individual add-ons.",
+          "Your crew arrives with all cleaning supplies and equipment, confirms entry access, walkthrough timing, and any bundled or individual add-ons.",
       },
       {
         title: "Full empty-home clean",
