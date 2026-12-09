@@ -54,7 +54,13 @@ includes("src/lib/conversionTracking.ts", "NEXT_PUBLIC_GOOGLE_ADS_LEAD_CONVERSIO
 includes("src/components/PriceLeadForm.tsx", "trackLeadConversion", "quote form must track successful lead conversions");
 includes("src/components/PriceLeadForm.tsx", "trackLeadConversion", "shared quote form must track contact and paid lead conversions");
 includes("src/components/PriceLeadForm.tsx", "trackLeadConversion", "shared quote form must track successful paid lead conversions");
-includes("src/app/google-ads/GoogleAdsLandingPageClient.tsx", "QuickQuoteForm", "Google Ads landing page must use the shared quote form");
+includes("src/app/google-ads/GoogleAdsLandingPageClient.tsx", "PaidSearchQuoteForm", "Google Ads landing page must use the dedicated single-screen paid quote form");
+includes("src/components/PaidSearchQuoteForm.tsx", "/api/google-ads-lead", "paid quote form must submit to the paid lead route");
+includes("src/components/PaidSearchQuoteForm.tsx", "mergeAttributionForSubmission", "paid quote form must merge first-touch attribution at submission time");
+includes("src/components/PaidSearchQuoteForm.tsx", "quoteWebsiteUrl", "paid quote form must include the honeypot field");
+includes("src/components/PaidSearchQuoteForm.tsx", "smsConsent", "paid quote form must preserve SMS consent context");
+includes("src/components/PaidSearchQuoteForm.tsx", "trackLeadConversion", "paid quote form must track Apex-accepted lead conversions");
+includes("src/components/PaidSearchQuoteForm.tsx", "metadata?.apex?.success === true", "paid quote form must fence success and conversions on explicit Apex acceptance");
 includes("src/app/google-ads/GoogleAdsLandingPageClient.tsx", "source=\"google-ads\"", "Google Ads landing page must tag leads as google-ads");
 includes("src/app/api/ad-readiness/route.ts", "readyForPaidTraffic", "site must expose safe ad readiness status");
 includes("src/app/api/ad-readiness/route.ts", "APEX_LEAD_INTAKE_SECRET", "site ad readiness must confirm Apex lead secret is configured");

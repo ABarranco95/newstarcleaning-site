@@ -362,7 +362,6 @@ function PriceLeadFormContent({
   const [homeExpanded, setHomeExpanded] = useState(paidSearch || expanded);
   const [contact, setContact] = useState<ContactState>(emptyContact);
   const [smsOptIn, setSmsOptIn] = useState(false);
-  const [smsNudgeShown, setSmsNudgeShown] = useState(false);
   const [moveOutAddonsSelected, setMoveOutAddonsSelected] = useState<string[]>([]);
   const [moveOutScopeConfirmed, setMoveOutScopeConfirmed] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -380,7 +379,6 @@ function PriceLeadFormContent({
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const zipRef = useRef<HTMLInputElement>(null);
-  const smsConsentRef = useRef<HTMLInputElement>(null);
   const stickyBookCancelRef = useRef<(() => void) | null>(null);
   const copyFeedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const submissionIdRef = useRef("");
@@ -579,7 +577,6 @@ function PriceLeadFormContent({
 
   const setContactField = (key: keyof ContactState, value: string) => {
     trackFormStart();
-    if (key === "email" && value.trim()) setSmsNudgeShown(false);
     setContact((current) => ({
       ...current,
       [key]: value,
@@ -825,7 +822,6 @@ function PriceLeadFormContent({
       submissionIdRef.current = "";
       setContact(emptyContact);
       setSmsOptIn(false);
-      setSmsNudgeShown(false);
       setMoveOutAddonsSelected([]);
       setMoveOutScopeConfirmed(false);
       setShowDetails(false);
@@ -1109,11 +1105,11 @@ function PriceLeadFormContent({
     if (ready) {
       return (
         <>
-          <p className="ns-price-label">Coverage confirmed</p>
+          <p className="ns-price-label">We serve your area</p>
           <p className="ns-price-prompt">
             {ready.onlineBookingBlocked
               ? "Custom flat-rate quote for 3,500+ sq ft"
-              : `Exact flat-rate quote ready for ${postal}`}
+              : "Your flat-rate quote is ready"}
           </p>
           <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           {offer === "first_deep_20" && draft.service === "Deep cleaning" ? (
@@ -1124,7 +1120,7 @@ function PriceLeadFormContent({
           <p className="ns-price-help">
             {ready.onlineBookingBlocked
               ? "Homes 3,500 sq ft and up receive a custom flat rate from our team so you never overpay an automated estimate."
-              : "Enter your name and mobile number next to reveal your exact flat rate on screen. Supplies, HEPA vacuum, and dry blind dusting included."}
+              : "Enter your name and mobile number next to see your flat rate on screen. We bring all cleaning supplies and equipment."}
           </p>
         </>
       );
@@ -1166,17 +1162,17 @@ function PriceLeadFormContent({
           ) : (
             <p className="ns-price-caption">{serviceName}, {draft.bedrooms} bed, {draft.bathrooms} bath, {sizeSummary}</p>
           )}
-          <p className="ns-price-help">Supplies, HEPA vacuum, and dry blind dusting included with every visit.</p>
+          <p className="ns-price-help">We bring all cleaning supplies and equipment to every visit.</p>
         </>
       );
     }
     return (
       <>
         <p className="ns-price-prompt">
-          Enter your 5-digit ZIP to check availability &amp; exact flat-rate price
+          Enter your ZIP code to check local availability and pricing
         </p>
         {zipGateNotice && !postal ? (
-          <p className="nq-field-error">Enter a valid 5-digit ZIP code above to continue.</p>
+          <p className="nq-field-error">Enter a valid ZIP code above to continue.</p>
         ) : null}
       </>
     );
@@ -1291,7 +1287,6 @@ function PriceLeadFormContent({
             className="qf-reset"
             onClick={() => {
               setSent(null);
-              setSmsNudgeShown(false);
               setStep(walkthrough ? "contact" : "price");
               setHomeExpanded(paidSearch || expanded);
             }}
@@ -1398,28 +1393,22 @@ function PriceLeadFormContent({
               <input className="qf-input" id={field("email")} name="email" type="email" autoComplete="email" placeholder="you@example.com" value={contact.email} onChange={(event) => { setContactField("email", event.target.value); clearInvalid(event.target); }} />
             </div>
             <div>
-              <p className="nq-consent-lead">{ready ? "Check the box so we can text it to you." : "Want it by text? Check this box."}</p>
+              <p className="nq-consent-lead">{ready ? "Check the box if you want your quote texted (we'll call if unchecked)." : "Want it by text? Check this box."}</p>
               <label className="qf-consent">
                 <input
-                  ref={smsConsentRef}
                   type="checkbox"
                   name="smsOptIn"
                   checked={smsOptIn && contact.contactPreference !== "call" && contact.contactPreference !== "email"}
                   disabled={contact.contactPreference === "call" || contact.contactPreference === "email"}
                   onChange={(event) => {
                     setSmsOptIn(event.target.checked);
-                    if (event.target.checked) setSmsNudgeShown(false);
                   }}
                 />
                 <span>{QUOTE_SMS_DISCLOSURE}</span>
               </label>
-              {!smsOptIn && contact.contactPreference !== "call" && contact.contactPreference !== "email" && (contact.contactPreference === "text" || smsNudgeShown || (ready && Boolean(contact.phone.trim()) && !contact.email.trim())) ? (
+              {!smsOptIn && contact.contactPreference === "text" ? (
                 <p className="nq-sms-callout" role="status">
-                  {smsNudgeShown
-                    ? "Check the SMS box above so we can text this quote to your phone, add an email above for a written copy, or tap Submit again if you prefer a phone call."
-                    : contact.contactPreference === "text"
-                      ? "Check the box above so we can text your price, or switch to Call."
-                      : "Check the box above if you want your quote texted to your phone (or add your email above for a written copy)."}
+                  Check the box above so we can text your quote, or switch to Call.
                 </p>
               ) : null}
             </div>
@@ -1442,31 +1431,12 @@ function PriceLeadFormContent({
           type="submit"
           className="qf-submit"
           disabled={isSubmitting}
-          onClick={(event) => {
-            if (
-              !walkthrough &&
-              ready &&
-              !smsOptIn &&
-              !contact.email.trim() &&
-              contact.contactPreference !== "call" &&
-              contact.contactPreference !== "email" &&
-              !smsNudgeShown &&
-              formRef.current &&
-              !firstInvalidControl(formRef.current)
-            ) {
-              event.preventDefault();
-              setSmsNudgeShown(true);
-              smsConsentRef.current?.focus();
-            }
-          }}
         >
           {walkthrough
             ? isSubmitting
               ? "Sending…"
               : "Request a walkthrough"
-            : smsNudgeShown && !smsOptIn && !contact.email.trim()
-              ? "Call me with this quote"
-              : submitText}
+            : submitText}
         </button>
       </div>
       {submitAlternative}
@@ -1568,7 +1538,7 @@ function PriceLeadFormContent({
                     </label>
                     <fieldset className="qf-step">
                       <legend className="qf-label">Move-out add-ons<span className="qf-optional">Optional</span></legend>
-                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors, plus supplies, HEPA vacuums, and dry blind dusting. Inside the oven and refrigerator, interior window glass and tracks, and Heavy Blind Cleaning (hand-washed stained slats) are optional additions.</p>
+                      <p className="qf-help">Move-out cleaning includes empty cabinet, drawer, and closet interiors, and we bring all supplies and equipment. Inside the oven and refrigerator, interior window glass and tracks, and hand-washed blinds are optional additions.</p>
                       <div className="qf-checks mt-3 sm:grid-cols-2">
                         {moveOutAddons.map((addon) => (
                           <label key={addon} className="qf-check">
@@ -1590,7 +1560,7 @@ function PriceLeadFormContent({
                 ) : (
                   <fieldset className="qf-step">
                     <legend className="qf-label">Optional add-ons<span className="qf-optional">Optional</span></legend>
-                    <p className="qf-help">Supplies, HEPA vacuums, and dry blind dusting are included with every visit. Add any extras you want included in your quote (Heavy Blind Cleaning covers hand-washed stained slats).</p>
+                    <p className="qf-help">We bring all cleaning supplies and equipment to every visit. Add any extras you want included in your quote.</p>
                     <div className="qf-checks mt-3 sm:grid-cols-2">
                       {residentialAddons.map((addon) => (
                         <label key={addon} className="qf-check">
@@ -1621,7 +1591,6 @@ function PriceLeadFormContent({
                       setContactField("contactPreference", value);
                       if (value === "call" || value === "email") {
                         setSmsOptIn(false);
-                        setSmsNudgeShown(false);
                       }
                     }}
                   >
@@ -1638,7 +1607,7 @@ function PriceLeadFormContent({
               </div>
             ) : null}
           </div>
-          <p className="nq-promise">If something included in the agreed scope was missed, tell us within 24 hours and we come back and make it right at no charge.</p>
+          <p className="nq-promise">If we miss something, tell us within 24 hours and we&apos;ll come back and make it right at no charge.</p>
         </>
       ) : null}
     </form>
@@ -1874,7 +1843,7 @@ function PriceLeadFormContent({
                   maxLength={10}
                   value={draft.zip}
                   onChange={(event) => { trackFormStart(); if (zipGateNotice) setZipGateNotice(false); updateQuoteDraft({ zip: event.target.value }); }}
-                  placeholder="5-digit ZIP"
+                  placeholder="ZIP code"
                   aria-describedby={field("output")}
                 />
               </div>
@@ -1892,7 +1861,7 @@ function PriceLeadFormContent({
                   maxLength={10}
                   value={draft.zip}
                   onChange={(event) => { trackFormStart(); if (zipGateNotice) setZipGateNotice(false); updateQuoteDraft({ zip: event.target.value }); }}
-                  placeholder="5-digit ZIP"
+                  placeholder="ZIP code"
                   aria-describedby={field("output")}
                 />
               </div>
@@ -1941,8 +1910,8 @@ function PriceLeadFormContent({
             </button>
             <p className="ns-price-help">
               {showPreZipBooking
-                ? "Add your 5-digit ZIP above to confirm coverage first, or pick your day next. $0 charged today."
-                : "Enter your 5-digit ZIP above to check local coverage and reveal your flat-rate quote."}
+                ? "Enter your ZIP code above to check local availability, or pick your day next. $0 charged today."
+                : "Enter your ZIP code above to check local availability and see your flat-rate quote."}
             </p>
           </>
         ) : null}
@@ -1962,7 +1931,7 @@ function PriceLeadFormContent({
                 ))}
               </span>
             </span>
-            <span>Rated on Google, Liability Insured, Charged after clean</span>
+            <span>Rated on Google · Local &amp; insured team · Pay after cleaning</span>
           </div>
         ) : null}
         {placement === "page" && !paidSearch ? (

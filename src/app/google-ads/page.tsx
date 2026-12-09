@@ -53,7 +53,7 @@ export async function generateMetadata({ searchParams }: PaidPageProps): Promise
             ? `Recurring House Cleaning in ${region} | New Star Cleaning`
             : `House Cleaning in ${region} | New Star Cleaning`;
 
-  const description = `See your cleaning price and book online or request a quote in ${region}. Locally owned, insured, and confirmed before you book.`;
+  const description = `Request a fast cleaning quote or see your price and book online in ${region}. Local, insured Fresno team with straightforward flat-rate pricing.`;
   return {
     title: { absolute: title },
     description,

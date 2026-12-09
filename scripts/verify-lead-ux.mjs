@@ -158,10 +158,10 @@ assert(
 
 assert(
   googleAds.includes('source="google-ads"') &&
-    googleAds.includes("QuickQuoteForm") &&
+    googleAds.includes("PaidSearchQuoteForm") &&
     googleAds.includes('type PaidIntent = "house" | "move" | "deep" | "recurring" | "postConstruction"') &&
     googleAds.includes('return "house";'),
-  "Google Ads landing page uses the shared quote form with paid-source attribution",
+  "Google Ads landing page uses PaidSearchQuoteForm with paid-source attribution",
 );
 
 assert(

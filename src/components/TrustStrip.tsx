@@ -9,12 +9,12 @@ const facts: ReadonlyArray<{ icon: IconName; token: string; body: string }> = [
   {
     icon: "shield",
     token: "24-hour re-clean",
-    body: "Missed something in the agreed scope? Tell us within 24 hours and we come back at no charge.",
+    body: "If we miss something, tell us within 24 hours and we come back at no charge.",
   },
   {
     icon: "supplies",
     token: "Supplies included",
-    body: "Crews bring all professional supplies, cloths, and HEPA vacuums.",
+    body: "Our team brings all cleaning supplies and equipment.",
   },
   {
     icon: "calendar",

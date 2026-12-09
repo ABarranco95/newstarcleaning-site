@@ -5,6 +5,7 @@ import ts from "typescript";
 
 const page = readFileSync("src/app/google-ads/GoogleAdsLandingPageClient.tsx", "utf8");
 const form = readFileSync("src/components/PriceLeadForm.tsx", "utf8");
+const paidForm = readFileSync("src/components/PaidSearchQuoteForm.tsx", "utf8");
 const route = readFileSync("src/app/api/google-ads-lead/route.ts", "utf8");
 const apex = readFileSync("src/lib/apexCrm.ts", "utf8");
 const contractPath = "src/lib/paidLeadContract.ts";
@@ -23,6 +24,12 @@ assert(form.includes('const postal = normalizedZip(draft.zip)') &&
   "Paid residential cannot post without a valid customer ZIP, even if the shared draft changed on the contact screen");
 assert(/name="city"[^>]*\brequired\b/.test(form), "Walkthrough still requires customer-entered city or ZIP");
 assert(form.includes("landingCity,"), "Paid submission must merge campaign landingCity independently from form city");
+
+assert(paidForm.includes("landingCity?: string;"), "PaidSearchQuoteForm must type landingCity separately");
+assert(!paidForm.includes('params.get("city")') && !paidForm.includes("landingCity ||"), "PaidSearchQuoteForm must never prefill customer city from URL or campaign landingCity");
+assert(/name="city"[\s\S]{0,160}\brequired\b/.test(paidForm), "PaidSearchQuoteForm requires customer-entered city or ZIP");
+assert(paidForm.includes('fetch("/api/google-ads-lead"') && paidForm.includes("landingCity,") && paidForm.includes("quoteWebsiteUrl") && paidForm.includes("buildQuoteSmsConsent") && paidForm.includes("QUOTE_SMS_DISCLOSURE"), "PaidSearchQuoteForm preserves paid route, landingCity separation, honeypot, and SMS consent contracts");
+assert(paidForm.includes("data.filtered !== true && data.metadata?.apex?.success === true") && paidForm.indexOf("if (data.filtered !== true && !apexAccepted)") < paidForm.indexOf("trackLeadConversion("), "PaidSearchQuoteForm fences conversion tracking behind explicit Apex acceptance");
 
 assert(route.includes("normalizePaidLeadSubmission"), "Paid endpoint must use the typed paid lead contract");
 assert(route.includes("if (!name || !phone || !city)"), "Paid endpoint must require customer-entered city or ZIP");

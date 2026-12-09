@@ -70,7 +70,7 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     priceTag: `from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     fullLabel: `Empty Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
     summary:
-      "Essentials Turnover covers the full empty home: everything in Deep Clean plus inside and out of cleared kitchen and bath cabinets, drawers, pantry shelves, and closets.",
+      "Standard Move-Out covers the full empty home: everything in Deep Clean plus inside and out of cleared kitchen and bath cabinets, drawers, pantry shelves, and closets.",
   },
 ];
 
@@ -87,7 +87,7 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
     { text: "Stovetop, burner grates, control knobs, and range hood exterior cleaned", addedIn: "STANDARD" },
     { text: "Empty microwave interior wiped clean plus refrigerator and dishwasher exteriors polished", addedIn: "STANDARD" },
     { text: "Sink basin scrubbed, faucet fixtures polished dry, and cabinet fronts spot-cleaned", addedIn: "STANDARD" },
-    { text: "Kitchen floors vacuumed with HEPA-grade equipment and mopped; accessible trash emptied", addedIn: "STANDARD" },
+    { text: "Kitchen floors vacuumed and mopped; trash emptied", addedIn: "STANDARD" },
     {
       text: "Cabinet fronts, pulls, range hood, and backsplash grease buildup detailed by hand",
       addedIn: "DEEP",
@@ -123,10 +123,10 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
     },
   ],
   living: [
-    { text: "Dry dusting of reachable blinds and window sills included on every visit", addedIn: "STANDARD" },
+    { text: "Blinds and window sills dusted on every visit", addedIn: "STANDARD" },
     { text: "Accessible furniture tops, shelves, decor surfaces, and mirrors dusted and cleaned", addedIn: "STANDARD" },
     { text: "Reachable light fixtures, ceiling fans, and visible cobwebs dusted within normal reach", addedIn: "STANDARD" },
-    { text: "Hardwood, tile, LVP, and carpeted floors vacuumed with HEPA-grade equipment and mopped", addedIn: "STANDARD" },
+    { text: "Hardwood, tile, LVP, and carpeted floors vacuumed and mopped", addedIn: "STANDARD" },
     {
       text: "Hand-wiped baseboards, door frames, door fronts, switch plates, vents, ceiling fans, and damp-wiped window sills",
       addedIn: "DEEP",
@@ -148,9 +148,9 @@ export const ROOM_SCOPE_TASKS: Record<Exclude<ScopeRoomKey, "addons">, ReadonlyA
 
 const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
   {
-    name: "Complete Out-the-Door (Move-Out bundle)",
-    priceLabel: "1-click bundle",
-    detail: `Combines Inside Refrigerator (+$${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and Auto-Sized Interior Windows & Tracks (+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) on top of Essentials Turnover.`,
+    name: "Full Move-Out (adds oven, fridge & interior windows)",
+    priceLabel: "Move-Out bundle",
+    detail: `Adds Inside Refrigerator (+$${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and interior window glass & tracks (+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) on top of Standard Move-Out.`,
   },
   {
     name: "Inside oven",
@@ -165,12 +165,12 @@ const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
   {
     name: "Interior windows (glass + tracks)",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window`,
-    detail: `Auto-sized to your home when bundled on Move-Out, or add +$${FRESNO_ADDON_CATALOG.interior_windows_glass.dollars}/window glass only and +$${FRESNO_ADDON_CATALOG.window_tracks.dollars}/window tracks within normal reach.`,
+    detail: `Included in our Full Move-Out option, or add +$${FRESNO_ADDON_CATALOG.interior_windows_glass.dollars}/window glass only and +$${FRESNO_ADDON_CATALOG.window_tracks.dollars}/window tracks within normal reach.`,
   },
   {
     name: "Heavy blind cleaning (hand-washed)",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.blinds.dollars}/set`,
-    detail: "Optional hand-washing for stained or grease-coated slats. Dry dusting of reachable blinds and window sills is already included on every visit.",
+    detail: "Optional hand-washing for stained or grease-coated slats. Regular dusting of blinds and window sills is already included on every visit.",
   },
   {
     name: "Inside cleared cabinets & drawers",
@@ -324,8 +324,8 @@ export default function InteractiveScopeExplorer({
 
       {activeTier === "MOVE_OUT" ? (
         <p className="mt-3 rounded-r-sm border-l-2 border-primary bg-selected px-3.5 py-2 text-sm leading-6 text-ink">
-          <strong className="font-bold text-primary">Complete Out-the-Door option: </strong>
-          Add Inside Fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and Auto-Sized Interior Windows &amp; Tracks (+${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) in 1 click when booking online.
+          <strong className="font-bold text-primary">Full Move-Out option: </strong>
+          Add Inside Fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and interior window glass &amp; tracks (+${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) together when you request a quote or book online.
         </p>
       ) : null}
 
@@ -422,7 +422,7 @@ export default function InteractiveScopeExplorer({
               })}
             </div>
             <p className="border-t border-hairline pt-3 text-sm leading-5 text-slate">
-              Request any add-ons before your appointment so your flat quote and arrival window include the right crew time.
+              Let us know about any add-ons ahead of time so we include them in your flat rate and plan your visit.
             </p>
           </div>
         ) : (

@@ -1,26 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
-import QuickQuoteForm from "@/components/QuickQuoteForm";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import PaidSearchQuoteForm from "@/components/PaidSearchQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
 import BookingPortalLink from "@/components/BookingPortalLink";
-import TrustStrip from "@/components/TrustStrip";
 import ReviewCards from "@/components/ReviewCards";
 import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
-import WhyNewStarComparison from "@/components/WhyNewStarComparison";
 import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
-import { reviewsFor } from "@/lib/googleReviews";
+import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
 import { bathroomResultPhotos, emptyHomeResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { usePaidDropOffTracking } from "./usePaidDropOffTracking";
 import { business } from "@/lib/business";
 
 const PAID_HERO_PHOTOS = {
   deep: bathroomResultPhotos.find((photo) => photo.src.endsWith("/glass-shower-freestanding-tub-new-star.webp")),
-  move: emptyHomeResultPhotos.find((photo) => photo.src.endsWith("/dining-kitchen-turnover-new-star.webp")),
+  move: emptyHomeResultPhotos.find((photo) => photo.src.endsWith("/clean-empty-closet-new-star.webp")),
   house: homeResultPhotos.find((photo) => photo.src.endsWith("/kitchen-island-clean-new-star.webp")),
 };
 
@@ -50,10 +48,9 @@ type ProofPair = {
 type PaidIntentConfig = {
   eyebrow: string;
   h1: (city: string) => string;
-  subhead: string;
+  subhead: (city: string, teamCity: string) => string;
   serviceDefault: string;
   formTitle: string;
-  priceLine?: string;
 
   /** Included scope and optional add-ons, from the service scope contracts. */
   scope?: {
@@ -152,78 +149,91 @@ const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
 
 const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   house: {
-    eyebrow: "Professional house cleaning",
+    eyebrow: "Local house cleaning",
     h1: (city) => `House cleaning in ${city}`,
-    subhead: "Kitchen, bathrooms, dusting and floors, once or on a schedule.",
+    subhead: (city) =>
+      `Dependable local cleaners in ${city} for a one-time reset or regular visits, with straightforward pricing and zero surprises.`,
     serviceDefault: "Not sure yet",
-    formTitle: "See your price & book",
-    priceLine: "See your house-cleaning price for your ZIP and home. Total confirmed before you book.",
+    formTitle: "Get Your Free Quote",
     scope: {
-      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped.",
+      included: "Kitchen counters, stovetop, sinks, bathrooms, dusting, and all floors vacuumed and mopped.",
       addOns: "Inside oven +$45 · Inside fridge +$35 · Interior windows +$9/window",
     },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
         question: "One-time or recurring?",
-        answer: "Either. Book a single clean, or set up weekly, every-other-week or monthly visits. Tell us what you have in mind and we’ll send your price before anything is booked.",
+        answer: "Either works. Book a single clean, or set up weekly, biweekly, or monthly visits with no contracts. Tell us what you need and we'll confirm your flat rate before anything is booked.",
       },
       {
         question: "Standard or deep clean?",
-        answer: "Standard covers the kitchen, bathrooms, dusting and floors. If there’s buildup or it’s been a while, tell us and we’ll quote enough time for a deep clean. Your price depends on size, condition and how often we come, and we confirm it before booking.",
+        answer: "Standard covers everyday upkeep across your kitchen, bathrooms, dusting, and floors. If it has been a while or there is buildup on baseboards, fixtures, or showers, we'll quote enough time for a deep clean so nothing gets rushed.",
+      },
+      {
+        question: "Do I pay when I book?",
+        answer: "No. $0 is due today. You pay only after the cleaning is finished.",
       },
     ],
   },
   move: {
     eyebrow: "Move-in / move-out cleaning",
     h1: (city) => `Move-out & move-in cleaning in ${city}`,
-    subhead: "Empty cabinet, drawer and closet interiors included.",
+    subhead: () =>
+      "Hand over the keys knowing your empty home is cleaned thoroughly, from inside cabinets and closets to kitchen, baths, and floors.",
     serviceDefault: "Move-in / move-out cleaning",
-    formTitle: "See your price & book",
-    priceLine: "See your move-in/out price for your ZIP and home. Total confirmed before you book.",
+    formTitle: "Get Your Free Quote",
     scope: {
-      included: "Empty kitchen, bathrooms, floors and baseboards, plus empty cabinet, drawer, and closet interiors.",
-      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior window glass and reachable window tracks +$9/window",
+      included: "Empty kitchen, bathrooms, floors, and baseboards, plus empty cabinet, drawer, and closet interiors.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Interior window glass and tracks +$9/window",
     },
     proofOrder: ["tub", "shower", "vent", "refrigerator", "refrigeratorDetail", "oven"],
     faqs: [
       {
         question: "Are oven, fridge, cabinets, or windows included?",
-        answer: "Move-out cleaning covers the empty home: kitchen, bathrooms, floors, baseboards, and empty cabinet, drawer, and closet interiors. Inside the oven and refrigerator, plus reachable interior window glass and tracks, are optional add-ons. Your quote lists the full scope before booking.",
+        answer: "Move-out cleaning covers the empty home: kitchen, bathrooms, floors, baseboards, and empty cabinet, drawer, and closet interiors. Inside the oven and refrigerator, plus interior window glass and tracks, are optional add-ons. We list everything clearly before booking.",
       },
       {
         question: "What if the home has heavy buildup?",
-        answer: "Tell us before booking. Heavy grease, pet hair, or neglected areas may need additional time and pricing so the cleaner arrives prepared.",
+        answer: "Just let us know before booking. Heavy grease, pet hair, or neglected areas take extra time, so we want to quote accurately and send the crew prepared.",
+      },
+      {
+        question: "Do I need to bring supplies or pay up front?",
+        answer: "No. Just make sure the home is empty with power and water on. We bring all cleaning supplies and equipment, and you pay only after the job is done.",
       },
     ],
   },
   deep: {
     eyebrow: "Detailed deep cleaning",
     h1: (city) => `Deep house cleaning in ${city}`,
-    subhead: "Baseboards, fixtures and the buildup a regular clean skips.",
+    subhead: (_city, teamCity) =>
+      `When a quick wipe-down isn't enough, our ${teamCity} team tackles kitchen grease, bath buildup, baseboards, and neglected corners so your home feels fresh again.`,
     serviceDefault: "Deep cleaning",
-    formTitle: "See your price & book",
-    priceLine: "See your deep-cleaning price for your ZIP and home. Total confirmed before you book.",
+    formTitle: "Get Your Free Quote",
     scope: {
-      included: "Kitchen, bathrooms, dusting and floors, plus baseboards, doors, trim, fixtures and reachable vents, with extra time for buildup.",
+      included: "Kitchen, bathrooms, dusting, and floors, plus baseboards, doors, trim, fixtures, and reachable vents with extra time for buildup.",
       addOns: "Inside oven +$45 · Inside fridge +$35 · Empty cabinet interiors · Interior windows +$9/window",
     },
     proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
-        question: "Why can one Deep clean cost more than another?",
-        answer: "A maintained home and a home with heavier buildup do not require the same labor. Size, bathrooms, condition, pet hair, and detail priorities determine how much time the cleaner needs.",
+        question: "What makes a deep clean different from a regular clean?",
+        answer: "Deep cleaning adds hand-wiped baseboards, door frames, switch plates, vents, ceiling fans, and extra scrubbing for kitchen grease and shower buildup.",
       },
       {
-        question: "Can I choose priority areas?",
-        answer: "Yes. Add the rooms or surfaces that matter most and we’ll reflect them in the confirmed quote.",
+        question: "Can I choose priority rooms or add-ons?",
+        answer: "Yes. Tell us which rooms matter most or if you want inside the oven or fridge added, and we'll include it in your flat-rate quote before booking.",
+      },
+      {
+        question: "Do I pay before the team arrives?",
+        answer: "No. $0 is due today. You pay only after your cleaning is complete.",
       },
     ],
   },
   commercial: {
     eyebrow: "Office & commercial cleaning",
     h1: (city) => `Commercial cleaning proposals for ${city} workplaces.`,
-    subhead: "Tell us about your workplace and when cleaning would fit around your team. We’ll review the space before we quote.",
+    subhead: () =>
+      "Tell us about your workplace and when cleaning would fit around your team. We'll review the space before we quote.",
     serviceDefault: "Office / commercial cleaning",
     formTitle: "Request a walkthrough",
     proofOrder: [],
@@ -241,7 +251,8 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   postConstruction: {
     eyebrow: "Post-construction cleaning",
     h1: (city) => `Post-construction cleaning for ${city} projects.`,
-    subhead: "Once the trades are finished, we handle the dust and detail work. Tell us about the site and when it needs to be ready.",
+    subhead: () =>
+      "Once the trades are finished, we handle the dust and detail work. Tell us about the site and when it needs to be ready.",
     serviceDefault: "Post-construction cleaning",
     formTitle: "Request a final-clean proposal",
     proofOrder: [],
@@ -259,23 +270,27 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   recurring: {
     eyebrow: "Weekly · biweekly · monthly",
     h1: (city) => `Reliable recurring house cleaning for ${city} homes.`,
-    subhead: "We’ll keep up with the kitchen, bathrooms, dusting, and floors. Choose weekly, every other week, or monthly cleaning.",
+    subhead: () =>
+      "Come home to a clean house every week or two with a trusted local team and no contracts.",
     serviceDefault: "Standard recurring cleaning",
-    formTitle: "See your price & book",
-    priceLine: "See your recurring cleaning price for your ZIP and home. Total confirmed before you book.",
+    formTitle: "Get Your Free Quote",
     scope: {
-      included: "Kitchen counters, stovetop, sinks, bathrooms, reachable dusting, and all floors vacuumed and mopped on your schedule.",
-      addOns: "Inside oven +$45 · Inside fridge +$35 · Need baseboards & heavy buildup first? Choose Deep",
+      included: "Kitchen counters, stovetop, sinks, bathrooms, dusting, and all floors vacuumed and mopped on your schedule.",
+      addOns: "Inside oven +$45 · Inside fridge +$35 · Want a full reset first? Start with a Deep Clean",
     },
     proofOrder: ["shower", "tub", "refrigeratorDetail", "oven", "refrigerator", "vent"],
     faqs: [
       {
-        question: "Do I need a Deep clean first?",
-        answer: "Not always. If the home needs extra attention before regular cleaning, we’ll explain the first-visit scope and price before booking.",
+        question: "Do I need a deep clean first?",
+        answer: "Not always. If your home is already kept up, we can start right on regular visits. If it needs a deep clean first to get caught up, we'll go over the first-visit scope and price before booking.",
       },
       {
-        question: "Can I choose biweekly instead of weekly?",
-        answer: "Yes. Weekly, biweekly, and monthly options depend on the home, expectations, and available appointment times.",
+        question: "Can I pause, skip, or cancel without a contract?",
+        answer: "Yes. Weekly, biweekly, and monthly visits come with zero contracts so you can adjust your schedule anytime.",
+      },
+      {
+        question: "How does payment work?",
+        answer: "Nothing is charged when you book. You pay per visit after each cleaning is completed.",
       },
     ],
   },
@@ -361,25 +376,10 @@ function TrustLine({ commercial = false }: { commercial?: boolean }) {
       <GoogleRating />
       <span className="paid-trust-facts">
         {commercial
-          ? "Liability Insured, Locally Owned"
-          : "Liability Insured, 24-Hr Re-Clean"}
+          ? "Local & insured Fresno team · Written scope before work starts"
+          : "Local & insured Fresno team · Hundreds of happy clients · 24-hour re-clean promise"}
       </span>
     </div>
-  );
-}
-
-function ScopeNote({ scope }: { scope: NonNullable<PaidIntentConfig["scope"]> }) {
-  return (
-    <dl className="paid-scope mt-5 grid gap-2.5 text-base leading-normal">
-      <div>
-        <dt className="inline font-bold text-ink">Included every visit: </dt>
-        <dd className="inline text-slate">{scope.included}</dd>
-      </div>
-      <div>
-        <dt className="inline font-bold text-ink">Optional add-ons: </dt>
-        <dd className="inline text-slate">{scope.addOns}</dd>
-      </div>
-    </dl>
   );
 }
 
@@ -392,33 +392,22 @@ function ZeroSurpriseScopeSummary({
 }) {
   return (
     <section className="border-b border-hairline bg-paper" aria-labelledby="paid-scope-summary-title">
-      <div className="home-wrap py-12 md:py-20">
-        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="home-wrap py-10 md:py-16">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm leading-normal text-slate">Room-by-room checklist</p>
-            <h2 id="paid-scope-summary-title" className="mt-1.5 text-ink">
-              What&apos;s included vs. optional add-ons
+            <h2 id="paid-scope-summary-title" className="text-ink">
+              What&apos;s included and optional add-ons
             </h2>
           </div>
           <p className="text-sm leading-normal text-slate">
-            Included every visit: supplies, HEPA vacuums, and dry blind dusting.
+            Switch tiers or rooms to see what we cover.
           </p>
         </div>
         <InteractiveScopeExplorer defaultTier={defaultTier} compact />
         <p className="mt-5 border-t border-hairline pt-4 text-sm leading-normal text-slate">
-          <strong className="font-bold text-ink">24-hour make-it-right promise:</strong>{" "}
-          If something included in your agreed scope was missed, tell us within 24 hours and we come back and fix it at no charge. Popular add-ons: {scope.addOns}.
+          <strong className="font-bold text-ink">24-hour re-clean promise:</strong>{" "}
+          We bring all cleaning supplies and equipment. If we miss something, tell us within 24 hours and we&apos;ll come back and make it right at no charge. Optional add-ons: {scope.addOns}.
         </p>
-      </div>
-    </section>
-  );
-}
-
-function PaidComparisonSection() {
-  return (
-    <section className="border-b border-hairline bg-paper" aria-labelledby="paid-comparison-title">
-      <div className="site-section">
-        <WhyNewStarComparison id="paid-comparison" headingId="paid-comparison-title" compact />
       </div>
     </section>
   );
@@ -516,26 +505,32 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
   );
 }
 
-const REVIEW_TOPIC: Record<PaidIntent, "home" | "standard" | "deep" | "move"> = {
-  house: "home",
-  move: "move",
-  deep: "deep",
-  recurring: "standard",
-  postConstruction: "home",
-  commercial: "home",
+const PAID_REVIEW_IDS: Record<PaidIntent, readonly [string, string, string]> = {
+  deep: ["daumdatta", "joel-s", "nicholas-m"],
+  move: ["nicholas-m", "daumdatta", "miranda-g"],
+  house: ["nicholas-m", "daumdatta", "miranda-g"],
+  recurring: ["daisy-m", "daumdatta", "nicholas-m"],
+  postConstruction: ["nicholas-m", "daumdatta", "miranda-g"],
+  commercial: ["nicholas-m", "daumdatta", "miranda-g"],
 };
 
 const DECISION_REVIEW_ID: Partial<Record<PaidIntent, string>> = {
   deep: "daumdatta",
-  move: "merle-f",
-  house: "merle-f",
+  move: "nicholas-m",
+  house: "nicholas-m",
   recurring: "daisy-m",
 };
 
+function paidReviewsFor(intent: PaidIntent): GoogleReview[] {
+  return PAID_REVIEW_IDS[intent]
+    .map((id) => googleReviews.find((review) => review.id === id))
+    .filter((review): review is GoogleReview => Boolean(review));
+}
+
 const HOME_POINTS = [
-  "One flat price for your home, confirmed before you book",
-  "We bring every supply and tool, nothing for you to buy or prep",
-  "Missed something? Tell us within 24 hours and we’ll come back and fix it at no charge",
+  "Straightforward flat-rate pricing confirmed before we clean",
+  "We bring all cleaning supplies and equipment",
+  "Missed something? Tell us within 24 hours and we'll come back at no charge",
 ];
 
 const BUSINESS_POINTS = [
@@ -544,9 +539,9 @@ const BUSINESS_POINTS = [
   "Locally owned and based in Fresno",
 ];
 
-// Verbatim Google reviews (src/lib/googleReviews.ts), led by the ones about
-// the service this ad promised.
+// Verbatim Google reviews (src/lib/googleReviews.ts) selected for each paid lane.
 function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeReviewId?: string }) {
+  const reviews = paidReviewsFor(intent).filter((review) => review.id !== excludeReviewId);
   return (
     <section className="border-b border-hairline bg-band-subtle" aria-labelledby="paid-reviews-title">
       <div className="site-section">
@@ -562,7 +557,7 @@ function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeR
           </div>
         </div>
         <div className="mt-6 md:mt-8">
-          <ReviewCards showRating reviews={reviewsFor(REVIEW_TOPIC[intent]).filter((review) => review.id !== excludeReviewId)} />
+          <ReviewCards showRating reviews={reviews} />
         </div>
       </div>
     </section>
@@ -575,13 +570,13 @@ function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
     ["2", "Walkthrough & scope review"],
     ["3", "Review your written proposal"],
   ] : [
-    ["1", "See your instant price"],
-    ["2", "Pick your open day online"],
-    ["3", "$0 due until clean is done"],
+    ["1", "Request a quick quote or book online"],
+    ["2", "Confirm your scope & time"],
+    ["3", "Pay only after the clean is done"],
   ];
 
   return (
-    <section className="border-b border-hairline bg-band-subtle" aria-label={commercial ? "How the proposal works" : "How online booking works"}>
+    <section className="border-b border-hairline bg-band-subtle" aria-label={commercial ? "How the proposal works" : "How it works"}>
       <div className="home-wrap py-8 sm:py-10">
         <div className="paid-process-grid">
           {steps.map(([number, label]) => (
@@ -684,7 +679,7 @@ function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { on
           <span className="ns-sr">Text {phone.phoneDisplay}</span>
         </a>
         <a href="#booking-form" onClick={onQuoteClick} className="paid-dock-primary flex-1">
-          {commercial ? "Request a proposal" : "See price & book"}
+          {commercial ? "Request a proposal" : "Get My Free Quote"}
         </a>
       </div>
     </div>
@@ -714,14 +709,18 @@ export default function GoogleAdsLandingPageClient({
     return detectIntent(service, frequency, lane);
   }, [service, frequency, lane, isFirstDeep20Offer]);
   const intent = INTENT_CONFIG[intentKey];
-  const headline = intent.h1(city.formValue ? city.label : business.serviceAreaName);
-  const decisionReview = reviewsFor(REVIEW_TOPIC[intentKey]).find((review) => review.id === DECISION_REVIEW_ID[intentKey]);
+  const displayCity = city.formValue ? city.label : business.serviceAreaName;
+  const teamCity = city.formValue ? city.label : "Fresno";
+  const headline = intent.h1(displayCity);
+  const subhead = intent.subhead(displayCity, teamCity);
+  const decisionReview = paidReviewsFor(intentKey).find((review) => review.id === DECISION_REVIEW_ID[intentKey]);
   const isProjectRequest = intentKey === "postConstruction";
   const isCommercialRequest = intentKey === "commercial";
   const isBusinessRequest = isProjectRequest || isCommercialRequest;
   const compactResidentialHero =
     intentKey === "deep" || intentKey === "move" || intentKey === "house" || intentKey === "recurring";
   const residentialBookingUrl = isBusinessRequest ? null : directBookingUrl;
+  const bookableServiceForIntent = intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault;
   const requestedFrequency = frequency?.trim().toLowerCase().replace(/^bi-weekly$/, "biweekly");
   const bookingFrequency = intentKey === "recurring" && (requestedFrequency === "weekly" || requestedFrequency === "biweekly" || requestedFrequency === "monthly") ? requestedFrequency : undefined;
   const heroPhoto = isBusinessRequest ? null : intentKey === "deep" ? PAID_HERO_PHOTOS.deep : intentKey === "move" ? PAID_HERO_PHOTOS.move : PAID_HERO_PHOTOS.house;
@@ -776,6 +775,27 @@ export default function GoogleAdsLandingPageClient({
         <div className="home-wrap flex h-15 items-center justify-between gap-3 md:h-16">
           <PaidBrand />
           <div className="flex items-center gap-2">
+            {residentialBookingUrl ? (
+              <Suspense
+                fallback={
+                  <a href={residentialBookingUrl} className="paid-header-book-btn hidden sm:inline-flex">
+                    Book online
+                  </a>
+                }
+              >
+                <BookingPortalLink
+                  baseUrl={residentialBookingUrl}
+                  sourcePage="/google-ads"
+                  ctaLocation="paid_header_book"
+                  service={bookableServiceForIntent}
+                  city={city.formValue || undefined}
+                  frequency={bookingFrequency}
+                  label="Book online"
+                  showIcon={false}
+                  className="paid-header-book-btn hidden sm:inline-flex"
+                />
+              </Suspense>
+            ) : null}
             <a
               href={business.phoneHref.replace("tel:", "sms:")}
               aria-label={`Text ${business.phoneDisplay}`}
@@ -806,10 +826,9 @@ export default function GoogleAdsLandingPageClient({
                   {headline}
                 </h1>
                 <p className="paid-subhead">
-                  {intent.subhead}
+                  {subhead}
                 </p>
                 <TrustLine commercial={isBusinessRequest} />
-                {intent.scope && !compactResidentialHero ? <ScopeNote scope={intent.scope} /> : null}
                 <ul className="site-form-points paid-hero-points">
                   {proofPoints.map((point) => (
                     <li key={point}><Icon name="check" /><span>{point}</span></li>
@@ -864,29 +883,17 @@ export default function GoogleAdsLandingPageClient({
                   }
                 />
               ) : (
-                <QuickQuoteForm
+                <PaidSearchQuoteForm
+                  key={intentKey}
                   source="google-ads"
                   title={intent.formTitle}
-                  subtitle={intent.priceLine || "We’ll follow up with your price and available dates."}
+                  subtitle="Share a few quick details about your home and we'll call or text you shortly to get your quote dialed in."
                   landingCity={city.formValue || city.label}
+                  bookingCity={city.formValue || undefined}
                   defaultService={intent.serviceDefault}
+                  defaultFrequency={bookingFrequency}
+                  isRecurringLane={intentKey === "recurring"}
                   directBookingUrl={residentialBookingUrl}
-                  extended
-                  paidSearch
-                  compact={Boolean(intent.priceLine)}
-                  paidFlow={compactResidentialHero}
-                  stickyPaidCta={compactResidentialHero}
-                  onStickyPaidClick={() => trackStickyCta("sticky_paid")}
-                  submitLabel={compactResidentialHero ? "Text me this quote" : undefined}
-                  submitAlternative={intent.priceLine ? (
-                    <a
-                      href={business.phoneHref}
-                      data-phone-location="paid_quote_submit"
-                      className="mt-1 flex min-h-12 items-center justify-center text-center text-base font-bold text-primary underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      Call {business.phoneDisplay}
-                    </a>
-                  ) : null}
                   decisionProof={decisionReview ? (
                     <figure className="paid-decision-proof" data-review-id={decisionReview.id}>
                       <div className="paid-decision-meta">
@@ -918,44 +925,63 @@ export default function GoogleAdsLandingPageClient({
         </div>
       </section>
 
+      <ReviewStrip intent={intentKey} excludeReviewId={decisionReview?.id} />
+      {!isBusinessRequest ? <BeforeAfterGallery order={intent.proofOrder} /> : null}
       {!isBusinessRequest && intent.scope ? (
         <ZeroSurpriseScopeSummary
           scope={intent.scope}
           defaultTier={intentKey === "deep" ? "DEEP" : intentKey === "move" ? "MOVE_OUT" : "STANDARD"}
         />
       ) : null}
-      {!isBusinessRequest ? <PaidComparisonSection /> : null}
-      {!isBusinessRequest ? <TrustStrip links={false} /> : null}
-      <ReviewStrip intent={intentKey} excludeReviewId={decisionReview?.id} />
-      {!isBusinessRequest ? <BeforeAfterGallery order={intent.proofOrder} /> : null}
       <ProcessStrip commercial={isBusinessRequest} />
 
       <section className="bg-paper">
         <div className="site-section paid-closing-grid">
           <div>
-            <h2 className="text-ink">{isBusinessRequest ? "Before we propose the work." : "Before you book"}</h2>
+            <h2 className="text-ink">{isBusinessRequest ? "Before we propose the work." : "Common questions"}</h2>
             <div className="mt-5">
               <FAQAccordion faqs={intent.faqs} />
             </div>
           </div>
 
           <div id="paid-footer">
-            <h2>{isCommercialRequest ? "Let’s scope your facility" : isProjectRequest ? "Let’s scope your project" : "Ready to check your price?"}</h2>
+            <h2>{isCommercialRequest ? "Let's scope your facility" : isProjectRequest ? "Let's scope your project" : "Ready to get your home cleaned?"}</h2>
             <p className="mt-2.5 max-w-md text-base leading-relaxed text-slate">
               {isCommercialRequest
-                ? "Share your facility details and preferred service window. We’ll confirm scope, access, and capacity before sending a written proposal."
+                ? "Share your facility details and preferred service window. We'll confirm scope, access, and capacity before sending a written proposal."
                 : isProjectRequest
-                  ? "Send the site details and handoff date. We’ll confirm scope, access, and capacity before proposing the work."
-                  : "Enter your ZIP above to see your price, pick an open day online, or request your quote by text."}
+                  ? "Send the site details and handoff date. We'll confirm scope, access, and capacity before proposing the work."
+                  : "Request a quick call/text quote above, or jump straight into our online booking wizard to see your price and pick a day."}
             </p>
             <div className="paid-closing-actions">
               <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="paid-closing-primary">
-                {isBusinessRequest ? "Request a proposal" : "See your price & book"}
+                {isBusinessRequest ? "Request a proposal" : "Request a Free Quote"}
               </a>
+              {residentialBookingUrl ? (
+                <Suspense
+                  fallback={
+                    <a href={residentialBookingUrl} className="paid-closing-secondary">
+                      See Your Price &amp; Book Online
+                    </a>
+                  }
+                >
+                  <BookingPortalLink
+                    baseUrl={residentialBookingUrl}
+                    sourcePage="/google-ads"
+                    ctaLocation="paid_closing"
+                    service={bookableServiceForIntent}
+                    city={city.formValue || undefined}
+                    frequency={bookingFrequency}
+                    label="See Your Price & Book Online"
+                    showIcon={false}
+                    className="paid-closing-secondary"
+                  />
+                </Suspense>
+              ) : null}
               <div className="paid-closing-links">
                 <a href={business.phoneHref} className="paid-closing-chip" aria-label={`Call ${business.phoneDisplay}`}>
                   <Icon name="phone" className="h-4 w-4" />
-                  <span>Call</span>
+                  <span>Call {business.phoneDisplay}</span>
                 </a>
                 <a
                   href={business.phoneHref.replace("tel:", "sms:")}
@@ -966,19 +992,6 @@ export default function GoogleAdsLandingPageClient({
                   <Icon name="message" className="h-4 w-4" />
                   <span>Text</span>
                 </a>
-                {residentialBookingUrl ? (
-                  <BookingPortalLink
-                    baseUrl={residentialBookingUrl}
-                    sourcePage="/google-ads"
-                    ctaLocation="paid_closing"
-                    service={intentKey === "house" ? "Standard recurring cleaning" : intent.serviceDefault}
-                    city={city.formValue || undefined}
-                    frequency={bookingFrequency}
-                    label="Book online"
-                    showIcon={false}
-                    className="paid-closing-chip"
-                  />
-                ) : null}
               </div>
             </div>
           </div>
@@ -1002,7 +1015,11 @@ export default function GoogleAdsLandingPageClient({
         </div>
       </footer>
 
-      {!compactResidentialHero ? <StickyMobileCTA commercial={isBusinessRequest} onQuoteClick={() => trackStickyCta("sticky_mobile")} onCallClick={() => trackStickyCta("sticky_mobile_call", false)} /> : null}
+      <StickyMobileCTA
+        commercial={isBusinessRequest}
+        onQuoteClick={() => trackStickyCta("sticky_mobile")}
+        onCallClick={() => trackStickyCta("sticky_mobile_call", false)}
+      />
     </div>
   );
 }
