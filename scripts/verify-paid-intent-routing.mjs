@@ -179,11 +179,11 @@ for (const intent of residentialIntents) {
   const form = result.forms[0];
   assert(result.nodes.find((node) => node.type === "h1")?.props.children === expectedClovisHeadlines[intent], `${intent}: exact dynamic city H1`);
   assert(form.props["data-boundary"] === "PaidSearchQuoteForm", `${intent}: residential uses single-screen PaidSearchQuoteForm instead of half-wizard`);
-  assert(form.props.title === "Get Your Free Quote", `${intent}: residential card heading is honest lead-quote ("Get Your Free Quote")`);
-  assert(form.props.directBookingUrl === "https://booking.example.test/", `${intent}: residential card receives directBookingUrl for honest self-booking route`);
-  assert(result.text.includes("Text (559) 785-2822") && result.text.includes("Mon-Sat 8am-6pm · $0 today"), `${intent}: visible hero SMS action and hours + $0 today reassurance`);
-  assert(result.text.includes("We bring all cleaning supplies and equipment") && result.text.includes("+$45") && result.text.includes("+$35") && result.text.includes("24-hour re-clean promise"), `${intent}: plain-English scope summary and 24-hour re-clean promise render above FAQ`);
-  assert(result.text.includes("Request a quick quote or book online") && result.text.includes("Pay only after the clean is done"), `${intent}: process strip reflects honest two-path flow`);
+  assert(form.props.title === "Tell us a little about the house", `${intent}: residential card heading uses Pure Flow A owner voice`);
+  assert(!form.props.directBookingUrl, `${intent}: Pure Flow A paid LP removes un-gated /book bypass links`);
+  assert(result.text.includes("Text (559) 785-2822") && result.text.includes("Mon-Sat 8am-6pm"), `${intent}: visible hero SMS action and hours reassurance without dollar anchors`);
+  assert(result.text.includes("We bring all cleaning supplies and equipment") && result.text.includes("24-hour re-clean promise") && !/\$\d/.test(result.text), `${intent}: plain-English scope summary and 24-hour re-clean promise render above FAQ with zero automated dollar prices`);
+  assert(result.text.includes("Send your home details above") && result.text.includes("pay only after the clean is done"), `${intent}: process strip reflects Pure Flow A quote flow`);
   const proof = result.nodes.find((node) => node.type === "figure" && node.props?.["data-review-id"]);
   const reviewId = expectedDecisionReviews[intent];
   const existingReview = reviewsModule.exports.googleReviews.find((review) => review.id === reviewId);
@@ -206,14 +206,12 @@ assert(INTENT_CONFIG.commercial.proofOrder.length === 0 && !("priceContext" in I
 for (const [service, frequency, expected] of [[null, "", "house"], ["unknown", "", "house"], ["standard-cleaning", "", "house"], ["standard-cleaning", "weekly", "recurring"], ["recurring-cleaning", "", "recurring"], ["deep-cleaning", "monthly", "deep"], ["move-out-cleaning", "weekly", "move"]]) {
   const result = render(service, frequency);
   const form = result.forms[0];
-  assert(detectIntent(service, frequency) === expected && form?.props["data-boundary"] === "PaidSearchQuoteForm" && form.props.source === "google-ads" && form.props.defaultService === INTENT_CONFIG[expected].serviceDefault && form.props.landingCity === "Clovis" && form.props.directBookingUrl === "https://booking.example.test/", `${service || "missing"} / ${frequency}: preserves residential intent and paid form props`);
+  assert(detectIntent(service, frequency) === expected && form?.props["data-boundary"] === "PaidSearchQuoteForm" && form.props.source === "google-ads" && form.props.defaultService === INTENT_CONFIG[expected].serviceDefault && form.props.landingCity === "Clovis" && !form.props.directBookingUrl, `${service || "missing"} / ${frequency}: preserves residential intent and Pure Flow A paid form props`);
   const bookingLinks = result.nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink");
-  assert(bookingLinks.length === 2 && result.nodes.filter((node) => /\/photos\/real-work\/paid\//.test(node.props?.src || "")).length === 12, `${service || "missing"} / ${frequency}: keeps header + closing self-booking links and all six proof pairs`);
+  assert(bookingLinks.length === 0 && result.nodes.filter((node) => /\/photos\/real-work\/paid\//.test(node.props?.src || "")).length === 12, `${service || "missing"} / ${frequency}: removes un-gated /book bypass links and keeps all six proof pairs`);
   const photoName = expected === "deep" ? "glass-shower-freestanding-tub-new-star.webp" : expected === "move" ? "clean-empty-closet-new-star.webp" : "kitchen-island-clean-new-star.webp";
   const photo = [...photosModule.exports.bathroomResultPhotos, ...photosModule.exports.emptyHomeResultPhotos, ...photosModule.exports.homeResultPhotos].find((item) => item.src.endsWith(`/${photoName}`));
   assert(result.nodes.filter((node) => node.props?.src === photo.src && node.props?.alt === photo.alt).length === 1, `${expected}: one genuine hero-safe intent-matched photo with approved alt text`);
-  assert(bookingLinks.every((node) => ["paid_header_book", "paid_closing"].includes(node.props.ctaLocation) && node.props.service !== "Not sure yet" && (expected !== "house" || node.props.service === "Standard recurring cleaning") && node.props.frequency === (expected === "recurring" && ["weekly", "biweekly", "monthly"].includes(frequency) ? frequency : undefined)), `${expected}: header and closing self-booking links retain valid bookable service and matching frequency`);
-  assert(bookingLinks.some((node) => node.props.ctaLocation === "paid_closing" && node.props.label === "See Your Price & Book Online"), `${expected}: closing self-booking CTA uses clear "See Your Price & Book Online" label`);
   const gallery = result.nodes.find((node) => node.props?.id === "paid-proof-gallery");
   assert(gallery?.props.role === "region" && gallery.props.tabIndex === 0 && gallery.props["aria-label"] && typeof gallery.props.onKeyDown === "function" && result.nodes.filter((node) => node.type === "button" && node.props["aria-controls"] === "paid-proof-gallery").length === 2, `${expected}: gallery exposes focus, keyboard handler, label and two controls`);
   const scrollCalls = [];
@@ -223,16 +221,15 @@ for (const [service, frequency, expected] of [[null, "", "house"], ["unknown", "
   for (const control of result.nodes.filter((node) => node.type === "button" && node.props["aria-controls"] === "paid-proof-gallery")) control.props.onClick();
   assert(prevented === 2 && scrollCalls.join(",") === "344,-344,-344,344", `${expected}: arrow keys and both buttons execute scrolling without trapping Tab`);
   assert(result.text.includes("Cleaning doesn’t remove every stain or sign of wear") && result.text.includes("Oven and fridge interiors are optional extras"), `${expected}: visible photo caption preserves stain/wear limits and optional appliance scope`);
-  assert(!render(service, frequency, null).nodes.some((node) => node.props?.["data-boundary"] === "BookingPortalLink"), `${expected}: missing booking configuration removes self-booking exits`);
+  assert(!render(service, frequency, null).nodes.some((node) => node.props?.["data-boundary"] === "BookingPortalLink"), `${expected}: missing booking configuration has zero self-booking exits`);
 }
 const project = render("post-construction-cleaning", "weekly");
 assert(detectIntent("post-construction-cleaning", "weekly") === "postConstruction" && project.forms[0]?.props["data-boundary"] === "CommercialQuoteForm" && project.forms[0].props.defaultService === "Post-construction cleaning" && project.forms[0].props.defaultCity === "Clovis" && !project.forms[0].props.directBookingUrl && !project.nodes.some((node) => node.props?.["data-boundary"] === "BookingPortalLink" || /\/photos\/|\/illustrations\//.test(node.props?.src || "")), "post-construction uses the dedicated walkthrough proposal form with city carryover and no residential booking/proof");
 assert(project.text.includes("Review your written proposal") && project.text.includes("Request a proposal") && project.text.includes("Before we propose the work.") && !/\$\d|You choose the date|Get my quote|Before you book|Price before booking/.test(project.text), "post-construction process, trust, FAQ and sticky stay proposal-only");
 assert(INTENT_CONFIG.postConstruction.proofOrder.length === 0 && !("priceContext" in INTENT_CONFIG.postConstruction), "post-construction has no residential photo mapping or price anchor");
 for (const frequency of ["", "weekly", "biweekly", "monthly", "bi-weekly", "recurring", "WEEKLY", "  Bi-Weekly  ", " MONTHLY ", "unknown"]) {
-  const bookingLinks = render("recurring-cleaning", frequency).nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink");
-  const normalized = frequency.trim().toLowerCase().replace(/^bi-weekly$/, "biweekly");
-  assert(bookingLinks.length === 2 && bookingLinks.every((node) => node.props.frequency === (["weekly", "biweekly", "monthly"].includes(normalized) ? normalized : undefined)), `recurring booking frequency ${frequency || "missing"}: explicit aliases become canonical, never forced`);
+  const renderedRecurring = render("recurring-cleaning", frequency);
+  assert(renderedRecurring.nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink").length === 0 && renderedRecurring.forms[0]?.props["data-boundary"] === "PaidSearchQuoteForm", `recurring ${frequency || "missing"}: renders Pure Flow A PaidSearchQuoteForm with zero /book bypass links`);
 }
 for (const [laneValue, serviceValue, expectedIntent] of [
   ["move-out", null, "move"],

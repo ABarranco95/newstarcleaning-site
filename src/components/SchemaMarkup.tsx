@@ -19,7 +19,7 @@ const services = [
     name: "Recurring & Standard House Cleaning",
     slug: "standard-cleaning",
     serviceType: "HouseCleaning",
-    startingPrice: 165,
+    residential: true,
     description:
       "Weekly, bi-weekly, monthly, or one-time standard house cleaning across Fresno, Clovis, and Madera, with all cleaning supplies and equipment included.",
   },
@@ -27,7 +27,7 @@ const services = [
     name: "Deep Cleaning",
     slug: "deep-cleaning",
     serviceType: "HouseCleaning",
-    startingPrice: 235,
+    residential: true,
     description:
       "Detailed first-time and seasonal deep house cleaning covering shower buildup, hand-wiped baseboards, door frames, vents, switch plates, ceiling fans, and floors, with all cleaning supplies and equipment included.",
   },
@@ -35,7 +35,7 @@ const services = [
     name: "Move-In/Move-Out Cleaning",
     slug: "move-out-cleaning",
     serviceType: "HouseCleaning",
-    startingPrice: 325,
+    residential: true,
     description:
       "Empty-home turnover cleaning including cleared kitchen and bathroom cabinets, drawers, and closets (Essentials), plus optional Complete Out-the-Door bundle with inside fridge, inside oven, and interior windows and tracks.",
   },
@@ -43,6 +43,7 @@ const services = [
     name: "Post-Construction Cleaning",
     slug: "post-construction-cleaning",
     serviceType: "CommercialCleaning",
+    residential: false,
     description:
       "Walkthrough-scoped final cleaning for new builds, remodels, and property handoffs in Fresno, Clovis, and Madera.",
   },
@@ -50,6 +51,7 @@ const services = [
     name: "Office & Commercial Cleaning",
     slug: "commercial-cleaning",
     serviceType: "CommercialCleaning",
+    residential: false,
     description:
       "Month-to-month commercial and office cleaning with no long-term contracts, written walkthrough scopes, and certificate of insurance (COI) available on request.",
   },
@@ -84,17 +86,7 @@ export default function SchemaMarkup() {
       "@type": "Offer",
       url: `${business.siteUrl}/services/${service.slug}`,
       availability: "https://schema.org/InStock",
-      ...(service.startingPrice
-        ? {
-            priceCurrency: "USD",
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: service.startingPrice,
-              priceCurrency: "USD",
-              description: `Flat-rate starting floor from $${service.startingPrice} USD based on home size, bathrooms, and condition.`,
-            },
-          }
-        : {}),
+      priceCurrency: "USD",
       itemOffered: {
         "@type": "Service",
         name: service.name,
@@ -105,8 +97,8 @@ export default function SchemaMarkup() {
         areaServed: businessAreaServed,
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: service.startingPrice
-            ? "https://book.newstarcleaning.com/book"
+          serviceUrl: service.residential
+            ? `${business.siteUrl}/#quote`
             : `${business.siteUrl}/commercial-quote`,
           servicePhone: business.phoneE164,
         },
@@ -126,19 +118,12 @@ export default function SchemaMarkup() {
       sameAs: businessDetails.sameAs,
     },
     {
-      "@type": "WebSite",
-      "@id": `${business.siteUrl}/#website`,
-      name: business.name,
-      url: business.siteUrl,
-      publisher: { "@id": organizationId },
-    },
-    {
       "@type": "LocalBusiness",
       "@id": localBusinessId,
       name: business.name,
       legalName: business.legalName,
       description:
-        "Locally owned, insured residential, office, commercial, and post-construction cleaning in Fresno, Clovis, Madera, and nearby Fresno neighborhoods. Upfront flat-rate pricing from $165 standard, $235 deep, and $325 move-out.",
+        "Locally owned, insured residential, office, commercial, and post-construction cleaning in Fresno, Clovis, Madera, and nearby Fresno neighborhoods. Upfront flat-rate pricing sized by bedrooms, bathrooms, square footage, and home condition.",
       url: business.siteUrl,
       logo: `${business.siteUrl}/logo.png`,
       image: [
@@ -177,10 +162,10 @@ export default function SchemaMarkup() {
       ],
       potentialAction: {
         "@type": "ReserveAction",
-        name: "Book house cleaning online",
+        name: "Request a house cleaning quote",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: "https://book.newstarcleaning.com/book",
+          urlTemplate: `${business.siteUrl}/#quote`,
           actionPlatform: [
             "http://schema.org/DesktopWebPlatform",
             "http://schema.org/MobileWebPlatform",
@@ -188,7 +173,7 @@ export default function SchemaMarkup() {
         },
         result: {
           "@type": "Reservation",
-          name: "Confirmed residential cleaning appointment",
+          name: "Confirmed residential cleaning quote",
         },
       },
       aggregateRating: {

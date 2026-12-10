@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode } from "react";
-import PriceLeadForm, { normalizeServiceParam } from "@/components/PriceLeadForm";
+import PaidSearchQuoteForm from "@/components/PaidSearchQuoteForm";
 
 type QuickQuoteFormProps = {
   title?: string;
@@ -23,8 +23,8 @@ type QuickQuoteFormProps = {
 };
 
 /**
- * Page placement of the price-first lead form. The hero placement is rendered
- * by PricePicker; both read and write the same quote draft (src/lib/quoteDraft.ts).
+ * Pure Flow A quote form wrapper for organic pages (/contact, service pages, etc.).
+ * Zero automated dollar prices and zero /book bypass links.
  */
 export default function QuickQuoteForm({
   title,
@@ -33,49 +33,19 @@ export default function QuickQuoteForm({
   defaultCity,
   landingCity,
   defaultService,
-  compact = false,
   paidSearch = false,
-  submitAlternative,
   decisionProof,
-  submitLabel,
-  stickyPaidCta = false,
-  onStickyPaidClick,
-  directBookingUrl,
 }: QuickQuoteFormProps) {
-  const service = normalizeServiceParam(defaultService || null) || defaultService || "";
   return (
-    <div
+    <PaidSearchQuoteForm
       id="quote"
-      data-paid-search={paidSearch || undefined}
-      data-quote-layout={paidSearch ? "paid-price-first" : "price-first"}
-      className={paidSearch ? `qf paid-flow-form${compact ? " [&_.qf-stack]:gap-3 [&_.qf-actions]:mt-3" : ""}` : "qf"}
-    >
-      {paidSearch && (title || subtitle) ? (
-        <div className="qf-head">
-          {title ? <h2>{title}</h2> : null}
-          {subtitle ? <p>{subtitle}</p> : null}
-        </div>
-      ) : !paidSearch && (title || subtitle) ? (
-        <div className="qf-head qf-head-organic">
-          {title ? <p className="qf-organic-title">{title}</p> : null}
-          {subtitle ? <p>{subtitle}</p> : null}
-        </div>
-      ) : null}
-      <PriceLeadForm
-        placement="page"
-        source={source}
-        service={service || undefined}
-        defaultCity={defaultCity}
-
-        paidSearch={paidSearch}
-        landingCity={landingCity}
-        submitLabel={submitLabel}
-        submitAlternative={submitAlternative}
-        stickyPaidCta={stickyPaidCta}
-        onStickyPaidClick={onStickyPaidClick}
-        directBookingUrl={directBookingUrl}
-      />
-      {paidSearch ? decisionProof : null}
-    </div>
+      endpoint={paidSearch ? "/api/google-ads-lead" : "/api/lead"}
+      source={source}
+      defaultService={defaultService}
+      landingCity={landingCity || defaultCity}
+      title={title}
+      subtitle={subtitle}
+      decisionProof={decisionProof}
+    />
   );
 }

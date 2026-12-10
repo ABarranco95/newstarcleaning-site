@@ -2,13 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
-import { bookingServiceName, homeQuoteParams } from "@/lib/homeQuoteContext";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import { homeQuoteParams } from "@/lib/homeQuoteContext";
 
-const directBookingUrl = resolveDirectBookingUrl();
 const choices = [
   {
     slug: "standard-cleaning",
@@ -63,7 +60,6 @@ export default function HomeServices({
   children?: ReactNode;
 }) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -175,23 +171,9 @@ export default function HomeServices({
                 </ul>
               </div>
               <div className="home-service-row-actions">
-                {directBookingUrl ? (
-                  <BookingPortalLink
-                    baseUrl={directBookingUrl}
-                    service={bookingServiceName(choice.slug)}
-                    city={query.get("city") || undefined}
-                    frequency={query.get("frequency") || undefined}
-                    sourcePage={pathname}
-                    ctaLocation="service_row"
-                    label="Book online"
-                    showIcon={false}
-                    className="home-service-book"
-                  />
-                ) : (
-                  <Link href={`/book-now?${query.toString()}`} className="home-service-book">
-                    Get a quote
-                  </Link>
-                )}
+                <Link href={`/?${query.toString()}#quote`} className="home-service-book">
+                  Get a quote
+                </Link>
                 <Link href={`/services/${choice.slug}#whats-included`} className="home-text-link">
                   What&apos;s included
                 </Link>

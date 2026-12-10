@@ -48,7 +48,7 @@ export function normalizePaidLeadSubmission(
   return {
     name: optionalText(body.name),
     phone: optionalText(body.phone),
-    city: optionalText(body.city),
+    city: optionalText(body.city) || optionalText(body.zip),
     moveOutAddons: normalizeMoveOutAddons(body.moveOutAddons),
   };
 }

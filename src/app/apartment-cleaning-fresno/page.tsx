@@ -1,9 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import BeforeAfterPairs from "@/components/BeforeAfterPairs";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -33,7 +31,7 @@ import { socialMetadata } from "@/lib/socialMeta";
 const PAGE_URL = `${business.siteUrl}/apartment-cleaning-fresno`;
 const PAGE_TITLE = "Apartment & Condo Cleaning Fresno & Clovis | New Star";
 const PAGE_DESCRIPTION =
-  "Flat-rate apartment, loft, and condo cleaning in Fresno and Clovis from $165. Recurring upkeep, deep cleans, and empty-unit move-outs. Book online.";
+  "Flat-rate apartment, loft, and condo cleaning in Fresno and Clovis. Recurring upkeep, deep cleans, and empty-unit move-outs sized to your unit.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -98,7 +96,7 @@ const apartmentFaqs = [
   {
     question: "What is included in an empty-apartment move-out clean?",
     answer:
-      "Our Essentials Turnover move-out clean (from $325) covers the vacant unit room by room, including cleared kitchen and bathroom cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, doors, baths, kitchen surfaces, dry blind dusting, and floors. Complete Out-the-Door adds inside fridge ($35), inside oven ($45), and auto-sized interior windows and tracks ($9/window).",
+      "Our Essentials Turnover move-out clean covers the vacant unit room by room, including cleared kitchen and bathroom cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, doors, baths, kitchen surfaces, dry blind dusting, and floors. Complete Out-the-Door adds inside fridge ($35), inside oven ($45), and auto-sized interior windows and tracks ($9/window).",
   },
   {
     question: "Do you guarantee I will get my apartment security deposit back?",
@@ -147,7 +145,7 @@ export default function ApartmentCleaningFresnoPage() {
         ]}
       >
         <PricePicker
-          id="price"
+          id="quote"
           source="organic_apartment_fresno_price"
           leadSource="organic_apartment_fresno"
           defaultCity="Fresno"
@@ -261,7 +259,7 @@ export default function ApartmentCleaningFresnoPage() {
                     Essentials Turnover
                   </h3>
                   <span className="text-lg font-bold text-primary tabular-nums">
-                    From $325
+                    Vacant unit base
                   </span>
                 </div>
                 <p className="mt-3 text-base leading-relaxed text-slate">
@@ -366,29 +364,9 @@ export default function ApartmentCleaningFresnoPage() {
                   coordinating a key-return deadline.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <a href="#price" className="btn btn-primary">
-                          See your price &amp; book
-                        </a>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        city="Fresno"
-                        sourcePage="/apartment-cleaning-fresno"
-                        ctaLocation="apartment_closing_moon_haze"
-                        label="Book online at your price"
-                        showIcon={false}
-                        className="btn btn-primary"
-                      />
-                    </Suspense>
-                  ) : (
-                    <Link href="/book-now?city=Fresno" className="btn btn-primary">
-                      Book online at your price
-                    </Link>
-                  )}
+                  <a href="#quote" className="btn btn-primary">
+                    Get a quote
+                  </a>
                   <a
                     href={business.phoneHref}
                     data-phone-location="apartment_closing_moon_haze"
@@ -444,11 +422,6 @@ export default function ApartmentCleaningFresnoPage() {
               "@type": "Offer",
               url: PAGE_URL,
               priceCurrency: "USD",
-              priceSpecification: {
-                "@type": "PriceSpecification",
-                minPrice: 165,
-                priceCurrency: "USD",
-              },
             },
           }),
         }}

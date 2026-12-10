@@ -1,8 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -22,7 +20,7 @@ import { socialMetadata } from "@/lib/socialMeta";
 const PAGE_URL = `${business.siteUrl}/airbnb-cleaning-fresno`;
 const PAGE_TITLE = "Airbnb & Rental Turnover Cleaning Fresno, CA | New Star";
 const PAGE_DESCRIPTION =
-  "Reliable Airbnb, VRBO, and furnished mid-term rental turnover cleaning in Fresno and Clovis from $165. Kitchen, bath, staging check, and photo notes.";
+  "Reliable Airbnb, VRBO, and furnished mid-term rental turnover cleaning in Fresno and Clovis. Kitchen, bath, staging check, and photo notes.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -92,7 +90,7 @@ const airbnbFaqs = [
   {
     question: "What tier should I book for a 30-to-90-day travel-nurse rental turnover?",
     answer:
-      "Between short weekend stays in well-kept units, a Standard clean (from $165) resets kitchens, bathrooms, and floors cleanly. Between 30-to-90-day medical stays near Saint Agnes, Community Regional, or Clovis Community, hosts typically choose a Deep Clean (from $235) plus Inside Fridge ($35) and Inside Oven ($45) to clear longer-stay buildup.",
+      "Between short weekend stays in well-kept units, a Standard clean resets kitchens, bathrooms, and floors cleanly. Between 30-to-90-day medical stays near Saint Agnes, Community Regional, or Clovis Community, hosts typically choose a Deep Clean plus Inside Fridge ($35) and Inside Oven ($45) to clear longer-stay buildup.",
   },
   {
     question: "Will your crew notify me about guest damage or low supplies?",
@@ -136,7 +134,7 @@ export default function AirbnbCleaningFresnoPage() {
         ]}
       >
         <PricePicker
-          id="price"
+          id="quote"
           source="organic_airbnb_fresno_price"
           leadSource="organic_airbnb_fresno"
           defaultCity="Fresno"
@@ -310,29 +308,9 @@ export default function AirbnbCleaningFresnoPage() {
                   rental schedules.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <a href="#price" className="btn btn-primary">
-                          See your price &amp; book
-                        </a>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        city="Fresno"
-                        sourcePage="/airbnb-cleaning-fresno"
-                        ctaLocation="airbnb_closing_moon_haze"
-                        label="Book rental turnover"
-                        showIcon={false}
-                        className="btn btn-primary"
-                      />
-                    </Suspense>
-                  ) : (
-                    <Link href="/book-now?city=Fresno" className="btn btn-primary">
-                      Book rental turnover
-                    </Link>
-                  )}
+                  <a href="#quote" className="btn btn-primary">
+                    Get a quote
+                  </a>
                   <a
                     href={business.phoneHref}
                     data-phone-location="airbnb_closing_moon_haze"
@@ -388,11 +366,6 @@ export default function AirbnbCleaningFresnoPage() {
               "@type": "Offer",
               url: PAGE_URL,
               priceCurrency: "USD",
-              priceSpecification: {
-                "@type": "PriceSpecification",
-                minPrice: 165,
-                priceCurrency: "USD",
-              },
             },
           }),
         }}

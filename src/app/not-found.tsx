@@ -7,10 +7,10 @@ export default function NotFound() {
       <SiteHero
         eyebrow="404 · Page not found"
         title="That page isn't here."
-        description="The link may have changed. Find what you need below, or head home to see your cleaning price."
+        description="The link may have changed. Find what you need below, or head home to request a cleaning quote."
       >
         <div className="site-actions">
-          <Link href="/#price" className="home-button">See your price <span aria-hidden="true">→</span></Link>
+          <Link href="/#quote" className="home-button">Get a quote <span aria-hidden="true">→</span></Link>
         </div>
       </SiteHero>
       <section className="site-section" aria-labelledby="not-found-links">

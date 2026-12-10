@@ -8,12 +8,12 @@ interface HowItWorksProps {
 
 const steps = [
   {
-    title: "See your price",
-    body: "Pick the cleaning tier and your home size. The price comes straight from our booking system before you enter a card.",
+    title: "Tell us about the house",
+    body: "Share your bedrooms, bathrooms, approx. square footage, and current buildup so we quote the right crew and time.",
   },
   {
-    title: "Book online",
-    body: "Choose an open day and arrival window. A card on file holds the booking, and $0 is charged when you book.",
+    title: "Get your firm flat rate",
+    body: "We text or call shortly with a couple quick questions and confirm your firm flat-rate quote before putting you on the calendar.",
   },
   {
     title: "We clean, you inspect",
@@ -22,10 +22,11 @@ const steps = [
 ];
 
 export default function HowItWorks({
-  priceHref = "#price",
+  priceHref = "#quote",
   showFootnote = false,
   actions = true,
 }: HowItWorksProps) {
+  const safeHref = priceHref === "#price" ? "#quote" : priceHref;
   return (
     <section className="site-muted">
       <div className="ns-section">
@@ -53,8 +54,8 @@ export default function HowItWorks({
         ) : null}
         {actions ? (
           <div className="site-actions">
-            <a href={priceHref} className="home-button">
-              See your price
+            <a href={safeHref} className="home-button">
+              Get a quote
             </a>
             <span>
               <MarketCallOrText prefix="or " location="how_it_works" className="home-text-link" />

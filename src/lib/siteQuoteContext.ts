@@ -28,7 +28,9 @@ export function siteQuoteParams(pathname: string, search: string) {
 
 export function siteQuoteHref(pathname: string, search: string) {
   const params = siteQuoteParams(pathname, search);
-  const destination = isBusinessCleaning(params.get("service")) ? "/commercial-quote" : "/book-now";
   const query = params.toString();
-  return query ? `${destination}?${query}` : destination;
+  if (isBusinessCleaning(params.get("service"))) {
+    return query ? `/commercial-quote?${query}` : "/commercial-quote";
+  }
+  return query ? `/?${query}#quote` : "/#quote";
 }

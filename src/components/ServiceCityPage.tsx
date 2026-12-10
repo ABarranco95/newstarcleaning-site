@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import SiteHero from "@/components/SiteHero";
@@ -15,8 +14,6 @@ import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
 import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
-import { Suspense } from "react";
 import GoogleRating from "@/components/GoogleRating";
 import { servicePresentation } from "@/lib/servicePresentation";
 import ServiceProof from "@/components/ServiceProof";
@@ -264,6 +261,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         title={heroTitle}
         description={content?.heroDescription ?? presentation.summary}
         photo={heroPhoto}
+        beforeAfterPair={presentation.proofPairs?.[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -282,12 +280,13 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           leadSource={`organic_${service.slug}_${citySlug}`}
           defaultCity={cityName}
           directBookingUrl={directBookingUrl}
-          quoteHref={quoteHref}
+          quoteHref="#price"
         />
         {isMove ? <p className="site-note">{moveOutConditionNote}</p> : null}
       </SiteHero>
 
-      <section aria-labelledby="combo-reviews-title">
+      {/* 1. Real Named 5.0-Star Google Reviews */}
+      <section className="border-b border-hairline bg-band-subtle" aria-labelledby="combo-reviews-title">
         <div className="ns-section">
           <div className="ns-section-head">
             <h2 id="combo-reviews-title" className="ns-h2">
@@ -297,181 +296,26 @@ export default async function ServiceCityPage({ params }: RouteParams) {
           </div>
           <ReviewCards reviews={reviews} lead />
           <SectionActionPair
-            useDirectBooking
-            priceAnchorHref={quoteHref}
+            priceAnchorHref="#price"
             service={quoteFormService(service)}
             city={cityName}
             ctaLocation={`service_city_${service.slug}_${citySlug}_reviews`}
             phoneLocation={`service_city_${service.slug}_${citySlug}_reviews_phone`}
-            note="Upfront flat rate, $0 charged today."
+            note="Firm flat rate confirmed before we book. $0 charged today."
           />
         </div>
       </section>
 
-      {content ? (
-        <div className="border-b border-hairline bg-band-subtle">
-          <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} />
-        </div>
-      ) : null}
-
-      <section
-        id="whats-included"
-        className="site-section scroll-mt-24"
-        aria-labelledby="combo-included-title"
-      >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <h2 id="combo-included-title">
-              What&apos;s included in {cityName}{" "}
-              {service.shortName.toLowerCase()}
-            </h2>
-            <p className="site-intro">{presentation.boundary}</p>
-
-            <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
-              <div className="py-4">
-                <dt className="text-sm font-bold text-ink">
-                  Supplies and equipment included
-                </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-slate">
-                  Our team brings all cleaning supplies and equipment to every
-                  visit.
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-sm font-bold text-ink">
-                  Blind and sill dusting included
-                </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-slate">
-                  Reachable window sills and blind dusting are part of the
-                  visit. Slat-by-slat wet blind washing is strictly optional
-                  (+$15/set).
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-sm font-bold text-ink tabular-nums">
-                  {isMove
-                    ? "Essentials vs. Complete Out-the-Door"
-                    : `Upfront flat-rate floor from $${service.startingPrice ?? 165}`}
-                </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-slate">
-                  {isMove
-                    ? "Essentials includes empty cabinets, drawers, and closets from $325. Complete adds inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window)."
-                    : "Confirmed before arrival from square footage, bathrooms, and condition. Card is charged only after completion."}
-                </dd>
-              </div>
-            </dl>
-
-            <p className="site-note">
-              Your quote depends on size, condition, and requested work.
-              Laundry, dishes, bed making, organizing, packing, and personal
-              household tasks are not included.
-            </p>
-
-            <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
-              <li>
-                <Link
-                  href="/checklist"
-                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
-                >
-                  See the full room-by-room checklist
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pricing"
-                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
-                >
-                  2026 flat-rate pricing guide
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={costGuide.href}
-                  className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
-                >
-                  {costGuide.label}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="min-w-0 lg:col-span-8">
-            <h3>Included, room by room</h3>
-            <div className="mt-5 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {includedGroups.map((group, idx) => {
-                const isLastOdd =
-                  includedGroups.length % 2 === 1 &&
-                  idx === includedGroups.length - 1;
-                return (
-                  <div
-                    key={group.title}
-                    className={`border-t border-hairline pt-5 ${
-                      isLastOdd ? "sm:col-span-2" : ""
-                    }`.trim()}
-                  >
-                    <h4 className="text-lg font-bold text-navy">
-                      {group.title}
-                    </h4>
-                    <ul
-                      className={`site-list ${
-                        isLastOdd ? "sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:[&>li]:mt-0!" : ""
-                      }`.trim()}
-                    >
-                      {group.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-10 grid gap-10 border-t border-hairline pt-8">
-              <section>
-                <h3>Optional upgrades</h3>
-                <dl className="mt-2 grid gap-x-10 sm:grid-cols-2">
-                  {availableAddOns.map((item) => (
-                    <div key={item.title} className="border-t border-hairline py-4">
-                      <dt className="font-bold text-ink">{item.title}</dt>
-                      <dd className="mt-1 text-sm leading-relaxed text-slate">
-                        {item.description}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-
-              <section>
-                <h3>Not included</h3>
-                <ul className="site-list mt-4 border-t border-hairline pt-4 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-2 sm:[&>li]:mt-0!">
-                  {service.notIncluded.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          </div>
-        </div>
-
-        <SectionActionPair
-          useDirectBooking
-          priceAnchorHref={quoteHref}
-          service={quoteFormService(service)}
-          city={cityName}
-          ctaLocation={`service_city_${service.slug}_${citySlug}_scope`}
-          phoneLocation={`service_city_${service.slug}_${citySlug}_scope_phone`}
-          note="All cleaning supplies and equipment included."
-        />
-      </section>
-
-      <div className="border-y border-hairline">
-        <HowItWorks />
-      </div>
-
-      <section className="site-section">
+      {/* 2. Real Before & After Photo Proof (Promoted right below Reviews) */}
+      <section className="site-section border-b border-hairline" aria-labelledby="combo-proof-title">
         <div className="ns-section-head">
           <div>
-            <h2>Our {service.shortName.toLowerCase()} work</h2>
+            <h2 id="combo-proof-title">
+              Real {cityName} {service.shortName.toLowerCase()} results
+            </h2>
+            <p className="site-intro">
+              Actual homes cleaned by our local, insured crew across Fresno, Clovis, and Madera. All professional supplies and equipment are included.
+            </p>
           </div>
           <Link href="/our-work" className="home-text-link">
             See more before-and-after work
@@ -480,88 +324,130 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         <ServiceProof service={service} />
         {isMove ? (
           <p className="site-note">
-            Choose Essentials for empty cabinets, drawers, and closets, or pick
-            Complete Out-the-Door when you book to include inside fridge, inside
-            oven, and auto-sized interior windows and tracks in one flat rate.
+            Essentials covers empty cabinets, drawers, and closets inside and out. Need inside fridge, inside oven, and interior windows handled too? Just mention them in your quote request.
           </p>
         ) : null}
         <SectionActionPair
-          useDirectBooking
-          priceAnchorHref={quoteHref}
+          priceAnchorHref="#price"
           service={quoteFormService(service)}
           city={cityName}
           ctaLocation={`service_city_${service.slug}_${citySlug}_results`}
           phoneLocation={`service_city_${service.slug}_${citySlug}_results_phone`}
-          note="Real New Star work across Fresno, Clovis, and Madera."
+          note="Missed anything on your scope? Tell us within 24 hours and we come back at no charge."
         />
       </section>
 
+      {/* 3. Scannable 3-Card Room-by-Room Checklist (Zero Blog-Bounce Clutter) */}
+      <section
+        id="whats-included"
+        className="site-section border-b border-hairline scroll-mt-24"
+        aria-labelledby="combo-included-title"
+      >
+        <div className="max-w-3xl">
+          <h2 id="combo-included-title">
+            What&apos;s included in {cityName}{" "}
+            {service.shortName.toLowerCase()}
+          </h2>
+          <p className="site-intro">{presentation.boundary}</p>
+        </div>
+
+        <div className="svc-included-grid">
+          {includedGroups.map((group) => (
+            <article key={group.title} className="svc-included-card">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <span className="svc-included-check" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-8 border-t border-hairline pt-8 lg:grid-cols-2">
+          <section>
+            <h3 className="text-lg font-bold text-ink">Optional add-ons if you want them</h3>
+            <dl className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {availableAddOns.map((item) => (
+                <div key={item.title} className="border-t border-hairline pt-3">
+                  <dt className="text-sm font-bold text-ink">{item.title}</dt>
+                  <dd className="mt-0.5 text-sm leading-snug text-slate">
+                    {item.description}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section>
+            <h3 className="text-lg font-bold text-ink">Not included in standard scope</h3>
+            <ul className="site-list mt-3 border-t border-hairline pt-3 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-2 sm:[&>li]:mt-0!">
+              {service.notIncluded.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <SectionActionPair
+          priceAnchorHref="#price"
+          service={quoteFormService(service)}
+          city={cityName}
+          ctaLocation={`service_city_${service.slug}_${citySlug}_scope`}
+          phoneLocation={`service_city_${service.slug}_${citySlug}_scope_phone`}
+          note="All cleaning supplies, vacuums, and reachable blind dusting included."
+        />
+      </section>
+
+      {/* 4. Simple 3-Step Process */}
+      <div className="border-b border-hairline bg-band-subtle">
+        <HowItWorks />
+      </div>
+
+      {/* 5. Concise Local Notes (Below Proof + Scope, Preserving Local SEO Indexing) */}
+      {content ? (
+        <div className="border-b border-hairline">
+          <ServiceCityLocalCopy section="intro" content={content} cityName={cityName} />
+        </div>
+      ) : null}
+
+      {/* 6. Local Coverage + Map */}
       {area ? (
         <section
-          className="border-y border-hairline bg-band-subtle"
+          className="border-b border-hairline"
           aria-labelledby="city-service-planning-title"
         >
           <div className="site-section">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-              <div className="site-copy lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <div className="site-copy lg:col-span-6">
                 <h2 id="city-service-planning-title">
-                  Planning your {service.shortName.toLowerCase()} visit in{" "}
-                  {cityName}
+                  Serving {cityName} neighborhoods
                 </h2>
-                <p className="site-intro">{area.bookingNote}</p>
+                <p className="site-intro">
+                  {content?.local?.[0] ?? area.bookingNote}
+                </p>
                 <p className="site-note">
-                  Neighborhoods include{" "}
-                  {area.neighborhoods.slice(0, 4).join(", ")}. Send your address
-                  if you want us to confirm coverage before booking.
+                  Neighborhoods covered include{" "}
+                  {area.neighborhoods.slice(0, 6).join(", ")}.
                 </p>
                 <div className="site-actions">
-                  {directBookingUrl ? (
-                    <Suspense fallback={null}>
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        service={quoteFormService(service)}
-                        city={cityName}
-                        sourcePage={`/${serviceCity}`}
-                        ctaLocation="service_city_planning"
-                        label={`See open times and book in ${cityName}`}
-                        showIcon={false}
-                        className="home-button"
-                      />
-                    </Suspense>
-                  ) : null}
-                  <Suspense
-                    fallback={
-                      <Link href={quoteHref} className="home-button-secondary">
-                        Check your {cityName} quote
-                      </Link>
-                    }
+                  <a href="#price" className="home-button">
+                    Get My {cityName} Quote
+                  </a>
+                  <Link
+                    href={`/cleaning-services-${citySlug}`}
+                    className="home-text-link"
                   >
-                    <HomeQuoteLink className="home-button-secondary">
-                      Check your {cityName} quote
-                    </HomeQuoteLink>
-                  </Suspense>
+                    All {cityName} cleaning services
+                  </Link>
                 </div>
               </div>
 
-              <div className="min-w-0 lg:col-span-7">
+              <div className="min-w-0 lg:col-span-6">
                 <GoogleMapEmbed areaName={cityName} />
-                <div className="mt-8 border-t border-hairline pt-6">
-                  <h3 className="text-base font-bold text-ink">
-                    Local {cityName} scope and pricing guides
-                  </h3>
-                  <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
-                    {planningGuides.map((guide) => (
-                      <li key={guide.href}>
-                        <Link
-                          href={guide.href}
-                          className="flex min-h-12 items-center py-2 text-base font-bold text-navy underline-offset-4 hover:underline"
-                        >
-                          {guide.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </div>
           </div>
@@ -573,7 +459,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       ) : null}
 
       <section
-        id="quote"
+        id="closing-quote"
         className="ns-moon-haze"
         aria-labelledby="combo-closing-title"
       >
@@ -584,16 +470,14 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             </div>
             <div className="min-w-0 lg:col-span-7">
               <h2 id="combo-closing-title">
-                See your {cityName} {service.shortName.toLowerCase()} flat rate
+                Ready for your {cityName} {service.shortName.toLowerCase()} quote?
               </h2>
               <p className="site-intro">
-                Enter your home details in the calculator above for an upfront
-                flat rate with $0 charged today, or call or text our local
-                Fresno dispatch directly.
+                Enter your bedrooms, bathrooms, and buildup in the quote card at the top of the page for a firm flat rate with $0 charged today, or call or text our local Fresno desk directly.
               </p>
               <div className="site-actions">
                 <a href="#price" className="home-button">
-                  See your price &amp; book
+                  Get My Flat-Rate Quote
                 </a>
                 <a
                   href={business.phoneHref}
@@ -642,21 +526,6 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             description: `${service.description} Available across ${cityName}, CA.`,
             provider: { "@id": `${siteUrl}/#localbusiness` },
             areaServed: getServiceAreaSchema({ slug: citySlug, name: cityName }),
-            ...(service.startingPrice
-              ? {
-                  offers: {
-                    "@type": "Offer",
-                    url: `${siteUrl}/${serviceCity}`,
-                    availability: "https://schema.org/InStock",
-                    priceCurrency: "USD",
-                    priceSpecification: {
-                      "@type": "PriceSpecification",
-                      minPrice: service.startingPrice,
-                      priceCurrency: "USD",
-                    },
-                  },
-                }
-              : {}),
           }),
         }}
       />

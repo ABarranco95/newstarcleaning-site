@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { socialMetadata } from "@/lib/socialMeta";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -50,12 +48,12 @@ const bookNowFaqs = [
 export const metadata: Metadata = {
   title: "Book House Cleaning Online",
   description:
-    "See your upfront flat-rate house cleaning price for Fresno, Clovis & Madera and book online in 60 seconds. Standard $165+, Deep $235+, Move-Out $325+.",
+    "Get a flat-rate house cleaning quote for Fresno, Clovis & Madera sized to your home. Standard, Deep, and Move-Out cleaning with supplies included.",
   alternates: { canonical: "/book-now" },
   ...socialMetadata({
     title: "Book House Cleaning Online | New Star Cleaning",
     description:
-      "See your upfront flat-rate house cleaning price for Fresno, Clovis & Madera and book online in 60 seconds. Standard $165+, Deep $235+, Move-Out $325+.",
+      "Get a flat-rate house cleaning quote for Fresno, Clovis & Madera sized to your home. Standard, Deep, and Move-Out cleaning with supplies included.",
     url: "https://newstarcleaning.com/book-now",
   }),
 };
@@ -65,14 +63,14 @@ export default function BookNow() {
     <div className="site-reference">
       <SiteHero
         eyebrow="Fresno, Clovis & Madera"
-        title="See your price and book"
+        title="Request your cleaning quote"
         description="Pick the cleaning tier and your home size. You see your flat rate before choosing a time, and $0 is charged when you book."
         photo={bathroomResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
       >
         <PricePicker
-          id="price"
+          id="quote"
           source="organic_book_now_price"
           leadSource="organic_quote_page"
           directBookingUrl={directBookingUrl}
@@ -144,11 +142,10 @@ export default function BookNow() {
           <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2 id="book-now-closing-title">
-                Book online at your flat rate, or text our team
+                Send your home details, or text our team
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate">
-                Reserve your open arrival window online for $0 today, jump back to the instant
-                calculator above, or text us your home details. Mon-Sat 8am to 6pm.
+                Send your home details in the form above for a firm flat-rate quote, or text our local team directly. Mon-Sat 8am to 6pm.
               </p>
               <ul className="site-list">
                 <li>One-time or recurring: weekly, every other week, or monthly with no contracts.</li>
@@ -161,26 +158,8 @@ export default function BookNow() {
 
             <div className="grid gap-4 lg:col-span-5">
               <div className="flex flex-wrap items-center gap-3">
-                {directBookingUrl ? (
-                  <Suspense
-                    fallback={
-                      <a href="#price" className="home-button">
-                        Jump to instant calculator
-                      </a>
-                    }
-                  >
-                    <BookingPortalLink
-                      baseUrl={directBookingUrl}
-                      sourcePage="/book-now"
-                      ctaLocation="book_now_closing"
-                      label="Book online at your price"
-                      showIcon={false}
-                      className="home-button"
-                    />
-                  </Suspense>
-                ) : null}
-                <a href="#price" className="home-button-secondary">
-                  Jump to instant calculator
+                <a href="#quote" className="home-button">
+                  Send home details
                 </a>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

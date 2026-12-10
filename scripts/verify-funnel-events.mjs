@@ -83,9 +83,16 @@ assert(
   "booking CTA clicks never fire an Ads conversion directly",
 );
 const paidLanding = read("src/app/google-ads/GoogleAdsLandingPageClient.tsx");
+const paidForm = read("src/components/PaidSearchQuoteForm.tsx");
 assert(
-  paidLanding.includes("BookingPortalLink") && paidLanding.includes("paid_under_form") && paidLanding.includes("directBookingUrl"),
-  "paid page renders the env-gated self-book lane with located CTA events",
+  paidLanding.includes("PaidSearchQuoteForm") &&
+    !paidLanding.includes("BookingPortalLink") &&
+    paidForm.includes("quote_form_start") &&
+    paidForm.includes("quote_submit_attempt") &&
+    paidForm.includes("quote_validation_error") &&
+    paidForm.includes("trackLeadConversion") &&
+    paidForm.includes("metadata?.apex?.success === true"),
+  "paid page uses Pure Flow A PaidSearchQuoteForm with zero /book bypass links and Apex-gated conversion tracking",
 );
 
 if (failures.length) {

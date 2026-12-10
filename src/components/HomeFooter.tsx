@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { siteQuoteHref } from "@/lib/siteQuoteContext";
 import Image from "next/image";
 import Link from "next/link";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import { Suspense } from "react";
 import { business } from "@/lib/business";
@@ -95,7 +94,6 @@ export default function HomeFooter() {
             </address>
             <div className="home-footer-contact">
               <a href={business.phoneHref.replace("tel:", "sms:")}>Text us</a>
-              <HomeBookingLink placement="footer" onDark />
               <Suspense fallback={<Link href={quoteHref}>Get a quote</Link>}>
                 <HomeQuoteLink className="home-text-link home-text-link-light">Get a quote</HomeQuoteLink>
               </Suspense>

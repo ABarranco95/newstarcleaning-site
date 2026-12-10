@@ -214,15 +214,15 @@ assert(
     googleAds.includes("<InteractiveScopeExplorer") &&
     scopeExplorerSource.includes('role="tablist"') &&
     scopeExplorerSource.includes('role="tabpanel"') &&
-    scopeExplorerSource.includes("Standard from $") &&
-    scopeExplorerSource.includes("Deep Clean from $") &&
-    scopeExplorerSource.includes("Empty Move-Out from $") &&
+    scopeExplorerSource.includes("Standard Cleaning") &&
+    scopeExplorerSource.includes("Deep Clean") &&
+    scopeExplorerSource.includes("Empty Move-Out") &&
     scopeExplorerSource.includes("hand-wiped baseboards, door frames, switch plates, vents, ceiling fans") &&
     scopeExplorerSource.includes("Heavy shower-glass mineral descaling") &&
     scopeExplorerSource.includes("Inside cleared kitchen cabinets, drawers") &&
     scopeExplorerSource.includes("Inside oven") &&
     scopeExplorerSource.includes("Inside empty fridge"),
-  "InteractiveScopeExplorer mounts on /book-now and /google-ads with accessible tabs, $165/$235/$325 tier toggles, Deep/Move-Out highlights, and flat add-on prices",
+  "InteractiveScopeExplorer mounts on /book-now and /google-ads with accessible tabs, tier toggles (zero starting-price anchors), Deep/Move-Out highlights, and optional add-on scope",
 );
 
 assert(
@@ -292,10 +292,10 @@ const scopeExplorerMod = loadTsForUxVerify("src/components/InteractiveScopeExplo
 
 assert(
   scopeExplorerMod.SCOPE_TIER_OPTIONS.map((t) => t.fullLabel).join(" | ") ===
-    "Standard from $165 | Deep Clean from $235 | Empty Move-Out from $325" &&
+    "Standard Cleaning | Deep Clean | Empty Move-Out" &&
     scopeExplorerMod.SCOPE_ROOM_TABS.map((t) => t.label).join(" | ") ===
       "Kitchen | Bathrooms | Bedrooms & Living | Optional Add-Ons",
-  "InteractiveScopeExplorer exports exact $165/$235/$325 tier labels and 4 room/add-on tabs",
+  "InteractiveScopeExplorer exports exact no-starting-price tier labels and 4 room/add-on tabs",
 );
 
 let sharedPayloads = [];
@@ -456,8 +456,11 @@ assert(
       "New Star Cleaning | National Franchises | Random Solo Apps / Listings" &&
     comparisonMod.COMPARISON_ROWS.map((r) => r.label).join(" | ") ===
       "Pricing | Payment Risk | Who Shows Up | Flexibility & 24-Hr Re-Clean" &&
-    comparisonSource.includes("Instant online flat rate in 60 seconds") &&
+    comparisonSource.includes("Firm flat-rate pricing before arrival") &&
     comparisonSource.includes("$0 charged today, card charged only after completion") &&
+    !comparisonSource.includes("$165") &&
+    !comparisonSource.includes("$235") &&
+    !comparisonSource.includes("$325") &&
     comparisonSource.includes("Vetted 1-2 person local crews") &&
     comparisonSource.includes("All supplies & equipment included") &&
     comparisonSource.includes("Zero contracts, 1-tap Customer Hub pause/skip + 24-hour make-it-right re-clean") &&

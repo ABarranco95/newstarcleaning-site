@@ -4,7 +4,6 @@ import Link from "next/link";
 import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import Icon from "@/components/Icon";
 import { MarketBusinessNote, MarketCoverage } from "@/components/MarketAreas";
@@ -13,11 +12,9 @@ import ProofRow from "@/components/ProofRow";
 import QuickQuoteForm from "@/components/QuickQuoteForm";
 import { ContactSchema } from "@/components/SchemaMarkup";
 import SiteHero from "@/components/SiteHero";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 import { homeResultPhotos } from "@/lib/realWorkPhotos";
 
-const directBookingUrl = resolveDirectBookingUrl();
 
 const description =
   "Call or text (559) 785-2822 or email New Star Cleaning for upfront house cleaning quotes in Fresno, Clovis & Madera. Open Mon-Sat 8am to 6pm.";
@@ -133,8 +130,7 @@ export default function ContactPage() {
               title="Check your flat-rate price or send a question"
               subtitle="Enter your home size and area to see pricing right here. Submitting a question does not book an appointment."
               source="contact_page"
-              directBookingUrl={directBookingUrl}
-              compact
+                            compact
             />
           </div>
         </div>
@@ -158,16 +154,14 @@ export default function ContactPage() {
         <div className="home-wrap">
           <div className="ns-closing-sheet grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <h2 id="contact-closing-heading">Ready to see your flat rate online?</h2>
+              <h2 id="contact-closing-heading">Ready for a firm flat-rate quote?</h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate">
-                Compare Standard, Deep Clean, and Empty Move-Out pricing in 60 seconds and pick an
-                arrival window with $0 charged today.
+                Send your home details in 60 seconds for Standard, Deep Clean, or Move-Out service and we will text or call with your firm flat rate.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
-              <HomeBookingLink placement="footer" />
               <Suspense fallback={null}>
-                <HomeQuoteLink className="home-button-secondary">See your price</HomeQuoteLink>
+                <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
               </Suspense>
             </div>
           </div>

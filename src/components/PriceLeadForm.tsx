@@ -1154,7 +1154,7 @@ function PriceLeadFormContent({
           <p className="ns-price-value">{instantPreview.range}</p>
           {offer === "first_deep_20" && draft.service === "Deep cleaning" ? (
             <p className="ns-price-recurring">
-              20% off your first deep clean applied at booking ($235 minimum respected).
+              20% off your first deep clean applied at booking.
             </p>
           ) : null}
           {instantPreview.biweekly ? (

@@ -7,7 +7,6 @@ import { Suspense } from "react";
 import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import ServiceContextLink from "@/components/ServiceContextLink";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import GoogleRating from "@/components/GoogleRating";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import HowItWorks from "@/components/HowItWorks";
@@ -22,22 +21,20 @@ import { googleReviews } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
 import { bookingServiceName } from "@/lib/homeQuoteContext";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 
 import "@/components/service-editorial.css";
 
 const siteUrl = "https://newstarcleaning.com";
-const directBookingUrl = resolveDirectBookingUrl();
 
 export const metadata: Metadata = {
   title: { absolute: "House Cleaning Services in Fresno & Clovis | New Star" },
   description:
-    "Compare standard ($165+), deep ($235+), move-out ($325+), commercial, and post-construction cleaning in Fresno, Clovis & Madera. Book online.",
+    "Compare standard, deep, move-out, commercial, and post-construction cleaning in Fresno, Clovis & Madera. Flat-rate quotes sized to your home.",
   alternates: { canonical: "/services" },
   ...socialMetadata({
     title: "House Cleaning Services in Fresno & Clovis | New Star",
     description:
-      "Compare standard ($165+), deep ($235+), move-out ($325+), commercial, and post-construction cleaning in Fresno, Clovis & Madera. Book online.",
+      "Compare standard, deep, move-out, commercial, and post-construction cleaning in Fresno, Clovis & Madera. Flat-rate quotes sized to your home.",
     url: `${siteUrl}/services`,
   }),
 };
@@ -51,19 +48,19 @@ const serviceLinks = {
 const comparisonMatrix = [
   {
     tier: "Standard & recurring",
-    floor: "$165",
+    pricing: "Flat rate by home size",
     cadence: "One-time, weekly (-20%), bi-weekly (-15%), monthly (-10%)",
     focus: "Kitchen counters, stovetop, microwave interior, bathrooms, dusting, dry-dusted blinds, and HEPA floors",
   },
   {
     tier: "Deep cleaning",
-    floor: "$235",
+    pricing: "Flat rate by home size",
     cadence: "First-visit reset or seasonal overhaul",
     focus: "All Standard tasks plus shower-glass descaling, hand-wiped baseboards, doors, vents, switch plates, and fans",
   },
   {
     tier: "Move-in / move-out",
-    floor: "$325",
+    pricing: "Flat rate by home size",
     cadence: "Vacant homes, condos, and rental handoffs",
     focus: "Empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out (Complete adds fridge, oven & windows)",
   },
@@ -228,7 +225,7 @@ export default function ServicesPage() {
         >
           <table className="w-full min-w-164 border-collapse text-left text-base text-ink">
             <caption className="sr-only">
-              Comparison of residential cleaning tiers and starting flat-rate floors
+              Comparison of residential cleaning tiers and included scope
             </caption>
             <thead>
               <tr className="border-b border-hairline bg-band-subtle text-sm font-bold text-navy">
@@ -236,7 +233,7 @@ export default function ServicesPage() {
                   Service tier
                 </th>
                 <th scope="col" className="px-4 py-3.5">
-                  Starting floor
+                  Pricing model
                 </th>
                 <th scope="col" className="px-4 py-3.5">
                   Best schedule fit
@@ -253,7 +250,7 @@ export default function ServicesPage() {
                     {row.tier}
                   </th>
                   <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">
-                    From {row.floor}
+                    {row.pricing}
                   </td>
                   <td className="px-4 py-4 text-slate">{row.cadence}</td>
                   <td className="px-5 py-4 text-slate">{row.focus}</td>
@@ -316,29 +313,9 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="se-guide-actions">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <Link href={`/book-now?service=${guide.slug}`} className="home-button">
-                          Book online
-                        </Link>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        service={bookingServiceName(guide.slug)}
-                        sourcePage="/services"
-                        ctaLocation="services_hub_card"
-                        label={`Book ${guide.short.toLowerCase()}`}
-                        showIcon={false}
-                        className="home-button"
-                      />
-                    </Suspense>
-                  ) : (
-                    <Link href={`/book-now?service=${guide.slug}`} className="home-button">
-                      Get a quote
-                    </Link>
-                  )}
+                  <Link href={`/?service=${guide.slug}#quote`} className="home-button">
+                    Get a quote
+                  </Link>
                 </div>
               </article>
             ))}

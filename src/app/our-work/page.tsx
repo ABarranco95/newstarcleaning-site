@@ -268,9 +268,6 @@ export default function OurWorkPage() {
         >
           <div className="site-actions">
             <HomeBookingLink />
-            <Suspense fallback={null}>
-              <HomeQuoteLink className="home-button-secondary">See your price</HomeQuoteLink>
-            </Suspense>
           </div>
           <nav className="work-category-nav" aria-label="Gallery sections">
             <a href="#before-after">Before and after</a>
@@ -317,14 +314,13 @@ export default function OurWorkPage() {
               <div className="work-closing-actions">
                 <Suspense
                   fallback={
-                    <Link href="/book-now" className="home-button">
+                    <Link href="/#quote" className="home-button">
                       See your price
                     </Link>
                   }
                 >
-                  <HomeQuoteLink className="home-button">See your price</HomeQuoteLink>
+                  <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
                 </Suspense>
-                <HomeBookingLink placement="footer" />
                 <MarketPhone className="work-closing-phone" location="our_work_cta">
                   <Icon name="phone" />{" "}
                 </MarketPhone>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { FRESNO_RATE_CARD } from "@/lib/fresnoPricingEngine";
 
 export type ComparisonLens = "all" | "franchises" | "solo";
 export type ComparisonPriorityKey = "all" | "pricing" | "payment" | "crew" | "flexibility";
@@ -76,9 +75,11 @@ export const COMPARISON_ROWS: ReadonlyArray<ComparisonDecisionRow> = [
     key: "pricing",
     label: "Pricing",
     shortLabel: "Pricing",
-    localTakeaway: `Fresno & Clovis homeowners see an honest flat rate online in 60 seconds (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) without letting a salesperson tour the house first.`,
-    newStarLead: "Instant online flat rate in 60 seconds",
-    newStarDetail: `Transparent flat pricing (Standard from $${FRESNO_RATE_CARD.STANDARD.floor}, Deep from $${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}) shown before you enter a phone number or card.`,
+    localTakeaway:
+      "Fresno & Clovis homeowners get an honest flat rate based on bedrooms, bathrooms, square footage, and buildup without letting a salesperson tour the house first.",
+    newStarLead: "Firm flat-rate pricing before arrival",
+    newStarDetail:
+      "Clear flat-rate quotes tailored to your home size, bathroom count, and cleaning tier before anyone shows up.",
     franchisesLead: "Mandatory in-home sales walkthrough",
     franchisesDetail:
       "Hidden behind callback gates and an awkward weekday estimator visit before anyone quotes a real price.",
@@ -445,8 +446,8 @@ export default function WhyNewStarComparison({
 
         {/* Grounded Footer Reassurance Bar */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 text-sm leading-5 text-slate">
-          <span className="tabular-nums">
-            Serving <strong className="font-bold text-ink">Fresno, Clovis, and Madera</strong> only. Standard from ${FRESNO_RATE_CARD.STANDARD.floor}, Deep from ${FRESNO_RATE_CARD.DEEP.floor}, Move-Out from ${FRESNO_RATE_CARD.MOVE_OUT.floor}.
+          <span>
+            Serving <strong className="font-bold text-ink">Fresno, Clovis, and Madera</strong> only. Flat-rate Standard, Deep, and Move-Out cleaning tailored to your home.
           </span>
           {activePriority !== "all" ? (
             <button

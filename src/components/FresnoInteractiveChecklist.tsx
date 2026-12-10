@@ -38,17 +38,17 @@ const FILTER_TABS: {
   {
     key: "standard",
     label: "Standard",
-    quoteHref: "/book-now?service=standard-cleaning",
+    quoteHref: "/?service=standard-cleaning#quote",
   },
   {
     key: "deep",
     label: "Deep Clean",
-    quoteHref: "/book-now?service=deep-cleaning",
+    quoteHref: "/?service=deep-cleaning#quote",
   },
   {
     key: "move-out",
     label: "Move-In / Out",
-    quoteHref: "/book-now?service=move-out-cleaning",
+    quoteHref: "/?service=move-out-cleaning#quote",
   },
 ];
 
@@ -654,11 +654,10 @@ export default function FresnoInteractiveChecklist() {
 
         <div className="fcl-addons-note">
           <span>
-            Need oven, fridge, interior windows, or heavy blind washing added? Pick them online
-            before booking so your flat rate is confirmed upfront.
+            Need oven, fridge, interior windows, or heavy blind washing added? Include them in your quote request so your flat rate is confirmed upfront.
           </span>
           <Link href={activeTab.quoteHref} className="home-button">
-            See your price with add-ons
+            Get a quote with add-ons
           </Link>
         </div>
       </section>

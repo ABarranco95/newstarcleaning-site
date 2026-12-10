@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
 import GoogleAdsLandingPageClient from "./GoogleAdsLandingPageClient";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
 import "./paid-reference.css";
-
-const directBookingUrl = resolveDirectBookingUrl();
 
 type PaidPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -53,7 +50,7 @@ export async function generateMetadata({ searchParams }: PaidPageProps): Promise
             ? `Recurring House Cleaning in ${region} | New Star Cleaning`
             : `House Cleaning in ${region} | New Star Cleaning`;
 
-  const description = `Request a fast cleaning quote or see your price and book online in ${region}. Local, insured Fresno team with straightforward flat-rate pricing.`;
+  const description = `Tell us about your home in ${region} and get a firm flat-rate cleaning quote from our local, insured Fresno team.`;
   return {
     title: { absolute: title },
     description,
@@ -69,7 +66,6 @@ export default async function GoogleAdsLandingPage({ searchParams }: PaidPagePro
   return (
     <div data-paid-layout-version="photo-led-v5-continuity" className="bg-paper text-ink">
       <GoogleAdsLandingPageClient
-        directBookingUrl={directBookingUrl}
         lane={firstParam(params.lane)}
         service={firstParam(params.service)}
         city={firstParam(params.city)}

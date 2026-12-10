@@ -191,14 +191,13 @@ export default function ChecklistPage() {
             <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
               <Suspense
                 fallback={
-                  <Link href="/book-now" className="home-button">
+                  <Link href="/#quote" className="home-button">
                     See your price
                   </Link>
                 }
               >
-                <HomeQuoteLink className="home-button">See your price</HomeQuoteLink>
+                <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
               </Suspense>
-              <HomeBookingLink placement="footer" />
               <MarketPhone className="home-text-link tabular-nums" location="checklist_cta">
                 <Icon name="phone" />{" "}
               </MarketPhone>

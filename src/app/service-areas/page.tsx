@@ -124,8 +124,8 @@ export default function ServiceAreasPage() {
                     Upfront pricing floors
                   </dt>
                   <dd className="mt-1 text-sm leading-relaxed text-slate tabular-nums">
-                    Standard cleaning from $165, deep cleaning from $235, and
-                    empty-home move-in or move-out cleaning from $325, with $0
+                    Flat-rate standard, deep, and empty-home move-in or
+                    move-out cleaning sized to your home, with nothing
                     charged today.
                   </dd>
                 </div>

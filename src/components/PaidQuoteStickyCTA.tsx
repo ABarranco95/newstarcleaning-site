@@ -97,7 +97,7 @@ export default function PaidQuoteStickyCTA({
 
   if (isSubmitting || typing) return null;
 
-  const cleanLabel = sanitizeStickyLabel(label) || "See price & book";
+  const cleanLabel = sanitizeStickyLabel(label) || "Send Home Details";
 
   return (
     <div

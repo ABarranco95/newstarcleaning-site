@@ -7,6 +7,7 @@ import "./brand-system.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import WebSiteSchema from "@/components/WebSiteSchema";
 import AnalyticsTags from "@/components/AnalyticsTags";
 import PageViewTracker from "@/components/PageViewTracker";
 import WebsiteCallTracker from "@/components/WebsiteCallTracker";
@@ -32,6 +33,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://newstarcleaning.com"),
+  applicationName: "New Star Cleaning",
   title: {
     default: "Fresno House Cleaning Services | New Star Cleaning",
     template: "%s | New Star Cleaning",
@@ -68,7 +70,6 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/brand/favicon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/brand/favicon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/brand/favicon-512.png", sizes: "512x512", type: "image/png" },
@@ -94,6 +95,7 @@ export default function RootLayout({
         <PageViewTracker />
         <PaidAttributionTracker />
         <WebsiteCallTracker />
+        <WebSiteSchema />
         <SchemaMarkup />
         <Header />
         <main className="min-h-dvh">{children}</main>

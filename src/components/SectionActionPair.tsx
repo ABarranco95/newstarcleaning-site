@@ -1,9 +1,6 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import Icon from "@/components/Icon";
 import { business } from "@/lib/business";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 
 export interface SectionActionPairProps {
   primaryLabel?: string;
@@ -23,46 +20,42 @@ const PRIMARY_CLASS =
 const PHONE_CLASS =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-hairline bg-paper px-4 py-2.5 text-base font-bold leading-snug text-primary tabular-nums transition-[border-color,background-color,transform] duration-120 hover:border-primary hover:bg-selected active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
+function normalizeFlowALabel(label: string): string {
+  if (/see your price|book online|book your clean/i.test(label)) {
+    return "Get a quote";
+  }
+  return label;
+}
+
+function normalizeFlowAHref(href: string): string {
+  if (href === "#price") return "#quote";
+  if (href === "/#price") return "/#quote";
+  return href;
+}
+
 export default function SectionActionPair({
-  primaryLabel = "See your price & book",
-  priceAnchorHref = "#price",
-  service,
-  city,
-  ctaLocation,
+  primaryLabel = "Get a quote",
+  priceAnchorHref = "#quote",
   phoneLocation,
   note,
-  useDirectBooking = false,
   className = "",
 }: SectionActionPairProps) {
-  const directBookingUrl = resolveDirectBookingUrl();
+  const safeLabel = normalizeFlowALabel(primaryLabel);
+  const safeHref = normalizeFlowAHref(priceAnchorHref);
 
   return (
     <div
       className={`mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5 ${className}`.trim()}
     >
       <div className="flex flex-wrap items-center gap-3">
-        {useDirectBooking && directBookingUrl ? (
-          <Suspense
-            fallback={
-              <Link href={priceAnchorHref} className={PRIMARY_CLASS}>
-                {primaryLabel}
-              </Link>
-            }
-          >
-            <BookingPortalLink
-              baseUrl={directBookingUrl}
-              service={service}
-              city={city}
-              ctaLocation={ctaLocation}
-              label={primaryLabel}
-              showIcon={false}
-              className={PRIMARY_CLASS}
-            />
-          </Suspense>
-        ) : (
-          <a href={priceAnchorHref} className={PRIMARY_CLASS}>
-            {primaryLabel}
+        {safeHref.startsWith("#") ? (
+          <a href={safeHref} className={PRIMARY_CLASS}>
+            {safeLabel}
           </a>
+        ) : (
+          <Link href={safeHref} className={PRIMARY_CLASS}>
+            {safeLabel}
+          </Link>
         )}
 
         <a

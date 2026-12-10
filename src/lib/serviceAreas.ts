@@ -86,12 +86,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much do house cleaning services in Fresno, CA cost?",
         answer:
-          "Flat-rate residential visits start at $165 for standard maintenance cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Recurring weekly (20% off), bi-weekly (15% off), and monthly (10% off) discounts start on Visit #2.",
+          "Flat-rate residential visits for standard maintenance, deep cleaning, and empty-home move-in or move-out cleaning are priced by bedrooms, bathrooms, square footage, and current buildup. Recurring weekly (20% off), bi-weekly (15% off), and monthly (10% off) discounts start on Visit #2.",
       },
       {
         question: "Should I book standard cleaning or deep cleaning for my Fresno home?",
         answer:
-          "Standard cleaning ($165+) maintains kitchens, bathrooms, reachable dusting, and floors in homes already in good shape. Deep cleaning ($235+) adds shower glass and tile buildup scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, and reachable ceiling fans.",
+          "Standard cleaning maintains kitchens, bathrooms, reachable dusting, and floors in homes already in good shape. Deep cleaning adds shower glass and tile buildup scrubbing plus hand-wiped baseboards, door frames, switch plates, return vents, and reachable ceiling fans.",
       },
       {
         question: "When is my card charged and do your Fresno cleaners bring supplies?",
@@ -155,7 +155,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much do house cleaning services in Clovis cost?",
         answer:
-          "Flat-rate Clovis house cleaning starts at $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning. Enter your Clovis ZIP code above to see your exact price before booking.",
+          "Flat-rate Clovis house cleaning for standard, deep, and empty-home move-in or move-out visits is priced upfront by home size, bathrooms, and current buildup. Enter your Clovis ZIP code above to see your exact price before booking.",
       },
       {
         question: "Do you clean new-construction homes in Loma Vista and Harlan Ranch?",
@@ -226,9 +226,9 @@ export const serviceAreas: ServiceArea[] = [
       "Share the Madera address (93636 or 93637) and preferred timing with the quote request. We confirm the available window before booking.",
     serviceDetails: {
       standard:
-        "Weekly, bi-weekly, and monthly recurring house cleaning across Tesoro Viejo, Riverstone, Madera Ranchos (93636), Parkwood, and Downtown Madera (93637) keeps kitchens, bathrooms, dusting, and hard floors caught up from $165.",
-      deep: "From post-builder dust in Tesoro Viejo and Riverstone to hard-water shower buildup in Madera Ranchos and Downtown Madera, deep cleaning starts at $235 and resets baseboards, vents, door frames, and bathrooms.",
-      move: "Tell us when the Madera home will be empty and your closing or lease deadline. Essentials move-in and move-out cleaning starts at $325 and includes cleared cabinet, drawer, and closet interiors, with Complete Out-the-Door available to bundle inside fridge, inside oven, and interior windows and tracks. We confirm the cleaning window before booking.",
+        "Weekly, bi-weekly, and monthly recurring house cleaning across Tesoro Viejo, Riverstone, Madera Ranchos (93636), Parkwood, and Downtown Madera (93637) keeps kitchens, bathrooms, dusting, and hard floors caught up on a reliable flat-rate schedule.",
+      deep: "From post-builder dust in Tesoro Viejo and Riverstone to hard-water shower buildup in Madera Ranchos and Downtown Madera, deep cleaning resets baseboards, vents, door frames, and bathrooms.",
+      move: "Tell us when the Madera home will be empty and your closing or lease deadline. Essentials move-in and move-out cleaning includes cleared cabinet, drawer, and closet interiors, with Complete Out-the-Door available to bundle inside fridge, inside oven, and interior windows and tracks. We confirm the cleaning window before booking.",
     },
     faqs: [
       {
@@ -239,17 +239,17 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does house cleaning cost in Madera, Tesoro Viejo, and Riverstone?",
         answer:
-          "Flat-rate Madera pricing starts at $165 for standard upkeep, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with 10% to 20% recurring discounts starting on Visit #2.",
+          "Flat-rate Madera pricing for standard upkeep, deep cleaning, and empty-home move-in or move-out cleaning scales cleanly by home size and bathrooms, with 10% to 20% recurring discounts starting on Visit #2.",
       },
       {
         question: "Should a new build in Riverstone or Tesoro Viejo book a deep clean or move-in clean?",
         answer:
-          "Builder rough cleanups often leave fine gypsum dust inside return vents, window tracks, shutters, and tall baseboards. Book a $325+ move-in clean while the house is still empty before movers unload, or a $235+ deep clean if you have already moved in, then switch to recurring bi-weekly upkeep.",
+          "Builder rough cleanups often leave fine gypsum dust inside return vents, window tracks, shutters, and tall baseboards. Book an empty-home move-in clean while the house is still empty before movers unload, or a deep clean if you have already moved in, then switch to recurring bi-weekly upkeep.",
       },
       {
         question: "Can you scrub hard-water shower scale and valley dust in Madera Ranchos?",
         answer:
-          "Yes. Ranch-style homes in Madera Ranchos and Rolling Hills often deal with well or municipal mineral spots on shower glass plus agricultural dust along sills and baseboards. Our $235+ deep clean dedicates real scrub time to those areas, with supplies and general liability insurance included.",
+          "Yes. Ranch-style homes in Madera Ranchos and Rolling Hills often deal with well or municipal mineral spots on shower glass plus agricultural dust along sills and baseboards. Our deep clean dedicates real scrub time to those areas, with supplies and general liability insurance included.",
       },
     ],
     guideLinks: [
@@ -310,7 +310,7 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How do you price larger two-story and estate homes in Copper River and Palm Bluffs?",
         answer:
-          "Quotes are calculated up front from square footage, bathroom count, stairs, and condition rather than open-ended hourly billing. Standard cleaning starts at $165, deep cleaning at $235, and empty-home move-in or move-out cleaning at $325, with 2-to-3-person crews assigned to larger floor plans.",
+          "Quotes are calculated up front from square footage, bathroom count, stairs, and condition rather than open-ended hourly billing. Flat-rate quotes cover standard, deep, and empty-home move-in or move-out cleaning, with 2-to-3-person crews assigned to larger floor plans.",
       },
       {
         question: "How does gated access work in Copper River, Woodward Lake, or bluff neighborhoods?",
@@ -373,12 +373,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does house cleaning cost for larger ranch layouts in Old Fig Garden?",
         answer:
-          "Flat-rate pricing starts at $165 for standard cleaning, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, scaling transparently with square footage, bathroom count, tree-canopy dust, and pet care.",
+          "Flat-rate pricing for standard, deep, and empty-home move-in or move-out cleaning scales transparently with square footage, bathroom count, tree-canopy dust, and pet care.",
       },
       {
         question: "Can I book a one-time pre-hosting or post-remodel deep clean in Fig Garden?",
         answer:
-          "Yes. You can book a standalone $235+ deep clean before hosting or a walkthrough-scoped post-remodel final clean after kitchen and bathroom upgrades, with no recurring contract required.",
+          "Yes. You can book a standalone deep clean before hosting or a walkthrough-scoped post-remodel final clean after kitchen and bathroom upgrades, with no recurring contract required.",
       },
     ],
     guideLinks: [
@@ -427,12 +427,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "What do recurring, deep, and move-out cleanings cost in Woodward Park?",
         answer:
-          "Flat-rate Woodward Park visits start at $165 for standard upkeep, $235 for deep cleaning, and $325 for empty-home move-in or move-out cleaning, with 10% to 20% recurring savings starting on Visit #2.",
+          "Flat-rate Woodward Park visits for standard upkeep, deep cleaning, and empty-home move-in or move-out cleaning are sized to your home, with 10% to 20% recurring savings starting on Visit #2.",
       },
       {
         question: "Can your crew tackle hard-water spots on 93720 walk-in shower glass?",
         answer:
-          "Yes. North Fresno hard water leaves mineral buildup on frameless shower doors and fixtures. Our $235+ deep clean budgets dedicated bathroom scrubbing alongside hand-wiped baseboards, return vents, and ceiling fans.",
+          "Yes. North Fresno hard water leaves mineral buildup on frameless shower doors and fixtures. Our deep clean budgets dedicated bathroom scrubbing alongside hand-wiped baseboards, return vents, and ceiling fans.",
       },
       {
         question: "Do you clean both Woodward Park condos and large two-story estates?",
@@ -486,12 +486,12 @@ export const serviceAreas: ServiceArea[] = [
       {
         question: "How much does apartment or duplex move-out cleaning cost in the Tower District?",
         answer:
-          "Empty-unit move-out cleaning in 93728 starts at $325 for studios, 1-bedroom, and compact 2-bedroom rentals in normal condition, and automatically includes cleared kitchen cabinets, bathroom vanities, drawers, and closets. Oven (+$45) and fridge (+$35) interiors are optional add-ons.",
+          "Empty-unit move-out cleaning in 93728 is priced by unit size and condition, and automatically includes cleared kitchen cabinets, bathroom vanities, drawers, and closets. Oven (+$45) and fridge (+$35) interiors are optional add-ons.",
       },
       {
         question: "How do you clean original woodwork, built-ins, and older bathroom tile in 93728?",
         answer:
-          "Older Tower District bungalows collect dust along deep window sills, built-in cabinets, picture rails, and floor or wall vents. Our $235+ deep clean allocates hand-wiping time for woodwork and careful scrubbing on older glazed tile without harsh abrasives.",
+          "Older Tower District bungalows collect dust along deep window sills, built-in cabinets, picture rails, and floor or wall vents. Our deep clean allocates hand-wiping time for woodwork and careful scrubbing on older glazed tile without harsh abrasives.",
       },
       {
         question: "What access and utility details are needed for a 93728 rental turnover?",

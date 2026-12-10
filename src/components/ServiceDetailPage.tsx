@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import SiteHero from "@/components/SiteHero";
 import GoogleRating from "@/components/GoogleRating";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -132,6 +130,7 @@ export default function ServiceDetailPage({
         description={intro ?? heroDescriptions[service.slug]}
         descriptionBeforeProof={Boolean(intro)}
         photo={presentation.photo}
+        beforeAfterPair={presentation.proofPairs?.[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -403,30 +402,14 @@ export default function ServiceDetailPage({
               24-hour re-clean policy for {service.name.toLowerCase()}.
             </p>
 
-            {directBookingUrl ? (
-              <div className="site-actions">
-                <Suspense fallback={null}>
-                  <BookingPortalLink
-                    baseUrl={directBookingUrl}
-                    service={quoteFormService(service)}
-                    sourcePage={`/services/${service.slug}`}
-                    ctaLocation="service_details"
-                    label="Book online"
-                    showIcon={false}
-                    className="home-button"
-                  />
-                </Suspense>
-                <Link href="/contact" className="home-text-link">
-                  Still have questions? Contact us
-                </Link>
-              </div>
-            ) : (
-              <div className="site-actions">
-                <Link href="/contact" className="home-text-link">
-                  Still have questions? Contact us
-                </Link>
-              </div>
-            )}
+            <div className="site-actions">
+              <a href="#quote" className="home-button">
+                Get a quote
+              </a>
+              <Link href="/contact" className="home-text-link">
+                Still have questions? Contact us
+              </Link>
+            </div>
           </div>
 
           <div className="min-w-0">
@@ -554,20 +537,6 @@ export default function ServiceDetailPage({
             description: service.description,
             provider: { "@id": `${business.siteUrl}/#localbusiness` },
             areaServed: businessAreaServed,
-            ...(service.startingPrice
-              ? {
-                  offers: {
-                    "@type": "Offer",
-                    url: `${siteUrl}/services/${service.slug}`,
-                    priceCurrency: "USD",
-                    priceSpecification: {
-                      "@type": "PriceSpecification",
-                      minPrice: service.startingPrice,
-                      priceCurrency: "USD",
-                    },
-                  },
-                }
-              : {}),
           }),
         }}
       />

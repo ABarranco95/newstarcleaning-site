@@ -338,10 +338,9 @@ export default function ServiceAreaPage({
         </Suspense>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-hairline pt-5">
-          <p className="text-sm leading-relaxed text-slate tabular-nums">
-            Flat-rate floors in {area.name} start at $165 for standard upkeep,
-            $235 for deep cleaning, and $325 for empty-home move-in or move-out
-            cleaning.
+          <p className="text-sm leading-relaxed text-slate">
+            Flat-rate quotes in {area.name} are sized to your bedrooms, bathrooms,
+            square footage, and service tier before arrival.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link href="/pricing" className="home-text-link text-sm">
@@ -515,7 +514,7 @@ export default function ServiceAreaPage({
               and local surfaces in {areaDisplay}.
             </p>
             <div className="site-actions">
-              <a href="#price" className="home-button">
+              <a href="#quote" className="home-button">
                 See your price
               </a>
               <a
@@ -692,17 +691,17 @@ export default function ServiceAreaPage({
             </figure>
             <div className="min-w-0 lg:col-span-7">
               <h2 id="area-closing-title">
-                See your {area.name} flat rate before you book
+                Request your {area.name} flat-rate quote
               </h2>
               <p className="site-intro">
-                Enter your home details in the calculator above for an upfront
+                Send your home details in the form above for a firm
                 flat rate with $0 charged today, or call or text our local
                 Fresno dispatch directly.
               </p>
               <p className="site-note">{area.bookingNote}</p>
               <div className="site-actions">
-                <a href="#price" className="home-button">
-                  See your price &amp; book
+                <a href="#quote" className="home-button">
+                  Get a quote
                 </a>
                 <a
                   href={business.phoneHref}
@@ -755,11 +754,6 @@ export default function ServiceAreaPage({
                   "@type": "Offer",
                   url: `${siteUrl}/standard-cleaning-${area.slug}`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 165,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: `Recurring & Standard House Cleaning in ${area.name}`,
@@ -770,11 +764,6 @@ export default function ServiceAreaPage({
                   "@type": "Offer",
                   url: `${siteUrl}/deep-cleaning-${area.slug}`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 235,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: `Deep Cleaning in ${area.name}`,
@@ -785,11 +774,6 @@ export default function ServiceAreaPage({
                   "@type": "Offer",
                   url: `${siteUrl}/move-out-cleaning-${area.slug}`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 325,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: `Move-In/Move-Out Cleaning in ${area.name}`,

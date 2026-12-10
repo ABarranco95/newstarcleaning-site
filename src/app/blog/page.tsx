@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import Icon from "@/components/Icon";
 import MarketPhone from "@/components/MarketPhone";
@@ -27,22 +26,22 @@ export const metadata: Metadata = {
   }),
 };
 
-const startingFloors = [
+const serviceTiersSummary = [
   {
     tier: "Standard cleaning",
-    floor: "From $165",
+    badge: "Maintained homes",
     note: "Maintained homes & recurring upkeep (10-20% off Visit #2+)",
     href: "/services/standard-cleaning",
   },
   {
     tier: "Deep cleaning",
-    floor: "From $235",
+    badge: "First visit & reset",
     note: "Baseboards, shower glass scale, vents, switch plates & trim",
     href: "/services/deep-cleaning",
   },
   {
     tier: "Empty move-in / move-out",
-    floor: "From $325",
+    badge: "Vacant turnover",
     note: "Empty rooms plus inside cleared cabinets, drawers & closets",
     href: "/services/move-out-cleaning",
   },
@@ -72,7 +71,7 @@ export default function BlogIndexPage() {
     {
       id: "pricing-guides",
       heading: "2026 Fresno and Clovis pricing guides",
-      lead: "Upfront starting floors ($165 standard, $235 deep, $325 move-out), add-on rates, and what moves a flat-rate quote.",
+      lead: "How flat-rate quotes scale by home size, bathrooms, add-on options, and buildup across Fresno, Clovis, and Madera.",
       items: pricingGuides,
     },
     {
@@ -145,13 +144,13 @@ export default function BlogIndexPage() {
 
             <aside
               className="rounded-lg border border-hairline bg-band-subtle p-6 lg:col-span-5"
-              aria-label="2026 Fresno and Clovis starting floors"
+              aria-label="2026 Fresno and Clovis cleaning tiers"
             >
               <h3 className="text-lg font-bold text-ink">
-                2026 starting floors at a glance
+                Cleaning tiers at a glance
               </h3>
               <dl className="mt-4 divide-y divide-hairline border-t border-hairline">
-                {startingFloors.map((row) => (
+                {serviceTiersSummary.map((row) => (
                   <div key={row.tier} className="py-3.5">
                     <div className="flex items-baseline justify-between gap-3">
                       <dt className="font-bold text-ink">
@@ -162,8 +161,8 @@ export default function BlogIndexPage() {
                           {row.tier}
                         </Link>
                       </dt>
-                      <dd className="shrink-0 font-bold text-primary tabular-nums">
-                        {row.floor}
+                      <dd className="shrink-0 text-sm font-semibold text-primary">
+                        {row.badge}
                       </dd>
                     </div>
                     <p className="mt-1 text-sm leading-snug text-slate">{row.note}</p>
@@ -237,14 +236,13 @@ export default function BlogIndexPage() {
             <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
               <Suspense
                 fallback={
-                  <Link href="/book-now" className="home-button">
+                  <Link href="/#quote" className="home-button">
                     See your price
                   </Link>
                 }
               >
-                <HomeQuoteLink className="home-button">See your price</HomeQuoteLink>
+                <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
               </Suspense>
-              <HomeBookingLink placement="footer" />
               <MarketPhone className="home-text-link tabular-nums" location="blog_index_cta">
                 <Icon name="phone" />{" "}
               </MarketPhone>

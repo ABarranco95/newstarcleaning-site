@@ -8,7 +8,7 @@ const service = getService("move-out-cleaning")!;
 export const metadata: Metadata = {
   title: { absolute: "Move-Out & Move-In Cleaning Fresno & Clovis | New Star" },
   description:
-    "Empty-home move-out and move-in cleaning in Fresno, Clovis & Madera from $325. Cleared cabinets and closets included, plus oven/fridge options.",
+    "Empty-home move-out and move-in cleaning in Fresno, Clovis & Madera. Cleared cabinets and closets included, plus oven and fridge options.",
   alternates: {
     canonical: "/services/move-out-cleaning",
   },

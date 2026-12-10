@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
+import { useEffect, useRef, useState } from "react";
+import PaidSearchQuoteForm from "@/components/PaidSearchQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import ReviewCards from "@/components/ReviewCards";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
 import Icon, { StarRow } from "@/components/Icon";
@@ -165,28 +164,12 @@ const FOCUSED_SCOPE_BY_TIER: Record<
 };
 
 const ADD_ON_SUMMARY_LINE =
-  "Optional extras available during booking: Inside oven, empty refrigerator, reachable interior windows & tracks, and carpet shampooing.";
-
-const subscribeHydrated = () => () => {};
-const getClientHydrated = () => true;
-const getServerHydrated = () => false;
+  "Optional extras available on request: Inside oven, empty refrigerator, reachable interior windows & tracks, and carpet shampooing.";
 
 function reviewsByIds(ids: readonly string[]): GoogleReview[] {
   const byId = new Map(googleReviews.map((review) => [review.id, review]));
   const ordered = ids.map((id) => byId.get(id)).filter((review): review is GoogleReview => Boolean(review));
   return ordered.length > 0 ? ordered : googleReviews.slice(0, 3);
-}
-
-function appendOfferToBookingUrl(baseUrl: string | null | undefined, offerKey?: "first_deep_20"): string | null {
-  if (!baseUrl) return null;
-  if (offerKey !== "first_deep_20") return baseUrl;
-  try {
-    const url = new URL(baseUrl);
-    url.searchParams.set("offer", "first_deep_20");
-    return url.toString();
-  } catch {
-    return baseUrl;
-  }
 }
 
 function portalServiceForTier(tier: "STANDARD" | "DEEP" | "MOVE_OUT"): string {
@@ -241,7 +224,6 @@ export default function PaidOfferLandingTemplate({
   primaryCtaLabel,
   unabridgedReviewIds,
   faqs,
-  directBookingUrl = null,
   defaultCalculatorTier = "DEEP",
   defaultCommercialService = "Post-construction cleaning",
   offerKey,
@@ -251,12 +233,10 @@ export default function PaidOfferLandingTemplate({
 }: PaidOfferLandingProps) {
   const hasTrackedLandingView = useRef(false);
   const conversionCardRef = useRef<HTMLDivElement | null>(null);
-  const hydrated = useSyncExternalStore(subscribeHydrated, getClientHydrated, getServerHydrated);
 
   const isCommercial = mode === "commercial";
   const paidIntent = resolvePaidIntent(slug, mode);
   const serviceLabel = isCommercial ? defaultCommercialService : portalServiceForTier(defaultCalculatorTier);
-  const resolvedBookingUrl = isCommercial ? null : appendOfferToBookingUrl(directBookingUrl, offerKey);
   const reviews = reviewsByIds(unabridgedReviewIds);
   const heroReview = reviews[0] ?? null;
   const activePair = beforeAfterPair ?? defaultBeforeAfterPair(slug, mode);
@@ -310,12 +290,6 @@ export default function PaidOfferLandingTemplate({
     if (quote) trackQuoteCta(ctaLocation);
   };
 
-  const ssrClosingBookingAnchor = resolvedBookingUrl ? (
-    <a href={resolvedBookingUrl} className="paid-closing-chip">
-      Book online
-    </a>
-  ) : null;
-
   const processSteps = isCommercial
     ? [
         ["1", "Send your square footage and handoff date"],
@@ -323,9 +297,9 @@ export default function PaidOfferLandingTemplate({
         ["3", "Get your written flat-rate quote"],
       ]
     : [
-        ["1", "See your exact price online"],
-        ["2", "Pick an open Mon-Sat day (2+ days out)"],
-        ["3", "$0 charged today; card billed after cleaning"],
+        ["1", "Send your home details above"],
+        ["2", "I'll call or text from (559) 785-2822 with a firm rate"],
+        ["3", "Pick your day and pay only after the clean is done"],
       ];
 
   return (
@@ -513,17 +487,15 @@ export default function PaidOfferLandingTemplate({
                 </div>
               ) : (
                 <div
-                  data-has-booking-url={resolvedBookingUrl ? "true" : undefined}
                   data-offer={offerKey}
                   data-quote-next=""
                 >
-                  <FresnoInstantPriceCalculator
-                    defaultService={defaultCalculatorTier}
-                    directBookingUrl={resolvedBookingUrl}
+                  <PaidSearchQuoteForm
                     source={sourceTag}
-                    offer={offerKey}
+                    title="Tell us a little about the house"
+                    landingCity="Fresno"
+                    defaultService={serviceLabel}
                     lockService={lockService}
-                    compact
                   />
                 </div>
               )}
@@ -613,11 +585,11 @@ export default function PaidOfferLandingTemplate({
           </div>
 
           <div id="paid-footer">
-            <h2>{isCommercial ? "Get a written post-construction quote" : "Check your price and book online"}</h2>
+            <h2>{isCommercial ? "Get a written post-construction quote" : "Ready for a firm flat-rate quote?"}</h2>
             <p className="mt-3 max-w-md text-base leading-6 text-slate lg:text-lg">
               {isCommercial
                 ? "Send your square footage, build stage, and handoff date for a written quote. Insured with COI available on request, and month-to-month, no long contracts on repeat work."
-                : "Check your flat price above and pick an open Monday through Saturday spot starting 2 days out, with $0 charged today. Free cancellation until 24 hours before; 50% fee within 24 hours."}
+                : `Send your home details above and I will call or text you from ${business.phoneDisplay} shortly to confirm a couple quick details and give you a firm rate.`}
             </p>
             <div className="paid-closing-actions">
               <a
@@ -645,24 +617,6 @@ export default function PaidOfferLandingTemplate({
                   <Icon name="message" className="h-4 w-4" />
                   <span>Text</span>
                 </a>
-                {resolvedBookingUrl ? (
-                  hydrated ? (
-                    <Suspense fallback={ssrClosingBookingAnchor}>
-                      <BookingPortalLink
-                        baseUrl={resolvedBookingUrl}
-                        sourcePage={route}
-                        ctaLocation="paid_closing"
-                        service={serviceLabel}
-                        offer={offerKey}
-                        label="Book online"
-                        showIcon={false}
-                        className="paid-closing-chip"
-                      />
-                    </Suspense>
-                  ) : (
-                    ssrClosingBookingAnchor
-                  )
-                ) : null}
               </div>
             </div>
           </div>
@@ -702,8 +656,8 @@ export default function PaidOfferLandingTemplate({
       <PaidQuoteStickyCTA
         formRef={conversionCardRef}
         href="#lp-conversion-card"
-        label={isCommercial ? "Get a written quote" : "See price & book"}
-        bookingAvailable={!isCommercial}
+        label={isCommercial ? "Get a written quote" : "Send Home Details"}
+        bookingAvailable={false}
         onClick={() => trackStickyCta("sticky_mobile")}
         onCallClick={() => trackStickyCta("sticky_mobile_call", false)}
       />

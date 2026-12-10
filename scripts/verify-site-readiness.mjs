@@ -50,9 +50,9 @@ const paidPage = readFileSync("src/app/google-ads/GoogleAdsLandingPageClient.tsx
 assert(paidPage.includes('const isProjectRequest = intentKey === "postConstruction"'));
 assert(paidPage.includes('const isCommercialRequest = intentKey === "commercial"'));
 assert(paidPage.includes("const isBusinessRequest = isProjectRequest || isCommercialRequest"));
-assert(paidPage.includes("const residentialBookingUrl = isBusinessRequest ? null : directBookingUrl"));
-assert(!paidPage.includes("baseUrl={directBookingUrl}"), "paid body exits must use the intent-gated booking URL");
-assert(paidPage.includes("directBookingUrl={residentialBookingUrl}"), "paid success state must use the same booking gate");
+assert(!paidPage.includes("BookingPortalLink"), "Pure Flow A paid landing removes un-gated /book bypass links");
+assert(!paidPage.includes("baseUrl={directBookingUrl}"), "paid body exits never bypass lead capture to /book");
+assert(paidPage.includes("<PaidSearchQuoteForm"), "residential paid landing renders Pure Flow A PaidSearchQuoteForm");
 
 const readinessEnv = {
   NEXT_PUBLIC_SITE_URL: "https://newstarcleaning.com",

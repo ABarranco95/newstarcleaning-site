@@ -27,7 +27,7 @@ assert(form.includes("landingCity,"), "Paid submission must merge campaign landi
 
 assert(paidForm.includes("landingCity?: string;"), "PaidSearchQuoteForm must type landingCity separately");
 assert(!paidForm.includes('params.get("city")') && !paidForm.includes("landingCity ||"), "PaidSearchQuoteForm must never prefill customer city from URL or campaign landingCity");
-assert(/name="city"[\s\S]{0,160}\brequired\b/.test(paidForm), "PaidSearchQuoteForm requires customer-entered city or ZIP");
+assert(/name="(?:city|zip)"[\s\S]{0,160}\brequired\b/.test(paidForm), "PaidSearchQuoteForm requires customer-entered city or ZIP");
 assert(paidForm.includes('fetch("/api/google-ads-lead"') && paidForm.includes("landingCity,") && paidForm.includes("quoteWebsiteUrl") && paidForm.includes("buildQuoteSmsConsent") && paidForm.includes("QUOTE_SMS_DISCLOSURE"), "PaidSearchQuoteForm preserves paid route, landingCity separation, honeypot, and SMS consent contracts");
 assert(paidForm.includes("data.filtered !== true && data.metadata?.apex?.success === true") && paidForm.indexOf("if (data.filtered !== true && !apexAccepted)") < paidForm.indexOf("trackLeadConversion("), "PaidSearchQuoteForm fences conversion tracking behind explicit Apex acceptance");
 

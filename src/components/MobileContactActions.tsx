@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import Icon from "@/components/Icon";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business } from "@/lib/business";
-
-const directBookingUrl = resolveDirectBookingUrl();
 
 export default function MobileContactActions() {
   const pathname = usePathname();
@@ -90,11 +86,7 @@ export default function MobileContactActions() {
             <Icon name="message" />
             <span className="ns-sr">Text {business.phoneDisplay}</span>
           </a>
-          {directBookingUrl ? (
-            <HomeBookingLink placement="mobile" />
-          ) : (
-            <HomeQuoteLink className="mobile-contact-link">Get a quote</HomeQuoteLink>
-          )}
+          <HomeBookingLink placement="mobile" />
         </div>
       </nav>
     </>

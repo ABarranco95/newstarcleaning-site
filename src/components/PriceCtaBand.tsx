@@ -27,11 +27,11 @@ export default function PriceCtaBand({ photo, line, phoneLocation }: PriceCtaBan
             </div>
           </figure>
           <div className="site-price-band-copy">
-            <h2>See your price before you book</h2>
+            <h2>Ready for a firm flat-rate quote?</h2>
             <p>{line}</p>
             <div className="site-actions">
-              <a href="#price" className="home-button">
-                See your price
+              <a href="#quote" className="home-button">
+                Get a quote
               </a>
               <span>
                 <MarketCallOrText location={phoneLocation} className="home-text-link" />

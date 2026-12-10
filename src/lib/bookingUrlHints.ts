@@ -289,5 +289,5 @@ export function formatNeighborInviteBadge(input: {
     (hood ? NEIGHBORHOOD_CORRIDORS[hood].label : undefined) ??
     neighborhoodLabelForZip(input.zip) ??
     "Fresno & Clovis";
-  return `${label} Neighbor Invite Applied: $25 off your first cleaning (Code ${code}, $165/$235/$325 minimum respected)`;
+  return `${label} Neighbor Invite Applied: $25 off your first cleaning (Code ${code})`;
 }

@@ -299,16 +299,17 @@ assert(
   "server-rendered GoogleMapEmbed embeds canonical CID 17160713985942079636 across all 7 service-area hubs and /contact",
 );
 
+const websiteSchema = read("src/components/WebSiteSchema.tsx");
+const rootLayout = read("src/app/layout.tsx");
 assert(
-  schemaMarkup.includes('"@type": "PriceSpecification"') &&
-    schemaMarkup.includes('startingPrice: 165') &&
-    schemaMarkup.includes('startingPrice: 235') &&
-    schemaMarkup.includes('startingPrice: 325') &&
-    serviceCityPage.includes('"@type": "PriceSpecification"') &&
-    serviceCityPage.includes("minPrice: service.startingPrice") &&
-    serviceDetailPage.includes('"@type": "PriceSpecification"') &&
-    serviceDetailPage.includes("minPrice: service.startingPrice"),
-  "OfferCatalog, ServiceDetailPage, and ServiceCityPage emit numeric USD PriceSpecification ($165 / $235 / $325)",
+  !schemaMarkup.includes('"@type": "PriceSpecification"') &&
+    !schemaMarkup.includes("startingPrice:") &&
+    !serviceCityPage.includes('"@type": "PriceSpecification"') &&
+    !serviceDetailPage.includes('"@type": "PriceSpecification"') &&
+    websiteSchema.includes('"@type": "WebSite"') &&
+    websiteSchema.includes("name: business.name") &&
+    rootLayout.includes("<WebSiteSchema"),
+  "Sitewide schema removes starting-price anchors and emits @type WebSite (New Star Cleaning) in root layout",
 );
 
 const blogPostPage = read("src/app/blog/[slug]/page.tsx");

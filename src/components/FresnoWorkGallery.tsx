@@ -358,10 +358,10 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
               <div className="work-stage-actions">
                 <Link
-                  href={`/book-now?service=${activePair.serviceSlug}`}
+                  href={`/?service=${activePair.serviceSlug}#quote`}
                   className="home-button"
                 >
-                  See your price for this scope
+                  Get a quote for this scope
                 </Link>
                 <Link href="/checklist" className="work-stage-link">
                   View room-by-room checklist
@@ -584,7 +584,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 <p>{activeLightboxPhoto.note}</p>
               </div>
               <Link
-                href={`/book-now?service=${activeLightboxPhoto.serviceSlug}`}
+                href={`/?service=${activeLightboxPhoto.serviceSlug}#quote`}
                 onClick={closeLightbox}
                 className="home-button"
               >

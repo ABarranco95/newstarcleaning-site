@@ -1,16 +1,34 @@
 "use client";
 
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
+import Link from "next/link";
 import { Suspense } from "react";
 import HomeBookingContextLink from "@/components/HomeBookingContextLink";
 
-const directBookingUrl = resolveDirectBookingUrl();
+export default function HomeBookingLink({
+  onDark = false,
+  placement = "hero",
+}: {
+  onDark?: boolean;
+  placement?: "hero" | "footer" | "header" | "mobile";
+}) {
+  const fallbackClass =
+    placement === "hero"
+      ? "home-button"
+      : placement === "header"
+        ? "home-header-booking"
+        : placement === "mobile"
+          ? "mobile-contact-link"
+          : `home-text-link${onDark ? " home-text-link-light" : ""}`;
 
-export default function HomeBookingLink({ onDark = false, placement = "hero" }: { onDark?: boolean; placement?: "hero" | "footer" | "header" | "mobile" }) {
-  if (!directBookingUrl) return null;
   return (
-    <Suspense fallback={null}>
-      <HomeBookingContextLink baseUrl={directBookingUrl} onDark={onDark} placement={placement} />
+    <Suspense
+      fallback={
+        <Link href="/#quote" className={fallbackClass}>
+          Get a quote
+        </Link>
+      }
+    >
+      <HomeBookingContextLink onDark={onDark} placement={placement} />
     </Suspense>
   );
 }

@@ -8,14 +8,14 @@ const service = getService("standard-cleaning")!;
 export const metadata: Metadata = {
   title: { absolute: "Standard & Recurring House Cleaning Fresno | New Star" },
   description:
-    "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera from $165. Supplies included, no contracts, and upfront flat rates.",
+    "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera. Supplies included, no contracts, and flat-rate quotes sized to your home.",
   alternates: {
     canonical: "/services/standard-cleaning",
   },
   ...socialMetadata({
     title: "Standard & Recurring House Cleaning Fresno | New Star",
     description:
-      "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera from $165. Supplies included, no contracts, and upfront flat rates.",
+      "Weekly, bi-weekly, and monthly house cleaning in Fresno, Clovis & Madera. Supplies included, no contracts, and flat-rate quotes sized to your home.",
     url: "https://newstarcleaning.com/services/standard-cleaning",
   }),
 };

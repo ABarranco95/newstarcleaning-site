@@ -1,18 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { siteQuoteHref, siteQuoteParams } from "@/lib/siteQuoteContext";
+import { siteQuoteParams } from "@/lib/siteQuoteContext";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState } from "react";
-import HomeQuoteLink from "@/components/HomeQuoteLink";
+import { useEffect, useRef, useState } from "react";
 import HomeBookingLink from "@/components/HomeBookingLink";
 import Icon from "@/components/Icon";
 import { business } from "@/lib/business";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { captureReferralUrlHints } from "@/lib/bookingUrlHints";
 
-const directBookingUrl = resolveDirectBookingUrl();
 
 type NavLink = { label: string; href: string; sub?: string };
 
@@ -83,7 +80,6 @@ export default function HomeHeader() {
     { title: "Fresno-area businesses", links: [...businessLinks, { label: "Request a walkthrough", href: "/commercial-quote" }] },
   ];
   const pathname = usePathname();
-  const quoteHref = siteQuoteHref(pathname, "");
   const routeService = siteQuoteParams(pathname, "").get("service");
   const localService = residentialLinks.find((link) => pathname !== link.href && link.href === `/services/${routeService}`);
   const specialtyCurrent = specialtyLinks.some((link) => pathname === link.href);
@@ -316,13 +312,7 @@ export default function HomeHeader() {
               <span className="home-header-phone-number">{business.phoneDisplay}</span>
             </a>
 
-            {directBookingUrl ? (
-              <HomeBookingLink placement="header" />
-            ) : (
-              <Suspense fallback={<Link href={quoteHref} className="home-header-booking">Get a quote</Link>}>
-                <HomeQuoteLink className="home-header-booking">Get a quote</HomeQuoteLink>
-              </Suspense>
-            )}
+            <HomeBookingLink placement="header" />
 
             <button
               type="button"
@@ -345,18 +335,7 @@ export default function HomeHeader() {
           <nav id="home-mobile-menu" className="home-mobile-menu" aria-label="Mobile navigation">
             <div className="home-mobile-menu-inner">
               <div className="home-mobile-contact">
-                {directBookingUrl ? (
-                  <HomeBookingLink />
-                ) : (
-                  <Suspense fallback={<Link href={quoteHref} className="home-button">Get a quote</Link>}>
-                    <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
-                  </Suspense>
-                )}
-                {directBookingUrl ? (
-                  <Suspense fallback={<Link href={quoteHref} className="home-button-secondary">Get a quote</Link>}>
-                    <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
-                  </Suspense>
-                ) : null}
+                <HomeBookingLink />
                 <div className="home-mobile-contact-row">
                   <a href={business.phoneHref} data-phone-location="header_mobile">Call {business.phoneDisplay}</a>
                   <a href={business.phoneHref.replace("tel:", "sms:")} data-phone-location="mobile_menu">Text us</a>

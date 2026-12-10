@@ -21,20 +21,18 @@ import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
 import { googleReviews } from "@/lib/googleReviews";
-import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import "./fresno-flagship.css";
 
-const directBookingUrl = resolveDirectBookingUrl();
 
 export const metadata: Metadata = {
   title: { absolute: "Fresno House Cleaning Services | New Star Cleaning" },
   description:
-    "Upfront flat-rate house cleaning in Fresno, Clovis & Madera from $165. Standard, deep & move-out cleans with supplies included. Book online.",
+    "Flat-rate house cleaning in Fresno, Clovis & Madera sized to your home. Standard, deep & move-out cleans with supplies included. Request a quote.",
   alternates: { canonical: "/" },
   ...socialMetadata({
     title: "Fresno House Cleaning Services | New Star Cleaning",
     description:
-      "Upfront flat-rate house cleaning in Fresno, Clovis & Madera from $165. Standard, deep & move-out cleans with supplies included. Book online.",
+      "Flat-rate house cleaning in Fresno, Clovis & Madera sized to your home. Standard, deep & move-out cleans with supplies included. Request a quote.",
     url: "https://newstarcleaning.com",
   }),
 };
@@ -103,9 +101,8 @@ export default function Home() {
           <div className="fresno-hero-calc min-w-0">
             <Suspense fallback={<div className="fresno-calc-skeleton">Loading instant estimate</div>}>
               <FresnoInstantPriceCalculator
-                id="price"
-                directBookingUrl={directBookingUrl}
-                source="home_hero_calc"
+                id="quote"
+                                source="home_hero_calc"
                 compact
               />
             </Suspense>
@@ -172,11 +169,11 @@ export default function Home() {
           </ReviewCarouselShell>
           <div className="fresno-editorial-strip fresno-editorial-strip--seamless">
             <p className="fresno-editorial-note">
-              Exact flat-rate quote confirmed before arrival, $0 charged when you book.
+              Firm flat-rate quote confirmed upfront before arrival, with zero surprise add-ons.
             </p>
             <div className="fresno-editorial-actions">
-              <a href="#price" className="fresno-editorial-cta">
-                See your price &amp; book
+              <a href="#quote" className="fresno-editorial-cta">
+                Get a quote
               </a>
               <a
                 href={business.phoneHref}
@@ -216,7 +213,7 @@ export default function Home() {
               Have a custom request or bigger home? Call or text for an exact walkthrough scope.
             </p>
             <div className="fresno-editorial-actions">
-              <a href="#price" className="home-text-link">
+              <a href="#quote" className="home-text-link">
                 Check your flat rate
               </a>
               <a
@@ -275,8 +272,8 @@ export default function Home() {
               Backed by our 24-hour make-it-right promise on your confirmed scope.
             </p>
             <div className="fresno-editorial-actions">
-              <a href="#price" className="fresno-editorial-cta">
-                See your price &amp; book
+              <a href="#quote" className="fresno-editorial-cta">
+                Get a quote
               </a>
               <a
                 href={business.phoneHref}
@@ -360,7 +357,7 @@ export default function Home() {
               Local crews serving Fresno, Clovis, and Madera Monday through Saturday.
             </p>
             <div className="fresno-editorial-actions">
-              <a href="#price" className="home-text-link">
+              <a href="#quote" className="home-text-link">
                 Check your ZIP &amp; rate
               </a>
               <a
@@ -403,10 +400,10 @@ export default function Home() {
       </section>
 
       {/* Section 9: Closing Conversion Stage */}
-      <div id="quote">
+      <div id="closing-cta">
         <PriceCtaBand
           photo={closingBedroom}
-          line="Book online at your price in 60 seconds with $0 charged today, backed by our 24-hour make-it-right promise."
+          line="Send your home details in 60 seconds for a firm flat-rate quote, backed by our 24-hour make-it-right promise."
           phoneLocation="home_quote"
         />
       </div>

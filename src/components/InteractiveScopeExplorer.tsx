@@ -3,7 +3,6 @@
 import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import {
   FRESNO_ADDON_CATALOG,
-  FRESNO_RATE_CARD,
   normalizeFresnoServiceParam,
   type FresnoResidentialService,
 } from "@/lib/fresnoPricingEngine";
@@ -14,6 +13,7 @@ export type ScopeRoomKey = "kitchen" | "bathrooms" | "living" | "addons";
 export interface InteractiveScopeExplorerProps {
   defaultTier?: ScopeTier;
   compact?: boolean;
+  hidePricing?: boolean;
   id?: string;
 }
 
@@ -49,8 +49,8 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     key: "STANDARD",
     name: "Standard",
     shortName: "Standard",
-    priceTag: `from $${FRESNO_RATE_CARD.STANDARD.floor}`,
-    fullLabel: `Standard from $${FRESNO_RATE_CARD.STANDARD.floor}`,
+    priceTag: "Maintained homes",
+    fullLabel: "Standard Cleaning",
     summary:
       "Maintained-home upkeep across kitchens, bathrooms, reachable blinds and window sills, dusting, and all floors.",
   },
@@ -58,8 +58,8 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     key: "DEEP",
     name: "Deep Clean",
     shortName: "Deep",
-    priceTag: `from $${FRESNO_RATE_CARD.DEEP.floor}`,
-    fullLabel: `Deep Clean from $${FRESNO_RATE_CARD.DEEP.floor}`,
+    priceTag: "Full detail reset",
+    fullLabel: "Deep Clean",
     summary:
       "Everything in Standard plus hand-wiped baseboards, door frames, switch plates, vents, ceiling fans, and heavy shower-glass mineral descaling.",
   },
@@ -67,8 +67,8 @@ export const SCOPE_TIER_OPTIONS: ReadonlyArray<TierOption> = [
     key: "MOVE_OUT",
     name: "Empty Move-Out",
     shortName: "Move-Out",
-    priceTag: `from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
-    fullLabel: `Empty Move-Out from $${FRESNO_RATE_CARD.MOVE_OUT.floor}`,
+    priceTag: "Vacant turnover",
+    fullLabel: "Empty Move-Out",
     summary:
       "Standard Move-Out covers the full empty home: everything in Deep Clean plus inside and out of cleared kitchen and bath cabinets, drawers, pantry shelves, and closets.",
   },
@@ -211,6 +211,7 @@ const serverLocationSearch = () => "";
 export default function InteractiveScopeExplorer({
   defaultTier,
   compact = false,
+  hidePricing = false,
   id,
 }: InteractiveScopeExplorerProps) {
   const uid = useId();
@@ -325,7 +326,7 @@ export default function InteractiveScopeExplorer({
       {activeTier === "MOVE_OUT" ? (
         <p className="mt-3 rounded-r-sm border-l-2 border-primary bg-selected px-3.5 py-2 text-sm leading-6 text-ink">
           <strong className="font-bold text-primary">Full Move-Out option: </strong>
-          Add Inside Fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and interior window glass &amp; tracks (+${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) together when you request a quote or book online.
+          Add Inside Fridge, Inside Oven, and interior window glass &amp; tracks together when you request your quote.
         </p>
       ) : null}
 
@@ -409,13 +410,21 @@ export default function InteractiveScopeExplorer({
                             : "bg-band-subtle text-primary"
                         }`}
                       >
-                        {includedNow ? "Included ($0)" : addon.priceLabel}
+                        {includedNow
+                          ? hidePricing
+                            ? "Included in Move-Out"
+                            : "Included ($0)"
+                          : hidePricing
+                            ? "Optional add-on"
+                            : addon.priceLabel}
                       </span>
                     </div>
                     <p className="mt-1 text-sm leading-5 text-slate">
                       {includedNow
                         ? "Inside cleared kitchen and bath cabinets, drawers, pantry shelves, and closets are included automatically in Empty Move-Out."
-                        : addon.detail}
+                        : hidePricing
+                          ? addon.detail.replace(/\s*\+\$\d+[^.,]*/g, "")
+                          : addon.detail}
                     </p>
                   </div>
                 );
@@ -486,8 +495,8 @@ export default function InteractiveScopeExplorer({
                   {upgradeTasks.map((task) => {
                     const targetShort =
                       task.addedIn === "DEEP"
-                        ? `Deep ($${FRESNO_RATE_CARD.DEEP.floor}+)`
-                        : `Move-Out ($${FRESNO_RATE_CARD.MOVE_OUT.floor}+)`;
+                        ? "Deep Clean"
+                        : "Empty Move-Out";
                     return (
                       <li
                         key={task.text}

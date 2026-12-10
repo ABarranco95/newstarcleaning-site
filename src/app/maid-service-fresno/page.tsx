@@ -1,8 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import GoogleRating from "@/components/GoogleRating";
@@ -23,7 +21,7 @@ import { socialMetadata } from "@/lib/socialMeta";
 const PAGE_URL = `${business.siteUrl}/maid-service-fresno`;
 const PAGE_TITLE = "Recurring Maid Service in Fresno & Clovis, CA | New Star";
 const PAGE_DESCRIPTION =
-  "Recurring weekly, bi-weekly, and monthly maid service in Fresno, Clovis, and Madera from $165. No contracts, supplies included, paid after service.";
+  "Recurring weekly, bi-weekly, and monthly maid service in Fresno, Clovis, and Madera. No contracts, supplies included, paid after service.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -117,7 +115,7 @@ const maidFaqs = [
   {
     question: "Why is my first recurring visit priced differently than ongoing visits?",
     answer:
-      "The first clean establishes the baseline condition of your home at the one-time Standard rate (or Deep Clean if heavy soap scale or baseboard dust has built up). Every scheduled Weekly (-20%), Bi-weekly (-15%), or Monthly (-10%) visit afterward receives your recurring rate, with a $165 visit floor.",
+      "The first clean establishes the baseline condition of your home at the one-time Standard rate (or Deep Clean if heavy soap scale or baseboard dust has built up). Every scheduled Weekly (-20%), Bi-weekly (-15%), or Monthly (-10%) visit afterward receives your recurring rate.",
   },
   {
     question: "Do I need to supply vacuums, mops, or cleaning products?",
@@ -166,7 +164,7 @@ export default function MaidServiceFresnoPage() {
         ]}
       >
         <PricePicker
-          id="price"
+          id="quote"
           source="organic_maid_service_fresno_price"
           leadSource="organic_maid_service_fresno"
           service="Standard recurring cleaning"
@@ -208,7 +206,7 @@ export default function MaidServiceFresnoPage() {
             <p className="site-intro">
               Choose the interval that matches how your household lives. Below are sample ongoing
               per-visit rates for a typical 3-bedroom, 2-bath (1,500 sq ft) home after the $
-              {typicalHome.standardOneTime} baseline first visit (minimum $165 per visit).
+              {typicalHome.standardOneTime} baseline first visit.
             </p>
           </div>
 
@@ -381,33 +379,9 @@ export default function MaidServiceFresnoPage() {
                   Fresno, Clovis, or Madera neighborhood.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <a href="#price" className="btn btn-primary">
-                          See your price &amp; book
-                        </a>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        service="Standard recurring cleaning"
-                        city="Fresno"
-                        sourcePage="/maid-service-fresno"
-                        ctaLocation="maid_closing_moon_haze"
-                        label="Book recurring cleaning"
-                        showIcon={false}
-                        className="btn btn-primary"
-                      />
-                    </Suspense>
-                  ) : (
-                    <Link
-                      href="/book-now?service=standard-cleaning&city=Fresno"
-                      className="btn btn-primary"
-                    >
-                      Book recurring cleaning
-                    </Link>
-                  )}
+                  <a href="#quote" className="btn btn-primary">
+                    Get a quote
+                  </a>
                   <a
                     href={business.phoneHref}
                     data-phone-location="maid_closing_moon_haze"
@@ -463,11 +437,6 @@ export default function MaidServiceFresnoPage() {
               "@type": "Offer",
               url: PAGE_URL,
               priceCurrency: "USD",
-              priceSpecification: {
-                "@type": "PriceSpecification",
-                minPrice: 165,
-                priceCurrency: "USD",
-              },
             },
           }),
         }}

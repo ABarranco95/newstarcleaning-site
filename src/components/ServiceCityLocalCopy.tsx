@@ -95,7 +95,7 @@ export function ServiceCityFaqs({
           {serviceLabels[content.serviceSlug]} questions in {cityName}
         </h2>
         <p className="site-intro">
-          Answers specific to {cityName} homes, pricing floors, and included
+          Answers specific to {cityName} homes, flat-rate quotes, and included
           scope.
         </p>
       </div>

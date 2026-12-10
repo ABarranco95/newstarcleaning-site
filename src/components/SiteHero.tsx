@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { RealWorkPhoto } from "@/lib/realWorkPhotos";
+import type { RealWorkPair, RealWorkPhoto } from "@/lib/realWorkPhotos";
 
 interface SiteHeroProps {
   title: string;
@@ -9,6 +9,7 @@ interface SiteHeroProps {
   descriptionBeforeProof?: boolean;
   eyebrow?: string;
   photo?: RealWorkPhoto;
+  beforeAfterPair?: RealWorkPair;
   visual?: ReactNode;
   breadcrumbs?: { label: string; href: string }[];
   children?: ReactNode;
@@ -22,6 +23,7 @@ export default function SiteHero({
   description,
   descriptionBeforeProof = false,
   photo,
+  beforeAfterPair,
   visual,
   breadcrumbs,
   children,
@@ -29,7 +31,7 @@ export default function SiteHero({
   proof,
   tone = "light",
 }: SiteHeroProps) {
-  const hasRightVisual = Boolean(photo || visual);
+  const hasRightVisual = Boolean(photo || beforeAfterPair || visual);
   const isDark = tone === "dark";
 
   return (
@@ -58,7 +60,35 @@ export default function SiteHero({
         </div>
         {children ? <div className="site-hero-action">{children}</div> : null}
         {visual ??
-          (photo ? (
+          (beforeAfterPair ? (
+            <figure className="site-hero-photo site-hero-ba" data-work-photo="hero">
+              <div className="site-hero-ba-grid">
+                <div className="site-hero-ba-panel">
+                  <Image
+                    src={beforeAfterPair.before.src}
+                    alt={beforeAfterPair.before.alt}
+                    fill
+                    sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="site-hero-ba-pill site-hero-ba-pill-before">Before</span>
+                </div>
+                <div className="site-hero-ba-panel">
+                  <Image
+                    src={beforeAfterPair.after.src}
+                    alt={beforeAfterPair.after.alt}
+                    fill
+                    preload
+                    fetchPriority="high"
+                    sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="site-hero-ba-pill site-hero-ba-pill-after">After</span>
+                </div>
+              </div>
+              <figcaption>{beforeAfterPair.label}</figcaption>
+            </figure>
+          ) : photo ? (
             <figure className="site-hero-photo" data-work-photo="hero">
               <div className="site-hero-photo-frame">
                 <Image

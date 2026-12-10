@@ -424,7 +424,7 @@ for (const [slug, expectedZip, expectedLabel] of expectedCorridors) {
     parsed.resolvedZip === expectedZip &&
     parsed.neighborhoodLabel === expectedLabel &&
     hints.formatNeighborInviteBadge({ ref: parsed.ref, hood: parsed.hood, zip: parsed.resolvedZip }) ===
-      `${expectedLabel} Neighbor Invite Applied: $25 off your first cleaning (Code NSC-SARA-2525, $165/$235/$325 minimum respected)`,
+      `${expectedLabel} Neighbor Invite Applied: $25 off your first cleaning (Code NSC-SARA-2525)`,
     `hood=${slug} maps deterministically to ${expectedZip} (${expectedLabel}) and renders exact Neighbor Invite badge`,
   );
   // Explicit zip param always overrides hood fallback while preserving hood/ref/day.

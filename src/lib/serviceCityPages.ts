@@ -17,7 +17,7 @@ import type { ServiceDefinition } from "@/lib/services";
  * Rules for this file:
  * - Every page's copy is written for that city/neighborhood and that service; no
  *   paragraph is reused with a city name swapped in.
- * - Prices are the published floors ($165 / $235 / $325) only. No invented
+ * - Quotes scale by bedrooms, bathrooms, square footage, and buildup. No invented
  *   ratings, review counts, guarantees, response times or job counts.
  * - Photos are real New Star work with no city provenance, so captions and alt
  *   text make no city claim.
@@ -53,7 +53,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard House Cleaning in Fresno, CA",
     description:
-      "Standard house cleaning in Fresno from $165. Kitchens, bathrooms, dusting and floors on a weekly, bi-weekly or monthly schedule. Request a Fresno quote.",
+      "Standard house cleaning in Fresno. Kitchens, bathrooms, dusting and floors on a weekly, bi-weekly or monthly schedule. Request a Fresno quote.",
     heroTitle: "Standard house cleaning in Fresno, CA",
     heroDescription:
       "Fresno is home base, so recurring cleaning is the easiest thing for us to schedule here. Weekly, bi-weekly or monthly, the kitchen, bathrooms and floors stay on a routine that fits your house.",
@@ -81,7 +81,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does standard cleaning in Fresno cost?",
         answer:
-          "Standard cleaning starts at $165. The final price comes from the size of the house, the number of bathrooms, the condition when we arrive and any add-ons you request. We confirm the total before anything is booked.",
+          "Standard cleaning is quoted as a flat rate based on the size of the house, the number of bathrooms, the condition when we arrive and any add-ons you request. We confirm the total before anything is booked.",
       },
       {
         question: "Is standard cleaning enough for a Fresno rental that sat empty?",
@@ -96,7 +96,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard House Cleaning in Clovis, CA",
     description:
-      "Standard house cleaning in Clovis from $165. Weekly, bi-weekly or monthly kitchens, bathrooms, dusting and floors in Old Town, Harlan Ranch & Loma Vista.",
+      "Standard house cleaning in Clovis. Weekly, bi-weekly or monthly kitchens, bathrooms, dusting and floors in Old Town, Harlan Ranch & Loma Vista.",
     heroTitle: "Standard house cleaning in Clovis, CA",
     heroDescription:
       "Clovis is one of our main routes. Most of the work here is newer homes in Harlan Ranch, Loma Vista and Heritage Grove, plus older houses near Old Town, and a standard visit keeps both on the same kitchen, bathroom and floor routine.",
@@ -124,7 +124,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does standard cleaning in Clovis cost?",
         answer:
-          "Standard cleaning starts at $165. Size, bathrooms, condition and add-ons decide the rest. We confirm the price before booking so there is no surprise on the day.",
+          "Standard cleaning is quoted upfront by home size, bathrooms, condition and any add-ons. We confirm the price before booking so there is no surprise on the day.",
       },
       {
         question: "How long does a standard Clovis cleaning take?",
@@ -139,7 +139,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard House Cleaning in Madera, CA",
     description:
-      "Standard house cleaning in Madera from $165. Recurring kitchen, bathroom and floor cleaning scheduled around our Madera route. Send the address and date.",
+      "Standard house cleaning in Madera. Recurring kitchen, bathroom and floor cleaning scheduled around our Madera route. Send the address and date.",
     heroTitle: "Standard house cleaning in Madera, CA",
     heroDescription:
       "Madera runs on a planned route from our Fresno base, so the address and the date matter more here than in Fresno or Clovis. Send both and we'll confirm what's open before you commit.",
@@ -167,7 +167,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does standard cleaning in Madera cost?",
         answer:
-          "Standard cleaning starts at $165. The house size, bathrooms, condition and any add-ons set the final quote, and we confirm it before the visit.",
+          "Standard cleaning is quoted flat-rate from your house size, bathrooms, condition and any add-ons, and we confirm it before the visit.",
       },
       {
         question: "Do you clean homes in Downtown Madera and Parkwood?",
@@ -182,7 +182,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard Cleaning in North Fresno, CA",
     description:
-      "Standard house cleaning in North Fresno (93720, 93711, 93730) from $165. Weekly, bi-weekly or monthly kitchen, bathroom and floor upkeep. Get a quote.",
+      "Standard house cleaning in North Fresno (93720, 93711, 93730). Weekly, bi-weekly or monthly kitchen, bathroom and floor upkeep. Get a quote.",
     heroTitle: "Standard house cleaning in North Fresno, CA",
     heroDescription:
       "North Fresno is one of our busiest recurring routes, covering 93720, 93711 and 93730 from Bullard and Palm up through Woodward Park, Champlain, Perrin and Copper River. Weekly, bi-weekly or monthly visits keep kitchens, bathrooms and floors on a steady routine.",
@@ -210,7 +210,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does standard house cleaning cost in North Fresno?",
         answer:
-          "Standard cleaning starts at $165 for smaller maintained homes and condos, and scales with bedrooms, bathrooms and square footage on larger North Fresno floor plans. Recurring weekly, bi-weekly and monthly plans lower your ongoing per-visit rate starting on Visit #2.",
+          "Standard cleaning is quoted flat-rate by bedrooms, bathrooms and square footage on larger North Fresno floor plans. Recurring weekly, bi-weekly and monthly plans lower your ongoing per-visit rate starting on Visit #2.",
       },
       {
         question: "Should a larger 93720 or 93711 house start with a deep clean first?",
@@ -225,7 +225,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Fresno, CA",
     description:
-      "Deep house cleaning in Fresno from $235. Extra time on shower buildup, baseboards, vents, fans & floor edges. Supplies included. Book online.",
+      "Deep house cleaning in Fresno. Extra time on shower buildup, baseboards, vents, fans & floor edges. Supplies included. Book online.",
     heroTitle: "Deep cleaning in Fresno, CA",
     heroDescription:
       "Deep cleaning is the first visit for most Fresno homes, and the one that takes the longest. The extra time goes into buildup: showers, baseboards, door frames, vents, fans and floor edges.",
@@ -253,7 +253,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does deep cleaning in Fresno cost?",
         answer:
-          "$235 is the starting price. Size, bathrooms, condition and add-ons decide the final number, and we confirm it before booking.",
+          "Deep cleaning is quoted flat-rate from home size, bathrooms, condition and any add-ons, and we confirm it before booking.",
       },
       {
         question: "Can you deep clean only the kitchen and bathrooms?",
@@ -268,7 +268,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Clovis, CA",
     description:
-      "Deep house cleaning in Clovis from $235, including new-build dust, shower buildup, baseboards and floor edges in Harlan Ranch, Loma Vista and Old Town.",
+      "Deep house cleaning in Clovis, including new-build dust, shower buildup, baseboards and floor edges in Harlan Ranch, Loma Vista and Old Town.",
     heroTitle: "Deep cleaning in Clovis, CA",
     heroDescription:
       "A Clovis deep clean usually starts with one of two problems: drywall dust in a newer Harlan Ranch or Loma Vista home, or years of buildup in an older house near Old Town. Both get the same detailed reset.",
@@ -296,7 +296,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does deep cleaning in Clovis cost?",
         answer:
-          "$235 is the starting price. Square footage, bathrooms, condition and add-ons set the final quote, and we confirm it before the visit.",
+          "Deep cleaning is quoted flat-rate from square footage, bathrooms, condition and any add-ons, and we confirm it before the visit.",
       },
       {
         question: "Can you deep clean before we move the furniture in?",
@@ -311,7 +311,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Madera, CA",
     description:
-      "Deep house cleaning in Madera from $235. One detailed reset for kitchens, bathrooms, baseboards, vents and floors, scheduled on our Madera route.",
+      "Deep house cleaning in Madera. One detailed reset for kitchens, bathrooms, baseboards, vents and floors, scheduled on our Madera route.",
     heroTitle: "Deep cleaning in Madera, CA",
     heroDescription:
       "Most Madera requests are for one detailed reset rather than an ongoing schedule, and that fits how the route works. Send the address, the size of the house and the date you have in mind.",
@@ -339,7 +339,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does deep cleaning in Madera cost?",
         answer:
-          "$235 is the starting price. Size, condition and add-ons decide the rest, and we confirm the number before booking.",
+          "Deep cleaning is quoted flat-rate from home size, condition and any add-ons, and we confirm the number before booking.",
       },
       {
         question: "How far ahead should I book a Madera deep clean?",
@@ -354,7 +354,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in North Fresno, CA",
     description:
-      "Deep cleaning in North Fresno (93720, 93711, 93730) from $235. Shower glass buildup, baseboards, vents & fans across Woodward Park & Copper River.",
+      "Deep cleaning in North Fresno (93720, 93711, 93730). Shower glass buildup, baseboards, vents & fans across Woodward Park & Copper River.",
     heroTitle: "Deep cleaning in North Fresno, CA",
     heroDescription:
       "Most North Fresno homes start with a deep clean before moving onto a recurring schedule. Extra crew time goes into hard-water buildup on glass showers, dusty baseboards, return vents, door frames, switch plates and floor edges across 93720, 93711 and 93730.",
@@ -372,7 +372,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does deep cleaning cost for a North Fresno house?",
         answer:
-          "Deep cleaning starts at $235 for smaller layouts and condos, while larger 3-to-5-bedroom homes in 93720, 93711 and 93730 scale with square footage, bathroom count and buildup level. Enter your ZIP and home size above to see your exact price before booking.",
+          "Deep cleaning across 93720, 93711 and 93730 is priced upfront by square footage, bathroom count and buildup level. Enter your ZIP and home size above to see your exact price before booking.",
       },
       {
         question: "Does a North Fresno deep clean remove hard-water buildup on shower glass?",
@@ -397,7 +397,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Fresno, CA",
     description:
-      "Move-out and move-in cleaning in Fresno from $325. Empty-home detail including cabinet, drawer and closet interiors, priced before the walkthrough.",
+      "Move-out and move-in cleaning in Fresno. Empty-home detail including cabinet, drawer and closet interiors, priced before the walkthrough.",
     heroTitle: "Move-out cleaning in Fresno, CA",
     heroDescription:
       "Fresno rentals and home sales both run on deadlines, so this is the service where the date matters most. We clean the empty house and confirm the scope before the walkthrough, not after.",
@@ -420,7 +420,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much is move-out cleaning in Fresno?",
         answer:
-          "Essentials empty-home turnover starts at $325 and includes cleared cabinets, drawers, and closets plus blind dusting. For a full handoff, Complete Out-the-Door bundles inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window).",
+          "Essentials empty-home turnover includes cleared cabinets, drawers, and closets plus blind dusting. For a full handoff, Complete Out-the-Door bundles inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window).",
       },
       {
         question: "Can you clean after the movers leave on the same day?",
@@ -440,7 +440,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Clovis, CA",
     description:
-      "Move-out and move-in cleaning in Clovis from $325 for empty homes, including cabinet, drawer and closet interiors. Quoted before the final walkthrough.",
+      "Move-out and move-in cleaning in Clovis for empty homes, including cabinet, drawer and closet interiors. Quoted before the final walkthrough.",
     heroTitle: "Move-out cleaning in Clovis, CA",
     heroDescription:
       "Most Clovis move-outs are tied to a closing date or the end of a lease, and neither leaves room for a second visit. We confirm the empty-home date, the handoff and the scope before booking.",
@@ -468,7 +468,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does move-out cleaning in Clovis cost?",
         answer:
-          "Essentials starts at $325 with cleared cabinets, drawers, and closets included. You can also select Complete Out-the-Door online to bundle inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window) before booking.",
+          "Essentials includes cleared cabinets, drawers, and closets included. You can also select Complete Out-the-Door online to bundle inside fridge (+$35), inside oven (+$45), and auto-sized interior windows and tracks (+$9/window) before booking.",
       },
       {
         question: "Do I need to empty the cabinets and closets?",
@@ -483,7 +483,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Madera, CA",
     description:
-      "Move-out and move-in cleaning in Madera from $325. Empty-home detail with cabinet and closet interiors, scheduled around our Madera route.",
+      "Move-out and move-in cleaning in Madera. Empty-home detail with cabinet and closet interiors, scheduled around our Madera route.",
     heroTitle: "Move-out cleaning in Madera, CA",
     heroDescription:
       "A Madera move-out has two moving parts: the date the house is empty and the day the route is already out there. Send both and we'll tell you straight whether it works.",
@@ -511,7 +511,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does move-out cleaning in Madera cost?",
         answer:
-          "$325 is the starting price. The size of the house and its condition set the rest.",
+          "Empty-home move-out cleaning is quoted flat-rate based on house size, bathrooms, condition, and selected add-ons.",
       },
       {
         question: "Do you clean apartments and small rentals in Madera?",
@@ -526,7 +526,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in North Fresno, CA",
     description:
-      "Move-out and move-in cleaning in North Fresno (93720, 93711, 93730) from $325. Empty-home cleaning including cleared cabinets, drawers and closets.",
+      "Move-out and move-in cleaning in North Fresno (93720, 93711, 93730). Empty-home cleaning including cleared cabinets, drawers and closets.",
     heroTitle: "Move-out cleaning in North Fresno, CA",
     heroDescription:
       "Whether you are closing on a house near Woodward Park or Copper River, handing back keys on a condo near River Park, or moving into a 93711 home before the trucks unload, we clean the empty property on a confirmed schedule.",
@@ -536,7 +536,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       "Quotes assume an empty home in normal move-out condition with water and electricity active. Inside the oven, inside the refrigerator, reachable interior window glass and tracks, and room-by-room carpet shampooing are optional priced add-ons you can match to your lease or escrow handoff list. We do not move furniture, haul trash or promise a landlord's deposit decision.",
     ],
     homeNotes: [
-      "Cleared kitchen and bathroom cabinets, drawers and closet shelves are wiped inside as part of the base $325+ scope.",
+      "Cleared kitchen and bathroom cabinets, drawers and closet shelves are wiped inside as part of the base Essentials scope.",
       "Share gate codes, lockbox instructions, unit floor and walkthrough deadlines when requesting your quote.",
       "Oven, refrigerator, interior windows and carpet shampooing are optional add-ons confirmed before arrival.",
     ],
@@ -544,7 +544,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does move-out cleaning cost in North Fresno?",
         answer:
-          "Move-in and move-out cleaning starts at $325 for empty apartments and smaller layouts, and scales with square footage, bathrooms, property condition and selected add-ons on larger 93720, 93711 and 93730 homes.",
+          "Move-in and move-out cleaning is quoted flat-rate by square footage, bathrooms, property condition and selected add-ons on larger 93720, 93711 and 93730 homes.",
       },
       {
         question: "Are empty cabinets, drawers and closets included in North Fresno move-out cleans?",
@@ -569,7 +569,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard Cleaning in Woodward Park, CA",
     description:
-      "Standard house cleaning in Woodward Park, Fresno (93720) from $165. Recurring upkeep for Woodward Lake, Copper River Ranch, and Fort Washington homes.",
+      "Standard house cleaning in Woodward Park, Fresno (93720). Recurring upkeep for Woodward Lake, Copper River Ranch, and Fort Washington homes.",
     heroTitle: "Standard house cleaning in Woodward Park, Fresno",
     heroDescription:
       "Woodward Park and 93720 sit in the middle of our busiest North Fresno route, covering Woodward Lake, Copper River Ranch, and the Friant and Fort Washington corridors with steady weekly, bi-weekly, and monthly upkeep.",
@@ -592,7 +592,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does recurring standard cleaning cost in Woodward Park?",
         answer:
-          "Standard house cleaning starts at $165 for condos and smaller patio homes, and scales up front with bedroom count, bathroom count, and square footage on larger two-story 93720 houses. Weekly, bi-weekly, and monthly plans save 10% to 20% starting on Visit #2.",
+          "Standard house cleaning is quoted flat-rate by bedroom count, bathroom count, and square footage on larger two-story 93720 houses. Weekly, bi-weekly, and monthly plans save 10% to 20% starting on Visit #2.",
       },
       {
         question: "How do you care for travertine, natural stone, and glass showers?",
@@ -612,7 +612,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Woodward Park, Fresno",
     description:
-      "Deep cleaning in Woodward Park, Fresno (93720) from $235. Dedicated time for glass showers, travertine edges, shutters, vents, and baseboards.",
+      "Deep cleaning in Woodward Park, Fresno (93720). Dedicated time for glass showers, travertine edges, shutters, vents, and baseboards.",
     heroTitle: "Deep cleaning in Woodward Park, Fresno",
     heroDescription:
       "Two-story homes around Woodward Lake, Fort Washington, and Copper River Ranch have extra bathrooms, plantation shutters, and tall baseboards where Valley dust and hard-water film settle first. Our deep clean tackles that buildup in one structured visit.",
@@ -630,7 +630,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does a deep clean cost for a two-story home in 93720?",
         answer:
-          "Deep cleaning starts at $235 for smaller condos and patio homes, and scales by square footage, full and half bathroom count, and current buildup on larger 3-to-5-bedroom Woodward Park houses. Enter your 93720 ZIP above to see your exact flat rate.",
+          "Deep cleaning is quoted flat-rate by square footage, full and half bathroom count, and current buildup on larger 3-to-5-bedroom Woodward Park houses. Enter your 93720 ZIP above to see your exact flat rate.",
       },
       {
         question: "Can a deep clean remove mineral spots on Woodward Park glass shower doors?",
@@ -655,14 +655,14 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Woodward Park, CA",
     description:
-      "Move-out and move-in cleaning in Woodward Park, Fresno (93720) from $325. Empty-home detail with cleared cabinets, drawers, and walk-in closets included.",
+      "Move-out and move-in cleaning in Woodward Park, Fresno (93720). Empty-home detail with cleared cabinets, drawers, and walk-in closets included.",
     heroTitle: "Move-out cleaning in Woodward Park, Fresno",
     heroDescription:
       "Closing escrow near Woodward Lake or Copper River Ranch, or turning over a townhome off Friant or Shepherd? We clean the empty property on your handoff timeline, including cleared cabinets, drawers, and closets.",
     localHeading: "How a Woodward Park move-out clean is scoped",
     local: [
       "Empty-home turnovers in 93720 range from two-bedroom condos near River Park and Audubon Drive to four- and five-bedroom two-story houses with butler's pantries, laundry cabinetry, and oversized walk-in closets. Once the furniture is out, every dusty baseboard, drawer box, closet shelf, and tile edge shows in daylight during the final walkthrough.",
-      "Our $325+ move-in and move-out scope covers full kitchen and bathroom scrubbing, baseboards, door frames, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Inside the oven, inside the refrigerator, reachable interior window glass and tracks, and room-by-room carpet shampooing can be added up front.",
+      "Our Essentials move-in and move-out scope covers full kitchen and bathroom scrubbing, baseboards, door frames, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Inside the oven, inside the refrigerator, reachable interior window glass and tracks, and room-by-room carpet shampooing can be added up front.",
     ],
     homeNotes: [
       "Walk-in closets, pantry shelving, kitchen cabinets, and vanity drawers are wiped inside when completely emptied.",
@@ -673,7 +673,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does move-out or move-in cleaning cost in Woodward Park?",
         answer:
-          "Empty-home move-in and move-out cleaning starts at $325 for condos and smaller layouts, and scales with square footage, bathroom count, condition, and optional add-ons on larger two-story 93720 homes.",
+          "Empty-home move-in and move-out cleaning is quoted flat-rate by square footage, bathroom count, condition, and optional add-ons on larger two-story 93720 homes.",
       },
       {
         question: "Are walk-in closets and butler's pantry cabinets included?",
@@ -698,7 +698,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard Cleaning in Fig Garden, Fresno",
     description:
-      "Standard house cleaning in Old Fig Garden & 93704 from $165. Weekly, bi-weekly, or monthly care for custom ranch homes, oak hardwood, and vintage tile.",
+      "Standard house cleaning in Old Fig Garden & 93704. Weekly, bi-weekly, or monthly care for custom ranch homes, oak hardwood, and vintage tile.",
     heroTitle: "Standard house cleaning in Fig Garden, Fresno",
     heroDescription:
       "From tree-lined custom ranch estates along Van Ness Boulevard and Christmas Tree Lane to classic 93704 family homes near Shaw and Palm, we keep Fig Garden kitchens, bathrooms, woodwork, and floors on a steady routine.",
@@ -726,7 +726,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does standard house cleaning cost in Fig Garden?",
         answer:
-          "Standard cleaning starts at $165 for smaller maintained 93704 cottages and condos, and scales with square footage and bathroom count on larger custom ranch estates. Recurring schedules save 10% to 20% starting on Visit #2.",
+          "Standard cleaning in 93704 is quoted flat-rate by square footage and bathroom count on larger custom ranch estates. Recurring schedules save 10% to 20% starting on Visit #2.",
       },
       {
         question: "Can we exclude an unused guest wing or detached pool house?",
@@ -741,7 +741,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Fig Garden, Fresno, CA",
     description:
-      "Deep cleaning in Fig Garden, Fresno (93704) from $235. Detailed hand-wiping for custom millwork, built-ins, shutters, vintage tile baths, and baseboards.",
+      "Deep cleaning in Fig Garden, Fresno (93704). Detailed hand-wiping for custom millwork, built-ins, shutters, vintage tile baths, and baseboards.",
     heroTitle: "Deep cleaning in Fig Garden, Fresno",
     heroDescription:
       "Custom ranch homes and mid-century houses in 93704 feature paneled doors, built-in bookcases, shutters, and vintage tile bathrooms that need patient hand detail rather than a fast wipe. Our deep clean is built for that reset.",
@@ -759,7 +759,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does a deep clean cost in Old Fig Garden (93704)?",
         answer:
-          "Deep cleaning starts at $235 for smaller 1-to-2-bedroom homes and scales with square footage, bathroom count, trim detail, and buildup on larger 93704 ranch properties. Check your exact flat rate in the calculator above.",
+          "Deep cleaning in 93704 is quoted flat-rate by square footage, bathroom count, trim detail, and buildup on larger 93704 ranch properties. Check your exact flat rate in the calculator above.",
       },
       {
         question: "Is vintage colored bathroom tile safe during a deep clean?",
@@ -784,14 +784,14 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Fig Garden, Fresno",
     description:
-      "Move-out and move-in cleaning in Fig Garden (93704) from $325. Empty-home cleaning for ranch estates, townhomes, and rentals with cabinets included.",
+      "Move-out and move-in cleaning in Fig Garden (93704). Empty-home cleaning for ranch estates, townhomes, and rentals with cabinets included.",
     heroTitle: "Move-out cleaning in Fig Garden, Fresno",
     heroDescription:
       "Preparing an Old Fig Garden ranch home for listing photos, closing escrow on a 93704 property, or turning over a duplex near Shaw and Palm? We detail the empty house on a confirmed schedule.",
     localHeading: "How a Fig Garden move-out clean is scoped",
     local: [
       "93704 move-in and move-out cleans frequently involve custom homes with deep kitchen pantries, hallway linen built-ins, cedar or walk-in closets, and multiple tiled bathrooms, alongside townhomes and apartments near Palm, Bullard, and Fig Garden Village. When decades of furniture come out, dust lines along hardwood edges, baseboards, and cabinet shelves need a thorough reset.",
-      "Every $325+ move-in and move-out clean includes full kitchen and bathroom detailing, baseboards, door frames, switch plates, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Oven and fridge interiors, interior window glass and tracks, and carpet shampooing are optional priced extras.",
+      "Every Essentials move-in and move-out clean includes full kitchen and bathroom detailing, baseboards, door frames, switch plates, vent covers, light blind dusting, edge-to-edge floors, and wiping the insides of all cleared cabinets, drawers, and closets. Oven and fridge interiors, interior window glass and tracks, and carpet shampooing are optional priced extras.",
     ],
     homeNotes: [
       "Cleared hallway linen built-ins, kitchen pantries, vanity drawers, and closets are wiped inside as part of base scope.",
@@ -802,7 +802,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does move-out or estate-prep cleaning cost in Fig Garden?",
         answer:
-          "Move-in and move-out cleaning starts at $325 for empty apartments and compact cottages in 93704, and scales by square footage, bathroom count, condition, and selected add-ons on larger Fig Garden ranch homes.",
+          "Move-in and move-out cleaning in 93704 is quoted flat-rate by square footage, bathroom count, condition, and selected add-ons on larger Fig Garden ranch homes.",
       },
       {
         question: "Are hallway linen drawers and built-in storage included when empty?",
@@ -827,14 +827,14 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "standard-cleaning",
     title: "Standard Cleaning in Tower District, CA",
     description:
-      "Standard house cleaning in Fresno's Tower District (93728) from $165. Weekly, bi-weekly, or monthly care for Craftsman bungalows, duplexes, and apartments.",
+      "Standard house cleaning in Fresno's Tower District (93728). Weekly, bi-weekly, or monthly care for Craftsman bungalows, duplexes, and apartments.",
     heroTitle: "Standard house cleaning in Tower District, Fresno",
     heroDescription:
       "From 1920s and 1930s Craftsman bungalows near Olive, Wishon, and Wilson Island to apartments and duplexes across 93728, we keep Tower District kitchens, vintage baths, and hardwood floors cleanly maintained.",
     localHeading: "What standard cleaning looks like in Tower District homes",
     local: [
       "Tower District properties pack a lot of character into tighter footprints: narrow-plank oak hardwood, hex and subway bathroom tile, built-in dining buffets, coved ceilings, and compact kitchens with older porcelain sinks. Because streets around Olive, Wishon, Echo, and Palm stay lively year-round, fine street dust settles quickly on front window sills, porch entries, and wood floors.",
-      "Weekly, bi-weekly, and monthly standard visits cover your kitchen counters, sink, stovetop, microwave interior (when empty), bathrooms, accessible dusting, and full floor vacuuming and damp mopping, starting at $165.",
+      "Weekly, bi-weekly, and monthly standard visits cover your kitchen counters, sink, stovetop, microwave interior (when empty), bathrooms, accessible dusting, and full floor vacuuming and damp mopping.",
     ],
     homeNotes: [
       "Original 1920s-1940s oak floors and vintage bathroom tile get careful vacuuming and low-moisture damp mopping.",
@@ -850,7 +850,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does standard cleaning cost for a Tower District bungalow or apartment?",
         answer:
-          "Standard cleaning starts at $165 for maintained 1-to-2-bedroom apartments, duplexes, and smaller bungalows, with 10% to 20% recurring savings starting on Visit #2 for monthly, bi-weekly, or weekly schedules.",
+          "Standard cleaning for Tower District apartments, duplexes, and bungalows is priced upfront by size, with 10% to 20% recurring savings starting on Visit #2 for monthly, bi-weekly, or weekly schedules.",
       },
       {
         question: "Are your supplies safe on old wood floors and vintage porcelain?",
@@ -870,14 +870,14 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "deep-cleaning",
     title: "Deep Cleaning in Tower District, Fresno",
     description:
-      "Deep cleaning in Fresno's Tower District (93728) from $235. Hand detail for historic Craftsman trim, built-ins, vintage tile grout, vents, and baseboards.",
+      "Deep cleaning in Fresno's Tower District (93728). Hand detail for historic Craftsman trim, built-ins, vintage tile grout, vents, and baseboards.",
     heroTitle: "Deep cleaning in Tower District, Fresno",
     heroDescription:
       "Older 93728 Craftsman and Spanish Revival homes collect buildup along thick window casings, picture rails, floor vents, and vintage bathroom tile. Our deep clean puts dedicated hand work into those details.",
     localHeading: "Where the time goes in a Tower District deep clean",
     local: [
       "Historic homes and long-term rentals near Olive Avenue, Palm, and Fresno High have far more trim ledges than modern drywall construction. Tall profiled baseboards, five-panel doors, dining-room built-ins, window sills, and floor or wall registers trap layers of dust, while older compact kitchens and single-bath tile surrounds see heavy daily wear.",
-      "A deep clean starts at $235 and gives our crew the extra hours needed to hand-wipe baseboards, door frames, switch plates, vents, and reachable ceiling fans while thoroughly scrubbing shower tile, cast-iron tubs, stovetops, and cabinet faces.",
+      "A deep clean gives our crew the extra hours needed to hand-wipe baseboards, door frames, switch plates, vents, and reachable ceiling fans while thoroughly scrubbing shower tile, cast-iron tubs, stovetops, and cabinet faces.",
     ],
     homeNotes: [
       "Thick Craftsman baseboards, door casings, window sills, and accessible built-in shelves are wiped by hand.",
@@ -888,7 +888,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "How much does a deep clean cost in the Tower District?",
         answer:
-          "Deep cleaning starts at $235 for apartments, duplexes, and smaller 1-to-2-bedroom 93728 bungalows, and scales with square footage, bathroom count, and buildup level on larger two-story historic homes.",
+          "Deep cleaning for 93728 apartments, duplexes, and bungalows is quoted flat-rate by square footage, bathroom count, and buildup level on larger two-story historic homes.",
       },
       {
         question: "What is the difference between deep cleaning and restoration on a 1930s bathroom?",
@@ -903,7 +903,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "Should a newly rented or purchased Tower bungalow get a deep clean first?",
         answer:
-          "Yes. If the property is already furnished, book a deep clean; if the bungalow or apartment is still completely empty, book our move-in/move-out clean ($325+) so cleared cabinet, drawer, and closet interiors are wiped too.",
+          "Yes. If the property is already furnished, book a deep clean; if the bungalow or apartment is still completely empty, book our Essentials move-in/move-out clean so cleared cabinet, drawer, and closet interiors are wiped too.",
       },
     ],
     photo: bathroomResultPhotos[2],
@@ -913,14 +913,14 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
     serviceSlug: "move-out-cleaning",
     title: "Move-Out Cleaning in Tower District, CA",
     description:
-      "Move-out and move-in cleaning in Tower District (93728) from $325. Empty bungalow, duplex, and apartment turnovers with cabinets and closets included.",
+      "Move-out and move-in cleaning in Tower District (93728). Empty bungalow, duplex, and apartment turnovers with cabinets and closets included.",
     heroTitle: "Move-out cleaning in Tower District, Fresno",
     heroDescription:
       "Moving out of a 93728 apartment, turning a duplex between tenants near Olive or Wishon, or prepping an empty historic bungalow before keys change hands? We clean the vacant unit to a clear written checklist.",
     localHeading: "How a Tower District move-out clean is scoped",
     local: [
       "Tower District rental turnovers move fast, especially on studio and one- or two-bedroom courtyard apartments, carriage units, duplexes, and older single-family bungalows. Landlords and incoming tenants look closely inside built-in hallway drawers, vintage kitchen cupboards, narrow closets, stove tops, and tiled tub surrounds.",
-      "Starting at $325 for empty units in normal condition, our move-in and move-out clean covers full kitchen and bathroom scrubbing, baseboards, door frames, vents, light blind dusting, edge-to-edge hardwood and tile floors, plus wiping the insides of all cleared cabinets, drawers, and closets.",
+      "For empty units, our move-in and move-out clean covers full kitchen and bathroom scrubbing, baseboards, door frames, vents, light blind dusting, edge-to-edge hardwood and tile floors, plus wiping the insides of all cleared cabinets, drawers, and closets.",
     ],
     homeNotes: [
       "Cleared vintage kitchen cupboards, built-in drawers, medicine cabinets, and closets are wiped inside at no extra charge.",
@@ -931,7 +931,7 @@ export const indexableServiceCityPages: readonly ServiceCityContent[] = [
       {
         question: "What does apartment or duplex move-out cleaning cost in 93728?",
         answer:
-          "Move-in and move-out cleaning starts at $325 for empty studios, 1-bedroom, and compact 2-bedroom Tower District apartments or bungalows in normal condition, scaling up for larger houses or heavy grease and buildup.",
+          "Move-in and move-out cleaning for Tower District apartments, duplexes, and bungalows is quoted flat-rate by unit size, bathrooms, and buildup.",
       },
       {
         question: "Are built-in dining hutches and hallway linen drawers included?",

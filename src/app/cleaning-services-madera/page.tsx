@@ -8,7 +8,7 @@ const area = serviceAreas.find((a) => a.slug === "madera")!;
 export const metadata: Metadata = {
   title: "House Cleaning Services in Madera, CA",
   description:
-    "House cleaning in Madera, CA (93636 & 93637), serving Tesoro Viejo, Riverstone, Madera Ranchos, Parkwood, and Downtown Madera. Upfront pricing from $165.",
+    "House cleaning in Madera, CA (93636 & 93637), serving Tesoro Viejo, Riverstone, Madera Ranchos, Parkwood, and Downtown Madera with flat-rate quotes.",
   alternates: {
     canonical: "/cleaning-services-madera",
   },

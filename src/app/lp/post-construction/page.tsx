@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 
 export default function PostConstructionLandingPage() {
   return (
-    <PaidOfferLandingTemplate
+    <>
+      <PaidOfferLandingTemplate
       route="/lp/post-construction"
       slug="post-construction"
       sourceTag="paid_post_construction_lp"
@@ -71,5 +72,6 @@ export default function PostConstructionLandingPage() {
         },
       ]}
     />
+    </>
   );
 }

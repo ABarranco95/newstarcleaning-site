@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import BookingPortalLink from "@/components/BookingPortalLink";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FaqList from "@/components/FaqList";
 import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalculator";
@@ -26,7 +25,7 @@ import { socialMetadata } from "@/lib/socialMeta";
 const PAGE_URL = `${business.siteUrl}/pricing`;
 const PAGE_TITLE = "Fresno & Clovis House Cleaning Prices | New Star Cleaning";
 const PAGE_DESCRIPTION =
-  "2026 flat-rate house cleaning prices in Fresno, Clovis, and Madera. Standard from $165, Deep Clean from $235, Move-Out from $325. Get an instant price.";
+  "2026 flat-rate house cleaning prices in Fresno, Clovis, and Madera by bedrooms, bathrooms, and square footage. Standard, Deep Clean, and Move-Out quotes.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -146,12 +145,12 @@ const pricingFaqs = [
   {
     question: "How does New Star Cleaning calculate flat-rate house cleaning prices?",
     answer:
-      "Flat-rate pricing is calculated from your service tier (Standard, Deep Clean, or Move-In / Move-Out), bedroom and bathroom count, approximate square footage, and any selected add-ons. Every quote follows published minimums ($165 Standard, $235 Deep Clean, $325 Move-Out) so you know the exact visit total before confirming.",
+      "Flat-rate pricing is calculated from your service tier (Standard, Deep Clean, or Move-In / Move-Out), bedroom and bathroom count, approximate square footage, current buildup, and any selected add-ons so you know the exact visit total before confirming.",
   },
   {
     question: "Do recurring discounts apply on my very first visit?",
     answer:
-      "Your first visit is priced at the one-time baseline (or a Deep Clean if the home needs a heavier initial reset) so the crew has time to bring every room up to standard. Your Weekly (-20%), Bi-weekly (-15%), or Monthly (-10%) savings apply on every ongoing visit after that, subject to the $165 minimum.",
+      "Your first visit is priced at the one-time baseline (or a Deep Clean if the home needs a heavier initial reset) so the crew has time to bring every room up to standard. Your Weekly (-20%), Bi-weekly (-15%), or Monthly (-10%) savings apply on every ongoing visit after that.",
   },
   {
     question: "Are cleaning supplies and equipment extra?",
@@ -161,7 +160,7 @@ const pricingFaqs = [
   {
     question: "What is the difference between Move-Out Essentials Turnover and Complete Out-the-Door?",
     answer:
-      "Essentials Turnover (from $325) covers the full empty home, including cleared kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, baths, kitchen surfaces, and floors. Complete Out-the-Door adds Inside Refrigerator ($35), Inside Oven ($45), and auto-sized Interior Windows and Tracks ($9/window) in one step.",
+      "Essentials Turnover covers the full empty home, including cleared kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, baths, kitchen surfaces, and floors. Complete Out-the-Door adds Inside Refrigerator ($35), Inside Oven ($45), and auto-sized Interior Windows and Tracks ($9/window) in one step.",
   },
   {
     question: "When is my card charged, and what if my home is over 3,500 square feet?",
@@ -206,12 +205,12 @@ export default function PricingPage() {
         <Suspense
           fallback={
             <div className="rounded-lg border border-hairline bg-paper p-6 text-base text-slate">
-              Loading instant flat-rate calculator
+              Loading quote request form
             </div>
           }
         >
           <FresnoInstantPriceCalculator
-            id="price"
+            id="quote"
             directBookingUrl={directBookingUrl}
             source="pricing_hub_calc"
             compact
@@ -248,10 +247,9 @@ export default function PricingPage() {
               2026 Fresno, Clovis, and Madera flat-rate pricing matrix
             </h2>
             <p className="site-intro">
-              Published flat-rate ranges for standard-condition homes. Hard minimums are $165 for
-              Standard Cleaning, $235 for Deep Cleaning, and $325 for Empty Move-In / Move-Out
-              Cleaning. Select your exact bedroom, bathroom, and square-footage band in the
-              calculator above for a live quote.
+              Published flat-rate ranges for standard-condition homes across Fresno, Clovis,
+              and Madera. Select your exact bedroom, bathroom, and square-footage band in the
+              quote form above for a firm flat rate.
             </p>
           </div>
 
@@ -350,8 +348,8 @@ export default function PricingPage() {
                   <h3 className="text-xl font-bold text-ink">
                     Essentials Turnover
                   </h3>
-                  <span className="text-lg font-bold text-primary tabular-nums">
-                    From $325
+                  <span className="text-sm font-bold text-primary">
+                    Vacant home base
                   </span>
                 </div>
                 <p className="mt-4 text-base leading-relaxed text-slate">
@@ -512,28 +510,9 @@ export default function PricingPage() {
                   feet or needs custom scheduling.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {directBookingUrl ? (
-                    <Suspense
-                      fallback={
-                        <a href="#price" className="btn btn-primary">
-                          See your price &amp; book
-                        </a>
-                      }
-                    >
-                      <BookingPortalLink
-                        baseUrl={directBookingUrl}
-                        sourcePage="/pricing"
-                        ctaLocation="pricing_closing_moon_haze"
-                        label="Book online at your price"
-                        showIcon={false}
-                        className="btn btn-primary"
-                      />
-                    </Suspense>
-                  ) : (
-                    <Link href="/book-now" className="btn btn-primary">
-                      Book online at your price
-                    </Link>
-                  )}
+                  <a href="#quote" className="btn btn-primary">
+                    Get a quote
+                  </a>
                   <a
                     href={business.phoneHref}
                     data-phone-location="pricing_closing_moon_haze"
@@ -591,11 +570,6 @@ export default function PricingPage() {
                   "@type": "Offer",
                   url: `${business.siteUrl}/services/standard-cleaning`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 165,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: "Standard & Recurring House Cleaning",
@@ -606,11 +580,6 @@ export default function PricingPage() {
                   "@type": "Offer",
                   url: `${business.siteUrl}/services/deep-cleaning`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 235,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: "Deep House Cleaning",
@@ -621,11 +590,6 @@ export default function PricingPage() {
                   "@type": "Offer",
                   url: `${business.siteUrl}/services/move-out-cleaning`,
                   priceCurrency: "USD",
-                  priceSpecification: {
-                    "@type": "PriceSpecification",
-                    minPrice: 325,
-                    priceCurrency: "USD",
-                  },
                   itemOffered: {
                     "@type": "Service",
                     name: "Move-In & Move-Out Cleaning",

@@ -2,26 +2,50 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import BookingPortalLink from "@/components/BookingPortalLink";
-import { bookingServiceName, isBusinessCleaning } from "@/lib/homeQuoteContext";
+import { isBusinessCleaning } from "@/lib/homeQuoteContext";
 import { siteQuoteHref, siteQuoteParams } from "@/lib/siteQuoteContext";
-import { useBookingHome } from "@/lib/quoteDraft";
 
 type HomeBookingContextLinkProps = {
-  baseUrl: string;
+  baseUrl?: string;
   onDark: boolean;
   placement: "hero" | "footer" | "header" | "mobile";
 };
 
+const LOCAL_QUOTE_FORM_ROUTES = new Set([
+  "/",
+  "/contact",
+  "/book-now",
+  "/pricing",
+]);
+
+function hasOnPageResidentialForm(pathname: string): boolean {
+  if (LOCAL_QUOTE_FORM_ROUTES.has(pathname)) return true;
+  if (pathname.startsWith("/services/")) return true;
+  if (pathname.startsWith("/service-areas/")) return true;
+  if (pathname.startsWith("/maid-service-")) return true;
+  if (pathname.startsWith("/apartment-cleaning-")) return true;
+  if (pathname.startsWith("/airbnb-cleaning-")) return true;
+  if (pathname.startsWith("/blog/") && pathname !== "/blog") return true;
+  return false;
+}
+
 export default function HomeBookingContextLink({
-  baseUrl,
   onDark,
   placement,
 }: HomeBookingContextLinkProps) {
   const pathname = usePathname();
   const search = useSearchParams().toString();
   const query = siteQuoteParams(pathname, search);
-  const home = useBookingHome();
+
+  const className =
+    placement === "hero"
+      ? "home-button"
+      : placement === "header"
+        ? "home-header-booking"
+        : placement === "mobile"
+          ? "mobile-contact-link"
+          : `home-text-link${onDark ? " home-text-link-light" : ""}`;
+
   if (isBusinessCleaning(query.get("service"))) {
     if (placement === "hero") return null;
     const isCommercialServiceRoute =
@@ -33,12 +57,6 @@ export default function HomeBookingContextLink({
         ? "#quote-form"
         : siteQuoteHref(pathname, search);
     const label = placement === "mobile" ? "Walkthrough" : "Request walkthrough";
-    const className =
-      placement === "header"
-        ? "home-header-booking"
-        : placement === "mobile"
-          ? "mobile-contact-link"
-          : `home-text-link${onDark ? " home-text-link-light" : ""}`;
     return walkthroughHref.startsWith("#") ? (
       <a href={walkthroughHref} className={className}>
         {label}
@@ -49,27 +67,18 @@ export default function HomeBookingContextLink({
       </Link>
     );
   }
-  const label = "Book online";
-  const className =
-    placement === "hero"
-      ? "home-button"
-      : placement === "header"
-        ? "home-header-booking"
-        : placement === "mobile"
-          ? "mobile-contact-link"
-          : `home-text-link${onDark ? " home-text-link-light" : ""}`;
-  return (
-    <BookingPortalLink
-      baseUrl={baseUrl}
-      zip={query.get("zip") || undefined}
-      service={home?.service || bookingServiceName(query.get("service"))}
-      city={query.get("city") || undefined}
-      frequency={query.get("frequency") || undefined}
-      sourcePage={pathname}
-      ctaLocation={`home-${placement}`}
-      label={label}
-      showIcon={false}
-      className={className}
-    />
+
+  const href = hasOnPageResidentialForm(pathname)
+    ? "#quote"
+    : siteQuoteHref(pathname, search);
+
+  return href.startsWith("#") ? (
+    <a href={href} className={className}>
+      Get a quote
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      Get a quote
+    </Link>
   );
 }

@@ -490,7 +490,7 @@ export const services: ServiceDefinition[] = [
       {
         question: "How much does move-out cleaning cost?",
         answer:
-          "Pricing starts at $325 for Essentials Turnover and depends on home size, condition, and optional extras such as the Complete Out-the-Door bundle (oven, fridge, and interior windows). Empty cabinet, drawer, pantry, and closet interiors are included in the base scope.",
+          "Pricing for Essentials Turnover depends on home size, condition, and optional extras such as the Complete Out-the-Door bundle (oven, fridge, and interior windows). Empty cabinet, drawer, pantry, and closet interiors are included in the base scope.",
       },
       {
         question: "Does move-out cleaning include inside the oven, fridge, and cabinets?",
