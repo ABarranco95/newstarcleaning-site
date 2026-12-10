@@ -6,6 +6,7 @@ import PaidSearchQuoteForm from "@/components/PaidSearchQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import InteractiveScopeExplorer, { type ScopeTier } from "@/components/InteractiveScopeExplorer";
 import Icon, { GoogleGMark, StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
@@ -33,7 +34,7 @@ type CityKey =
   | "tower-district"
   | "near-me";
 
-type ProofPairKey = "shower" | "tub" | "oven" | "refrigerator" | "refrigeratorDetail" | "vent";
+type ProofPairKey = "shower" | "bath" | "kitchen" | "oven" | "refrigerator" | "vent";
 
 type ProofPair = {
   title: string;
@@ -73,72 +74,71 @@ const CITY_LABELS: Record<CityKey, string> = {
 
 const PROOF_PAIRS: Record<ProofPairKey, ProofPair> = {
   shower: {
-    title: "Shower wall and caddy detail",
+    title: "Walk-in shower pan & tile",
     before: {
-      src: "/photos/real-work/paid/shower-detail-before.webp",
-      alt: "Shower wall and caddies with visible residue before cleaning",
+      src: "/images/before-after/shower-pan-before.webp",
+      alt: "Walk-in white subway tile shower pan with rust and pink soap residue before cleaning",
     },
     after: {
-      src: "/photos/real-work/paid/shower-detail-after.webp",
-      alt: "The same shower wall and caddies after New Star Cleaning detail work",
+      src: "/images/before-after/shower-pan-after.webp",
+      alt: "The same walk-in white subway tile shower pan scrubbed bright white after New Star cleaning",
     },
   },
-  tub: {
-    title: "Bathtub and tile surround",
+  bath: {
+    title: "Primary bath glass & tub",
     before: {
-      src: "/photos/real-work/paid/tub-surround-before.webp",
-      alt: "Bathtub and tile surround with visible soil before cleaning",
+      src: "/images/before-after/luxury-bath-before.webp",
+      alt: "Primary bathroom with hazy hard-water spots on shower glass and tub buildup before cleaning",
     },
     after: {
-      src: "/photos/real-work/paid/tub-surround-after.webp",
-      alt: "The same bathtub and tile surround after New Star Cleaning detail work",
+      src: "/images/before-after/luxury-bath-after.webp",
+      alt: "The same primary bathroom with crystal-clear glass shower and bright freestanding tub after cleaning",
+    },
+  },
+  kitchen: {
+    title: "Kitchen counters & tile floor",
+    before: {
+      src: "/images/before-after/moveout-kitchen-before.webp",
+      alt: "Move-out kitchen with greasy stainless oven, soiled cabinet fronts, and dirty tile floor before cleaning",
+    },
+    after: {
+      src: "/images/before-after/moveout-kitchen-after.webp",
+      alt: "The same kitchen with polished stainless appliances, wiped cabinets, and gleaming tile floor after cleaning",
     },
   },
   oven: {
-    title: "Oven interior",
+    title: "Inside oven & door glass",
     optionalAddOn: true,
     before: {
-      src: "/photos/real-work/paid/oven-interior-before.webp",
-      alt: "Oven interior with visible grease and buildup before cleaning",
+      src: "/images/before-after/oven-interior-before.webp",
+      alt: "Oven interior with baked-on grease on racks and browned door glass before cleaning",
     },
     after: {
-      src: "/photos/real-work/paid/oven-interior-after.webp",
-      alt: "The same oven interior after New Star Cleaning detail work",
+      src: "/images/before-after/oven-interior-after.webp",
+      alt: "The same oven interior with clear door glass and degreased racks after New Star detail work",
     },
   },
   refrigerator: {
-    title: "Full refrigerator interior",
+    title: "Empty refrigerator interior",
     optionalAddOn: true,
     before: {
-      src: "/photos/real-work/paid/refrigerator-full-before.webp",
-      alt: "Empty refrigerator interior with visible residue before cleaning",
+      src: "/images/before-after/fridge-interior-before.webp",
+      alt: "Empty refrigerator interior with sticky spills on glass shelves and drawers before cleaning",
     },
     after: {
-      src: "/photos/real-work/paid/refrigerator-full-after.webp",
-      alt: "The same refrigerator interior after New Star Cleaning detail work",
-    },
-  },
-  refrigeratorDetail: {
-    title: "Refrigerator interior detail",
-    optionalAddOn: true,
-    before: {
-      src: "/photos/real-work/paid/refrigerator-detail-before.webp",
-      alt: "Refrigerator interior surface with visible debris before cleaning",
-    },
-    after: {
-      src: "/photos/real-work/paid/refrigerator-detail-after.webp",
-      alt: "The same refrigerator interior surface after New Star Cleaning detail work",
+      src: "/images/before-after/fridge-interior-after.webp",
+      alt: "The same refrigerator interior with sparkling shelves and clear crisper drawers after cleaning",
     },
   },
   vent: {
-    title: "Reachable return vent detail",
+    title: "AC return vent & louvers",
     before: {
-      src: "/photos/real-work/paid/vent-detail-before.webp",
-      alt: "Reachable return vent with visible dust before cleaning",
+      src: "/images/before-after/ac-vent-before.webp",
+      alt: "White AC return-air vent grille packed with heavy gray dust buildup before cleaning",
     },
     after: {
-      src: "/photos/real-work/paid/vent-detail-after.webp",
-      alt: "The same reachable return vent after New Star Cleaning detail work",
+      src: "/images/before-after/ac-vent-after.webp",
+      alt: "The same AC return-air vent grille cleared of dust and wiped bright white after New Star cleaning",
     },
   },
 };
@@ -155,7 +155,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       included: "Kitchen counters, stovetop, sinks, bathrooms, dusting, and all floors vacuumed and mopped.",
       addOns: "Inside oven, inside fridge, and interior windows available on request.",
     },
-    proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
+    proofOrder: ["shower", "bath", "kitchen", "vent", "oven", "refrigerator"],
     faqs: [
       {
         question: "One-time or recurring?",
@@ -182,7 +182,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       included: "Empty kitchen, bathrooms, floors, and baseboards, plus empty cabinet, drawer, and closet interiors.",
       addOns: "Inside oven, inside fridge, and interior window glass and tracks available on request.",
     },
-    proofOrder: ["tub", "shower", "vent", "refrigerator", "refrigeratorDetail", "oven"],
+    proofOrder: ["kitchen", "refrigerator", "oven", "shower", "bath", "vent"],
     faqs: [
       {
         question: "Are oven, fridge, cabinets, or windows included?",
@@ -209,7 +209,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       included: "Kitchen, bathrooms, dusting, and floors, plus baseboards, doors, trim, fixtures, and reachable vents with extra time for buildup.",
       addOns: "Inside oven, inside fridge, empty cabinet interiors, and interior windows available on request.",
     },
-    proofOrder: ["tub", "shower", "refrigeratorDetail", "oven", "refrigerator", "vent"],
+    proofOrder: ["shower", "bath", "kitchen", "vent", "oven", "refrigerator"],
     faqs: [
       {
         question: "What makes a deep clean different from a regular clean?",
@@ -274,7 +274,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
       included: "Kitchen counters, stovetop, sinks, bathrooms, dusting, and all floors vacuumed and mopped on your schedule.",
       addOns: "Inside oven and inside fridge available anytime. Need a top-to-bottom reset first? Start with a Deep Clean.",
     },
-    proofOrder: ["shower", "tub", "refrigeratorDetail", "oven", "refrigerator", "vent"],
+    proofOrder: ["shower", "bath", "vent", "kitchen", "oven", "refrigerator"],
     faqs: [
       {
         question: "Do I need a deep clean first?",
@@ -500,18 +500,18 @@ function BeforeAfterGallery({ order }: { order: ProofPairKey[] }) {
   );
 }
 
-const PAID_REVIEW_IDS: Record<PaidIntent, readonly [string, string, string]> = {
-  deep: ["daumdatta", "joel-s", "nicholas-m"],
-  move: ["nicholas-m", "daumdatta", "miranda-g"],
-  house: ["nicholas-m", "daumdatta", "miranda-g"],
-  recurring: ["daisy-m", "daumdatta", "nicholas-m"],
-  postConstruction: ["nicholas-m", "daumdatta", "miranda-g"],
-  commercial: ["nicholas-m", "daumdatta", "miranda-g"],
+const PAID_REVIEW_IDS: Record<PaidIntent, readonly string[]> = {
+  deep: ["daumdatta", "daniel", "anmol-r", "kondor-m", "kayla-c", "daviana-j", "nicholas-m"],
+  move: ["daviana-j", "joseph-b", "daumdatta", "daniel", "kondor-m", "kayla-c", "nicholas-m"],
+  house: ["nicholas-m", "daniel", "kondor-m", "kayla-c", "daumdatta", "anmol-r", "daviana-j"],
+  recurring: ["daisy-m", "daumdatta", "daniel", "kondor-m", "kayla-c", "anmol-r", "nicholas-m"],
+  postConstruction: ["joseph-b", "daniel", "daviana-j", "daumdatta", "kondor-m", "nicholas-m"],
+  commercial: ["joseph-b", "daniel", "daviana-j", "daumdatta", "kondor-m", "nicholas-m"],
 };
 
 const DECISION_REVIEW_ID: Partial<Record<PaidIntent, string>> = {
   deep: "daumdatta",
-  move: "nicholas-m",
+  move: "daviana-j",
   house: "nicholas-m",
   recurring: "daisy-m",
 };
@@ -551,7 +551,9 @@ function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeR
           </div>
         </div>
         <div className="mt-6 md:mt-8">
-          <ReviewCards showRating reviews={reviews} />
+          <ReviewCarouselShell count={reviews.length}>
+            <ReviewCards showRating reviews={reviews} />
+          </ReviewCarouselShell>
         </div>
       </div>
     </section>

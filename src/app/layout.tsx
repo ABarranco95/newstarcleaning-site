@@ -13,6 +13,7 @@ import PageViewTracker from "@/components/PageViewTracker";
 import WebsiteCallTracker from "@/components/WebsiteCallTracker";
 import PaidAttributionTracker from "@/components/PaidAttributionTracker";
 import MobileContactActions from "@/components/MobileContactActions";
+import HolidayExitOfferModal from "@/components/HolidayExitOfferModal";
 import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import { Suspense } from "react";
 import { SOCIAL_IMAGE } from "@/lib/socialMeta";
@@ -103,6 +104,7 @@ export default function RootLayout({
         <ScrollRevealObserver />
         <Suspense fallback={null}>
           <MobileContactActions />
+          <HolidayExitOfferModal />
         </Suspense>
       </body>
     </html>

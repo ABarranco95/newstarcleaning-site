@@ -30,9 +30,7 @@ export default function ReviewCards({
         return (
           <figure
             key={review.id}
-            className={`ns-review${lead && index === 0 ? " ns-review-lead" : ""}${
-              review.id === "joel-s" ? " ns-review-brief" : ""
-            }`}
+            className={`ns-review${lead && index === 0 ? " ns-review-lead" : ""}`}
             data-review-id={review.id}
           >
             <div className="ns-review-top">

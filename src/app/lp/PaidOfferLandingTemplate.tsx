@@ -5,16 +5,20 @@ import { useEffect, useRef, useState } from "react";
 import PaidSearchQuoteForm from "@/components/PaidSearchQuoteForm";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import GoogleRating from "@/components/GoogleRating";
+import BeforeAfterPairs from "@/components/BeforeAfterPairs";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import PaidQuoteStickyCTA from "@/components/PaidQuoteStickyCTA";
 import Icon, { StarRow } from "@/components/Icon";
 import { captureFirstPaidTouch } from "@/lib/attribution";
 import { trackFunnelEvent } from "@/lib/conversionTracking";
 import { googleReviews, type GoogleReview } from "@/lib/googleReviews";
 import {
-  showerDetailPair,
-  tubSurroundPair,
-  ventDetailPair,
+  acVentPair,
+  luxuryBathPair,
+  moveoutKitchenPair,
+  showerPanPair,
+  verifiedBeforeAfterSets,
   type RealWorkPair,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
@@ -45,9 +49,16 @@ function resolvePaidIntent(slug: string, mode: "residential" | "commercial"): Ca
 }
 
 function defaultBeforeAfterPair(slug: string, mode: "residential" | "commercial"): RealWorkPair {
-  if (mode === "commercial" || slug === "post-construction") return ventDetailPair;
-  if (slug === "move-out") return tubSurroundPair;
-  return showerDetailPair;
+  if (mode === "commercial" || slug === "post-construction") return acVentPair;
+  if (slug === "move-out") return moveoutKitchenPair;
+  if (slug === "first-deep-20") return luxuryBathPair;
+  return showerPanPair;
+}
+
+function defaultBeforeAfterGallery(slug: string, mode: "residential" | "commercial"): readonly RealWorkPair[] {
+  if (mode === "commercial" || slug === "post-construction") return [];
+  if (slug === "move-out") return verifiedBeforeAfterSets.move;
+  return verifiedBeforeAfterSets.deep;
 }
 
 export type PaidOfferLandingProps = {
@@ -240,6 +251,7 @@ export default function PaidOfferLandingTemplate({
   const reviews = reviewsByIds(unabridgedReviewIds);
   const heroReview = reviews[0] ?? null;
   const activePair = beforeAfterPair ?? defaultBeforeAfterPair(slug, mode);
+  const proofGalleryPairs = defaultBeforeAfterGallery(slug, mode);
 
   useEffect(() => {
     captureFirstPaidTouch({
@@ -506,6 +518,22 @@ export default function PaidOfferLandingTemplate({
         </div>
       </section>
 
+      {!isCommercial && proofGalleryPairs.length > 0 ? (
+        <section className="border-b border-hairline bg-paper" aria-labelledby="paid-lp-proof-title">
+          <div className="site-section">
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <h2 id="paid-lp-proof-title" className="type-h2 text-ink">
+                Real Fresno before-and-after results
+              </h2>
+              <p className="max-w-sm text-sm leading-normal text-slate">
+                Photographed from actual Fresno, Clovis, and Madera homes we cleaned.
+              </p>
+            </div>
+            <BeforeAfterPairs pairs={proofGalleryPairs} />
+          </div>
+        </section>
+      ) : null}
+
       {!isCommercial ? (
         <section className="border-b border-hairline bg-paper" aria-labelledby="paid-scope-summary-title">
           <div className="home-wrap py-12 md:py-16">
@@ -552,7 +580,9 @@ export default function PaidOfferLandingTemplate({
             </div>
           </div>
           <div className="mt-6 md:mt-8">
-            <ReviewCards showRating reviews={reviews} />
+            <ReviewCarouselShell count={reviews.length}>
+              <ReviewCards showRating reviews={reviews} />
+            </ReviewCarouselShell>
           </div>
         </div>
       </section>

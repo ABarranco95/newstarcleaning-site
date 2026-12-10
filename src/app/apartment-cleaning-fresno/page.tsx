@@ -15,16 +15,16 @@ import WorkPhoto from "@/components/WorkPhoto";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, businessAreaServed } from "@/lib/business";
 import { calculateFresnoMoveOutBundle } from "@/lib/fresnoPricingEngine";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import {
+  acVentPair,
   bathroomResultPhotos,
+  doubleVanityPair,
   emptyHomeResultPhotos,
-  legacyShowerPair,
-  ovenInteriorPair,
-  refrigeratorFullPair,
-  showerDetailPair,
-  tubSurroundPair,
-  ventDetailPair,
+  fridgeInteriorPair,
+  moveoutKitchenPair,
+  showerPanPair,
+  verifiedOvenPair,
 } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
 
@@ -44,17 +44,22 @@ export const metadata: Metadata = {
   }),
 };
 
-const apartmentReviews = ["merle-f", "daisy-m", "daumdatta"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const apartmentReviews = reviewsByIds([
+  "daviana-j",
+  "joseph-b",
+  "daumdatta",
+  "daniel",
+  "kondor-m",
+  "nicholas-m",
+]);
 
 const apartmentPairs = [
-  tubSurroundPair,
-  showerDetailPair,
-  refrigeratorFullPair,
-  ovenInteriorPair,
-  ventDetailPair,
-  legacyShowerPair,
+  moveoutKitchenPair,
+  showerPanPair,
+  fridgeInteriorPair,
+  verifiedOvenPair,
+  doubleVanityPair,
+  acVentPair,
 ];
 
 const sampleAptMove = calculateFresnoMoveOutBundle({

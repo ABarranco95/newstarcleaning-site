@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { ventDetailPair } from "@/lib/realWorkPhotos";
+import { acVentPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/post-construction";
@@ -34,7 +34,7 @@ export default function PostConstructionLandingPage() {
       lateCancelDisclosure="No card needed to request a written commercial quote. Call or text (559) 785-2822 for tight handoff dates."
       primaryCtaLabel="Get a written commercial quote"
       defaultCommercialService="Post-construction cleaning"
-      beforeAfterPair={ventDetailPair}
+      beforeAfterPair={acVentPair}
       scopeRows={[
         [
           "Fine drywall dust",
@@ -53,7 +53,7 @@ export default function PostConstructionLandingPage() {
           "Requires dusty trades complete, bulk debris removed, cured finishes, and active water, lights, and power",
         ],
       ]}
-      unabridgedReviewIds={["merle-f", "nicholas-m", "joel-s"]}
+      unabridgedReviewIds={["joseph-b", "daviana-j", "merle-f", "daniel", "daumdatta", "nicholas-m"]}
       faqs={[
         {
           question: "Can you provide a certificate of insurance (COI) for our job site or property manager?",

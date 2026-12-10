@@ -157,8 +157,8 @@ export default function ServiceDetailPage({
             </div>
             <GoogleRating prominent />
           </div>
-          <ReviewCarouselShell count={3}>
-            <ReviewCards topic={reviewTopics[service.slug]} lead />
+          <ReviewCarouselShell count={6}>
+            <ReviewCards topic={reviewTopics[service.slug]} count={6} lead />
           </ReviewCarouselShell>
           <SectionActionPair
             priceAnchorHref="#price"

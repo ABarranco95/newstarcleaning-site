@@ -438,6 +438,12 @@ export default function PaidSearchQuoteForm({
       }
 
       if (apexAccepted) {
+        try {
+          window.sessionStorage.setItem("nsc_quote_submitted_v1", "1");
+          window.dispatchEvent(new Event("nsc:lead-submitted"));
+        } catch {
+          // Storage access is optional.
+        }
         trackLeadConversion({
           source,
           service,

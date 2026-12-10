@@ -13,7 +13,7 @@ import SiteHero from "@/components/SiteHero";
 import WorkPhoto from "@/components/WorkPhoto";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, businessAreaServed } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
 
@@ -33,9 +33,14 @@ export const metadata: Metadata = {
   }),
 };
 
-const airbnbReviews = ["merle-f", "miranda-g", "daumdatta"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const airbnbReviews = reviewsByIds([
+  "daviana-j",
+  "joseph-b",
+  "daumdatta",
+  "daniel",
+  "kondor-m",
+  "nicholas-m",
+]);
 
 const hostPropertyTypes = [
   {

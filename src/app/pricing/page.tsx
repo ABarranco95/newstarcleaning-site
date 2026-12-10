@@ -18,7 +18,7 @@ import {
   calculateFresnoMoveOutBundle,
   FRESNO_ADDON_CATALOG,
 } from "@/lib/fresnoPricingEngine";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
 
@@ -38,9 +38,14 @@ export const metadata: Metadata = {
   }),
 };
 
-const pricingReviews = ["merle-f", "daumdatta", "nicholas-m"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const pricingReviews = reviewsByIds([
+  "daumdatta",
+  "daniel",
+  "daviana-j",
+  "merle-f",
+  "kondor-m",
+  "nicholas-m",
+]);
 
 function buildPriceBand(
   label: string,

@@ -22,22 +22,22 @@ import type { ServiceArea } from "@/lib/serviceAreas";
 import { getServiceAreaSchema } from "@/lib/serviceAreas";
 import { isIndexableCity } from "@/lib/serviceCityPages";
 import {
+  acVentPair,
   bathroomResultPhotos,
   cleanBathroomPhoto,
+  doubleVanityPair,
   emptyHomeResultPhotos,
   homeResultPhotos,
+  kitchenIslandPair,
   kitchenSurfacesPhoto,
+  luxuryBathPair,
+  showerPanPair,
   vanityDetailPhoto,
-  legacyShowerPair,
-  ovenInteriorPair,
-  refrigeratorFullPair,
-  showerDetailPair,
-  tubSurroundPair,
-  ventDetailPair,
+  verifiedOvenPair,
   pickUnusedPhoto,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 
 const siteUrl = "https://newstarcleaning.com";
@@ -51,12 +51,12 @@ const areaHeroPhotos: Record<string, RealWorkPhoto> = {
   "woodward-park": bathroomResultPhotos[0],
 };
 const proofPairs = [
-  tubSurroundPair,
-  showerDetailPair,
-  ventDetailPair,
-  refrigeratorFullPair,
-  ovenInteriorPair,
-  legacyShowerPair,
+  showerPanPair,
+  luxuryBathPair,
+  kitchenIslandPair,
+  doubleVanityPair,
+  acVentPair,
+  verifiedOvenPair,
 ];
 const areaPairOffsets: Record<string, number> = {
   fresno: 0,
@@ -67,9 +67,14 @@ const areaPairOffsets: Record<string, number> = {
   "woodward-park": 5,
   "tower-district": 2,
 };
-const reviews = ["merle-f", "daumdatta", "joel-s"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const reviews = reviewsByIds([
+  "daumdatta",
+  "daniel",
+  "daviana-j",
+  "kondor-m",
+  "kayla-c",
+  "nicholas-m",
+]);
 
 // Fig Garden, Tower District and Woodward Park are Fresno neighborhoods, so the
 // H1 names the city a visitor would recognize instead of a bare ", CA".

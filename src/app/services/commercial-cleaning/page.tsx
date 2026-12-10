@@ -12,7 +12,7 @@ import WorkPhoto from "@/components/WorkPhoto";
 import CommercialQuoteForm from "@/components/CommercialQuoteForm";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { business, businessAreaServed } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 
 const pageDescription =
@@ -29,9 +29,14 @@ export const metadata: Metadata = {
   }),
 };
 
-const commercialReviews = ["merle-f", "nicholas-m", "daumdatta"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const commercialReviews = reviewsByIds([
+  "joseph-b",
+  "merle-f",
+  "daviana-j",
+  "daniel",
+  "daumdatta",
+  "nicholas-m",
+]);
 
 const scopes = [
   {

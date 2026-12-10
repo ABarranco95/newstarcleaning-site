@@ -17,7 +17,7 @@ import ReviewCards from "@/components/ReviewCards";
 import SectionActionPair from "@/components/SectionActionPair";
 import Icon, { type IconName } from "@/components/Icon";
 import { homeResultPhotos, cleanBathroomPhoto, emptyHomeResultPhotos } from "@/lib/realWorkPhotos";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
 import { bookingServiceName } from "@/lib/homeQuoteContext";
@@ -165,9 +165,14 @@ const primaryAreas = serviceAreas.filter((area) =>
   ["fresno", "clovis", "madera"].includes(area.slug),
 );
 
-const reviews = ["merle-f", "daumdatta", "joel-s"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const reviews = reviewsByIds([
+  "daumdatta",
+  "daniel",
+  "daviana-j",
+  "kondor-m",
+  "kayla-c",
+  "nicholas-m",
+]);
 
 export default function ServicesPage() {
   return (

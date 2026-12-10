@@ -251,6 +251,203 @@ export const refrigeratorDetailPair: RealWorkPair = {
   label: "Refrigerator interior detail from our work. Appliance interiors are optional add-ons; wear and staining can remain.",
 };
 
+// Verified ultra-real & pixel-locked Before/After library (public/images/before-after/*,
+// EXIF-stripped WebP derivatives visually inspected frame-by-frame).
+export const showerPanPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/shower-pan-before.webp",
+    alt: "Walk-in white subway tile shower pan with rust and pink soap residue before cleaning",
+    caption: "Walk-in shower pan before",
+  },
+  after: {
+    src: "/images/before-after/shower-pan-after.webp",
+    alt: "The same walk-in white subway tile shower pan scrubbed bright white after New Star cleaning",
+    caption: "Walk-in shower pan & tile",
+  },
+  label: "Walk-in shower pan and subway tile scrubbed during a deep clean. Permanent etching can remain.",
+};
+
+export const jettedTubPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/jetted-tub-before.webp",
+    alt: "Jetted garden bathtub with heavy gray soap scum and ring buildup before cleaning",
+    caption: "Jetted tub before",
+  },
+  after: {
+    src: "/images/before-after/jetted-tub-after.webp",
+    alt: "The same jetted garden bathtub scrubbed clean and bright after New Star deep cleaning",
+    caption: "Jetted tub & tile surround",
+  },
+  label: "Jetted tub basin and surround tile scrubbed free of heavy soap buildup.",
+};
+
+export const tealTileTubPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/teal-tile-tub-before.webp",
+    alt: "Alcove bathtub with teal subway tile surround and built-up tub grime before cleaning",
+    caption: "Bathtub & tile before",
+  },
+  after: {
+    src: "/images/before-after/teal-tile-tub-after.webp",
+    alt: "The same alcove bathtub and teal tile surround scrubbed clean after New Star cleaning",
+    caption: "Bathtub & tile surround",
+  },
+  label: "Tub basin, drain area, and surround tile detailed on a Fresno cleaning visit.",
+};
+
+export const verifiedShowerCaddiesPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/shower-caddies-before.webp",
+    alt: "Matte-black shower caddies and faucet handle coated in white hard-water and soap residue before cleaning",
+    caption: "Shower fixtures & caddies before",
+  },
+  after: {
+    src: "/images/before-after/shower-caddies-after.webp",
+    alt: "The same matte-black shower caddies and faucet handle descaled and wiped clean after New Star cleaning",
+    caption: "Shower fixtures & caddies",
+  },
+  label: "Shower corner caddies and matte-black valve descaled during deep bathroom detail.",
+};
+
+export const acVentPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/ac-vent-before.webp",
+    alt: "White wall AC return-air vent grille packed with heavy gray dust buildup before cleaning",
+    caption: "AC return vent before",
+  },
+  after: {
+    src: "/images/before-after/ac-vent-after.webp",
+    alt: "The same AC return-air vent grille cleared of dust and wiped bright white after New Star cleaning",
+    caption: "AC return vent & louvers",
+  },
+  label: "Reachable AC return-air vent grille cleared of heavy Central Valley dust buildup.",
+};
+
+export const verifiedOvenPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/oven-interior-before.webp",
+    alt: "Oven interior with baked-on black grease on floor, racks, and browned door glass before cleaning",
+    caption: "Oven interior before",
+  },
+  after: {
+    src: "/images/before-after/oven-interior-after.webp",
+    alt: "The same oven interior with clear door glass and degreased floor and racks after New Star detail work",
+    caption: "Inside oven & door glass",
+  },
+  label: "Inside-oven detail from a New Star visit. Oven interiors are optional add-ons; wear and staining on aged surfaces can remain.",
+};
+
+export const miniBlindsPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/mini-blinds-before.webp",
+    alt: "Window blind slats coated in brown dust and grime buildup before cleaning",
+    caption: "Window blinds before",
+  },
+  after: {
+    src: "/images/before-after/mini-blinds-after.webp",
+    alt: "The same window blind slats wiped clean and bright white after New Star detail work",
+    caption: "Window blinds detail",
+  },
+  label: "Hand-wiped window blind slats cleared of settled dust and grime.",
+};
+
+export const luxuryBathPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/luxury-bath-before.webp",
+    alt: "Primary bathroom with hazy hard-water spots on glass shower and buildup inside freestanding tub before cleaning",
+    caption: "Primary bath before",
+  },
+  after: {
+    src: "/images/before-after/luxury-bath-after.webp",
+    alt: "The same primary bathroom with crystal-clear glass shower enclosure and clean freestanding tub after cleaning",
+    caption: "Primary bath glass & tub",
+  },
+  label: "Primary bath shower glass, marble tile, and freestanding tub detailed on a Fresno home clean.",
+};
+
+export const fridgeInteriorPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/fridge-interior-before.webp",
+    alt: "Empty refrigerator interior with sticky food spills on glass shelves and crisper drawers before cleaning",
+    caption: "Refrigerator interior before",
+  },
+  after: {
+    src: "/images/before-after/fridge-interior-after.webp",
+    alt: "The same empty refrigerator interior with sparkling glass shelves and clear crisper drawers after cleaning",
+    caption: "Empty refrigerator interior",
+  },
+  label: "Empty refrigerator shelves and crisper drawers washed and dried. Appliance interiors are optional add-ons.",
+};
+
+export const doubleVanityPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/double-vanity-before.webp",
+    alt: "Double bathroom vanity with water spots on mirrors, cluttered counters, and soiled tile floor before cleaning",
+    caption: "Double vanity before",
+  },
+  after: {
+    src: "/images/before-after/double-vanity-after.webp",
+    alt: "The same double bathroom vanity with streak-free mirrors, polished granite counters, and mopped tile floor after cleaning",
+    caption: "Double vanity, mirrors & floor",
+  },
+  label: "Bathroom double vanity, mirrors, sinks, and tile floor detailed from top to bottom.",
+};
+
+export const kitchenIslandPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/kitchen-island-before.webp",
+    alt: "Kitchen with soiled granite island, cooktop, and counters before cleaning",
+    caption: "Kitchen island before",
+  },
+  after: {
+    src: "/images/before-after/kitchen-island-after.webp",
+    alt: "The same kitchen with polished granite island, clean gas cooktop, and mopped tile floor after cleaning",
+    caption: "Kitchen island & counters",
+  },
+  label: "Granite kitchen island, gas cooktop, sink, and tile floor reset during a residential clean.",
+};
+
+export const moveoutKitchenPair: RealWorkPair = {
+  before: {
+    src: "/images/before-after/moveout-kitchen-before.webp",
+    alt: "Empty move-out kitchen with greasy stainless oven, soiled cabinet fronts, and dirty wood-look tile floor before cleaning",
+    caption: "Move-out kitchen before",
+  },
+  after: {
+    src: "/images/before-after/moveout-kitchen-after.webp",
+    alt: "The same empty move-out kitchen with polished stainless appliances, wiped white cabinets, and gleaming tile floor after cleaning",
+    caption: "Move-out kitchen & floors",
+  },
+  label: "Vacant move-out kitchen cabinets, counters, stainless exteriors, and tile floor cleaned for handoff.",
+};
+
+export const verifiedBeforeAfterSets = {
+  deep: [
+    showerPanPair,
+    luxuryBathPair,
+    jettedTubPair,
+    verifiedShowerCaddiesPair,
+    acVentPair,
+    miniBlindsPair,
+  ],
+  move: [
+    moveoutKitchenPair,
+    fridgeInteriorPair,
+    verifiedOvenPair,
+    showerPanPair,
+    doubleVanityPair,
+    tealTileTubPair,
+  ],
+  standard: [
+    kitchenIslandPair,
+    doubleVanityPair,
+    showerPanPair,
+    tealTileTubPair,
+    acVentPair,
+    miniBlindsPair,
+  ],
+} as const;
+
 export const realWorkPhotos: RealWorkPhoto[] = [
   homeResultPhotos[0],
   homeResultPhotos[1],

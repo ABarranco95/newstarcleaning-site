@@ -20,7 +20,7 @@ import FresnoInstantPriceCalculator from "@/components/FresnoInstantPriceCalcula
 import FresnoBeforeAfterSlider from "@/components/FresnoBeforeAfterSlider";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { business } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import "./fresno-flagship.css";
 
 
@@ -75,9 +75,14 @@ const faqs = [
   },
 ];
 
-const reviews = ["merle-f", "daumdatta", "joel-s"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const reviews = reviewsByIds([
+  "daumdatta",
+  "daniel",
+  "daviana-j",
+  "kondor-m",
+  "kayla-c",
+  "nicholas-m",
+]);
 const hero = bathroomResultPhotos[0];
 const closingBedroom = homeResultPhotos[2];
 

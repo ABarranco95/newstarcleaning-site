@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { showerDetailPair } from "@/lib/realWorkPhotos";
+import { showerPanPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/deep-clean";
@@ -35,8 +35,8 @@ export default function DeepCleanLandingPage() {
         primaryCtaLabel="Send Home Details for a Quote"
         defaultCalculatorTier="DEEP"
         lockService
-        beforeAfterPair={showerDetailPair}
-        unabridgedReviewIds={["daumdatta", "joel-s", "nicholas-m"]}
+        beforeAfterPair={showerPanPair}
+        unabridgedReviewIds={["daumdatta", "daniel", "anmol-r", "kondor-m", "kayla-c", "nicholas-m"]}
         faqs={[
           {
             question: "Why choose deep cleaning over a standard visit?",

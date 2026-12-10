@@ -11,9 +11,10 @@ import Icon from "@/components/Icon";
 import PricePicker from "@/components/PricePicker";
 import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
+import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import SectionActionPair from "@/components/SectionActionPair";
 import { business } from "@/lib/business";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import GoogleRating from "@/components/GoogleRating";
 import { servicePresentation } from "@/lib/servicePresentation";
 import ServiceProof from "@/components/ServiceProof";
@@ -197,13 +198,11 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       )
     : service.availableAddOns;
   const reviewIds = isStandard
-    ? ["daumdatta", "daisy-m", "nicholas-m"]
+    ? ["kondor-m", "kayla-c", "daumdatta", "daniel", "anmol-r", "nicholas-m"]
     : isMove
-      ? ["merle-f", "daumdatta", "joel-s"]
-      : ["daumdatta", "joel-s", "merle-f"];
-  const reviews = reviewIds.map(
-    (id) => googleReviews.find((review) => review.id === id)!,
-  );
+      ? ["daviana-j", "joseph-b", "merle-f", "daumdatta", "daniel", "nicholas-m"]
+      : ["daumdatta", "daniel", "anmol-r", "kondor-m", "kayla-c", "nicholas-m"];
+  const reviews = reviewsByIds(reviewIds);
   const costGuide = costGuideFor(service.slug, citySlug);
   const heroPhoto = content?.photo ?? presentation.photo;
   const closingPhoto = pickUnusedPhoto(
@@ -294,7 +293,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
             </h2>
             <GoogleRating prominent />
           </div>
-          <ReviewCards reviews={reviews} lead />
+          <ReviewCarouselShell count={reviews.length}>
+            <ReviewCards reviews={reviews} lead />
+          </ReviewCarouselShell>
           <SectionActionPair
             priceAnchorHref="#price"
             service={quoteFormService(service)}

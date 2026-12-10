@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { showerDetailPair } from "@/lib/realWorkPhotos";
+import { luxuryBathPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/first-deep-20";
@@ -35,8 +35,8 @@ export default function FirstDeep20LandingPage() {
         defaultCalculatorTier="DEEP"
         lockService
         offerKey="first_deep_20"
-        beforeAfterPair={showerDetailPair}
-        unabridgedReviewIds={["daumdatta", "nicholas-m", "merle-f"]}
+        beforeAfterPair={luxuryBathPair}
+        unabridgedReviewIds={["daumdatta", "daniel", "anmol-r", "kondor-m", "kayla-c", "nicholas-m"]}
         faqs={[
           {
             question: "How do I get my discounted quote?",

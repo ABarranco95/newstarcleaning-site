@@ -61,6 +61,161 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, filtered: true });
     }
 
+    const isHolidayExitOffer = text(body.sourceForm) === "holiday_exit_offer";
+    if (isHolidayExitOffer) {
+      const hasValidPhone = Boolean(phone) && validPhone(phone);
+      const hasValidEmail = Boolean(email) && validEmail(email);
+
+      if (!hasValidPhone && !hasValidEmail) {
+        return NextResponse.json(
+          { error: "Please enter a valid 10-digit mobile number or email address." },
+          { status: 400 },
+        );
+      }
+
+      if (hasValidPhone) {
+        const forwardedBody = { ...body };
+        delete forwardedBody.offer;
+        const holidayRes = await fetch(APEX_LEAD_URL, {
+          method: "POST",
+          redirect: "error",
+          signal: AbortSignal.timeout(15000),
+          headers: forwardedHeaders(req),
+          body: JSON.stringify({
+            ...forwardedBody,
+            name: name || "Holiday Offer Visitor",
+            phone,
+            email: hasValidEmail ? email : undefined,
+            source: "holiday_exit_offer",
+            sourceForm: "holiday_exit_offer",
+            bookingIntent: "holiday_exit_offer",
+            service: text(body.service) || "Deep or move-out cleaning",
+            city: text(body.city) || text(body.landingCity) || "Fresno",
+            message:
+              text(body.message) ||
+              "Requested $30 off holiday deep or move-out clean (tag: holiday_exit_offer).",
+            consentText:
+              text(body.consentText) ||
+              "Visitor requested the $30 off holiday deep or move-out clean discount via exit offer.",
+            websiteApiVersion: "2026-07-30-idempotent-canonical-v2",
+          }),
+        });
+
+        if (!holidayRes.ok) {
+          console.error("Apex CRM holiday exit lead intake failed:", { status: holidayRes.status });
+          return NextResponse.json(
+            { error: "Unable to save your holiday offer right now. Please try again or call (559) 785-2822." },
+            { status: holidayRes.status },
+          );
+        }
+
+        const holidayReceipt: unknown = await holidayRes.json().catch(() => null);
+        if (!isAcceptedLeadReceipt(holidayReceipt)) {
+          return NextResponse.json(
+            { error: "We could not confirm your holiday offer. Please retry or call (559) 785-2822." },
+            { status: 502 },
+          );
+        }
+
+        return NextResponse.json(
+          {
+            success: true,
+            channel: "sms",
+            metadata: { apex: { configured: true, success: true, status: holidayRes.status } },
+          },
+          { status: 201 },
+        );
+      }
+
+      // Email-only holiday exit offer: route server-side to Apex's progressive save-quote
+      // endpoint (accepts email-only leads cleanly without requiring a phone number).
+      const saveQuoteUrl = new URL("/api/public/bookings/save-quote", APEX_LEAD_URL).toString();
+      const rawService = (text(body.service) || text(body.landingService) || "").toLowerCase();
+      const quoteServiceType = rawService.includes("move") ? "MOVE_OUT" : "DEEP";
+      const attrRecord: Record<string, string> = {
+        offer_tag: "holiday_exit_offer",
+        source: "holiday_exit_offer",
+      };
+      for (const key of [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content",
+        "utm_term",
+        "gclid",
+        "gbraid",
+        "wbraid",
+        "fbclid",
+        "firstLandingPage",
+        "firstReferrer",
+        "page",
+        "landingService",
+        "landingCity",
+      ]) {
+        const val = text(body[key]);
+        if (val) attrRecord[key] = val.slice(0, 1024);
+      }
+
+      const rawSession = text(body.funnelSessionId);
+      const validSessionUuid =
+        rawSession && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawSession)
+          ? rawSession
+          : undefined;
+
+      const emailRes = await fetch(saveQuoteUrl, {
+        method: "POST",
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+        headers: forwardedHeaders(req),
+        body: JSON.stringify({
+          firstName: name || "Holiday Offer",
+          email,
+          consentAccepted: true,
+          consentText:
+            "Visitor requested $30 off holiday deep or move-out clean via exit offer (tag: holiday_exit_offer).",
+          ...(validSessionUuid ? { funnelSessionId: validSessionUuid } : {}),
+          quoteScope: {
+            serviceType: quoteServiceType,
+            frequency: "ONE_TIME",
+            beds: 3,
+            baths: 2,
+            halfBaths: 0,
+            propertyType: "house",
+            condition: "normal",
+            hasPets: false,
+            addons: [],
+            city: text(body.city) || text(body.landingCity) || "Fresno",
+          },
+          attribution: attrRecord,
+        }),
+      });
+
+      if (!emailRes.ok) {
+        console.error("Apex CRM holiday exit email intake failed:", { status: emailRes.status });
+        return NextResponse.json(
+          { error: "Unable to save your holiday offer right now. Please try again or call (559) 785-2822." },
+          { status: emailRes.status },
+        );
+      }
+
+      const emailReceipt: unknown = await emailRes.json().catch(() => null);
+      if (!isAcceptedLeadReceipt(emailReceipt)) {
+        return NextResponse.json(
+          { error: "We could not confirm your holiday offer. Please retry or call (559) 785-2822." },
+          { status: 502 },
+        );
+      }
+
+      return NextResponse.json(
+        {
+          success: true,
+          channel: "email",
+          metadata: { apex: { configured: true, success: true, status: emailRes.status } },
+        },
+        { status: 201 },
+      );
+    }
+
     if (!name || !phone) {
       return NextResponse.json(
         { error: "Name and phone are required" },

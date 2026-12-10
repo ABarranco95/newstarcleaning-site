@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/socialMeta";
-import { tubSurroundPair } from "@/lib/realWorkPhotos";
+import { moveoutKitchenPair } from "@/lib/realWorkPhotos";
 import PaidOfferLandingTemplate from "../PaidOfferLandingTemplate";
 
 const CANONICAL_URL = "https://newstarcleaning.com/lp/move-out";
@@ -35,8 +35,8 @@ export default function MoveOutLandingPage() {
         primaryCtaLabel="Send Home Details for a Quote"
         defaultCalculatorTier="MOVE_OUT"
         lockService
-        beforeAfterPair={tubSurroundPair}
-        unabridgedReviewIds={["merle-f", "daumdatta", "joel-s"]}
+        beforeAfterPair={moveoutKitchenPair}
+        unabridgedReviewIds={["daviana-j", "joseph-b", "merle-f", "daumdatta", "daniel", "nicholas-m"]}
         faqs={[
           {
             question: "What is included in the empty-home move-out clean?",

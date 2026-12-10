@@ -14,7 +14,7 @@ import SiteHero from "@/components/SiteHero";
 import { resolveDirectBookingUrl } from "@/lib/bookingPortal";
 import { business, businessAreaServed } from "@/lib/business";
 import { calculateFresnoInstantEstimate } from "@/lib/fresnoPricingEngine";
-import { googleReviews } from "@/lib/googleReviews";
+import { reviewsByIds } from "@/lib/googleReviews";
 import { bathroomResultPhotos, homeResultPhotos } from "@/lib/realWorkPhotos";
 import { socialMetadata } from "@/lib/socialMeta";
 
@@ -34,9 +34,14 @@ export const metadata: Metadata = {
   }),
 };
 
-const maidReviews = ["nicholas-m", "daisy-m", "daumdatta"].map(
-  (id) => googleReviews.find((review) => review.id === id)!,
-);
+const maidReviews = reviewsByIds([
+  "kondor-m",
+  "kayla-c",
+  "daumdatta",
+  "daniel",
+  "anmol-r",
+  "nicholas-m",
+]);
 
 const typicalHome = calculateFresnoInstantEstimate({
   beds: 3,

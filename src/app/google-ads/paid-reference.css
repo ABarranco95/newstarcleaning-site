@@ -1032,6 +1032,7 @@
   }
 
   @media (min-width: 1024px) {
+    .paid-flow .ns-reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .paid-reference .paid-wordmark { width: 190px; }
     .paid-h1 { line-height: 1.06; }
     .paid-hero-grid {

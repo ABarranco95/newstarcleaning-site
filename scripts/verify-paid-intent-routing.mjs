@@ -55,15 +55,15 @@ assert(
   "post-construction intent states hauling exclusion and return-visit pricing honestly",
 );
 assert(
-  paidPage.includes("shower-detail-before.webp") &&
-    paidPage.includes("vent-detail-before.webp") &&
-    paidPage.includes("oven-interior-before.webp") &&
-    paidPage.includes("tub-surround-before.webp") &&
-    paidPage.includes("refrigerator-full-before.webp") &&
-    paidPage.includes("refrigerator-detail-before.webp") &&
+  paidPage.includes("/images/before-after/shower-pan-before.webp") &&
+    paidPage.includes("/images/before-after/luxury-bath-before.webp") &&
+    paidPage.includes("/images/before-after/moveout-kitchen-before.webp") &&
+    paidPage.includes("/images/before-after/oven-interior-before.webp") &&
+    paidPage.includes("/images/before-after/fridge-interior-before.webp") &&
+    paidPage.includes("/images/before-after/ac-vent-before.webp") &&
     paidPage.includes("Six real before-and-after results") &&
     paidPage.includes("BeforeAfterGallery"),
-  "residential paid intents retain six real before-and-after proof pairs",
+  "residential paid intents retain six verified before-and-after proof pairs",
 );
 for (const removedBloat of ["PricingGuide", "SectionCard", "scopeBullets", "addonBullets", "boundaryBullets", "heroBullets"]) {
   assert(!paidPage.includes(removedBloat), `paid page removes obsolete text-wall structure: ${removedBloat}`);
@@ -153,7 +153,7 @@ const expectedClovisHeadlines = {
   house: "House cleaning in Clovis",
   recurring: "Reliable recurring house cleaning for Clovis homes.",
 };
-const expectedDecisionReviews = { deep: "daumdatta", move: "nicholas-m", house: "nicholas-m", recurring: "daisy-m" };
+const expectedDecisionReviews = { deep: "daumdatta", move: "daviana-j", house: "nicholas-m", recurring: "daisy-m" };
 for (const banned of [
   "HEPA",
   "dry blind dusting",
@@ -189,7 +189,12 @@ for (const intent of residentialIntents) {
   const existingReview = reviewsModule.exports.googleReviews.find((review) => review.id === reviewId);
   assert(proof?.type === "figure" && proof.props["data-review-id"] === reviewId && existingReview?.excerpt.every((part) => existingReview.text.includes(part)), `${intent}: decision proof renders a verbatim review in googleReviews`);
   const remaining = result.nodes.find((node) => node.props?.["data-boundary"] === "ReviewCards")?.props.reviews;
-  assert(remaining?.length === 2 && remaining.every((review) => review.id !== reviewId && review.id !== "merle-f"), `${intent}: lower review strip has 2 unique reviews and excludes decision review and merle-f`);
+  assert(
+    remaining?.length === 6 &&
+      new Set(remaining.map((review) => review.id)).size === 6 &&
+      remaining.every((review) => review.id !== reviewId && review.id !== "merle-f" && review.id !== "joel-s" && review.id !== "miranda-g"),
+    `${intent}: lower review strip has 6 unique high-impact reviews and excludes decision review, merle-f, joel-s, and miranda-g`,
+  );
 }
 for (const alias of commercialAliases) {
   for (const frequency of ["", "recurring", "weekly", "biweekly", "bi-weekly", "monthly"]) {
@@ -208,7 +213,7 @@ for (const [service, frequency, expected] of [[null, "", "house"], ["unknown", "
   const form = result.forms[0];
   assert(detectIntent(service, frequency) === expected && form?.props["data-boundary"] === "PaidSearchQuoteForm" && form.props.source === "google-ads" && form.props.defaultService === INTENT_CONFIG[expected].serviceDefault && form.props.landingCity === "Clovis" && !form.props.directBookingUrl, `${service || "missing"} / ${frequency}: preserves residential intent and Pure Flow A paid form props`);
   const bookingLinks = result.nodes.filter((node) => node.props?.["data-boundary"] === "BookingPortalLink");
-  assert(bookingLinks.length === 0 && result.nodes.filter((node) => /\/photos\/real-work\/paid\//.test(node.props?.src || "")).length === 12, `${service || "missing"} / ${frequency}: removes un-gated /book bypass links and keeps all six proof pairs`);
+  assert(bookingLinks.length === 0 && result.nodes.filter((node) => /\/images\/before-after\//.test(node.props?.src || "")).length === 12, `${service || "missing"} / ${frequency}: removes un-gated /book bypass links and keeps all six verified proof pairs`);
   const photoName = expected === "deep" ? "glass-shower-freestanding-tub-new-star.webp" : expected === "move" ? "clean-empty-closet-new-star.webp" : "kitchen-island-clean-new-star.webp";
   const photo = [...photosModule.exports.bathroomResultPhotos, ...photosModule.exports.emptyHomeResultPhotos, ...photosModule.exports.homeResultPhotos].find((item) => item.src.endsWith(`/${photoName}`));
   assert(result.nodes.filter((node) => node.props?.src === photo.src && node.props?.alt === photo.alt).length === 1, `${expected}: one genuine hero-safe intent-matched photo with approved alt text`);

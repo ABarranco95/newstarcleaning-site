@@ -31,20 +31,20 @@ assert(page.includes("getBoundingClientRect().bottom <= 0") && page.includes('ad
 assert(directSectionCount === 2, `paid render has two direct sections instead of stacked content walls (found ${directSectionCount})`);
 assert(questionCount >= 12 && questionCount <= 18, `paid intents stay tight at 2-3 FAQs each (found ${questionCount} questions)`);
 for (const asset of [
-  "shower-detail-before.webp",
-  "shower-detail-after.webp",
+  "shower-pan-before.webp",
+  "shower-pan-after.webp",
+  "luxury-bath-before.webp",
+  "luxury-bath-after.webp",
+  "moveout-kitchen-before.webp",
+  "moveout-kitchen-after.webp",
   "oven-interior-before.webp",
   "oven-interior-after.webp",
-  "vent-detail-before.webp",
-  "vent-detail-after.webp",
-  "tub-surround-before.webp",
-  "tub-surround-after.webp",
-  "refrigerator-full-before.webp",
-  "refrigerator-full-after.webp",
-  "refrigerator-detail-before.webp",
-  "refrigerator-detail-after.webp",
+  "fridge-interior-before.webp",
+  "fridge-interior-after.webp",
+  "ac-vent-before.webp",
+  "ac-vent-after.webp",
 ]) {
-  assert(page.includes(asset), `paid gallery includes ${asset}`);
+  assert(page.includes(`/images/before-after/${asset}`), `paid gallery includes /images/before-after/${asset}`);
 }
 for (const rejected of [
   "PricingGuide",
