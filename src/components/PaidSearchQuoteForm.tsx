@@ -108,6 +108,7 @@ export type PaidSearchQuoteFormProps = {
   defaultZip?: string;
   isRecurringLane?: boolean;
   landingCity?: string;
+  lane?: string;
   offer?: string;
   title?: string;
   subtitle?: string;
@@ -159,6 +160,7 @@ export default function PaidSearchQuoteForm({
   defaultZip = "",
   isRecurringLane = false,
   landingCity,
+  lane,
   offer,
   title = DEFAULT_HEADING,
 }: PaidSearchQuoteFormProps) {
@@ -188,6 +190,7 @@ export default function PaidSearchQuoteForm({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [sent, setSent] = useState<SentQuoteState | null>(null);
 
+  const cardRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -244,6 +247,7 @@ export default function PaidSearchQuoteForm({
     const nextMessage = messages[control.name] || control.validationMessage || "Check this field.";
     setFieldErrors((current) => ({ ...current, [control.name]: nextMessage }));
     control.setAttribute("aria-invalid", "true");
+    control.scrollIntoView?.({ behavior: "smooth", block: "center" });
     control.focus({ preventScroll: true });
     trackFunnelEvent("quote_validation_error", {
       source,
@@ -277,8 +281,22 @@ export default function PaidSearchQuoteForm({
       if (firstRadio) markInvalid(firstRadio);
       return;
     }
+    trackFunnelEvent("quote_step_complete", {
+      source,
+      service,
+      city: zipInput.trim(),
+      page: currentPage(),
+      ...(lane ? { lane } : {}),
+      ctaLocation: "step_1",
+    });
     setStep(2);
-    window.setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 20);
+    window.requestAnimationFrame(() => {
+      const rect = cardRef.current?.getBoundingClientRect();
+      if (rect && rect.top < 12) {
+        cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      window.setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 40);
+    });
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -358,6 +376,7 @@ export default function PaidSearchQuoteForm({
           sqft: homeSize,
           condition: buildup,
           ...(activeFrequency ? { frequency: activeFrequency } : {}),
+          ...(lane ? { lane } : {}),
           ...(offer ? { offer } : {}),
           ...(trimmedMessage ? { message: trimmedMessage } : {}),
           contactPreference,
@@ -449,6 +468,7 @@ export default function PaidSearchQuoteForm({
           service,
           city: resolvedCity,
           page: currentPage(),
+          ...(lane ? { lane } : {}),
           leadType: "quote_request",
         });
       }
@@ -532,6 +552,11 @@ export default function PaidSearchQuoteForm({
             className="qf-reset"
             onClick={() => {
               setSent(null);
+              setStep(1);
+              setHomeSize("1500-1999");
+              setBuildup("some-buildup-needs-detail");
+              setNotesOpen(false);
+              setFieldErrors({});
               setError("");
             }}
           >
@@ -549,6 +574,7 @@ export default function PaidSearchQuoteForm({
 
   return (
     <div
+      ref={cardRef}
       id={id}
       data-paid-search={endpoint === "/api/google-ads-lead" ? "true" : undefined}
       data-flow-a-form="true"

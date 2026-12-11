@@ -46,7 +46,7 @@ export default function DeepCleanLandingPage() {
           {
             question: "Do your cleaners bring vacuums and cleaning products?",
             answer:
-              "Yes. Our insured local teams bring commercial HEPA vacuums, microfiber cloths, and cleaning supplies on every appointment, with pH-neutral care available for stone or hardwood.",
+              "Yes. Our insured local teams bring professional vacuums, microfiber cloths, and cleaning supplies on every appointment, with pH-neutral care available for stone or hardwood.",
           },
           {
             question: "When is payment captured?",

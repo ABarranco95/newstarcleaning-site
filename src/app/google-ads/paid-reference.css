@@ -984,6 +984,41 @@
     display: none;
   }
 
+  @media (max-width: 639px) {
+    .paid-hero-band .home-wrap {
+      padding-top: 8px;
+      padding-bottom: 18px;
+    }
+    .paid-hero-grid {
+      gap: 8px;
+    }
+    .site-reference .paid-h1,
+    .paid-reference .paid-h1 {
+      font-size: 1.48rem;
+      line-height: 1.1;
+    }
+    .site-reference .paid-subhead,
+    .paid-reference .paid-subhead {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      line-height: 1.32;
+    }
+    .paid-trust-inline {
+      margin-top: 5px;
+      gap: 2px 8px;
+      font-size: 12px;
+      line-height: 1.28;
+    }
+    .paid-flow .paid-flow-form,
+    .paid-reference .qf {
+      padding: 10px 12px;
+    }
+    .paid-flow-form .qf-head {
+      margin: -10px -12px 8px;
+      padding: 8px 12px;
+    }
+  }
+
   @media (max-width: 420px) {
     .paid-reference .paid-wordmark { width: 132px; }
     .paid-reference .home-header-quote { padding: 8px 10px; gap: 6px; font-size: 14px; }

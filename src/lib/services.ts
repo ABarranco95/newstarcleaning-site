@@ -237,7 +237,7 @@ export const services: ServiceDefinition[] = [
         title: "Bedrooms, living areas and whole-home detail",
         items: [
           "All cleaning supplies and equipment included",
-          "Reachable blinds dusted and accessible window sills damp-wiped",
+          "Reachable blind dusting and accessible window sills damp-wiped",
           "Accessible surfaces, reachable high ledges, and shelf tops dusted",
           "Baseboards, vent covers, switch plates, door frames, door fronts, and trim hand-wiped",
           "Ceiling fan blades and light fixtures detailed within normal reach",
@@ -390,7 +390,7 @@ export const services: ServiceDefinition[] = [
         items: [
           "All cleaning supplies and equipment included",
           "Empty bedroom, linen, and hallway closet shelves, hanging rods, and built-in drawers wiped",
-          "Reachable blinds dusted and interior window sills wiped clean",
+          "Reachable blind dusting and interior window sills wiped clean",
           "Baseboards, door frames, door fronts, switch plates, vent covers, and trim hand-wiped",
           "Ceiling fans and light fixtures detailed within normal reach; visible cobwebs removed",
           "Mirrors and reachable interior glass cleaned",

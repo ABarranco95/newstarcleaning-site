@@ -876,6 +876,7 @@ export default function GoogleAdsLandingPageClient({
                   source="google-ads"
                   title={intent.formTitle}
                   landingCity={city.formValue || city.label}
+                  lane={lane || intentKey}
                   defaultService={intent.serviceDefault}
                   lockService={lockServiceForIntent}
                   defaultFrequency={bookingFrequency}

@@ -105,6 +105,7 @@ export function buildPaidLeadForward(body: Record<string, unknown>): PaidLeadFor
     firstReferrer: optionalText(body.firstReferrer),
     landingService: optionalText(body.landingService),
     landingCity: optionalText(body.landingCity),
+    lane: optionalText(body.lane),
     capturedAt: optionalText(body.capturedAt),
     utm_source: optionalText(body.utm_source),
     utm_medium: optionalText(body.utm_medium),

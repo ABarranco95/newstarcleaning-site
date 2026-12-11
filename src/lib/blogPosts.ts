@@ -54,7 +54,7 @@ export const blogPosts: BlogPost[] = [
     title: "How much does house cleaning cost in Fresno & Clovis?",
     metaTitle: "House Cleaning Cost in Fresno & Clovis (2026 Guide)",
     metaDescription:
-      "2026 flat-rate house cleaning prices in Fresno, Clovis & Madera by home size for Standard, Deep, and Move-Out. Supplies & dry blind dusting included.",
+      "2026 flat-rate house cleaning prices in Fresno, Clovis & Madera by home size for Standard, Deep, and Move-Out. Supplies & blind dusting included.",
     excerpt:
       "A plain breakdown of Fresno and Clovis house cleaning prices: starting floors, how recurring frequency works, and which add-ons cost extra.",
     category: "Pricing guides",
@@ -97,17 +97,17 @@ export const blogPosts: BlogPost[] = [
           [
             "Standard house cleaning",
             "Flat rate by size",
-            "Kitchen, bathrooms, dry blind dusting, supplies/HEPA included, and floors (save 10-20% Visit #2+ on recurring plans)",
+            "Kitchen, bathrooms, blind dusting, supplies included, and floors (save 10-20% Visit #2+ on recurring plans)",
           ],
           [
             "Deep house cleaning",
             "Flat rate by size",
-            "Full clean plus shower buildup, hand-wiped baseboards, vents, switch plates, door frames, dry blind dusting, and fans",
+            "Full clean plus shower buildup, hand-wiped baseboards, vents, switch plates, door frames, blind dusting, and fans",
           ],
           [
             "Move-in / move-out Essentials",
             "Flat rate by size",
-            "Empty-home clean including cleared kitchen/bath cabinets, drawers, pantry shelves, closets, and dry blind dusting",
+            "Empty-home clean including cleared kitchen/bath cabinets, drawers, pantry shelves, closets, and blind dusting",
           ],
           [
             "Move-out Complete Out-the-Door",
@@ -122,7 +122,7 @@ export const blogPosts: BlogPost[] = [
           [
             "Interior windows / heavy blind wash",
             "+$6-$9/win · +$15/set",
-            "Optional interior glass/tracks or wet slat-by-slat blind washing (dry blind dusting is already included)",
+            "Optional interior glass/tracks or wet slat-by-slat blind washing (blind dusting is already included)",
           ],
           [
             "Carpet shampooing",
@@ -168,7 +168,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What is included vs. what is not",
         paragraphs: [
-          "We carry general liability insurance (certificate of insurance available on request) and bring all professional cleaning supplies, color-coded microfiber cloths, and HEPA-grade vacuums, so you do not need to stock products before the visit. Dry dusting of reachable blinds and window sills is included on every residential tier, while heavy wet blind washing (+$15/set) is optional.",
+          "We carry general liability insurance (certificate of insurance available on request) and bring all professional cleaning supplies, color-coded microfiber cloths, and professional vacuums, so you do not need to stock products before the visit. Regular dusting of reachable blinds and window sills is included on every residential tier, while heavy wet blind washing (+$15/set) is optional.",
           "To keep pricing fair and predictable, our crews focus strictly on cleaning surfaces, fixtures, and floors. Laundry, washing dishes, bed making, organizing clutter, packing, moving heavy furniture, exterior windows, and restoration work are not part of a house cleaning visit.",
         ],
         links: [
@@ -261,7 +261,7 @@ export const blogPosts: BlogPost[] = [
           [
             "Deep house cleaning base",
             "Flat rate by size",
-            "Kitchen, bathrooms, floors, shower buildup, baseboards, door frames, vents, switch plates, dry blind dusting, supplies & HEPA vacuum",
+            "Kitchen, bathrooms, floors, shower buildup, baseboards, door frames, vents, switch plates, blind dusting, supplies & equipment",
           ],
           [
             "Ongoing recurring upkeep (Visit #2+)",
@@ -378,7 +378,7 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Essentials Turnover",
           price: "Flat rate by size",
-          detail: "Empty home + cleared cabinets, drawers, closets & dry blind dusting",
+          detail: "Empty home + cleared cabinets, drawers, closets & blind dusting",
         },
         {
           label: "Complete Out-the-Door",
@@ -388,7 +388,7 @@ export const blogPosts: BlogPost[] = [
         {
           label: "Supplies included",
           price: "$0 today",
-          detail: "HEPA vacuums & supplies included; card charged only after completion",
+          detail: "All cleaning supplies & equipment included; card charged only after completion",
         },
       ],
       comparisonTable: {
@@ -398,7 +398,7 @@ export const blogPosts: BlogPost[] = [
           [
             "Essentials Turnover (base)",
             "Flat rate by size",
-            "Empty home kitchen, bathrooms, baseboards, fixtures, dry blind dusting, supplies/HEPA, edge-to-edge floors, empty microwave & dishwasher",
+            "Empty home kitchen, bathrooms, baseboards, fixtures, blind dusting, supplies and equipment, edge-to-edge floors, empty microwave & dishwasher",
           ],
           [
             "Empty cabinets, drawers & closets",
@@ -419,7 +419,7 @@ export const blogPosts: BlogPost[] = [
           [
             "Heavy wet blind wash / carpet shampoo",
             "+$15/set · +$60/room",
-            "Optional wet slat-by-slat blind wash (dry blind dusting included) or carpet shampooing (+$45/stairway, +$30/hallway)",
+            "Optional wet slat-by-slat blind wash (blind dusting included) or carpet shampooing (+$45/stairway, +$30/hallway)",
           ],
         ],
       },
@@ -605,7 +605,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What is included vs. optional in your Clovis flat rate",
         paragraphs: [
-          "Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, dry dusting of reachable blinds and sills, and general liability insurance (COI available on request). Standard and deep visits cover kitchens, bathrooms, reachable dusting, and all floors, with deep cleaning adding shower buildup scrubbing, hand-wiped baseboards, door frames, switch plates, vent covers, and ceiling fan blades.",
+          "Every visit includes all professional cleaning supplies, color-coded microfiber cloths, professional vacuums, dusting of reachable blinds and sills, and general liability insurance (COI available on request). Standard and deep visits cover kitchens, bathrooms, reachable dusting, and all floors, with deep cleaning adding shower buildup scrubbing, hand-wiped baseboards, door frames, switch plates, vent covers, and ceiling fan blades.",
           "Optional add-ons are priced individually before arrival so you never pay for extras you do not need: inside oven (+$45), inside refrigerator (+$35), cabinet interiors on furnished homes (included when empty on move-in/move-out), reachable interior window glass and tracks (+$6 to +$9 per window), and carpet shampooing (+$60/room). Laundry, dishes, bed making, decluttering, heavy furniture moving, and exterior windows are not offered. If anything in your agreed scope is missed, let us know within 24 hours and we return to make it right at no charge.",
         ],
         links: [
@@ -1513,7 +1513,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Supplies included, driveway access, and recurring savings",
         paragraphs: [
-          "You do not need to stock products or haul vacuums out before we arrive: our crews bring commercial-grade HEPA-filtered vacuums and cleaning supplies, and New Star Cleaning carries general liability insurance on every visit. Just share gate codes, long-driveway instructions, and where dogs or indoor pets will be secured while doors are opening.",
+          "You do not need to stock products or haul vacuums out before we arrive: our crews bring professional vacuums and cleaning supplies, and New Star Cleaning carries general liability insurance on every visit. Just share gate codes, long-driveway instructions, and where dogs or indoor pets will be secured while doors are opening.",
           "Once your home has had its initial reset, switching to recurring weekly (20% off), bi-weekly (15% off), or monthly (10% off) standard upkeep keeps valley dust and hard-water rings from building back up, with zero contracts and payment captured only after your cleaning is completed.",
         ],
         links: [
@@ -2329,7 +2329,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Four readiness steps so a fast turnover never stalls on site",
         paragraphs: [
           "1. Confirm the home is 100% empty before arrival on move-out bookings: movers, boxes, trash bags, and painters need to be completely finished so our crew does not clean around obstacles or re-dust rooms.",
-          "2. Keep water, lighting, and electricity on: hot water, lights, and working outlets for HEPA vacuums are essential through the end of the walkthrough.",
+          "2. Keep water, lighting, and electricity on: hot water, lights, and working outlets for professional vacuums are essential through the end of the walkthrough.",
           "3. Select lease add-ons up front: empty cabinets, drawers, and closets are included in our Essentials move-out base, while inside the oven (+$45), inside an empty refrigerator (+$35), reachable interior windows (+$6 glass / +$9 glass + tracks), and carpet shampooing (+$60/room) are added before dispatch so we budget the extra minutes.",
           "4. Share lockbox or gate codes clearly: whether the property is in Old Fig Garden, Copper River, Harlan Ranch, or Riverstone, clear entry instructions keep arrival right on schedule. Your card is charged only after completion, and any missed item in your agreed scope reported within 24 hours is fixed at no charge.",
         ],

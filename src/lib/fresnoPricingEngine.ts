@@ -1185,7 +1185,7 @@ export interface FresnoMoveOutBundle {
 
 export const MOVE_OUT_ESSENTIALS_HIGHLIGHTS: readonly string[] = [
   "Empty kitchen & bath cabinets, drawers, and closets",
-  "Baseboards, doors, trim, and dry blind dusting",
+  "Baseboards, doors, trim, and blind dusting",
   "Full kitchen, bathrooms, and vacuumed/mopped floors",
 ];
 

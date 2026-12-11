@@ -34,16 +34,34 @@ export default function PageViewTracker() {
     }
     if (typeof window === "undefined") return;
 
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const retryDelaysMs = [250, 500, 1000, 2000] as const;
+    let attempts = 0;
+
     if (googleTagManagerConfigured) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "page_view", page_path: pathname });
-    } else if (typeof window.gtag === "function") {
-      window.gtag("event", "page_view", { page_path: pathname });
+    } else {
+      const sendDirectPageView = () => {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "page_view", { page_path: pathname });
+          return;
+        }
+        if (attempts >= retryDelaysMs.length) return;
+        const delay = retryDelaysMs[attempts];
+        attempts += 1;
+        retryTimer = setTimeout(sendDirectPageView, delay);
+      };
+      sendDirectPageView();
     }
 
     if (typeof window.fbq === "function") {
       window.fbq("track", "PageView");
     }
+
+    return () => {
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, [pathname]);
 
   return null;

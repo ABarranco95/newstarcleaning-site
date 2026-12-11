@@ -269,7 +269,7 @@ const ROOM_SECTIONS: RoomSection[] = [
     spyLabel: "Blinds, trim & closets",
     title: "Blinds, trim, doors and closets",
     subtitle:
-      "Dry-dusted blinds and window sills on every visit, plus baseboards, vents, switch plates, door frames, and empty closets.",
+      "Dusted blinds and window sills on every visit, plus baseboards, vents, switch plates, door frames, and empty closets.",
     serviceHref: "/services/move-out-cleaning",
     serviceLabel: "Move-out turnover details",
     tasks: [
@@ -285,8 +285,8 @@ const ROOM_SECTIONS: RoomSection[] = [
       },
       {
         id: 37,
-        task: "Reachable blinds and window sills dry-dusted where intact and safe to handle",
-        note: "Dry dusting is included on every visit; hand-washing stained or greasy slats is an optional upgrade",
+        task: "Reachable blinds and window sills dusted where intact and safe to handle",
+        note: "Regular dusting is included on every visit; hand-washing stained or greasy slats is an optional upgrade",
         inclusion: "all-visits",
       },
       {
@@ -362,7 +362,7 @@ const OPTIONAL_ADDONS = [
     title: "Heavy Blind Cleaning",
     price: "$15/set",
     description:
-      "Optional hand-washing for stained or grease-coated slats. Dry dusting of reachable blinds and window sills is already included on every visit.",
+      "Optional hand-washing for stained or grease-coated slats. Regular dusting of reachable blinds and window sills is already included on every visit.",
   },
   {
     title: "Carpet Shampoo",

@@ -28,7 +28,7 @@ export default function PostConstructionLandingPage() {
       subhead="Final interior dust removal for general contractors, custom builders, tenant improvements, and home remodels once trades finish. We quote from your square footage, scope, and photos, or a quick site walk."
       proofRow={[
         "Written flat-rate quote before work starts",
-        "Supplies & commercial HEPA vacuums included",
+        "Supplies & professional vacuums included",
         "Repeat builder and property accounts run month-to-month, no long contracts",
       ]}
       lateCancelDisclosure="No card needed to request a written commercial quote. Call or text (559) 785-2822 for tight handoff dates."
@@ -38,7 +38,7 @@ export default function PostConstructionLandingPage() {
       scopeRows={[
         [
           "Fine drywall dust",
-          "HEPA vacuuming and hand-wiping across vents, fan blades, trim, window sills, doors, and baseboards",
+          "Fine-dust vacuuming and hand-wiping across vents, fan blades, trim, window sills, doors, and baseboards",
         ],
         [
           "Cabinets, baths & kitchens",

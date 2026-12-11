@@ -86,11 +86,15 @@
 
 .paid-flow-form .paid-inline-scope-change {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 0;
   background: transparent;
-  padding: 2px 4px;
+  padding: 6px 8px;
+  margin: -10px -4px;
   color: #1d4ed8;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
@@ -148,11 +152,14 @@
 }
 
 .paid-flow-form .paid-notes-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 0;
   background: transparent;
-  padding: 2px 0;
+  padding: 6px 0;
   color: #1d4ed8;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -187,7 +194,7 @@
   border: 1.5px solid #cbd5e1;
   background: #ffffff;
   color: #0b1528;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
@@ -470,8 +477,12 @@
 }
 
 .paid-flow-form .qf-reset {
-  display: block;
-  margin: 12px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 8px auto 0;
+  padding: 8px 14px;
   background: transparent;
   border: 0;
   color: #475872;
@@ -489,6 +500,84 @@
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .paid-flow-form,
+  .paid-reference .paid-flow-form {
+    padding: 10px 12px;
+    scroll-margin-top: 10px;
+  }
+
+  .paid-flow-form .qf-head,
+  .paid-reference .paid-flow-form .qf-head {
+    margin: -10px -12px 8px;
+    padding: 8px 12px;
+  }
+
+  .paid-flow-form .qf-head h2,
+  .paid-reference .paid-flow-form .qf-head h2 {
+    font-size: 16px;
+  }
+
+  .paid-flow-form .qf-head p,
+  .paid-reference .paid-flow-form .qf-head p {
+    margin-top: 2px;
+    font-size: 11.2px;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .paid-flow-form .paid-inline-scope {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+
+  .paid-flow-form .qf-label {
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  .paid-flow-form .qf-input {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+
+  .paid-flow-form .paid-specs-grid {
+    gap: 6px;
+  }
+
+  .paid-flow-form .paid-quote-form .mt-2\.5 {
+    margin-top: 6px;
+  }
+
+  .paid-flow-form .paid-quote-form .mt-3\.5 {
+    margin-top: 8px;
+  }
+
+  .paid-flow-form .paid-buildup-pills {
+    gap: 5px;
+  }
+
+  .paid-flow-form .paid-buildup-chip {
+    min-height: 44px;
+    padding: 4px 5px;
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+
+  .paid-flow-form .qf-submit,
+  .paid-reference .paid-flow-form .qf-submit {
+    min-height: 46px;
+    padding: 9px 14px;
+    font-size: 15.5px;
+  }
+
+  .paid-flow-form .paid-step-reassure {
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
 }
 
 @media (min-width: 640px) {

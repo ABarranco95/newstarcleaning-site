@@ -170,7 +170,7 @@ export default function BlogIndexPage() {
                 ))}
               </dl>
               <p className="mt-3 text-sm leading-snug text-slate">
-                All supplies, color-coded microfiber, HEPA vacuums, and dry blind dusting included.
+                All supplies, color-coded microfiber, and blind dusting included.
               </p>
             </aside>
           </div>

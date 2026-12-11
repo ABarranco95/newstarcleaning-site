@@ -30,6 +30,7 @@ export type FunnelEventPayload = {
   city?: string;
   page?: string;
   intent?: string;
+  lane?: string;
   leadType?: string;
   ctaLocation?: string;
   validationField?: string;
@@ -56,6 +57,7 @@ type FunnelDataLayerEvent = {
   service?: string;
   city?: string;
   intent?: string;
+  lane?: string;
   lead_type?: string;
   cta_location?: string;
   validation_field?: string;
@@ -240,11 +242,18 @@ export function paidSessionId(): string {
   const key = "nsc_paid_funnel_session";
   try {
     const existing = window.sessionStorage.getItem(key);
-    if (existing && /^[0-9a-f-]{36}$/i.test(existing)) return existing;
-    fallbackSessionId ||= window.crypto.randomUUID();
+    if (existing && /^[0-9a-f-]{36}$/i.test(existing)) {
+      fallbackSessionId = existing;
+      return existing;
+    }
+  } catch {
+    // Restricted storage falls back to in-memory session id below.
+  }
+  fallbackSessionId ||= window.crypto.randomUUID();
+  try {
     window.sessionStorage.setItem(key, fallbackSessionId);
   } catch {
-    fallbackSessionId ||= window.crypto.randomUUID();
+    // Keep the stable module-scoped id even when setItem throws.
   }
   return fallbackSessionId;
 }
@@ -353,6 +362,7 @@ function funnelEvent(
     service: payload.service || undefined,
     city: payload.city || undefined,
     intent: payload.intent || undefined,
+    lane: payload.lane || undefined,
     lead_type: payload.leadType || undefined,
     cta_location: payload.ctaLocation || undefined,
     validation_field: payload.validationField || undefined,

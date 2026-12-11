@@ -28,6 +28,7 @@ type PaidPageContext = { service: string; city: string; intent: string; source?:
 function resolveControlFieldName(control: FormControl): string | undefined {
   if (control.name) {
     if (isPaidFormField(control.name)) return control.name;
+    if (control.name === "homeSize") return "sqft";
     if (control.name === "zip") return "city";
   }
   const id = control.id || "";
@@ -84,6 +85,7 @@ export function usePaidDropOffTracking({
       lastExit: null,
     });
     const context = { source, page, service, city, intent };
+    const scopedKey = (key: string) => `${intent}:${key}`;
     const emit = (
       name: FunnelEventName,
       details: {
@@ -103,13 +105,13 @@ export function usePaidDropOffTracking({
 
     const recordFocus = (match: TrackedControlMatch) => {
       visit.lastField = match.field;
-      if (firstInSession(`field_focus:${match.field}`)) {
+      if (firstInSession(scopedKey(`field_focus:${match.field}`))) {
         emit("field_focus", { field: match.field });
       }
     };
 
     const recordCompleteIfValid = (match: TrackedControlMatch) => {
-      if (hasValidValue(match.control) && firstInSession(`field_complete:${match.field}`)) {
+      if (hasValidValue(match.control) && firstInSession(scopedKey(`field_complete:${match.field}`))) {
         emit("field_complete", { field: match.field });
       }
     };
@@ -203,7 +205,7 @@ export function usePaidDropOffTracking({
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
               const section = sectionNames.get(entry.target);
-              if (section && firstInSession(`section_view:${section}`)) {
+              if (section && firstInSession(scopedKey(`section_view:${section}`))) {
                 emit("section_view", { section });
               }
               observer?.unobserve(entry.target);

@@ -21,15 +21,15 @@ const directBookingUrl = resolveDirectBookingUrl();
 const bookNowFaqs = [
   {
     q: "How do I get a price?",
-    a: "Pick the cleaning tier, bedrooms, bathrooms, home size, and ZIP at the top of this page. If your ZIP has an online price, you see your flat rate right away and can pick an arrival window. If it does not, text us the address and we will confirm coverage.",
+    a: "Pick your cleaning tier, bedrooms, bathrooms, home size, and buildup at the top of this page. Send your details and we will text or call you from (559) 785-2822 shortly with your firm flat-rate quote and open days.",
   },
   {
     q: "When am I charged?",
-    a: "Nothing is charged when you book. Within 24 hours before the cleaning we place a hold for the visit total, and it becomes the charge after the cleaning is finished.",
+    a: "Nothing is charged today. Once you confirm a day, we place a hold before the visit and charge your card only after the cleaning is finished.",
   },
   {
     q: "Do you bring cleaning supplies and dust blinds?",
-    a: "Yes. Every visit includes all professional cleaning supplies, color-coded microfiber cloths, HEPA-grade vacuums, and dry dusting of reachable blinds and window sills. Hand-washing stained or grease-coated slats is an optional $15/set upgrade.",
+    a: "Yes. Every visit includes all cleaning supplies, equipment, and dusting of reachable blinds and window sills. Hand-washing stained or grease-coated slats is an optional upgrade.",
   },
   {
     q: "Can I cancel?",
@@ -41,7 +41,7 @@ const bookNowFaqs = [
   },
   {
     q: "What if I am not sure which cleaning I need?",
-    a: "Pick Not sure yet on the form and describe the home. We recommend standard, deep, or move-out cleaning based on the size, condition, and goals before you commit to anything.",
+    a: "Pick Standard or Deep Clean on the form and add a quick note about the home. We recommend the right option based on the size, condition, and goals before you commit to anything.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function BookNow() {
       <SiteHero
         eyebrow="Fresno, Clovis & Madera"
         title="Request your cleaning quote"
-        description="Pick the cleaning tier and your home size. You see your flat rate before choosing a time, and $0 is charged when you book."
+        description="Share your home details for a firm flat-rate quote before anything is booked. Nothing is charged today."
         photo={bathroomResultPhotos[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}
@@ -92,8 +92,8 @@ export default function BookNow() {
             <h2 id="book-now-scope-title">What is included vs. optional add-ons</h2>
             <p className="site-intro">
               Compare Standard, Deep Clean, and Empty Move-Out room by room before choosing a time.
-              Every visit includes all cleaning supplies, color-coded microfiber cloths, HEPA-grade
-              vacuums, and dry dusting of reachable blinds and window sills.
+              Every visit includes all cleaning supplies, equipment, and dusting of reachable blinds
+              and window sills.
             </p>
           </div>
           <InteractiveScopeExplorer />

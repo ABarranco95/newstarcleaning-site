@@ -69,7 +69,7 @@ const turnoverChecklist = [
   "Confirmed arrival windows Monday through Saturday (8am-6pm) coordinated with smart-lock or lockbox access",
   "Hair-free bathroom sanitization: toilets, vanities, mirrors, shower glass, tubs, and chrome fixtures wiped dry",
   "Kitchen and coffee-station reset: counters, stovetop, sink, microwave interior, fridge and dishwasher exteriors",
-  "HEPA-grade floor vacuuming, damp mopping, reachable dry blind dusting, and accessible trash emptied",
+  "Floor vacuuming, damp mopping, blind dusting, and accessible trash emptied",
   "Guest-ready visual check: check drawers and closets for forgotten guest items, verify lights and locks on exit",
   "Prompt text notice if the crew observes property damage, missing fixtures, or low host-supplied paper goods",
 ];
@@ -78,7 +78,7 @@ const scopeBoundaries = [
   "Off-site laundry and linen washing are not included. Unless specifically pre-arranged on-site in writing within a single visit window, hosts handle linen laundering or stage clean backup sets separately.",
   "Bed making, dishwashing, loading dishwashers, and guest-item packing are outside standard cleaning scope unless confirmed in writing prior to arrival.",
   "For 30-to-90-day mid-term medical turnovers, add Inside Refrigerator ($35), Inside Oven ($45), or Interior Windows and Tracks ($9/window) directly to your booking.",
-  "Supplies, color-coded microfiber cloths, HEPA vacuums, and liability insurance (with COI available on request) are included on every visit.",
+  "Supplies, color-coded microfiber cloths, and liability insurance (with COI available on request) are included on every visit.",
 ];
 
 const airbnbFaqs = [

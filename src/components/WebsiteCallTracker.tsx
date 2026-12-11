@@ -12,32 +12,50 @@ const businessPhoneDigits = businessPhoneDisplay.replace(/\D/g, "").slice(-10);
 
 let phoneSnippetInstalled = false;
 
-function replacePhoneInTextNodes(root: Node, target: string, replacement: string) {
+// Bounded exponential ladder (~30.75s total across 7 timers) so slow mobile
+// networks still receive Google forwarding-number swaps.
+const retryDelaysMs = [250, 500, 1000, 2000, 4000, 8000, 15000] as const;
+
+function businessPhoneTextPattern(): RegExp {
+  const area = businessPhoneDigits.slice(0, 3);
+  const prefix = businessPhoneDigits.slice(3, 6);
+  const line = businessPhoneDigits.slice(6);
+  return new RegExp(`\\(?${area}\\)?[ .-]?${prefix}[ .-]?${line}`, "g");
+}
+
+function replacePhoneInTextNodes(root: Node, pattern: RegExp, replacement: string) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const textNodes: Text[] = [];
   let node = walker.nextNode();
   while (node) {
-    if (node.nodeValue?.includes(target)) {
-      node.nodeValue = node.nodeValue.replace(target, replacement);
-    }
+    textNodes.push(node as Text);
     node = walker.nextNode();
+  }
+  for (const textNode of textNodes) {
+    if (textNode.nodeValue && pattern.test(textNode.nodeValue)) {
+      pattern.lastIndex = 0;
+      textNode.nodeValue = textNode.nodeValue.replace(pattern, replacement);
+    }
+    pattern.lastIndex = 0;
   }
 }
 
 function updateWebsitePhoneLinks(formattedNumber: string, mobileNumber: string) {
   if (!formattedNumber || !mobileNumber) return;
+  const pattern = businessPhoneTextPattern();
 
   document.querySelectorAll<HTMLAnchorElement>('a[href^="tel:"]').forEach((link) => {
     const hrefDigits = (link.getAttribute("href") || "").replace(/\D/g, "").slice(-10);
     if (hrefDigits !== businessPhoneDigits) return;
 
     link.href = `tel:${mobileNumber}`;
-    if (link.textContent?.includes(businessPhoneDisplay)) {
-      replacePhoneInTextNodes(link, businessPhoneDisplay, formattedNumber);
-    }
+    replacePhoneInTextNodes(link, pattern, formattedNumber);
     const ariaLabel = link.getAttribute("aria-label");
-    if (ariaLabel?.includes(businessPhoneDisplay)) {
-      link.setAttribute("aria-label", ariaLabel.replace(businessPhoneDisplay, formattedNumber));
+    if (ariaLabel && pattern.test(ariaLabel)) {
+      pattern.lastIndex = 0;
+      link.setAttribute("aria-label", ariaLabel.replace(pattern, formattedNumber));
     }
+    pattern.lastIndex = 0;
   });
 }
 
@@ -66,9 +84,16 @@ export default function WebsiteCallTracker() {
     let attempts = 0;
 
     const installWithRetry = () => {
-      if (installDirectWebsiteCallSnippet() || googleTagManagerConfigured || attempts >= 20) return;
+      if (
+        installDirectWebsiteCallSnippet() ||
+        googleTagManagerConfigured ||
+        attempts >= retryDelaysMs.length
+      ) {
+        return;
+      }
+      const delay = retryDelaysMs[attempts];
       attempts += 1;
-      retryTimer = setTimeout(installWithRetry, 250);
+      retryTimer = setTimeout(installWithRetry, delay);
     };
 
     installWithRetry();

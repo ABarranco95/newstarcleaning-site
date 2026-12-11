@@ -25,7 +25,7 @@ export default function StandardCleaningPage() {
     <ServiceDetailPage
       service={service}
       h1="Recurring and standard house cleaning in Fresno and Clovis"
-      intro="Steady upkeep for Fresno, Clovis, and Madera homes: kitchen, bathrooms, dry-dusted blinds and window sills, dusting, and HEPA-vacuumed floors on the same checklist every visit. Book weekly, every two weeks, monthly, or one-time."
+      intro="Steady upkeep for Fresno, Clovis, and Madera homes: kitchen, bathrooms, dusted blinds and window sills, dusting, and vacuumed floors on the same checklist every visit. Book weekly, every two weeks, monthly, or one-time."
     />
   );
 }

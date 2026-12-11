@@ -96,12 +96,12 @@ const apartmentFaqs = [
   {
     question: "Do you charge extra for upstairs apartments, stairs, or elevator buildings?",
     answer:
-      "No. Flat-rate apartment and condo pricing is based on bedrooms, bathrooms, square footage, and cleaning tier. Simply include your unit number, floor, gate or call-box code, and visitor parking directions when booking so our crew can load compact HEPA vacuums and supplies smoothly.",
+      "No. Flat-rate apartment and condo pricing is based on bedrooms, bathrooms, square footage, and cleaning tier. Simply include your unit number, floor, gate or call-box code, and visitor parking directions when booking so our crew can load compact professional vacuums and supplies smoothly.",
   },
   {
     question: "What is included in an empty-apartment move-out clean?",
     answer:
-      "Our Essentials Turnover move-out clean covers the vacant unit room by room, including cleared kitchen and bathroom cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, doors, baths, kitchen surfaces, dry blind dusting, and floors. Complete Out-the-Door adds inside fridge ($35), inside oven ($45), and auto-sized interior windows and tracks ($9/window).",
+      "Our Essentials Turnover move-out clean covers the vacant unit room by room, including cleared kitchen and bathroom cabinets, drawers, pantry shelves, and closets inside and out, plus baseboards, doors, baths, kitchen surfaces, blind dusting, and floors. Complete Out-the-Door adds inside fridge ($35), inside oven ($45), and auto-sized interior windows and tracks ($9/window).",
   },
   {
     question: "Do you guarantee I will get my apartment security deposit back?",
@@ -141,7 +141,7 @@ export default function ApartmentCleaningFresnoPage() {
       {/* Section 1: Hero + Real New Star Photo + PricePicker */}
       <SiteHero
         title="Apartment and condo cleaning in Fresno and Clovis"
-        description="Upfront flat-rate cleaning for apartments, lofts, and condos across Fresno and Clovis with all supplies, portable HEPA vacuums, and dry blind dusting included."
+        description="Upfront flat-rate cleaning for apartments, lofts, and condos across Fresno and Clovis with all supplies, portable vacuums, and blind dusting included."
         photo={bathroomResultPhotos[1]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
@@ -189,7 +189,7 @@ export default function ApartmentCleaningFresnoPage() {
             </h2>
             <p className="site-intro">
               Apartments, lofts, and attached condos bring tight parking, elevator timing, and
-              concentrated kitchen and bath wear. Our crews arrive with portable HEPA equipment and
+              concentrated kitchen and bath wear. Our crews arrive with portable cleaning equipment and
               follow the exact entry instructions you share at booking.
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function ApartmentCleaningFresnoPage() {
               </h3>
               <p className="max-w-prose text-base leading-relaxed text-slate">
                 Multi-level buildings need compact tools that navigate narrow hallways, stairs, and
-                elevators cleanly. We bring corded and portable HEPA vacuums, color-coded microfiber
+                elevators cleanly. We bring corded and portable vacuums, color-coded microfiber
                 cloths, and non-abrasive mineral descalers sized for apartment layouts.
               </p>
               <ul className="site-list">
@@ -237,7 +237,7 @@ export default function ApartmentCleaningFresnoPage() {
           <SectionActionPair
             ctaLocation="apartment_districts"
             phoneLocation="apartment_districts"
-            note="No stair or elevator fees; dry dusting of reachable blinds included on every visit."
+            note="No stair or elevator fees; dusting of reachable blinds included on every visit."
           />
         </div>
       </section>
@@ -273,7 +273,7 @@ export default function ApartmentCleaningFresnoPage() {
                     ${sampleAptMove.essentialsDollars}
                   </strong>
                   . Covers cleared kitchen and bath cabinets, drawers, pantry shelves, and closets
-                  inside and out, baseboards, door frames, bathroom descaling, dry blind dusting, and
+                  inside and out, baseboards, door frames, bathroom descaling, blind dusting, and
                   edge-to-edge floors.
                 </p>
               </div>

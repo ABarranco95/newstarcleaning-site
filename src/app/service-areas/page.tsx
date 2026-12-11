@@ -62,7 +62,7 @@ export default function ServiceAreasPage() {
     <div className="site-reference">
       <SiteHero
         title="House cleaning across Fresno, Clovis and Madera"
-        description="Pick your city or Fresno neighborhood for local pricing, housing notes, and open arrival windows. Supplies, HEPA vacuums, and dry blind dusting are included on every visit."
+        description="Pick your city or Fresno neighborhood for local pricing, housing notes, and open arrival windows. Supplies and blind dusting are included on every visit."
         photo={bathroomResultPhotos[1]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[{ label: "Home", href: "/" }]}

@@ -329,13 +329,13 @@ export default function PaidOfferLandingTemplate({
         <div className="home-wrap flex min-h-15 items-center justify-between gap-2 py-2 sm:gap-3">
           <div aria-label="New Star Cleaning" className="flex min-w-0 items-center gap-3">
             <Image
-              src="/brand/nsc-lockup-horizontal-reverse.svg"
+              src="/brand/nsc-lockup-horizontal.svg"
               alt="New Star Cleaning"
               width={640}
               height={150}
               className="paid-wordmark"
             />
-            <span className="paid-topbar-area hidden text-sm whitespace-nowrap text-white/80 md:inline">
+            <span className="paid-topbar-area hidden text-sm whitespace-nowrap text-slate md:inline">
               {business.serviceAreaName}
             </span>
           </div>
@@ -368,22 +368,22 @@ export default function PaidOfferLandingTemplate({
                   {h1}
                 </h1>
 
-                {/* Unboxed inline 5.0 Google / Insured / 24-Hr ledger on clean air */}
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate">
+                {/* Unboxed inline 5.0 Google / Local & insured / 24-hour re-clean ledger on clean air */}
+                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate sm:mt-3 sm:gap-x-3 sm:text-sm">
                   <GoogleRating />
                   <span aria-hidden="true" className="h-3.5 w-px bg-hairline" />
                   <span className="font-bold text-ink">
-                    {isCommercial ? "Liability Insured, COI on Request" : "Liability Insured"}
+                    {isCommercial ? "Local & insured (COI on request)" : "Local & insured"}
                   </span>
                   <span aria-hidden="true" className="h-3.5 w-px bg-hairline" />
                   <span className="font-bold text-ink">
-                    {isCommercial ? "Month-to-Month" : "24-Hr Re-Clean"}
+                    {isCommercial ? "Month-to-Month" : "24-hour re-clean promise"}
                   </span>
                 </div>
 
-                <p className="paid-subhead mt-3 text-base leading-relaxed text-slate">{subhead}</p>
+                <p className="paid-subhead mt-2 text-sm leading-snug text-slate sm:mt-3 sm:text-base sm:leading-relaxed">{subhead}</p>
 
-                <ul className="mt-3.5 grid gap-1.5 text-sm font-bold text-ink sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
+                <ul className="mt-2.5 hidden gap-1.5 text-sm font-bold text-ink sm:mt-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
                   {proofRow.map((point) => (
                     <li key={point} className="inline-flex items-center gap-2">
                       <Icon name="check" className="h-4 w-4 shrink-0 text-primary" />

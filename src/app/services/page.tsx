@@ -50,7 +50,7 @@ const comparisonMatrix = [
     tier: "Standard & recurring",
     pricing: "Flat rate by home size",
     cadence: "One-time, weekly (-20%), bi-weekly (-15%), monthly (-10%)",
-    focus: "Kitchen counters, stovetop, microwave interior, bathrooms, dusting, dry-dusted blinds, and HEPA floors",
+    focus: "Kitchen counters, stovetop, microwave interior, bathrooms, dusting, dusted blinds, and vacuumed and mopped floors",
   },
   {
     tier: "Deep cleaning",
@@ -72,7 +72,7 @@ const guides = [
     short: "Standard",
     name: "Recurring and standard cleaning",
     photo: homeResultPhotos[2],
-    fit: "Keep up with the rooms you use every day. Includes kitchens, bathrooms, dusting, dry dusting of reachable blinds and window sills, and HEPA-vacuumed and mopped floors with all supplies brought by our crew.",
+    fit: "Keep up with the rooms you use every day. Includes kitchens, bathrooms, dusting of furniture, reachable blinds and window sills, and vacuumed and mopped floors with all supplies brought by our crew.",
     pick: "For an already-maintained home, once or on a weekly, bi-weekly, or monthly schedule with no contracts. If there is heavy buildup, start with a deep clean.",
   },
   {
@@ -88,7 +88,7 @@ const guides = [
     short: "Move-out",
     name: "Move-in / move-out cleaning",
     photo: emptyHomeResultPhotos[5],
-    fit: "Essentials Turnover cleans the empty home: kitchens, bathrooms, edge-to-edge floors, baseboards, dry-dusted blinds, and empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out.",
+    fit: "Essentials Turnover cleans the empty home: kitchens, bathrooms, edge-to-edge floors, baseboards, dusted blinds, and empty kitchen and bath cabinets, drawers, pantry shelves, and closets inside and out.",
     pick: "For moving out, moving in, or rental turnovers. Add Complete Out-the-Door in 1 click to bundle Inside Fridge ($35), Inside Oven ($45), and Auto-Sized Interior Windows and Tracks ($9/window). We cannot promise a deposit return.",
   },
 ] as const;
@@ -132,7 +132,7 @@ const specialtyRoutes = [
     meta: "Weekly, bi-weekly, or monthly schedules with zero contracts",
     title: "Recurring maid service in Fresno and Clovis",
     description:
-      "Consistent recurring home upkeep with recurring savings after your baseline first visit and all supplies, HEPA vacuums, and dry blind dusting included.",
+      "Consistent recurring home upkeep with recurring savings after your baseline first visit and all supplies and blind dusting included.",
     cta: "See recurring maid service",
   },
   {
@@ -328,8 +328,8 @@ export default function ServicesPage() {
         </div>
 
         <p className="home-service-notes">
-          Every visit brings all professional supplies, color-coded microfiber cloths, HEPA-grade
-          vacuums, and dry dusting of reachable blinds and window sills. Oven and fridge interiors,
+          Every visit brings all professional supplies, color-coded microfiber cloths, cleaning
+          equipment, and dusting of reachable blinds and window sills. Oven and fridge interiors,
           interior window glass, reachable window tracks, heavy hand-washed blind slats ($15/set),
           and carpet shampooing are optional add-ons. Cabinet interiors are optional for standard
           and deep cleaning (included when empty on move-out). Price depends on size, condition,

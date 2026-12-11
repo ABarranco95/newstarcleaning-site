@@ -130,7 +130,7 @@ const addonMenuRows = [
     name: FRESNO_ADDON_CATALOG.blinds.name,
     price: `$${FRESNO_ADDON_CATALOG.blinds.dollars}/set`,
     unit: "per heavy set",
-    detail: "Hand-washing for stained or greasy slats. Dry dusting of reachable blinds is already included free on every visit.",
+    detail: "Hand-washing for stained or greasy slats. Regular dusting of reachable blinds is already included free on every visit.",
   },
   {
     name: "Empty Cabinets & Drawers",

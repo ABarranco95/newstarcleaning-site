@@ -25,7 +25,7 @@ export default function FirstDeep20LandingPage() {
         sourceTag="meta_paid_lp"
         mode="residential"
         h1="20% off your first clean in Fresno, Clovis & Madera"
-        subhead="Showers, baseboards, vents, kitchens, and floors scrubbed by our insured local crews with all supplies and HEPA vacuums included."
+        subhead="Showers, baseboards, vents, kitchens, and floors scrubbed by our insured local crews with all cleaning supplies included."
         proofRow={[
           "Open Mon-Sat with flexible scheduling",
           "Nothing due today; pay only after cleaning",

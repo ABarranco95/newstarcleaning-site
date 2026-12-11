@@ -35,6 +35,7 @@ interface AddOnCard {
   name: string;
   priceLabel: string;
   detail: string;
+  plainDetail?: string;
   moveOutIncluded?: boolean;
 }
 
@@ -151,6 +152,7 @@ const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
     name: "Full Move-Out (adds oven, fridge & interior windows)",
     priceLabel: "Move-Out bundle",
     detail: `Adds Inside Refrigerator (+$${FRESNO_ADDON_CATALOG.inside_fridge.dollars}), Inside Oven (+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}), and interior window glass & tracks (+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window) on top of Standard Move-Out.`,
+    plainDetail: "Adds Inside Refrigerator, Inside Oven, and interior window glass & tracks on top of Standard Move-Out.",
   },
   {
     name: "Inside oven",
@@ -166,6 +168,7 @@ const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
     name: "Interior windows (glass + tracks)",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.interior_windows_full.dollars}/window`,
     detail: `Included in our Full Move-Out option, or add +$${FRESNO_ADDON_CATALOG.interior_windows_glass.dollars}/window glass only and +$${FRESNO_ADDON_CATALOG.window_tracks.dollars}/window tracks within normal reach.`,
+    plainDetail: "Included in our Full Move-Out option, or request glass only or tracks within normal reach with your quote.",
   },
   {
     name: "Heavy blind cleaning (hand-washed)",
@@ -182,6 +185,7 @@ const ADDON_ITEMS: ReadonlyArray<AddOnCard> = [
     name: "Carpet shampooing",
     priceLabel: `+$${FRESNO_ADDON_CATALOG.carpet_shampoo_room.dollars}/room`,
     detail: `Stairways +$${FRESNO_ADDON_CATALOG.carpet_shampoo_stairs.dollars} and hallways +$${FRESNO_ADDON_CATALOG.carpet_shampoo_hall.dollars} when requested before your visit.`,
+    plainDetail: "Available for rooms, stairways, and hallways when requested before your visit.",
   },
 ];
 
@@ -423,7 +427,7 @@ export default function InteractiveScopeExplorer({
                       {includedNow
                         ? "Inside cleared kitchen and bath cabinets, drawers, pantry shelves, and closets are included automatically in Empty Move-Out."
                         : hidePricing
-                          ? addon.detail.replace(/\s*\+\$\d+[^.,]*/g, "")
+                          ? addon.plainDetail ?? addon.detail
                           : addon.detail}
                     </p>
                   </div>
@@ -531,7 +535,9 @@ export default function InteractiveScopeExplorer({
             onClick={() => setActiveTab("addons")}
             className="min-h-10 shrink-0 cursor-pointer text-sm font-bold text-primary underline underline-offset-4 hover:text-ink"
           >
-            See oven (+${FRESNO_ADDON_CATALOG.inside_oven.dollars}) &amp; fridge (+${FRESNO_ADDON_CATALOG.inside_fridge.dollars}) add-ons
+            {hidePricing
+              ? "See oven & fridge add-ons"
+              : `See oven (+$${FRESNO_ADDON_CATALOG.inside_oven.dollars}) & fridge (+$${FRESNO_ADDON_CATALOG.inside_fridge.dollars}) add-ons`}
           </button>
         ) : null}
       </div>
