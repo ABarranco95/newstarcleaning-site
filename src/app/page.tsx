@@ -12,7 +12,6 @@ import HowItWorks from "@/components/HowItWorks";
 import Icon from "@/components/Icon";
 import InteractiveScopeExplorer from "@/components/InteractiveScopeExplorer";
 import PriceCtaBand from "@/components/PriceCtaBand";
-import ProofRow from "@/components/ProofRow";
 import ReviewCards from "@/components/ReviewCards";
 import ReviewCarouselShell from "@/components/ReviewCarouselShell";
 import TrustStrip from "@/components/TrustStrip";
@@ -41,7 +40,7 @@ const faqs = [
   {
     question: "How do I get a price?",
     answer:
-      "Pick your cleaning type, bedrooms, bathrooms, and home size in the calculator above for an instant Fresno and Clovis estimate, or enter your ZIP when booking online. You always see your confirmed total before you book.",
+      "Choose your cleaning and enter your bedroom and bathroom counts. Continue to online pricing for your exact total before booking, or request a phone quote.",
   },
   {
     question: "What is included in move-out vs regular cleaning?",
@@ -75,42 +74,55 @@ const faqs = [
   },
 ];
 
+const [featuredReview] = reviewsByIds(["anmol-r"]);
 const reviews = reviewsByIds([
-  "daumdatta",
   "daniel",
-  "daviana-j",
-  "kondor-m",
+  "merle-f",
   "kayla-c",
-  "nicholas-m",
+  "daviana-j",
+  "joseph-b",
+  "daumdatta",
 ]);
-const hero = bathroomResultPhotos[0];
+const hero = bathroomResultPhotos[1];
 const closingBedroom = homeResultPhotos[2];
 
 export default function Home() {
   return (
     <div className="home-reference">
-      {/* Section 1: Sunlit Sky Architectural Hero & Pricing Workbench */}
       <section className="fresno-hero" aria-labelledby="home-title">
         <div className="fresno-container fresno-hero-grid">
           <div className="fresno-hero-copy min-w-0">
-            <h1 id="home-title">Fresno, Clovis &amp; Madera house cleaning services</h1>
-
-            <ProofRow tone="light" />
-
+            <div className="home-local-proof">
+              <GoogleRating prominent />
+              <span>Hundreds of happy customers</span>
+            </div>
+            <h1 id="home-title">Top-rated house cleaning in Fresno</h1>
             <p className="fresno-hero-lead">
-              Local house cleaners in Fresno, Clovis, and Madera for recurring upkeep, deep cleans,
-              and move-outs with all supplies included.
+              We also clean homes in Clovis and Madera. Book online at your price or ask us for a phone quote.
             </p>
+            <div className="home-service-assurance">
+              <span><Icon name="shield" />Local &amp; insured</span>
+              <a href="#home-reviews-title">Read customer reviews</a>
+            </div>
           </div>
 
           <div className="fresno-hero-calc min-w-0">
             <Suspense fallback={<div className="fresno-calc-skeleton">Loading instant estimate</div>}>
               <FresnoInstantPriceCalculator
                 id="quote"
-                                source="home_hero_calc"
+                source="home_hero_calc"
+                onlinePricing
                 compact
               />
             </Suspense>
+            {featuredReview && (
+              <figure className="home-proof-quote">
+                <blockquote>“{featuredReview.text}”</blockquote>
+                <figcaption>
+                  <strong>{featuredReview.author}</strong> · Google review, {featuredReview.label}
+                </figcaption>
+              </figure>
+            )}
           </div>
 
           <div className="fresno-hero-showcase min-w-0">
@@ -123,7 +135,7 @@ export default function Home() {
                   sizes="(min-width: 1024px) 580px, 100vw"
                 />
               </div>
-              <figcaption className="ns-sr">{hero.caption} - New Star work</figcaption>
+              <figcaption className="ns-sr">{hero.caption} by New Star Cleaning</figcaption>
             </figure>
 
             <div className="fresno-hero-bar">
@@ -164,7 +176,7 @@ export default function Home() {
           <div className="fresno-section-head">
             <div>
               <h2 id="home-reviews-title" className="fresno-h2">
-                What Fresno and Clovis homeowners say
+                What our customers noticed
               </h2>
             </div>
             <GoogleRating prominent />
@@ -174,7 +186,7 @@ export default function Home() {
           </ReviewCarouselShell>
           <div className="fresno-editorial-strip fresno-editorial-strip--seamless">
             <p className="fresno-editorial-note">
-              Firm flat-rate quote confirmed upfront before arrival, with zero surprise add-ons.
+              Missed something on your checklist? Tell us within 24 hours and we’ll come back at no charge.
             </p>
             <div className="fresno-editorial-actions">
               <a href="#quote" className="fresno-editorial-cta">
@@ -312,7 +324,7 @@ export default function Home() {
           </div>
 
           <Suspense fallback={null}>
-            <HomeServices photos={{ "deep-cleaning": bathroomResultPhotos[1] }}>
+            <HomeServices>
               <p className="home-service-notes">
                 Empty cabinet, drawer, and closet interiors are included in move-in / move-out
                 cleaning. Oven and fridge interiors, interior window glass, heavy hand-washed blind

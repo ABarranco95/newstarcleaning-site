@@ -147,8 +147,8 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
   house: {
     eyebrow: "Local house cleaning",
     h1: (city) => `House cleaning in ${city}`,
-    subhead: (city) =>
-      `Dependable local cleaners in ${city} for a one-time reset or regular visits, with straightforward flat-rate quotes before we book.`,
+    subhead: () =>
+      "We clean the kitchen and bathrooms, dust reachable surfaces and finish the floors. Book once or choose a regular visit.",
     serviceDefault: "Not sure yet",
     formTitle: "Tell us a little about the house",
     scope: {
@@ -872,6 +872,7 @@ export default function GoogleAdsLandingPageClient({
                 />
               ) : (
                 <PaidSearchQuoteForm
+                  onlinePricing={!isFirstDeep20Offer}
                   key={intentKey}
                   source="google-ads"
                   title={intent.formTitle}
@@ -879,8 +880,8 @@ export default function GoogleAdsLandingPageClient({
                   lane={lane || intentKey}
                   defaultService={intent.serviceDefault}
                   lockService={lockServiceForIntent}
-                  defaultFrequency={bookingFrequency}
-                  isRecurringLane={intentKey === "recurring"}
+                  defaultFrequency={intentKey === "house" ? "one-time" : bookingFrequency}
+                  isRecurringLane={intentKey === "recurring" || intentKey === "house"}
                 />
               )}
               <div className="paid-under-form">

@@ -1,4 +1,4 @@
-/* Self-contained Pure Flow A 2-Step Quote Card (Sunlit Sapphire — New Star Cleaning).
+/* Self-contained Residential price and quote choices (Sunlit Sapphire — New Star Cleaning).
    Designed so Step 1 + Primary CTA sit cleanly above the fold on 390x844 mobile and 1440x900 desktop. */
 
 .paid-flow-form,
@@ -506,7 +506,7 @@
   .paid-flow-form,
   .paid-reference .paid-flow-form {
     padding: 10px 12px;
-    scroll-margin-top: 10px;
+    scroll-margin-top: calc(var(--header-h, 64px) + 22px);
   }
 
   .paid-flow-form .qf-head,
@@ -682,4 +682,115 @@
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 12px 12px;
+}
+/* Direct pricing and assisted quotes share one set of home details. */
+.paid-flow-form .paid-layout-pair.paid-specs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paid-flow-form .qf-actions .paid-book-now {
+  min-height: 50px;
+  gap: .55em;
+  white-space: normal;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+.paid-flow-form .qf-actions .paid-choice-note {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: .84rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.paid-flow-form .paid-request {
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  color: var(--color-primary-light);
+  background: var(--color-on-primary);
+  padding: .5rem;
+  font-size: .91rem;
+  line-height: 1.25;
+  font-weight: 700;
+  cursor: pointer;
+}
+.paid-flow-form .paid-request:hover { text-decoration: underline; }
+.paid-flow-form .paid-request:focus-visible,
+.paid-flow-form .paid-book-now:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.paid-flow-form .paid-buildup-chip span { font-size: .82rem; }
+
+/* Online price path only. Keep the caller's alternate path readable but secondary. */
+.paid-reference:has(.paid-price-path) .paid-hero-copy .paid-h1 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+}
+.paid-reference:has(.paid-price-path) .paid-hero-copy .paid-subhead {
+  max-inline-size: 54ch;
+  text-wrap: pretty;
+}
+.paid-reference .paid-price-path .paid-quote-head {
+  background: var(--color-on-primary);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.paid-reference .paid-price-path .paid-quote-head-row h2 {
+  font-size: clamp(1.125rem, 1.05rem + .45vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.paid-reference .paid-price-path .qf-label {
+  font-size: .875rem;
+  color: var(--color-ink);
+}
+.paid-reference .paid-price-path .qf-input,
+.paid-reference .paid-price-path .paid-service-segments label,
+.paid-reference .paid-price-path .paid-inline-scope-change {
+  min-height: 48px;
+}
+.paid-reference .paid-price-path select.qf-input {
+  font-size: 1rem;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--color-ink);
+}
+.paid-reference .paid-price-path .paid-service-segments label:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.paid-reference .paid-price-path .qf-actions .paid-book-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.125rem;
+  font-size: 1rem;
+  min-height: 52px;
+  border-radius: 8px;
+}
+.paid-reference .paid-price-path .paid-book-now:hover { background: var(--color-primary-light); }
+.paid-reference .paid-price-path .qf-actions .paid-choice-note {
+  color: var(--color-ink-soft);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.paid-reference .paid-price-path .paid-request {
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .9375rem;
+  padding-block: .75rem;
+}
+@media (max-width: 23rem) {
+  .paid-reference .paid-price-path .paid-service-segments label { padding-inline: .125rem; }
+  .paid-reference .paid-price-path .paid-layout-pair select.qf-input { padding-inline: .4rem; }
 }

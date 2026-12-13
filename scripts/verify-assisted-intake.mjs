@@ -9,7 +9,11 @@ import { createHash, randomUUID } from "node:crypto";
 import ts from "typescript";
 
 const site = process.cwd();
-const apex = path.resolve(process.argv[2] || process.env.APEX_CRM_PATH || path.join(site, "../projects/apex-crm"));
+const explicitApex = process.argv[2] || process.env.APEX_CRM_PATH;
+const apex = explicitApex ? path.resolve(explicitApex) : ["../projects/apex-crm", "../../../projects/apex-crm"]
+  .map((relative) => path.resolve(site, relative))
+  .find((candidate) => existsSync(path.join(candidate, "lib/lead-intake-contract.ts")));
+assert(apex, "Apex checkout not found: supply its read-only path");
 assert(existsSync(path.join(apex, "lib/lead-intake-contract.ts")), "Pass the read-only Apex checkout as the first argument");
 const now = "2026-09-20T06:30:00.000Z"; // Still September 19 in Pacific.
 class TestDate extends Date {

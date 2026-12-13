@@ -16,6 +16,7 @@ export type RealWorkPair = {
   label: string;
 };
 
+
 export const kitchenSurfacesPhoto: RealWorkPhoto = {
   src: "/photos/real-work/kitchen-surfaces-new-star.webp",
   alt: "Kitchen with wood cabinets, granite counters, stainless appliances, and a tile floor",
@@ -275,7 +276,7 @@ export const jettedTubPair: RealWorkPair = {
   },
   after: {
     src: "/images/before-after/jetted-tub-after.webp",
-    alt: "The same jetted garden bathtub scrubbed clean and bright after New Star deep cleaning",
+    alt: "The same jetted garden bathtub after cleaning",
     caption: "Jetted tub & tile surround",
   },
   label: "Jetted tub basin and surround tile scrubbed free of heavy soap buildup.",
@@ -292,7 +293,7 @@ export const tealTileTubPair: RealWorkPair = {
     alt: "The same alcove bathtub and teal tile surround scrubbed clean after New Star cleaning",
     caption: "Bathtub & tile surround",
   },
-  label: "Tub basin, drain area, and surround tile detailed on a Fresno cleaning visit.",
+  label: "Tub basin and tile around the drain before and after cleaning.",
 };
 
 export const verifiedShowerCaddiesPair: RealWorkPair = {
@@ -362,7 +363,7 @@ export const luxuryBathPair: RealWorkPair = {
     alt: "The same primary bathroom with crystal-clear glass shower enclosure and clean freestanding tub after cleaning",
     caption: "Primary bath glass & tub",
   },
-  label: "Primary bath shower glass, marble tile, and freestanding tub detailed on a Fresno home clean.",
+  label: "Shower glass and freestanding tub in the same primary bathroom.",
 };
 
 export const fridgeInteriorPair: RealWorkPair = {
@@ -410,15 +411,15 @@ export const kitchenIslandPair: RealWorkPair = {
 export const moveoutKitchenPair: RealWorkPair = {
   before: {
     src: "/images/before-after/moveout-kitchen-before.webp",
-    alt: "Empty move-out kitchen with greasy stainless oven, soiled cabinet fronts, and dirty wood-look tile floor before cleaning",
-    caption: "Move-out kitchen before",
+    alt: "Empty kitchen with grease on the stainless oven and marks on the cabinet fronts and tile floor",
+    caption: "Kitchen before",
   },
   after: {
     src: "/images/before-after/moveout-kitchen-after.webp",
-    alt: "The same empty move-out kitchen with polished stainless appliances, wiped white cabinets, and gleaming tile floor after cleaning",
-    caption: "Move-out kitchen & floors",
+    alt: "The same kitchen after cleaning, showing the stainless oven and white cabinets",
+    caption: "Kitchen after",
   },
-  label: "Vacant move-out kitchen cabinets, counters, stainless exteriors, and tile floor cleaned for handoff.",
+  label: "Cabinet fronts and stainless appliance exteriors in an empty kitchen.",
 };
 
 export const verifiedBeforeAfterSets = {
@@ -426,7 +427,7 @@ export const verifiedBeforeAfterSets = {
     showerPanPair,
     luxuryBathPair,
     jettedTubPair,
-    verifiedShowerCaddiesPair,
+    tealTileTubPair,
     acVentPair,
     miniBlindsPair,
   ],

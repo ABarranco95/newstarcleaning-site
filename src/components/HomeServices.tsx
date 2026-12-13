@@ -171,7 +171,7 @@ export default function HomeServices({
                 </ul>
               </div>
               <div className="home-service-row-actions">
-                <Link href={`/?${query.toString()}#quote`} className="home-service-book">
+                <Link href={`/book-now?${query.toString()}#quote`} className="home-service-book">
                   Get a quote
                 </Link>
                 <Link href={`/services/${choice.slug}#whats-included`} className="home-text-link">

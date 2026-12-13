@@ -101,7 +101,13 @@ const validClarityProjectId =
     ? clarityProjectId
     : undefined;
 // Public URL only. No intake secret or customer form field belongs in a beacon.
-const apexFunnelUrl = process.env.NEXT_PUBLIC_APEX_CRM_BASE_URL?.replace(/\/$/, "");
+export function funnelDestination(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const origin = window.location.origin;
+  if (origin === "https://newstarcleaning.com" || origin === "https://www.newstarcleaning.com") return "https://book.newstarcleaning.com";
+  // Unbranded previews have no verified tenant. Keep both pricing and telemetry off.
+  return undefined;
+}
 const paidServices = new Set([
   "Standard recurring cleaning", "Deep cleaning", "Move-in / move-out cleaning",
   "Post-construction cleaning", "Office / commercial cleaning", "Not sure yet",
@@ -290,6 +296,7 @@ export function completedHome(form: Record<string, unknown>, low?: number, high?
 function sendPaidFunnelEvent(name: FunnelEventName, payload: FunnelEventPayload, context: FunnelVisitContext) {
   const validPath = /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/;
   const pagePath = payload.page && validPath.test(payload.page) ? payload.page : window.location.pathname;
+  const apexFunnelUrl = funnelDestination();
   if (!apexFunnelUrl || !validPath.test(pagePath) || !paidFunnelEvents.has(name)) return;
   try {
     // Exact fields only. The city input can contain ZIP/address/free text, so
@@ -313,7 +320,9 @@ function sendPaidFunnelEvent(name: FunnelEventName, payload: FunnelEventPayload,
         ? Math.min(600, Math.max(0, Math.round(payload.secondsOnPage!))) : undefined,
       sessionId: paidSessionId(),
       attribution: funnelAttribution(),
-      home: ["price_view", "quote_step_complete", "booking_cta_click", "booking_handoff_started"].includes(name) ? payload.home : undefined,
+      home: name === "price_view" && payload.home
+        ? { priceLowCents: payload.home.priceLowCents, priceHighCents: payload.home.priceHighCents }
+        : ["quote_step_complete", "booking_cta_click", "booking_handoff_started"].includes(name) ? payload.home : undefined,
       occurredAt: new Date().toISOString(),
     });
     const url = `${apexFunnelUrl}/api/public/funnel-events`;

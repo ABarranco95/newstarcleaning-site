@@ -137,15 +137,34 @@ suspendSearch = false;
 incomingSearch = "";
 
 const work = render("src/app/our-work/page.tsx");
-const photoLinks = anchors(work).filter((entry) => entry.href?.startsWith("/photos/"));
-const photoImages = [...work.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]).filter((tag) => imageSource(tag).startsWith("/photos/"));
-equal(photoLinks.length, 24, "All 24 gallery photos have enlargement links");
-equal(new Set(photoLinks.map((entry) => entry.href)).size, 24, "No repeated enlargement destination substitutes for a missing photo");
-equal(photoImages.length, 24, "All 24 photo frames render");
-equal(new Set(photoImages.map(imageSource)).size, 24, "All 24 photo frames are distinct");
+const isWorkPhoto = (src) => src?.startsWith("/photos/") || src?.startsWith("/images/before-after/");
+const photoLinks = anchors(work).filter((entry) => isWorkPhoto(entry.href));
+// The live slider shows the active comparison above the linked index. It is
+// deliberately a second view of a pair, not two extra gallery originals.
+const registry = load("src/lib/realWorkPhotos.ts");
+const expectedPairs = [
+  registry.jettedTubPair,
+  { before: { src: "/photos/before1.jpg" }, after: { src: "/photos/after1.jpg" } },
+  registry.tubSurroundPair, registry.ventDetailPair,
+  registry.ovenInteriorPair, registry.refrigeratorFullPair,
+];
+const comparisonCount = expectedPairs.length * 2;
+const roomCount = 14;
+const total = comparisonCount + roomCount;
+const allImages = [...work.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]).filter((tag) => isWorkPhoto(imageSource(tag)));
+const preview = allImages.filter((tag) => attributes(tag).class?.split(" ").includes("work-slider-img"));
+equal((work.match(/class="work-hero-comparison"/g) || []).length, 1, "One stand-alone comparison leads the gallery");
+equal(preview.map(imageSource), [expectedPairs[1].after.src, expectedPairs[1].before.src], "Slider stacks the actual before over its matching after");
+const photoImages = allImages.filter((image) => !preview.includes(image));
+equal(photoLinks.length, total, "All paired and standalone photos have enlargement links");
+equal(new Set(photoLinks.map((entry) => entry.href)).size, total, "No repeated enlargement destination substitutes for a missing photo");
+equal(photoImages.length, total, "Every linked frame renders");
+equal(new Set(photoImages.map(imageSource)).size, total, "All linked frames are distinct");
 equal([...new Set(photoImages.map(imageSource))].sort(), photoLinks.map((entry) => entry.href).sort(), "Every rendered photo has its own full-size destination");
-equal(new Set(photoLinks.map((entry) => entry["aria-label"])).size, 24, "All enlargement links have distinct descriptive accessible names");
+equal(new Set(photoLinks.map((entry) => entry["aria-label"])).size, total, "All enlargement links have distinct descriptive accessible names");
+equal((work.match(/class="work-open-viewer"/g) || []).length, roomCount, "Each room retains a separate in-page gallery control");
 for (const entry of photoLinks) {
+  check(!entry.href.includes("/real-work/pairs/"), "Watermarked exports stay out of the gallery");
   equal(entry.target, "_blank", `${entry.href}: opens photo separately`);
   check(entry.rel?.includes("noopener") && entry.rel?.includes("noreferrer"), `${entry.href}: safe new-tab rel`);
   check(/^View full-size photo: .+ \(opens new tab\)$/.test(entry["aria-label"]), `${entry.href}: accessible purpose and new-tab warning`);
@@ -161,15 +180,10 @@ for (const entry of photoLinks) {
   check(metadata.width > 0 && metadata.height > 0, `${entry.href}: real image decodes`);
 }
 
-const registry = load("src/lib/realWorkPhotos.ts");
-const expectedPairs = [
-  { before: { src: "/photos/before1.jpg" }, after: { src: "/photos/after1.jpg" } },
-  registry.ovenBuildupPair, registry.tubSurroundPair, registry.refrigeratorFullPair, registry.ventDetailPair,
-];
 const comparisonLinks = photoLinks.filter((entry) => entry.class?.split(" ").includes("work-pair-image"));
-equal(comparisonLinks.map((entry) => entry.href), expectedPairs.flatMap((pair) => [pair.before.src, pair.after.src]), "All five pairs retain their exact before/after source ordering");
-equal((work.match(/class="work-pair"/g) || []).length, 5, "Five semantic pair figures");
-equal((work.match(/<figure>\s*<figcaption>(Before|After)<\/figcaption>\s*<a /g) || []).length, 10, "All comparison frames retain figure/figcaption semantics");
+equal(comparisonLinks.map((entry) => entry.href), expectedPairs.flatMap((pair) => [pair.before.src, pair.after.src]), "All six pairs retain their exact before/after source ordering");
+equal((work.match(/class="work-pair"/g) || []).length, expectedPairs.length - 1, "Five slider subjects have semantic pair figures");
+equal((work.match(/<figure>\s*<figcaption>(Before|After)<\/figcaption>\s*<a /g) || []).length, comparisonCount, "All comparison frames retain figure/figcaption semantics");
 for (const [index, entry] of comparisonLinks.entries()) {
   check(entry["aria-label"].includes(index % 2 === 0 ? ", before cleaning" : ", after cleaning"), `${entry.href}: accessible before/after ordering`);
 }
@@ -185,6 +199,7 @@ for (const text of registryCopy(registry)) {
 for (const photo of [registry.kitchenSurfacesPhoto, registry.vanityDetailPhoto, ...registry.homeResultPhotos, ...registry.bathroomResultPhotos, ...registry.emptyHomeResultPhotos]) {
   check(!/\bbefore\b|\bafter\b|freshly|finished|\bresult\b/i.test(`${photo.alt} ${photo.caption}`), `${photo.src}: standalone photo does not invent chronology`);
 }
+check(/optional/i.test(registry.ovenInteriorPair.label) && /wear and staining.*remain/i.test(registry.ovenInteriorPair.label), "Rendered oven keeps pricing and wear caveats");
 check(/optional/i.test(registry.ovenBuildupPair.label), "Oven remains explicitly optional");
 check(/wear and staining.*remain/i.test(registry.ovenBuildupPair.label), "Oven remaining-wear caveat retained");
 check(/wear and staining.*remain/i.test(registry.underSinkCabinetPair.label), "Cabinet remaining-wear caveat retained");

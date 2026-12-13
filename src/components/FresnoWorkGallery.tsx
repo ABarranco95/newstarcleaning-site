@@ -124,17 +124,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
     }
   };
 
-  const selectPair = (index: number, scrollToStage = false) => {
+  const selectPair = (index: number) => {
     setActivePairIndex(index);
     setSliderPercent(50);
-    if (scrollToStage) {
-      const stageEl = document.getElementById("before-after");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      stageEl?.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    }
   };
 
   const activeLightboxPhoto =
@@ -163,7 +155,9 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
   useEffect(() => {
     if (lightboxIndex === null) return;
-    closeButtonRef.current?.focus();
+    if (!dialogRef.current?.contains(document.activeElement)) closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -194,6 +188,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxIndex, closeLightbox, showPrevPhoto, showNextPhoto]);
@@ -216,15 +211,14 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
             </p>
           </div>
 
-          <div className="work-pair-tabs" role="tablist" aria-label="Before and after surfaces">
+          <div className="work-pair-tabs" role="group" aria-label="Before and after surfaces">
             {pairs.map((item, idx) => {
               const selected = idx === activePairIndex;
               return (
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   onClick={() => selectPair(idx)}
                   className={`work-pair-tab${selected ? " is-active" : ""}`}
                 >
@@ -372,65 +366,36 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
 
           <div className="work-compact-pairs-wrap">
             <div className="work-pairs">
-              {pairs.map((item, sliderIdx) => (
+              {pairs.map((item) => (
                 <figure key={item.id} className="work-pair">
-                  <div className="work-pair-head">
+                  <figcaption className="work-pair-head">
                     <strong>{item.title}</strong>
                     <span>{item.scopeBadge}</span>
-                  </div>
+                  </figcaption>
                   <div className="work-pair-images">
-                    <a
-                      className="work-pair-image"
-                      href={item.before.src}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Compare ${item.title} before cleaning`}
-                      onClick={(e) => {
-                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                          e.preventDefault();
-                          selectPair(sliderIdx, true);
-                        }
-                      }}
-                    >
-                      <Image
-                        src={item.before.src}
-                        alt={item.before.alt}
-                        fill
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(min-width: 1024px) 220px, 44vw"
-                      />
-                      <span className="work-pair-corner work-pair-corner-before" aria-hidden="true">
-                        Before
-                      </span>
-                    </a>
-                    <a
-                      className="work-pair-image"
-                      href={item.after.src}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Compare ${item.title} after cleaning`}
-                      onClick={(e) => {
-                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                          e.preventDefault();
-                          selectPair(sliderIdx, true);
-                        }
-                      }}
-                    >
-                      <Image
-                        src={item.after.src}
-                        alt={item.after.alt}
-                        fill
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(min-width: 1024px) 220px, 44vw"
-                      />
-                      <span className="work-pair-corner work-pair-corner-after" aria-hidden="true">
-                        After
-                      </span>
-                    </a>
+                    {(["before", "after"] as const).map((side) => (
+                      <figure key={side}>
+                        <figcaption>{side === "before" ? "Before" : "After"}</figcaption>
+                        <a
+                          className="work-pair-image"
+                          href={item[side].src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View full-size photo: ${item.title}, ${side} cleaning (opens new tab)`}
+                        >
+                          <Image
+                            src={item[side].src}
+                            alt={item[side].alt}
+                            fill
+                            loading="lazy"
+                            decoding="async"
+                            sizes="(min-width: 1024px) 220px, 44vw"
+                          />
+                          <span className="work-view-photo" aria-hidden="true">View photo ↗</span>
+                        </a>
+                      </figure>
+                    ))}
                   </div>
-                  <figcaption className="ns-sr">{item.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -445,15 +410,14 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
       >
         <div className="work-filter-sticky">
           <div className="home-wrap work-filter-inner">
-            <div className="work-filter-tabs" role="tablist" aria-label="Filter room photos">
+            <div className="work-filter-tabs" role="group" aria-label="Filter room photos">
               {filterTabs.map((tab) => {
                 const selected = activeCategory === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
+                    aria-pressed={selected}
                     onClick={() => {
                       setActiveCategory(tab.id);
                       setLightboxIndex(null);
@@ -489,14 +453,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                   href={photo.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View full-size photo: ${photo.label}`}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-                      e.preventDefault();
-                      lastTriggerRef.current = e.currentTarget;
-                      setLightboxIndex(index);
-                    }
-                  }}
+                  aria-label={`View full-size photo: ${photo.label} (opens new tab)`}
                 >
                   <Image
                     src={photo.src}
@@ -507,9 +464,21 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                     sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 92vw"
                     className="work-photo-img"
                   />
+                  <span className="work-view-photo" aria-hidden="true">View photo ↗</span>
                 </a>
-                <figcaption className="ns-sr">
-                  {photo.label}: {photo.note}
+                <figcaption>
+                  <button
+                    className="work-open-viewer"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`Browse photos starting at ${photo.label}`}
+                    onClick={(event) => {
+                      lastTriggerRef.current = event.currentTarget;
+                      setLightboxIndex(index);
+                    }}
+                  >
+                    {photo.label}<span aria-hidden="true">›</span>
+                  </button>
                 </figcaption>
               </figure>
             ))}
@@ -588,7 +557,7 @@ export default function FresnoWorkGallery({ pairs, photos }: FresnoWorkGalleryPr
                 onClick={closeLightbox}
                 className="home-button"
               >
-                See your price
+                Get a quote for this service
               </Link>
             </div>
           </div>

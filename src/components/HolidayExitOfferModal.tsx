@@ -137,6 +137,8 @@ export default function HolidayExitOfferModal() {
 
   const openModal = useCallback(() => {
     if (isExcludedRoute || hasAlreadyShownOrSubmitted()) return;
+    // Do not put a second lead form over an active price or callback request.
+    if (document.querySelector('[data-flow-a-form="true"][data-active-step="2"], [data-flow-a-form="true"]:focus-within')) return;
     if (isInputFocused()) return;
 
     previousFocusRef.current =

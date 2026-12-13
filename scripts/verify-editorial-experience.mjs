@@ -54,7 +54,7 @@ function photoSources(html) {
   return [...new Set([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((match) => {
     const url = new URL(normalize(match[1]), "https://newstarcleaning.com");
     return url.searchParams.get("url") || url.pathname;
-  }).filter((src) => src.startsWith("/photos/")))];
+  }).filter((src) => src.startsWith("/photos/") || src.startsWith("/images/before-after/")))];
 }
 let assertions = 0;
 const home = render("src/app/page.tsx");
@@ -73,8 +73,13 @@ assert(home.includes('href="/our-work"')); assertions++;
 const workMetadata = load("src/app/our-work/page.tsx").metadata;
 assert.equal(workMetadata.alternates.canonical, "/our-work"); assertions++;
 assert(read("src/app/sitemap.ts").includes("/our-work")); assertions++;
-for (const part of ["tub-surround-before.webp", "tub-surround-after.webp", "oven-buildup-before.webp", "oven-buildup-after.webp"]) {
-  assert(workPhotos.some((src) => src.endsWith(part)), `Missing work proof ${part}`); assertions++;
+// Verify both halves of the actual watermark-free appliance and bath pairs.
+assert(!workPhotos.some((src) => src.includes("/real-work/pairs/")), "Retired watermarked originals must not be shown"); assertions++;
+for (const part of ["tub-surround-before.webp", "tub-surround-after.webp", "oven-interior-before.webp", "oven-interior-after.webp"]) {
+  const src = `/photos/real-work/paid/${part}`;
+  assert(workPhotos.includes(src), `Missing work proof ${src}`); assertions++;
+  const info = await sharp(`public${src}`).metadata();
+  assert(info.width && info.height && !info.exif && !info.xmp && !info.iptc, `Check derivative and metadata: ${src}`); assertions++;
 }
 const { services, getFullIncludedList } = load("src/lib/services.ts");
 const serviceResults = [];
@@ -82,13 +87,19 @@ for (const service of services) {
   const html = render("src/components/ServiceDetailPage.tsx", { service, h1: service.name });
   const photos = photoSources(html);
   assert(photos.length >= 4, `${service.slug}: only ${photos.length} distinct photos`); assertions++;
+  for (const src of photos) {
+    assert(existsSync(`public${src}`) && !src.includes("/real-work/pairs/"), `${service.slug}: missing or retired photo ${src}`); assertions++;
+  }
   for (const group of getFullIncludedList(service.slug)) {
     for (const item of group.items) {
       const encoded = renderToStaticMarkup(createElement("span", null, item)).replace(/^<span>|<\/span>$/g, "");
       assert(html.includes(encoded), `${service.slug}: missing cumulative scope ${item}`); assertions++;
     }
   }
-  assert(html.includes('id="quote"') && html.includes('id="whats-included"')); assertions++;
+  for (const anchor of ["quote", "price", "whats-included"]) {
+    assert.equal(html.split(`id="${anchor}"`).length - 1, 1, `${service.slug}: exactly one #${anchor}`); assertions++;
+  }
+  assert(!photos.some((src) => /shower-(?:caddies|detail)-/.test(src)), "Do not reuse the retired shower detail"); assertions++;
   serviceResults.push({ service: service.slug, photos: photos.length });
 }
 const derivative = "public/photos/real-work/kitchen-surfaces-new-star.webp";

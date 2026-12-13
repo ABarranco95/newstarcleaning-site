@@ -26,7 +26,7 @@ export default function PricePicker({
   return (
     <PaidSearchQuoteForm
       id={id === "price" ? "quote" : id}
-      secondaryAnchorId={id === "price" ? "price" : "quote"}
+      secondaryAnchorId={id === "price" || id === "quote" ? "price" : "quote"}
       endpoint="/api/lead"
       source={leadSource || source}
       defaultService={service}

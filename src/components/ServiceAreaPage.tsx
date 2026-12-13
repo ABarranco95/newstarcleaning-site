@@ -675,7 +675,6 @@ export default function ServiceAreaPage({
       </section>
 
       <section
-        id="quote"
         className="ns-moon-haze"
         aria-labelledby="area-closing-title"
       >

@@ -9,6 +9,7 @@ export interface FresnoInstantPriceCalculatorProps {
   directBookingUrl?: string | null;
   source?: string;
   compact?: boolean;
+  onlinePricing?: boolean;
   offer?: "first_deep_20";
   lockService?: boolean;
 }
@@ -22,13 +23,14 @@ function mapDefaultService(value?: "STANDARD" | "DEEP" | "MOVE_OUT"): string | u
 
 /**
  * Pure Flow A quote card (replaces legacy automated price calculator across organic pages).
- * Zero automated dollar prices shown before or after submit, and zero /book bypass links.
+ * Only opt-in placements offer the verified Apex handoff. No inline prices.
  */
 export default function FresnoInstantPriceCalculator({
   id = "quote",
   defaultService,
   defaultCity,
   source = "organic_home_quote",
+  onlinePricing = false,
   lockService = false,
 }: FresnoInstantPriceCalculatorProps) {
   return (
@@ -36,6 +38,7 @@ export default function FresnoInstantPriceCalculator({
       id={id === "price" ? "quote" : id}
       secondaryAnchorId={id === "price" ? "price" : "quote"}
       endpoint="/api/lead"
+      onlinePricing={onlinePricing}
       source={source}
       defaultService={mapDefaultService(defaultService)}
       lockService={lockService}

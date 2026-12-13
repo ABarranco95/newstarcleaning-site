@@ -81,6 +81,7 @@ vm.runInNewContext(emitted, {
       useRef: (current) => ({ current }),
       useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
     };
+    if (name === "next/link") return { default: "Link", __esModule: true };
     if (name === "next/navigation") return { useSearchParams: () => params };
     if (name === "@/lib/attribution") return { readFirstPaidTouch: () => stored, captureFirstPaidTouch: () => stored };
     if (name === "@/lib/conversionTracking") return { trackFunnelEvent: (event, payload) => events.push({ event, payload }), paidSessionId: () => "11111111-1111-4111-8111-111111111111" };
@@ -104,6 +105,13 @@ const render = runtimeModule.exports.default;
 let checks = 0;
 function check(condition, message) { assert(condition, message); checks++; }
 
+// An explicit booking CTA must not send the visitor or attribution to a foreign host.
+for (const baseUrl of ['https://booking.example.test/book', 'https://book.sevenoakscleaning.com/book', 'https://book.newstarcleaning.com/other', 'http://book.newstarcleaning.com/book', 'not-a-url']) {
+  const link = render({ baseUrl, service: 'Deep cleaning', zip: '93720' });
+  check(link.props.href === '/#quote' && !link.props.onClick, 'Unapproved destination must remain on the local quote path without transmitting data');
+}
+const clean = render({ baseUrl: 'https://book.newstarcleaning.com/book?phone=excluded&name=excluded&email=excluded&nsc_ht=excluded#excluded' });
+check(!clean.props.href.includes('excluded'), 'configured query strings may not carry customer data, an old token or fragment');
 for (const [service, city, frequency] of [
   ["Deep cleaning", "Clovis", undefined],
   ["Move-in / move-out cleaning", "Fresno", undefined],
@@ -112,10 +120,10 @@ for (const [service, city, frequency] of [
 ]) {
   params = new URLSearchParams("utm_source=google&gclid=current-test&name=DO_NOT_FORWARD&phone=DO_NOT_FORWARD&email=DO_NOT_FORWARD");
   stored = { gclid: "stored-test", utm_campaign: "saved-test", fbclid: "saved-social-test" };
-  const anchor = render({ baseUrl: "https://booking.example.test/book", service, city, frequency, sourcePage: "/google-ads", ctaLocation: "test" });
+  const anchor = render({ baseUrl: "https://book.newstarcleaning.com/book", service, city, frequency, sourcePage: "/google-ads", ctaLocation: "test" });
   const url = new URL(anchor.props.href);
   check(anchor.type === "a" && !anchor.props.target, "booking uses an ordinary same-tab anchor; modifier-click remains browser-native");
-  check(url.pathname === "/book" && url.origin === "https://booking.example.test", "configured booking destination is unchanged");
+  check(url.pathname === "/book" && url.origin === "https://book.newstarcleaning.com", "configured booking destination is unchanged");
   check(url.searchParams.get("gclid") === "current-test" && url.searchParams.get("utm_campaign") === "saved-test" && url.searchParams.get("fbclid") === "saved-social-test", "current campaign attribution wins, missing first-touch values survive");
   check(url.searchParams.get("nsc_service") === (service || null) && url.searchParams.get("nsc_city") === (city || null) && url.searchParams.get("nsc_frequency") === (frequency || null), "service/city/frequency are carried exactly, not guessed");
   check(!["name", "phone", "email", "nsc_handoff"].some((key) => url.searchParams.has(key)), "personal query values are excluded; handoff is not minted at render time");
@@ -129,7 +137,7 @@ for (const [service, city, frequency] of [
 }
 const portalModule = { exports: {} };
 params = new URLSearchParams("zip=93711&market=fresno");
-const regionalLink = render({ baseUrl: "https://booking.example.test/book?zip=93711", service: "Deep cleaning", zip: "93720", sqft: "1500", bedrooms: "3", bathrooms: "2" });
+const regionalLink = render({ baseUrl: "https://book.newstarcleaning.com/book?zip=93711", service: "Deep cleaning", zip: "93720", sqft: "1500", bedrooms: "3", bathrooms: "2" });
 const regionalUrl = new URL(regionalLink.props.href);
 check(["zip", "nsc_zip"].every(key => regionalUrl.searchParams.get(key) === "93720") && ["market", "nsc_market"].every(key => regionalUrl.searchParams.get(key) === "fresno") && regionalUrl.searchParams.get("nsc_sqft") === "1500" && regionalUrl.searchParams.get("nsc_beds") === "3" && regionalUrl.searchParams.get("nsc_baths") === "2", "explicit ZIP, home size, and Fresno market reach ordinary booking URLs in canonical and legacy hint fields");
 const bookingEnv = { NEXT_PUBLIC_DIRECT_BOOKING_URL: "" };

@@ -15,12 +15,9 @@
     padding-inline: 20px;
   }
 
-  /* Band 1: Sunlit Sky-to-Paper Architectural Hero Stage */
   .home-reference .fresno-hero {
     overflow-x: clip;
-    background:
-      radial-gradient(760px circle at 84% 12%, rgb(37 99 235 / 0.10), transparent 68%),
-      linear-gradient(180deg, #eaf2fd 0%, #f4f8fd 52%, #ffffff 100%);
+    background: var(--color-paper);
     color: var(--color-ink);
     border-bottom: 1px solid var(--color-hairline);
   }
@@ -56,9 +53,9 @@
 
   .home-reference .fresno-hero h1 {
     margin-top: 0;
-    max-width: 17.5ch;
+    max-width: 19ch;
     font-family: var(--font-display);
-    font-size: clamp(1.92rem, 1.5rem + 2vw, 3.45rem);
+    font-size: clamp(2rem, 10.6vw, 3.625rem);
     line-height: 1.07;
     letter-spacing: -0.03em;
     font-weight: 700;
@@ -66,27 +63,47 @@
     text-wrap: balance;
   }
 
-  .home-reference .fresno-hero .ns-proof-row {
-    margin-top: 10px;
-    min-width: 0;
-    max-width: 100%;
+  .home-local-proof,
+  .home-service-assurance,
+  .home-service-assurance span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 18px;
+    font-weight: 700;
+    color: var(--color-ink);
   }
 
-  .home-reference .fresno-hero .ns-trust-strip {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    gap: 4px 10px;
-    font-size: 13.5px;
-    min-width: 0;
-    max-width: 100%;
+  .home-local-proof {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .home-reference .home-local-proof .ns-rating-badge { font-size: 1rem; }
+  .home-reference .home-local-proof .ns-rating-g { width: 24px; height: 24px; }
+  .home-reference .home-local-proof .ns-rating-stars svg { width: 17px; height: 17px; }
+  .home-local-proof .ns-rating-score { font-size: 1.25rem; }
+
+  .home-service-assurance {
+    margin-top: 6px;
+    font-size: .9375rem;
+  }
+
+  .home-service-assurance span { gap: 6px; }
+  .home-service-assurance .ns-icon { width: 18px; height: 18px; }
+  .home-service-assurance a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .home-reference .fresno-hero-lead {
     margin-top: 10px;
     max-width: 52ch;
-    font-size: 15.5px;
+    font-size: 1.0625rem;
     line-height: 1.52;
     font-weight: 400;
     color: var(--color-slate);
@@ -196,7 +213,6 @@
     display: none;
   }
 
-  /* Sleek 16:10 Real Fresno Transformation Showcase (16px radius, soft sky mat) */
   .home-reference .fresno-hero-showcase {
     grid-area: showcase;
     display: grid;
@@ -211,10 +227,37 @@
     margin: 0;
     min-width: 0;
     box-sizing: border-box;
-    padding: 6px;
-    border-radius: 16px;
-    border: 1px solid var(--color-hairline);
-    background: color-mix(in oklab, var(--color-band-subtle) 68%, var(--color-paper));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+
+  .home-proof-quote {
+    margin: 22px 0 0;
+    border-inline-start: 3px solid var(--color-primary);
+    padding-inline-start: 18px;
+  }
+
+  .home-proof-quote blockquote {
+    margin: 0;
+    font: 700 clamp(1.25rem, 2vw, 1.625rem)/1.26 var(--font-display);
+    letter-spacing: -.015em;
+    color: var(--color-ink);
+    text-wrap: pretty;
+  }
+
+  .home-proof-quote figcaption {
+    margin-top: 10px;
+    font-size: .9375rem;
+    color: var(--color-slate);
+  }
+
+  #home-reviews-title { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+  @media (width < 360px) {
+    .home-reference .home-local-proof .ns-rating-badge { gap: 4px; font-size: .9375rem; }
+    .home-service-assurance { gap: 2px 10px; font-size: .875rem; }
   }
 
   .home-reference .fresno-hero .hx-photo-frame {
@@ -222,7 +265,7 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-radius: 11px;
+    border-radius: 0;
     border: 0;
     background: var(--color-band-subtle);
   }
@@ -730,10 +773,6 @@
 
     .home-reference .fresno-hero-copy {
       max-width: 590px;
-    }
-
-    .home-reference .fresno-hero .ns-proof-row {
-      margin-top: 12px;
     }
 
     .home-reference .fresno-hero-lead {

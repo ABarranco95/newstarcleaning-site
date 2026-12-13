@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { socialMetadata } from "@/lib/socialMeta";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -8,7 +9,6 @@ import FresnoWorkGallery, {
   type FresnoGalleryPhoto,
 } from "@/components/FresnoWorkGallery";
 import GoogleRating from "@/components/GoogleRating";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import Icon from "@/components/Icon";
 import MarketPhone from "@/components/MarketPhone";
@@ -17,7 +17,7 @@ import ReviewCards from "@/components/ReviewCards";
 import SiteHero from "@/components/SiteHero";
 import {
   bathroomResultPhotos,
-  cooktopGratesPair,
+  jettedTubPair,
   emptyHomeResultPhotos,
   homeResultPhotos,
   kitchenSurfacesPhoto,
@@ -32,12 +32,12 @@ import "./our-work.css";
 export const metadata: Metadata = {
   title: { absolute: "Before & After Cleaning Photos Fresno | New Star" },
   description:
-    "Inspect real, unedited before-and-after cleaning photos from Fresno, Clovis & Madera appointments: showers, tubs, cooktops, vents, ovens, and fridges.",
+    "Compare real shower, bathtub and appliance photos from New Star Cleaning. See what’s included and which details to request separately.",
   alternates: { canonical: "/our-work" },
   ...socialMetadata({
     title: "Before & After Cleaning Photos Fresno | New Star",
     description:
-      "Inspect real, unedited before-and-after cleaning photos from Fresno, Clovis & Madera appointments: showers, tubs, cooktops, vents, ovens, and fridges.",
+      "Compare real shower, bathtub and appliance photos from New Star Cleaning. See what’s included and which details to request separately.",
     url: "https://newstarcleaning.com/our-work",
   }),
 };
@@ -64,17 +64,6 @@ const pairs: FresnoBeforeAfterPair[] = [
     serviceSlug: "deep-cleaning",
     before: { src: tubSurroundPair.before.src, alt: tubSurroundPair.before.alt },
     after: { src: tubSurroundPair.after.src, alt: tubSurroundPair.after.alt },
-  },
-  {
-    id: "gas-cooktop",
-    pillLabel: "Cooktop",
-    title: "Gas cooktop and grates",
-    scopeBadge: "Included in all visits",
-    caption:
-      "Cooktop enamel, burner grates, and control knobs cleaned during a New Star appointment.",
-    serviceSlug: "standard-cleaning",
-    before: { src: cooktopGratesPair.before.src, alt: cooktopGratesPair.before.alt },
-    after: { src: cooktopGratesPair.after.src, alt: cooktopGratesPair.after.alt },
   },
   {
     id: "vent-cover",
@@ -260,19 +249,46 @@ export default function OurWorkPage() {
       <div className="work-page">
         <SiteHero
           eyebrow="Fresno, Clovis, and Madera"
-          title="Real cleaning work from local jobs"
-          description="Unedited before-and-after photos from showers, tubs, cooktops, vents, ovens, and refrigerators, plus 14 finished rooms across Fresno, Clovis, and Madera."
-          photo={bathroomResultPhotos[1]}
+          title="Our cleaning work, up close"
+          description="See the same surfaces before and after cleaning. Open any photo for a closer look, or browse the finished rooms below."
+          visual={
+            <div className="work-hero-comparison" data-work-photo="hero">
+              <div className="work-pair-images">
+                {(["before", "after"] as const).map((side) => (
+                  <figure key={side}>
+                    <figcaption>{side === "before" ? "Before" : "After"}</figcaption>
+                    <a
+                      className="work-pair-image"
+                      href={jettedTubPair[side].src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View full-size photo: Jetted tub, ${side} cleaning (opens new tab)`}
+                    >
+                      <Image
+                        src={jettedTubPair[side].src}
+                        alt={jettedTubPair[side].alt}
+                        fill
+                        preload
+                        sizes="(min-width: 1024px) 280px, 45vw"
+                      />
+                      <span className="work-view-photo" aria-hidden="true">View photo ↗</span>
+                    </a>
+                  </figure>
+                ))}
+              </div>
+              <p>Jetted tub · The basin was scrubbed. Some wear around the rim remains.</p>
+            </div>
+          }
           proof={<ProofRow tone="light" />}
           breadcrumbs={[{ label: "Home", href: "/" }]}
         >
           <div className="site-actions">
-            <HomeBookingLink />
+            <Link href="/book-now#quote" className="home-button">Get a quote</Link>
           </div>
           <nav className="work-category-nav" aria-label="Gallery sections">
             <a href="#before-after">Before and after</a>
-            <a href="#photo-gallery">Finished rooms (14)</a>
-            <a href="#work-reviews">Customer reviews</a>
+            <a href="#photo-gallery">Rooms (14)</a>
+            <a href="#work-reviews">Reviews</a>
           </nav>
         </SiteHero>
 

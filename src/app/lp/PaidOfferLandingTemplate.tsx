@@ -309,8 +309,8 @@ export default function PaidOfferLandingTemplate({
         ["3", "Get your written flat-rate quote"],
       ]
     : [
-        ["1", "Send your home details above"],
-        ["2", "I'll call or text from (559) 785-2822 with a firm rate"],
+        ["1", "Choose your cleaning and home layout"],
+        ["2", "See your price online or request a quote from (559) 785-2822"],
         ["3", "Pick your day and pay only after the clean is done"],
       ];
 
@@ -503,6 +503,7 @@ export default function PaidOfferLandingTemplate({
                   data-quote-next=""
                 >
                   <PaidSearchQuoteForm
+                    onlinePricing={!offerKey}
                     source={sourceTag}
                     title="Tell us a little about the house"
                     landingCity="Fresno"

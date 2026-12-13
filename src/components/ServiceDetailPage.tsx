@@ -509,13 +509,11 @@ export default function ServiceDetailPage({
         />
       </section>
 
-      <div id="quote">
-        <PriceCtaBand
-          photo={bandPhoto}
-          line="Pick your cleaning tier and enter your home size to see your confirmed flat rate online, with $0 charged today."
-          phoneLocation="service_price_band"
-        />
-      </div>
+      <PriceCtaBand
+        photo={bandPhoto}
+        line="Tell us about your home and what you’d like cleaned. We’ll confirm the scope and price with you before you book."
+        phoneLocation="service_price_band"
+      />
 
       <BreadcrumbSchema
         items={[

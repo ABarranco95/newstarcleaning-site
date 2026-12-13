@@ -24,6 +24,7 @@ const footer = read("src/components/Footer.tsx") + read("src/components/HomeFoot
 const home = read("src/app/page.tsx");
 const quickQuoteForm = read("src/components/QuickQuoteForm.tsx");
 const priceForm = read("src/components/PriceLeadForm.tsx");
+const activeQuote = read("src/components/PaidSearchQuoteForm.tsx");
 const quotePathPanel = read("src/components/QuotePathPanel.tsx");
 const bookNow = read("src/app/book-now/page.tsx");
 const contact = read("src/app/contact/page.tsx");
@@ -131,7 +132,9 @@ assert(
 );
 
 assert(
-  quickQuoteForm.includes("normalizeServiceParam") &&
+  quickQuoteForm.includes("<PaidSearchQuoteForm") && quickQuoteForm.includes("defaultService={defaultService}") &&
+    activeQuote.includes('bookingServiceName(params.get("service")') && activeQuote.includes('normalizeShareFreqValue(params.get("frequency")') &&
+    activeQuote.includes("sqft: homeSize,") && activeQuote.includes("frequency: activeFrequency") &&
     priceForm.includes("normalizeFrequencyParam") &&
     priceForm.includes('params.get("service")') &&
     priceForm.includes('params.get("frequency")') &&
@@ -226,16 +229,17 @@ assert(
 );
 
 assert(
-  instantCalcSource.includes("<ShareQuoteButton") &&
+  instantCalcSource.includes("<PaidSearchQuoteForm") && activeQuote.includes("<ShareQuoteButton") &&
+    read("src/components/PricePicker.tsx").includes("<PaidSearchQuoteForm") &&
     shareButtonSource.includes("Share / copy quote link") &&
     shareButtonSource.includes("Link copied!") &&
     priceForm.includes("Share / copy quote link") &&
     priceForm.includes("Link copied!") &&
-    instantCalcSource.includes('params.get("beds")') &&
-    instantCalcSource.includes('params.get("baths")') &&
-    instantCalcSource.includes('params.get("sqft")') &&
-    instantCalcSource.includes('params.get("zip")') &&
-    instantCalcSource.includes('params.get("freq")') &&
+    activeQuote.includes('params.get("beds")') &&
+    activeQuote.includes('params.get("baths")') &&
+    activeQuote.includes('params.get("sqft")') &&
+    activeQuote.includes("referral.explicitZip") && read("src/lib/bookingUrlHints.ts").includes('params.get("zip")') &&
+    activeQuote.includes('params.get("freq")') &&
     priceForm.includes('params.get("beds")') &&
     priceForm.includes('params.get("baths")') &&
     priceForm.includes('params.get("sqft")') &&
@@ -306,6 +310,7 @@ const shareMod = loadTsForUxVerify(
   {
     "@/lib/fresnoPricingEngine": engineMod,
     "@/lib/paidHomeSize": paidSizeMod,
+    "@/lib/markets": marketsMod,
     "@/lib/bookingUrlHints": urlHintsMod,
   },
   {
@@ -426,14 +431,84 @@ assert(
   parsedReferralShare.searchParams.get("ref") === "NSC-SARA-2525" &&
     parsedReferralShare.searchParams.get("hood") === "woodward-park" &&
     parsedReferralShare.searchParams.get("day") === "thu" &&
-    instantCalcSource.includes('data-testid="neighbor-invite-badge"') &&
-    instantCalcSource.includes("captureReferralUrlHints") &&
-    instantCalcSource.includes("formatNeighborInviteBadge") &&
+    activeQuote.includes('data-testid="neighbor-invite-badge"') &&
+    activeQuote.includes("captureReferralUrlHints") && activeQuote.includes("refCode={referralHints.ref}") &&
+    activeQuote.includes("hood={referralHints.hood}") && activeQuote.includes("day={referralHints.day}") &&
     priceForm.includes('data-testid="neighbor-invite-badge"') &&
     priceForm.includes("captureReferralUrlHints") &&
     priceForm.includes("formatNeighborInviteBadge"),
   "FresnoInstantPriceCalculator, PriceLeadForm, and ShareQuoteButton preserve ref/hood/day and render the Neighbor Invite badge",
 );
+
+// Exercise the form used by both organic entry points with real parsers.
+// No network, browser credentials, real session storage or customer submission.
+const homeContext = loadTsForUxVerify("src/lib/homeQuoteContext.ts");
+function restoredForm(entry, search) {
+  let cursor = 0;
+  const state = [];
+  const effects = [];
+  const hooks = {
+    useId: () => "test-quote",
+    useRef: (current) => ({ current }),
+    useEffect: (effect) => effects.push(effect),
+    useState(initial) {
+      const index = cursor++;
+      if (!(index in state)) state[index] = typeof initial === "function" ? initial() : initial;
+      return [state[index], (value) => { state[index] = typeof value === "function" ? value(state[index]) : value; }];
+    },
+  };
+  const jsx = (type, props) => ({ type, props });
+  const modules = {
+    react: hooks, "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
+    "next/link": { default: "link" }, "./flow-a-quote.css": {},
+    "@/components/ShareQuoteButton": { default: "share" },
+    "@/lib/quoteShare": shareMod, "@/lib/bookingUrlHints": urlHintsMod,
+    "@/lib/markets": marketsMod, "@/lib/homeQuoteContext": homeContext,
+    "@/lib/attribution": { sanitizeReferrer: () => "", mergeAttributionForSubmission: (input) => input },
+    "@/lib/business": { business: { phoneHref: "tel:+15595550100" } },
+    "@/lib/quoteSmsConsent": { QUOTE_SMS_DISCLOSURE: "test only" }, "@/lib/submissionId": {},
+    "@/lib/conversionTracking": { funnelDestination: () => "https://book.newstarcleaning.com", paidSessionId: () => "offline" },
+  };
+  const location = new URL(`https://newstarcleaning.com/book-now?${search}`);
+  const form = loadTsForUxVerify("src/components/PaidSearchQuoteForm.tsx", modules, { window: { location }, document: { referrer: "" } });
+  const wrapper = loadTsForUxVerify(`src/components/${entry}.tsx`, { ...modules, "@/components/PaidSearchQuoteForm": form });
+  const placement = wrapper.default({ id: "quote", onlinePricing: true });
+  assert(placement.type === form.default && placement.props.endpoint === "/api/lead", `${entry} binds the organic form`);
+  form.default(placement.props);
+  effects.splice(0).forEach((effect) => effect());
+  cursor = 0;
+  const nodes = [];
+  function walk(node) {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node?.props) return;
+    nodes.push(node);
+    walk(node.props.children);
+  }
+  walk(form.default(placement.props));
+  return {
+    share: nodes.find((n) => n.type === "share")?.props,
+    badge: nodes.find((n) => n.props["data-testid"] === "neighbor-invite-badge")?.props.children,
+    price: nodes.find((n) => n.type === "a" && n.props.href?.includes("/book?"))?.props.href,
+  };
+}
+for (const entry of ["FresnoInstantPriceCalculator", "PricePicker", "QuickQuoteForm"]) {
+  const query = "service=standard-cleaning&beds=4&baths=2.5&sqft=2000-2499&zip=93619&freq=monthly&ref=NSC-SARA-2525&hood=woodward-park&day=thu";
+  const { share, badge, price } = restoredForm(entry, query);
+  assert(share?.service === "Standard recurring cleaning" && share.beds === "4" && share.baths === "2.5" &&
+    share.sqft === "2000-2499" && share.zip === "93619" && share.freq === "monthly", `${entry}: actual mounted choices survive`);
+  assert(share.refCode === "NSC-SARA-2525" && share.hood === "woodward-park" && share.day === "thu" &&
+    JSON.stringify(badge).includes(share.refCode), `${entry}: visible referral code and full context`);
+  if (entry === "FresnoInstantPriceCalculator") {
+    const href = new URL(price);
+    assert(href.origin === "https://book.newstarcleaning.com" && href.pathname === "/book" &&
+      href.searchParams.get("nsc_frequency") === "monthly" && href.searchParams.get("nsc_zip") === "93619" &&
+      href.searchParams.get("nsc_baths") === "2.5" && !href.searchParams.has("nsc_sqft"), "Exact choices reach booking, not band as square feet");
+  } else assert(!price, `${entry}: assisted request does not redirect to booking`);
+  const other = restoredForm(entry, "service=move-out-cleaning&freq=monthly&hood=woodward-park&city=Clovis");
+  assert(!other.share.zip && !other.share.freq && other.share.service === "Move-in / move-out cleaning", `${entry}: no guessed ZIP or recurring move-out`);
+}
+const unsafe = new URL(shareMod.buildShareQuoteUrl({ baseHref: "https://newstarcleaning.com/book-now?city=private%40example.invalid&lane=5551234567&gclid=not-shared", service: "DEEP", beds: 4, baths: 2.5, sqft: "2000-2499" }));
+assert(!unsafe.searchParams.has("city") && !unsafe.searchParams.has("lane") && !unsafe.searchParams.has("gclid"), "Private data in free-form route hints is not shareable");
 
 const fresnoPageSource = read("src/app/cleaning-services-fresno/page.tsx");
 const serviceAreaPageSource = read("src/components/ServiceAreaPage.tsx");

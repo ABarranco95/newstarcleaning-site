@@ -84,6 +84,13 @@ assert(
 );
 const paidLanding = read("src/app/google-ads/GoogleAdsLandingPageClient.tsx");
 const paidForm = read("src/components/PaidSearchQuoteForm.tsx");
+const paidPaths = read("src/app/lp/PaidOfferLandingTemplate.tsx");
+assert(paidPaths.includes("<PaidSearchQuoteForm") && paidPaths.includes("onlinePricing={!offerKey}") &&
+  paidLanding.includes("onlinePricing={!isFirstDeep20Offer}") && paidForm.includes("href={priceLink}") &&
+  paidForm.includes('trackFunnelEvent("booking_cta_click", event)') && paidForm.includes('trackFunnelEvent("booking_handoff_started", event)') &&
+  paidForm.includes('target.searchParams.set("nsc_handoff", handoffId)') && paidForm.includes('booking.set("funnelSessionId", tracking.funnelSessionId)') &&
+  !paidForm.slice(paidForm.indexOf('href={priceLink}'), paidForm.indexOf('</a>', paidForm.indexOf('href={priceLink}'))).includes('trackLeadConversion'),
+  "The active non-offer price path carries the visit and handoff IDs without counting a lead");
 assert(
   paidLanding.includes("PaidSearchQuoteForm") &&
     !paidLanding.includes("BookingPortalLink") &&

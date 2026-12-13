@@ -8,7 +8,6 @@ import SiteHero from "@/components/SiteHero";
 import HomeQuoteLink from "@/components/HomeQuoteLink";
 import ServiceContextLink from "@/components/ServiceContextLink";
 import GoogleRating from "@/components/GoogleRating";
-import HomeBookingLink from "@/components/HomeBookingLink";
 import HowItWorks from "@/components/HowItWorks";
 import MarketPhone from "@/components/MarketPhone";
 import PriceCtaBand from "@/components/PriceCtaBand";
@@ -20,7 +19,6 @@ import { homeResultPhotos, cleanBathroomPhoto, emptyHomeResultPhotos } from "@/l
 import { reviewsByIds } from "@/lib/googleReviews";
 import { serviceAreas } from "@/lib/serviceAreas";
 import { services } from "@/lib/services";
-import { bookingServiceName } from "@/lib/homeQuoteContext";
 
 import "@/components/service-editorial.css";
 
@@ -185,15 +183,14 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Home", href: "/" }]}
       >
         <div className="site-actions">
-          <HomeBookingLink />
           <Suspense
             fallback={
-              <Link href="/book-now" className="home-button-secondary">
+              <Link href="/book-now" className="home-button">
                 Get a quote
               </Link>
             }
           >
-            <HomeQuoteLink className="home-button-secondary">Get a quote</HomeQuoteLink>
+            <HomeQuoteLink className="home-button">Get a quote</HomeQuoteLink>
           </Suspense>
         </div>
         <div className="site-actions">
@@ -481,7 +478,8 @@ export default function ServicesPage() {
 
       <PriceCtaBand
         photo={homeResultPhotos[1]}
-        line="Pick the cleaning tier and your home size to see your confirmed flat rate online, with $0 charged today."
+        line="Choose the cleaning that fits your home. We’ll confirm what’s included and the price before you book."
+        quoteHref="/book-now#quote"
         phoneLocation="services_cta"
       />
 

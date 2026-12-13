@@ -24,6 +24,7 @@ import {
   cleanBathroomPhoto,
   emptyHomeResultPhotos,
   homeResultPhotos,
+  isHeroSafePhoto,
   pickUnusedPhoto,
 } from "@/lib/realWorkPhotos";
 
@@ -188,7 +189,7 @@ export default async function ServiceCityPage({ params }: RouteParams) {
   const presentation = servicePresentation[service.slug];
   const content = getServiceCityContent(service.slug, citySlug);
   const directBookingUrl = resolveDirectBookingUrl();
-  const quoteHref = `/book-now?${new URLSearchParams({ service: quoteFormService(service), city: cityName })}`;
+  const quoteHref = `/book-now?${new URLSearchParams({ service: quoteFormService(service), city: cityName })}#quote`;
 
   const isStandard = service.slug === "standard-cleaning";
   const isMove = service.slug === "move-out-cleaning";
@@ -204,9 +205,10 @@ export default async function ServiceCityPage({ params }: RouteParams) {
       : ["daumdatta", "daniel", "anmol-r", "kondor-m", "kayla-c", "nicholas-m"];
   const reviews = reviewsByIds(reviewIds);
   const costGuide = costGuideFor(service.slug, citySlug);
-  const heroPhoto = content?.photo ?? presentation.photo;
+  const heroPhoto = content && isHeroSafePhoto(content.photo) ? content.photo : presentation.photo;
   const closingPhoto = pickUnusedPhoto(
     [
+      ...(content ? [content.photo] : []),
       presentation.photo,
       homeResultPhotos[0],
       bathroomResultPhotos[1],
@@ -260,7 +262,6 @@ export default async function ServiceCityPage({ params }: RouteParams) {
         title={heroTitle}
         description={content?.heroDescription ?? presentation.summary}
         photo={heroPhoto}
-        beforeAfterPair={presentation.proofPairs?.[0]}
         proof={<ProofRow tone="light" />}
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -435,9 +436,9 @@ export default async function ServiceCityPage({ params }: RouteParams) {
                   {area.neighborhoods.slice(0, 6).join(", ")}.
                 </p>
                 <div className="site-actions">
-                  <a href="#price" className="home-button">
+                  <Link href={quoteHref} className="home-button">
                     Get My {cityName} Quote
-                  </a>
+                  </Link>
                   <Link
                     href={`/cleaning-services-${citySlug}`}
                     className="home-text-link"

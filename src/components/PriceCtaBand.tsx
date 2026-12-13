@@ -6,9 +6,10 @@ interface PriceCtaBandProps {
   photo: RealWorkPhoto;
   line: string;
   phoneLocation: string;
+  quoteHref?: string;
 }
 
-export default function PriceCtaBand({ photo, line, phoneLocation }: PriceCtaBandProps) {
+export default function PriceCtaBand({ photo, line, phoneLocation, quoteHref = "#quote" }: PriceCtaBandProps) {
   return (
     <section className="ns-moon-haze site-price-band">
       <div className="home-wrap">
@@ -30,7 +31,7 @@ export default function PriceCtaBand({ photo, line, phoneLocation }: PriceCtaBan
             <h2>Ready for a firm flat-rate quote?</h2>
             <p>{line}</p>
             <div className="site-actions">
-              <a href="#quote" className="home-button">
+              <a href={quoteHref} className="home-button">
                 Get a quote
               </a>
               <span>

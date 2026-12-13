@@ -16,7 +16,6 @@ import {
   tealTileTubPair,
   vanityDetailPhoto,
   verifiedOvenPair,
-  verifiedShowerCaddiesPair,
   type RealWorkPair,
   type RealWorkPhoto,
 } from "@/lib/realWorkPhotos";
@@ -86,7 +85,7 @@ export const servicePresentation: Record<ServiceDefinition["slug"], ServicePrese
       showerPanPair,
       luxuryBathPair,
       jettedTubPair,
-      verifiedShowerCaddiesPair,
+      tealTileTubPair,
       acVentPair,
       miniBlindsPair,
     ],

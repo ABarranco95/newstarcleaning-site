@@ -4,6 +4,7 @@ import {
   type FresnoFrequency,
   type FresnoResidentialService,
 } from "@/lib/fresnoPricingEngine";
+import { isLocalCity } from "@/lib/markets";
 import { PAID_HOME_SIZES } from "@/lib/paidHomeSize";
 import {
   applyReferralHintsToSearchParams,
@@ -193,8 +194,13 @@ export function buildShareQuoteUrl(input: ShareQuoteUrlInput): string {
 
   const preservedLane = current.searchParams.get("lane");
   const preservedCity = current.searchParams.get("city");
-  if (preservedLane) next.searchParams.set("lane", preservedLane);
-  if (preservedCity) next.searchParams.set("city", preservedCity);
+  // Share service context, never arbitrary text smuggled into a location or lane.
+  if (preservedLane && /^(?:standard|recurring|deep|move-in|move-out)(?:-cleaning)?$/.test(preservedLane)) {
+    next.searchParams.set("lane", preservedLane);
+  }
+  if (preservedCity && /^[a-z]+(?:[ -][a-z]+)*$/i.test(preservedCity) && isLocalCity(preservedCity)) {
+    next.searchParams.set("city", preservedCity);
+  }
 
   next.searchParams.set("service", toCanonicalServiceSlug(input.service));
   next.searchParams.set("beds", String(input.beds).trim());

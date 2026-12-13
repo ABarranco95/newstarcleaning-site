@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { mergeAttributionForSubmission, sanitizeReferrer } from "@/lib/attribution";
+import ShareQuoteButton from "@/components/ShareQuoteButton";
+import { applyReferralHintsToSearchParams, captureReferralUrlHints, type ReferralUrlHints } from "@/lib/bookingUrlHints";
 import { business as BUSINESS } from "@/lib/business";
-import { paidSessionId, trackFunnelEvent, trackLeadConversion } from "@/lib/conversionTracking";
+import { funnelDestination, paidSessionId, trackFunnelEvent, trackLeadConversion } from "@/lib/conversionTracking";
+import { bookingServiceName } from "@/lib/homeQuoteContext";
 import { normalizedZip } from "@/lib/markets";
+import { normalizeShareFreqValue, parseDraftSqftParam } from "@/lib/quoteShare";
 import { buildQuoteSmsConsent, QUOTE_SMS_DISCLOSURE } from "@/lib/quoteSmsConsent";
 import { createSubmissionId } from "@/lib/submissionId";
 import "./flow-a-quote.css";
@@ -33,14 +37,16 @@ const SERVICE_BADGE_LABELS: Record<PaidServiceValue, string> = {
 };
 
 const FREQUENCY_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: "one-time", label: "One-time" },
   { value: "weekly", label: "Weekly" },
   { value: "bi-weekly", label: "Biweekly" },
   { value: "monthly", label: "Monthly" },
-  { value: "one-time", label: "One-time" },
 ];
 
 const BEDROOM_OPTIONS = ["1", "2", "3", "4", "5", "6+"] as const;
 const BATHROOM_OPTIONS = ["1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5+"] as const;
+const EXACT_BEDROOM_OPTIONS = [6, 7, 8, 9, 10] as const;
+const EXACT_BATHROOM_OPTIONS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] as const;
 
 const SQFT_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
   { value: "under-1000", label: "Under 1,000 sq ft" },
@@ -97,6 +103,7 @@ type SentQuoteState = {
 
 export type PaidSearchQuoteFormProps = {
   id?: string;
+  onlinePricing?: boolean;
   secondaryAnchorId?: string;
   endpoint?: "/api/google-ads-lead" | "/api/lead";
   source?: string;
@@ -123,12 +130,16 @@ function resolveInitialService(defaultService?: string): PaidServiceValue {
 }
 
 function normalizeInitialFrequency(value?: string, isRecurringLane?: boolean): string {
-  const normalized = (value || "").trim().toLowerCase().replace(/_/g, "-");
-  if (normalized === "weekly") return "weekly";
-  if (normalized === "biweekly" || normalized === "bi-weekly") return "bi-weekly";
-  if (normalized === "monthly") return "monthly";
-  if (normalized === "one-time" || normalized === "onetime") return "one-time";
-  return isRecurringLane ? "bi-weekly" : "";
+  return normalizeShareFreqValue(value) || (isRecurringLane ? "bi-weekly" : "");
+}
+
+function sharedHomeSize(value: string | null): string | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (SQFT_OPTIONS.some((option) => option.value === normalized)) return normalized;
+  const band = parseDraftSqftParam(normalized);
+  if (["3500-3999", "4000-4499", "4500-4999"].includes(band)) return "3500-4999";
+  if (band === "5000-5499" || band === "larger") return "5000-9999";
+  return SQFT_OPTIONS.find((option) => option.value === band)?.value;
 }
 
 function parseZipInput(value: string): string | undefined {
@@ -149,6 +160,7 @@ function firstInvalidControl(root: ParentNode | null): FormControl | null {
 
 export default function PaidSearchQuoteForm({
   id = "quote",
+  onlinePricing = false,
   secondaryAnchorId,
   endpoint = "/api/google-ads-lead",
   source = "google-ads",
@@ -176,8 +188,8 @@ export default function PaidSearchQuoteForm({
   );
   const [bedrooms, setBedrooms] = useState<string>("3");
   const [bathrooms, setBathrooms] = useState<string>("2");
-  const [homeSize, setHomeSize] = useState<string>("1500-1999");
-  const [buildup, setBuildup] = useState<PaidBuildupValue | "">("some-buildup-needs-detail");
+  const [homeSize, setHomeSize] = useState<string>(onlinePricing ? "" : "1500-1999");
+  const [buildup, setBuildup] = useState<PaidBuildupValue | "">(onlinePricing ? "" : "some-buildup-needs-detail");
   const [name, setName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [zipInput, setZipInput] = useState<string>(defaultZip);
@@ -185,6 +197,10 @@ export default function PaidSearchQuoteForm({
   const [smsOptIn, setSmsOptIn] = useState<boolean>(false);
   const [quoteWebsiteUrl, setQuoteWebsiteUrl] = useState<string>("");
   const [tracking, setTracking] = useState<Record<string, string>>({});
+  const [referralHints, setReferralHints] = useState<ReferralUrlHints>({});
+  const [bookingOrigin, setBookingOrigin] = useState<string>();
+  const [exactBeds, setExactBeds] = useState("");
+  const [exactBaths, setExactBaths] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -192,7 +208,7 @@ export default function PaidSearchQuoteForm({
 
   const cardRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const nameInputRef = useRef<HTMLInputElement>(null);
+  const quoteHeadingRef = useRef<HTMLHeadingElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const startedRef = useRef<boolean>(false);
   const submissionIdRef = useRef<string>("");
@@ -207,23 +223,48 @@ export default function PaidSearchQuoteForm({
     }
     const referrer = sanitizeReferrer(document.referrer);
     if (referrer) captured.firstReferrer = referrer;
+    if (onlinePricing) {
+      const firstTouch = mergeAttributionForSubmission(captured);
+      for (const key of TRACKING_KEYS) {
+        const value = firstTouch[key];
+        if (value && !captured[key]) captured[key] = value;
+      }
+      captured.funnelSessionId = paidSessionId();
+      if (params.get("nsinternal") === "1") captured.nsinternal = "1";
+    }
+    setBookingOrigin(funnelDestination());
     setTracking(captured);
 
-    if (!lockService) {
-      const urlService = params.get("service");
-      if (urlService) {
-        setService(resolveInitialService(urlService));
-      }
+    const referral = captureReferralUrlHints(params);
+    setReferralHints(referral);
+    const urlService = bookingServiceName(params.get("service") || params.get("nsc_service"));
+    const selectedService = SERVICE_OPTIONS.find((option) => option.value === urlService);
+    if (!lockService && selectedService) setService(selectedService.value);
+    const urlFrequency = normalizeShareFreqValue(params.get("frequency") || params.get("freq") || params.get("nsc_frequency") || params.get("nsc_freq"));
+    if (urlFrequency) setFrequency(urlFrequency);
+    const urlBeds = params.get("beds") || params.get("bedrooms") || params.get("nsc_beds") || "";
+    const urlBaths = params.get("baths") || params.get("bathrooms") || params.get("nsc_baths") || "";
+    const bedChoice = BEDROOM_OPTIONS.find((option) => option === urlBeds);
+    const bathChoice = BATHROOM_OPTIONS.find((option) => option === urlBaths);
+    if (bedChoice) setBedrooms(bedChoice);
+    else if (EXACT_BEDROOM_OPTIONS.some((count) => String(count) === urlBeds)) {
+      setBedrooms("6+");
+      setExactBeds(urlBeds);
     }
-    const urlZip = params.get("zip");
-    if (urlZip && !defaultZip) {
-      const clean = parseZipInput(urlZip);
-      if (clean) setZipInput(clean);
+    if (bathChoice) setBathrooms(bathChoice);
+    else if (EXACT_BATHROOM_OPTIONS.some((count) => String(count) === urlBaths)) {
+      setBathrooms("5+");
+      setExactBaths(urlBaths);
     }
-  }, [defaultZip, lockService]);
+    const urlSize = sharedHomeSize(params.get("sqft") || params.get("size") || params.get("nsc_sqft"));
+    if (urlSize) setHomeSize(urlSize);
+    // A referral neighborhood belongs to the inviter, not necessarily this home.
+    const urlZip = [referral.explicitZip, parseZipInput(defaultZip)].find((value) => /^\d{5}$/.test(value || ""));
+    if (urlZip) setZipInput(urlZip);
+  }, [defaultZip, lockService, onlinePricing]);
 
   const currentPage = () => (typeof window !== "undefined" ? window.location.pathname : "/google-ads");
-  const activeFrequency = service === "Standard recurring cleaning" ? frequency : "";
+  const activeFrequency = service === "Standard recurring cleaning" ? frequency || (onlinePricing ? "one-time" : "") : "";
 
   const trackFormStart = () => {
     if (startedRef.current) return;
@@ -266,20 +307,26 @@ export default function PaidSearchQuoteForm({
       delete next[fieldName];
       return next;
     });
-    control?.removeAttribute("aria-invalid");
+    if (fieldName === "condition") {
+      formRef.current?.querySelectorAll('input[name="condition"]').forEach((radio) => radio.removeAttribute("aria-invalid"));
+    } else {
+      control?.removeAttribute("aria-invalid");
+    }
   };
 
   const handleStepOneContinue = () => {
     trackFormStart();
-    if (!homeSize) {
-      const sizeEl = formRef.current?.querySelector<HTMLSelectElement>('select[name="homeSize"]');
-      if (sizeEl) markInvalid(sizeEl);
-      return;
-    }
-    if (!buildup) {
-      const firstRadio = formRef.current?.querySelector<HTMLInputElement>('input[name="condition"]');
-      if (firstRadio) markInvalid(firstRadio);
-      return;
+    if (!onlinePricing) {
+      if (!homeSize) {
+        const sizeEl = formRef.current?.querySelector<HTMLSelectElement>('select[name="homeSize"]');
+        if (sizeEl) markInvalid(sizeEl);
+        return;
+      }
+      if (!buildup) {
+        const firstRadio = formRef.current?.querySelector<HTMLInputElement>('input[name="condition"]');
+        if (firstRadio) markInvalid(firstRadio);
+        return;
+      }
     }
     trackFunnelEvent("quote_step_complete", {
       source,
@@ -291,11 +338,8 @@ export default function PaidSearchQuoteForm({
     });
     setStep(2);
     window.requestAnimationFrame(() => {
-      const rect = cardRef.current?.getBoundingClientRect();
-      if (rect && rect.top < 12) {
-        cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      window.setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 40);
+      cardRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+      quoteHeadingRef.current?.focus({ preventScroll: true });
     });
   };
 
@@ -308,18 +352,23 @@ export default function PaidSearchQuoteForm({
       return;
     }
 
-    if (!homeSize || !buildup) {
+    if (!onlinePricing && (!homeSize || !buildup)) {
       setStep(1);
-      window.setTimeout(() => handleStepOneContinue(), 0);
+      window.requestAnimationFrame(handleStepOneContinue);
       return;
     }
-
     const invalid = firstInvalidControl(event.currentTarget);
     if (invalid) {
       markInvalid(invalid);
       return;
     }
 
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length !== 10 && !(digits.length === 11 && digits.startsWith("1"))) {
+      const input = event.currentTarget.querySelector<HTMLInputElement>('input[name="phone"]');
+      if (input) markInvalid(input);
+      return;
+    }
     const parsedZip = parseZipInput(zipInput);
     if (!parsedZip) {
       const zipEl = event.currentTarget.querySelector<HTMLInputElement>('input[name="zip"]');
@@ -370,14 +419,14 @@ export default function PaidSearchQuoteForm({
           zip: parsedZip,
           market: "fresno",
           service,
-          bedrooms,
-          bathrooms,
+          bedrooms: exactBeds || bedrooms,
+          bathrooms: exactBaths || bathrooms,
           homeSize,
           sqft: homeSize,
           condition: buildup,
           ...(activeFrequency ? { frequency: activeFrequency } : {}),
           ...(lane ? { lane } : {}),
-          ...(offer ? { offer } : {}),
+          ...(offer && service === "Deep cleaning" ? { offer } : {}),
           ...(trimmedMessage ? { message: trimmedMessage } : {}),
           contactPreference,
           smsConsent: buildQuoteSmsConsent(smsOptIn, contactPreference, source),
@@ -553,8 +602,8 @@ export default function PaidSearchQuoteForm({
             onClick={() => {
               setSent(null);
               setStep(1);
-              setHomeSize("1500-1999");
-              setBuildup("some-buildup-needs-detail");
+              setHomeSize(onlinePricing ? "" : "1500-1999");
+              setBuildup(onlinePricing ? "" : "some-buildup-needs-detail");
               setNotesOpen(false);
               setFieldErrors({});
               setError("");
@@ -567,9 +616,97 @@ export default function PaidSearchQuoteForm({
     );
   }
 
-  const sqftLabel = SQFT_OPTIONS.find((item) => item.value === homeSize)?.label ?? "";
+  // The callback needs size and condition. The wizard asks for its own exact inputs.
+  const sizeControl = (
+    <div className="paid-specs-sqft min-w-0">
+      <label className="qf-label" htmlFor={field("homeSize")}>
+        Approx. sq ft
+      </label>
+      <select
+        id={field("homeSize")}
+        name="homeSize"
+        required
+        className="qf-input"
+        value={homeSize}
+        onChange={(event) => {
+          trackFormStart();
+          setHomeSize(event.target.value);
+          clearFieldError("homeSize", event.target);
+        }}
+        aria-describedby={fieldErrors.homeSize ? field("homeSize-error") : undefined}
+      >
+        <option value="">Select sq ft</option>
+        {SQFT_OPTIONS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      {fieldErrors.homeSize ? (
+        <p className="nq-field-error" id={field("homeSize-error")}>
+          {fieldErrors.homeSize}
+        </p>
+      ) : null}
+    </div>
+  );
+  const conditionControl = (
+    <fieldset
+      className="mt-2.5"
+      aria-describedby={fieldErrors.condition ? field("condition-error") : undefined}
+    >
+      <legend className="qf-label">Current buildup</legend>
+      <div className="paid-buildup-pills">
+        {BUILDUP_OPTIONS.map((option) => (
+          <label
+            key={option.value}
+            className="paid-buildup-chip"
+            data-selected={buildup === option.value ? "true" : undefined}
+          >
+            <input
+              type="radio"
+              name="condition"
+              value={option.value}
+              required
+              checked={buildup === option.value}
+              onChange={(event) => {
+                trackFormStart();
+                setBuildup(option.value);
+                clearFieldError("condition", event.currentTarget);
+              }}
+            />
+            <span>{option.shortLabel}</span>
+          </label>
+        ))}
+      </div>
+      {fieldErrors.condition ? (
+        <p className="nq-field-error" id={field("condition-error")}>
+          {fieldErrors.condition}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+  const sqftLabel = SQFT_OPTIONS.find((item) => item.value === homeSize)?.label;
+
+  // Pass exact, non-private choices only. Never convert a size range into a price input.
+  const priceBeds = bedrooms.endsWith("+") ? exactBeds : bedrooms;
+  const priceBaths = bathrooms.endsWith("+") ? exactBaths : bathrooms;
+  const booking = new URLSearchParams();
+  booking.set("nsc_service", service);
+  booking.set("nsc_market", "fresno");
+  booking.set("nsc_frequency", activeFrequency || "one-time");
+  booking.set("nsc_beds", priceBeds);
+  booking.set("nsc_baths", priceBaths);
+  const knownZip = /^\d{5}$/.test(zipInput) ? zipInput : undefined;
+  if (knownZip) booking.set("nsc_zip", knownZip);
+  applyReferralHintsToSearchParams(booking, referralHints);
+  for (const key of TRACKING_KEYS) {
+    if (tracking[key] && tracking[key].length <= 512) booking.set(key, tracking[key]);
+  }
+  if (tracking.funnelSessionId) booking.set("funnelSessionId", tracking.funnelSessionId);
+  if (tracking.nsinternal === "1") booking.set("nsinternal", "1");
+  const priceLink = bookingOrigin && priceBeds && priceBaths ? `${bookingOrigin}/book?${booking}` : undefined;
   const headingText =
-    title === "Tell us a little about the house" ? DEFAULT_HEADING : title;
+    onlinePricing ? "Your cleaning details" : title === "Tell us a little about the house" ? DEFAULT_HEADING : title;
   const showLockedPill = lockService && !serviceUnlocked;
 
   return (
@@ -580,19 +717,18 @@ export default function PaidSearchQuoteForm({
       data-flow-a-form="true"
       data-quote-layout="paid-flow-a"
       data-active-step={step}
-      className="qf paid-flow-form"
+      className={`qf paid-flow-form${onlinePricing ? " paid-price-path" : ""}`}
     >
       {secondaryAnchorId && secondaryAnchorId !== id ? (
         <span id={secondaryAnchorId} aria-hidden="true" />
       ) : null}
       <div className="qf-head paid-quote-head">
         <div className="paid-quote-head-row">
-          <h2 id={field("heading")}>{step === 1 ? headingText : "Where should we send your quote?"}</h2>
-          <span className="paid-step-pill" aria-label={`Step ${step} of 2`}>
-            Step {step} of 2
-          </span>
+          <h2 ref={quoteHeadingRef} tabIndex={-1} id={field("heading")}>{step === 1 ? headingText : "Where should we send your quote?"}</h2>
+          {!onlinePricing && <span className="paid-step-pill">Step {step} of 2</span>}
         </div>
-        <p>{step === 1 ? DEFAULT_STEP1_SUBTEXT : DEFAULT_STEP2_SUBTEXT}</p>
+        {(!onlinePricing || step === 2) && <p>{step === 2 ? DEFAULT_STEP2_SUBTEXT : DEFAULT_STEP1_SUBTEXT}</p>}
+        {referralHints.ref && <p data-testid="neighbor-invite-badge">Neighbor Invite: code {referralHints.ref}</p>}
       </div>
 
       <form
@@ -653,30 +789,20 @@ export default function PaidSearchQuoteForm({
             </fieldset>
           )}
 
-          {isRecurringLane && service === "Standard recurring cleaning" ? (
-            <fieldset className="ns-price-services mt-2.5">
-              <legend className="qf-label">How often?</legend>
-              <div className="paid-freq-segments">
+          {(isRecurringLane || (endpoint === "/api/lead" && (!onlinePricing || Boolean(frequency)))) && service === "Standard recurring cleaning" ? (
+            <div className="mt-2.5">
+              <label className="qf-label" htmlFor={field("frequency")}>How often?</label>
+              <select id={field("frequency")} name="frequency" className="qf-input" value={activeFrequency}
+                onChange={(event) => { trackFormStart(); setFrequency(event.target.value); }}>
+                {!onlinePricing && !isRecurringLane && <option value="">Select frequency (optional)</option>}
                 {FREQUENCY_OPTIONS.map((option) => (
-                  <label key={option.value}>
-                    <input
-                      type="radio"
-                      name="frequency"
-                      value={option.value}
-                      checked={frequency === option.value}
-                      onChange={() => {
-                        trackFormStart();
-                        setFrequency(option.value);
-                      }}
-                    />
-                    <span>{option.label}</span>
-                  </label>
+                  <option value={option.value} key={option.value}>{option.label}</option>
                 ))}
-              </div>
-            </fieldset>
+              </select>
+            </div>
           ) : null}
 
-          <div className="paid-specs-grid mt-2.5">
+          <div className={`paid-specs-grid mt-2.5${onlinePricing ? " paid-layout-pair" : ""}`}>
             <div className="min-w-0">
               <label className="qf-label" htmlFor={field("bedrooms")}>
                 Bedrooms
@@ -689,6 +815,7 @@ export default function PaidSearchQuoteForm({
                 onChange={(event) => {
                   trackFormStart();
                   setBedrooms(event.target.value);
+                  setExactBeds("");
                 }}
               >
                 {BEDROOM_OPTIONS.map((count) => (
@@ -710,6 +837,7 @@ export default function PaidSearchQuoteForm({
                 onChange={(event) => {
                   trackFormStart();
                   setBathrooms(event.target.value);
+                  setExactBaths("");
                 }}
               >
                 {BATHROOM_OPTIONS.map((count) => (
@@ -719,80 +847,61 @@ export default function PaidSearchQuoteForm({
                 ))}
               </select>
             </div>
-            <div className="paid-specs-sqft min-w-0">
-              <label className="qf-label" htmlFor={field("homeSize")}>
-                Approx. sq ft
-              </label>
-              <select
-                id={field("homeSize")}
-                name="homeSize"
-                required
-                className="qf-input"
-                value={homeSize}
-                onChange={(event) => {
-                  trackFormStart();
-                  setHomeSize(event.target.value);
-                  clearFieldError("homeSize", event.target);
-                }}
-                aria-describedby={fieldErrors.homeSize ? field("homeSize-error") : undefined}
-              >
-                <option value="">Select sq ft</option>
-                {SQFT_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              {fieldErrors.homeSize ? (
-                <p className="nq-field-error" id={field("homeSize-error")}>
-                  {fieldErrors.homeSize}
-                </p>
-              ) : null}
-            </div>
+            {!onlinePricing && sizeControl}
           </div>
-
-          <fieldset
-            className="mt-2.5"
-            aria-describedby={fieldErrors.condition ? field("condition-error") : undefined}
-          >
-            <legend className="qf-label">Current buildup</legend>
-            <div className="paid-buildup-pills">
-              {BUILDUP_OPTIONS.map((option) => (
-                <label
-                  key={option.value}
-                  className="paid-buildup-chip"
-                  data-selected={buildup === option.value ? "true" : undefined}
-                >
-                  <input
-                    type="radio"
-                    name="condition"
-                    value={option.value}
-                    required
-                    checked={buildup === option.value}
-                    onChange={() => {
-                      trackFormStart();
-                      setBuildup(option.value);
-                      clearFieldError("condition");
-                    }}
-                  />
-                  <span>{option.shortLabel}</span>
-                </label>
-              ))}
-            </div>
-            {fieldErrors.condition ? (
-              <p className="nq-field-error" id={field("condition-error")}>
-                {fieldErrors.condition}
-              </p>
-            ) : null}
-          </fieldset>
+          {!onlinePricing && conditionControl}
 
           <div className="qf-actions mt-3.5">
-            <button type="button" className="qf-submit" onClick={handleStepOneContinue}>
-              Next: Get My Flat-Rate Quote
-            </button>
-            <p className="paid-step-reassure">
-              Takes 30 seconds · Local &amp; insured Fresno crew · No spam
-            </p>
+            {onlinePricing && (
+              <>
+                {bedrooms.endsWith("+") && <label className="qf-label">Exact bedrooms for online pricing
+                  <select className="qf-input" value={exactBeds} onChange={(event) => setExactBeds(event.target.value)}>
+                    <option value="">Choose bedrooms</option>
+                    {EXACT_BEDROOM_OPTIONS.map(count => <option key={count}>{count}</option>)}
+                  </select>
+                </label>}
+                {bathrooms.endsWith("+") && <label className="qf-label">Exact bathrooms for online pricing
+                  <select className="qf-input" value={exactBaths} onChange={(event) => setExactBaths(event.target.value)}>
+                    <option value="">Choose bathrooms</option>
+                    {EXACT_BATHROOM_OPTIONS.map(count => <option key={count}>{count}</option>)}
+                  </select>
+                </label>}
+                {priceLink ? <a className="qf-submit paid-book-now" href={priceLink}
+                  onClick={(click) => {
+                    const handoffId = createSubmissionId();
+                    const target = new URL(priceLink);
+                    target.searchParams.set("nsc_handoff", handoffId);
+                    click.currentTarget.href = target.toString();
+                    const event = { source, service, page: currentPage(), ctaLocation: "paid_home_to_booking", handoffId,
+                      home: {
+                        beds: Number(priceBeds), baths: Number(priceBaths),
+                      },
+                    };
+                    trackFunnelEvent("booking_cta_click", event);
+                    trackFunnelEvent("booking_handoff_started", event);
+                  }}>
+                  <span>Continue to pricing</span>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h16M13 5l7 7-7 7" />
+                  </svg>
+                </a> : <button type="button" className="qf-submit paid-book-now" disabled>Continue to pricing</button>}
+                <p className="paid-choice-note" aria-live="polite">{!bookingOrigin ? "Online pricing is unavailable on this page." : priceLink ? "Next: contact details, ZIP and home size. See your price before adding a card." : "Choose exact counts for pricing. Over 10? Request a phone quote below."}</p>
+              </>
+            )}
+            {onlinePricing ? (
+              <button type="button" className="paid-request" onClick={handleStepOneContinue}>
+                Request a phone quote instead
+              </button>
+            ) : (
+              <>
+                <button type="button" className="qf-submit" onClick={handleStepOneContinue}>
+                  Next: Get My Flat-Rate Quote
+                </button>
+                <p className="paid-step-reassure">
+                  Takes 30 seconds · Local &amp; insured Fresno crew · No spam
+                </p>
+              </>
+            )}
           </div>
         </div>
 
@@ -802,16 +911,30 @@ export default function PaidSearchQuoteForm({
               <strong>{SERVICE_BADGE_LABELS[service]}</strong> · {bedrooms}{" "}
               {bedrooms === "1" ? "Bed" : "Beds"} · {bathrooms}{" "}
               {bathrooms === "1" ? "Bath" : "Baths"}
-              {sqftLabel ? ` · ${sqftLabel}` : ""}
+              {!onlinePricing && sqftLabel ? ` · ${sqftLabel}` : ""}
+              {activeFrequency ? ` · ${FREQUENCY_OPTIONS.find((item) => item.value === activeFrequency)?.label}` : ""}
             </span>
             <button
               type="button"
               className="paid-inline-scope-change"
-              onClick={() => setStep(1)}
+              onClick={() => {
+                setStep(1);
+                window.requestAnimationFrame(() => {
+                  cardRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+                  quoteHeadingRef.current?.focus({ preventScroll: true });
+                });
+              }}
             >
               Edit
             </button>
           </div>
+
+          {onlinePricing && (
+            <>
+              <div className="mt-3">{sizeControl}</div>
+              {conditionControl}
+            </>
+          )}
 
           <div className="paid-contact-grid mt-3">
             <div className="min-w-0">
@@ -819,7 +942,6 @@ export default function PaidSearchQuoteForm({
                 First name
               </label>
               <input
-                ref={nameInputRef}
                 id={field("name")}
                 name="name"
                 type="text"
@@ -990,11 +1112,26 @@ export default function PaidSearchQuoteForm({
 
           <div className="qf-actions mt-3.5">
             <button type="submit" className="qf-submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending..." : "Get My Exact Flat-Rate Quote"}
+              {isSubmitting ? "Sending..." : "Request my flat-rate quote"}
             </button>
           </div>
         </div>
       </form>
+      {endpoint === "/api/lead" && (
+        <div className="mt-3">
+          <ShareQuoteButton
+            service={service}
+            beds={priceBeds || bedrooms}
+            baths={priceBaths || bathrooms}
+            sqft={homeSize}
+            zip={knownZip}
+            freq={activeFrequency}
+            refCode={referralHints.ref}
+            hood={referralHints.hood}
+            day={referralHints.day}
+          />
+        </div>
+      )}
     </div>
   );
 }

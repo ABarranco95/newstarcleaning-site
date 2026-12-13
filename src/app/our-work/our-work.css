@@ -4,6 +4,13 @@
     color: var(--color-ink);
   }
 
+  .work-hero-comparison {
+    grid-area: photo;
+    min-width: 0;
+  }
+  .work-page .site-hero .site-actions {
+    margin-top: 0;
+  }
   .work-category-nav {
     display: flex;
     flex-wrap: wrap;
@@ -20,6 +27,16 @@
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: color var(--motion-press);
+  }
+  @media (max-width: 639px) {
+    .work-category-nav {
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-top: 4px;
+    }
+    .work-category-nav a {
+      font-size: 14px;
+    }
   }
   .work-category-nav a:hover {
     color: var(--color-ink);
@@ -305,10 +322,8 @@
     border-top: 1px solid var(--color-hairline);
   }
   .work-pair-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    display: grid;
+    gap: 2px;
   }
   .work-pair-head strong {
     font-size: 16px;
@@ -344,28 +359,60 @@
     outline: 2px solid var(--color-primary, #1d4ed8);
     outline-offset: 2px;
   }
-  .work-pair-corner {
+  .work-hero-comparison .work-pair-image {
+    aspect-ratio: 3 / 4;
+  }
+  .work-hero-comparison p {
+    margin: 10px 0 0;
+    color: var(--color-slate);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .work-pair-images figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .work-pair-images figcaption {
+    color: var(--color-slate);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .work-view-photo {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    z-index: 2;
-    padding: 3px 8px;
+    inset: auto 8px 8px auto;
+    padding: 4px 8px;
     border-radius: var(--radius-sm, 6px);
+    background: var(--color-navy, #0e2a4d);
+    color: var(--color-on-dark, #fff);
     font-size: 12px;
-    font-weight: 700;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.4;
   }
-  .work-pair-corner-before {
-    background: var(--color-navy, #0a162d);
-    color: var(--color-on-dark, #ffffff);
+  .work-open-viewer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left;
   }
-  .work-pair-corner-after {
-    background: var(--color-paper);
-    border: 1px solid var(--color-hairline);
-    color: var(--color-primary, #1d4ed8);
+  .work-open-viewer span {
+    color: var(--color-primary);
+    font-size: 21px;
+  }
+  .work-open-viewer:hover {
+    text-decoration: underline;
+  }
+  .work-open-viewer:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
-  /* Filterable Uncaptioned Architectural Room Gallery */
   .work-gallery-section {
     background: var(--color-paper);
     scroll-margin-top: 84px;
