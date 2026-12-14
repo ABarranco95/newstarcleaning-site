@@ -175,7 +175,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     eyebrow: "Move-in / move-out cleaning",
     h1: (city) => `Move-out & move-in cleaning in ${city}`,
     subhead: () =>
-      "Hand over the keys knowing your empty home is cleaned thoroughly, from inside cabinets and closets to kitchen, baths, and floors.",
+      "Moving in or handing back the keys? We clean inside cleared cabinets and drawers. Oven and fridge interiors are optional.",
     serviceDefault: "Move-in / move-out cleaning",
     formTitle: "Tell us a little about the house",
     scope: {
@@ -202,7 +202,7 @@ const INTENT_CONFIG: Record<PaidIntent, PaidIntentConfig> = {
     eyebrow: "Detailed deep cleaning",
     h1: (city) => `Deep house cleaning in ${city}`,
     subhead: (_city, teamCity) =>
-      `When a quick wipe-down isn't enough, our ${teamCity} team tackles kitchen grease, bath buildup, baseboards, and neglected corners so your home feels fresh again.`,
+      `Our ${teamCity} team tackles kitchen grease and bathroom buildup, including the detail work along baseboards. Oven and fridge interiors are optional.`,
     serviceDefault: "Deep cleaning",
     formTitle: "Tell us a little about the house",
     scope: {
@@ -560,11 +560,15 @@ function ReviewStrip({ intent, excludeReviewId }: { intent: PaidIntent; excludeR
   );
 }
 
-function ProcessStrip({ commercial = false }: { commercial?: boolean }) {
+function ProcessStrip({ commercial = false, online = false }: { commercial?: boolean; online?: boolean }) {
   const steps = commercial ? [
     ["1", "Share the property details"],
     ["2", "Walkthrough & scope review"],
     ["3", "Review your written proposal"],
+  ] : online ? [
+    ["1", "Choose your home layout to check online pricing"],
+    ["2", "Prefer a phone quote? Send your home details above"],
+    ["3", "Review your price and pay only after the clean is done"],
   ] : [
     ["1", "Send your home details above"],
     ["2", "I'll call or text from (559) 785-2822 with a firm rate"],
@@ -619,7 +623,7 @@ function FAQAccordion({ faqs }: { faqs: PaidIntentConfig["faqs"] }) {
   );
 }
 
-function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { onQuoteClick: () => void; onCallClick: () => void; commercial?: boolean }) {
+function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false, online = false }: { onQuoteClick: () => void; onCallClick: () => void; commercial?: boolean; online?: boolean }) {
   const [visible, setVisible] = useState(false);
   const phone = business;
 
@@ -675,7 +679,7 @@ function StickyMobileCTA({ onQuoteClick, onCallClick, commercial = false }: { on
           <span className="ns-sr">Text {phone.phoneDisplay}</span>
         </a>
         <a href="#booking-form" onClick={onQuoteClick} className="paid-dock-primary flex-1">
-          {commercial ? "Request a proposal" : "Send Home Details"}
+          {commercial ? "Request a proposal" : online ? "Check pricing" : "Send Home Details"}
         </a>
       </div>
     </div>
@@ -718,6 +722,7 @@ export default function GoogleAdsLandingPageClient({
     Boolean(service || lane) && (intentKey === "deep" || intentKey === "move");
   const requestedFrequency = frequency?.trim().toLowerCase().replace(/^bi-weekly$/, "biweekly");
   const bookingFrequency = intentKey === "recurring" && (requestedFrequency === "weekly" || requestedFrequency === "biweekly" || requestedFrequency === "monthly") ? requestedFrequency : undefined;
+  const online = !isBusinessRequest && !isFirstDeep20Offer;
   const heroPhoto = isBusinessRequest ? null : intentKey === "deep" ? PAID_HERO_PHOTOS.deep : intentKey === "move" ? PAID_HERO_PHOTOS.move : PAID_HERO_PHOTOS.house;
   const proofPoints = isBusinessRequest ? BUSINESS_POINTS : HOME_POINTS;
   // Verbatim Google review shown as a bordered card beneath the hero photo (left column).
@@ -910,7 +915,7 @@ export default function GoogleAdsLandingPageClient({
           defaultTier={intentKey === "deep" ? "DEEP" : intentKey === "move" ? "MOVE_OUT" : "STANDARD"}
         />
       ) : null}
-      <ProcessStrip commercial={isBusinessRequest} />
+      <ProcessStrip commercial={isBusinessRequest} online={online} />
 
       <section className="bg-paper">
         <div className="site-section paid-closing-grid">
@@ -922,17 +927,19 @@ export default function GoogleAdsLandingPageClient({
           </div>
 
           <div id="paid-footer">
-            <h2>{isCommercialRequest ? "Let's scope your facility" : isProjectRequest ? "Let's scope your project" : "Ready for a firm flat-rate quote?"}</h2>
+            <h2>{isCommercialRequest ? "Let's scope your facility" : isProjectRequest ? "Let's scope your project" : online ? "How would you like to get your price?" : "Ready for a firm flat-rate quote?"}</h2>
             <p className="mt-2.5 max-w-md text-base leading-relaxed text-slate">
               {isCommercialRequest
                 ? "Share your facility details and preferred service window. We'll confirm scope, access, and capacity before sending a written proposal."
                 : isProjectRequest
                   ? "Send the site details and handoff date. We'll confirm scope, access, and capacity before proposing the work."
-                  : `Send your home details above and I will call or text you from ${business.phoneDisplay} shortly to confirm a couple quick details and give you a firm rate.`}
+                  : online
+                    ? `Continue online with your ZIP and home details, or request a call from ${business.phoneDisplay}.`
+                    : `Send your home details above and I will call or text you from ${business.phoneDisplay} shortly to confirm a couple quick details and give you a firm rate.`}
             </p>
             <div className="paid-closing-actions">
               <a href="#booking-form" onClick={() => trackQuoteCta("closing_section")} className="paid-closing-primary">
-                {isBusinessRequest ? "Request a proposal" : "Send Home Details for a Quote"}
+                {isBusinessRequest ? "Request a proposal" : online ? "Choose how to get my price" : "Send Home Details for a Quote"}
               </a>
               <a
                 href={business.phoneHref}
@@ -972,6 +979,7 @@ export default function GoogleAdsLandingPageClient({
       </footer>
 
       <StickyMobileCTA
+        online={online}
         commercial={isBusinessRequest}
         onQuoteClick={() => trackStickyCta("sticky_mobile")}
         onCallClick={() => trackStickyCta("sticky_mobile_call", false)}

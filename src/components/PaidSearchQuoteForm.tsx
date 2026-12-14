@@ -527,8 +527,8 @@ export default function PaidSearchQuoteForm({
       setSent({
         firstName: firstWord,
         service,
-        bedrooms,
-        bathrooms,
+        bedrooms: exactBeds || bedrooms,
+        bathrooms: exactBaths || bathrooms,
       });
       submissionIdRef.current = "";
       setHomeSize("");
@@ -908,8 +908,8 @@ export default function PaidSearchQuoteForm({
         <div data-quote-step="2" className={step === 2 ? "block" : "hidden"}>
           <div className="paid-step-summary">
             <span className="paid-step-summary-text">
-              <strong>{SERVICE_BADGE_LABELS[service]}</strong> · {bedrooms}{" "}
-              {bedrooms === "1" ? "Bed" : "Beds"} · {bathrooms}{" "}
+              <strong>{SERVICE_BADGE_LABELS[service]}</strong> · {priceBeds || bedrooms}{" "}
+              {bedrooms === "1" ? "Bed" : "Beds"} · {priceBaths || bathrooms}{" "}
               {bathrooms === "1" ? "Bath" : "Baths"}
               {!onlinePricing && sqftLabel ? ` · ${sqftLabel}` : ""}
               {activeFrequency ? ` · ${FREQUENCY_OPTIONS.find((item) => item.value === activeFrequency)?.label}` : ""}

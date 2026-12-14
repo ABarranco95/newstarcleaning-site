@@ -21,6 +21,7 @@ const EXCLUDED_PATH_PREFIXES = [
   "/services/commercial-cleaning",
   "/services/post-construction-cleaning",
   "/lp/post-construction",
+  "/google-ads",
 ];
 
 const TRACKING_KEYS = [
